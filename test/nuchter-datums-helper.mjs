@@ -27,6 +27,8 @@ export const UPGRADE_PADEN = new Set(["/merken/itho-daalderop/", "/merken/remeha
 // Groenpand-Remeha (SEO-review 484cf28): zichtbare knoptekst + partnerzin, echte datumlift 26-11.
 // Hub /merken/ heeft wél eigen bodywijziging (Remeha-kaart). Hub /vergelijken/ niet, en staat hier bewust niet in.
 export const GROENPAND_PADEN = new Set(["/merken/", "/vergelijken/quatt-vs-remeha/", "/merken/remeha/"]);
+// 3-12 (AEO + CRO Golf 1): direct antwoord, FAQ's + directe keuzehulp-CTA op 4 top-URL's.
+export const AEO_GOLF1_PADEN = new Set(['/vergelijken/vaillant-vs-nefit-bosch/', '/hybride-warmtepomp-kosten/', '/blog/beste-hybride-warmtepomp/', '/blog/lucht-lucht-warmtepomp-kosten/']);
 // Daisycon isolatie + energiecontracten (30-11): eigen bodywijziging op deze pagina's.
 export const DAISYCON_PADEN = new Set([
   "/hybride-of-all-electric/",
@@ -56,4 +58,4 @@ export const PICTO_PADEN = new Set([
   "/over/", "/privacy/",
   "/vergelijken/daikin-vs-mitsubishi-electric/", "/vergelijken/quatt-vs-remeha/", "/vergelijken/vaillant-vs-nefit-bosch/",
 ]);
-export const revisieDatum = (pad, vorige) => (PICTO_PADEN.has(pad) || WONING_PADEN.has(pad) || TRAFFIC_PADEN.has(pad) || STIJLFIX_PADEN.has(pad) || DAISYCON_PADEN.has(pad) || pad === '/privacy/') ? '2026-11-30' : (UPGRADE_PADEN.has(pad) || GROENPAND_PADEN.has(pad)) ? '2026-11-26' : NEUTRAAL_PADEN.has(pad) ? '2026-11-25' : (TRANSPARANTIE_PADEN.has(pad) || HUISASSIST_PADEN.has(pad)) ? '2026-11-24' : STIJL_PADEN.has(pad) ? '2026-11-17' : vorige;
+export const revisieDatum = (pad, vorige) => AEO_GOLF1_PADEN.has(pad) ? '2026-12-03' : (PICTO_PADEN.has(pad) || WONING_PADEN.has(pad) || TRAFFIC_PADEN.has(pad) || STIJLFIX_PADEN.has(pad) || DAISYCON_PADEN.has(pad) || pad === '/privacy/') ? '2026-11-30' : (UPGRADE_PADEN.has(pad) || GROENPAND_PADEN.has(pad)) ? '2026-11-26' : NEUTRAAL_PADEN.has(pad) ? '2026-11-25' : (TRANSPARANTIE_PADEN.has(pad) || HUISASSIST_PADEN.has(pad)) ? '2026-11-24' : STIJL_PADEN.has(pad) ? '2026-11-17' : vorige;

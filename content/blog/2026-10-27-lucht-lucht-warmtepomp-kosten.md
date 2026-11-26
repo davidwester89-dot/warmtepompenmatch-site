@@ -3,7 +3,7 @@ title: Lucht-lucht warmtepomp kosten: prijs single- en multisplit
 seo_title: Wat kost een lucht-luchtwarmtepomp? Prijs per bron
 description: Lucht-luchtwarmtepomp: Milieu Centraal noemt € 2.500 voor single-split, btw niet vermeld. Bekijk bronprijzen, installatie en stroom. Geen ISDE.
 date: 2026-10-27
-updated: 2026-11-17
+updated: 2026-12-03
 checked: 2026-11-09
 tools: /warmtepomp-keuzehulp/, /vergelijken/
 sources:
@@ -20,9 +20,9 @@ sources:
 - Panasonic: airconditioners | https://www.aircon.panasonic.eu/NL_nl/
 - Vaillant: airconditioning | https://www.vaillant.nl/producten/airconditioning/
 ---
-Een airco die ook kan verwarmen: dat is een lucht-luchtwarmtepomp. Hier staan de bronprijzen voor single- en multi-split, wat hij kost als hoofdverwarming en aan onderhoud, wat koelen aan stroom kost en waarom er geen ISDE op zit.
+Een single-split lucht-luchtwarmtepomp kost volgens Milieu Centraal gemiddeld **€ 2.500**; Vereniging Eigen Huis noemt **€ 1.500 tot € 3.500** voor een single-split en **€ 3.000 tot € 6.000** voor een multi-split (btw-basis niet vermeld). Voor een lucht-luchtwarmtepomp geldt in 2026 **geen ISDE-subsidie** (RVO), en hij maakt geen warm tapwater.
 
-> **Kort gezegd:** Milieu Centraal noemt **€ 2.500** voor een single-split. Vereniging Eigen Huis noemt prijsbandbreedtes in plaats van één vaste prijs. **Btw-basis niet vermeld.** Er is **geen ISDE-subsidie**.
+> **Twijfel je tussen lucht-lucht of lucht-water?** [Doe de warmtepomp-keuzehulp](/warmtepomp-keuzehulp/) of [vergelijk alle warmtepompmerken naast elkaar](/vergelijken/).
 
 ## Wat is een lucht-luchtwarmtepomp?
 

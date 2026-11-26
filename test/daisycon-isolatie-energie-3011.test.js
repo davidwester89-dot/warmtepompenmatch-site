@@ -11,7 +11,7 @@ import { PARTNERLINKS, ESSENT_ISOLATIE_URL, ESSENT_ISOLATIE_TEKST, ENERGIEDIRECT
 import { netwerkenVan } from '../src/privacy-avg.mjs';
 import { ECTA } from '../src/e-cta-1.config.mjs';
 import { DAISYCON_UPD, ESSENT_PADEN, ENERGIE_PADEN, DAISYCON_PADEN } from '../src/pages.mjs';
-import { STIJLFIX_PADEN, TRAFFIC_PADEN, WONING_PADEN, PICTO_PADEN } from './nuchter-datums-helper.mjs';
+import { STIJLFIX_PADEN, TRAFFIC_PADEN, WONING_PADEN, PICTO_PADEN, revisieDatum } from './nuchter-datums-helper.mjs';
 
 execSync('node build.mjs', { env: { ...process.env, BASE: '', PREVIEW: '' }, stdio: 'ignore' });
 const files = (d) => readdirSync(d).flatMap((f) => { const p = join(d, f); return statSync(p).isDirectory() ? files(p) : p.endsWith('.html') ? [p] : []; });
@@ -102,11 +102,14 @@ test('Daisycon: datumlift 30-11 alleen op de gewijzigde pagina\'s en /privacy/',
   const sm = readFileSync('dist/sitemap.xml', 'utf8');
   const lm = [...sm.matchAll(/<loc>https:\/\/warmtepompenmatch\.nl([^<]*)<\/loc><lastmod>([^<]*)<\/lastmod>/g)];
   const op30 = lm.filter((m) => m[2] === '2026-11-30').map((m) => m[1]).sort();
-  assert.deepEqual(op30, [...new Set([...DAISYCON_PADEN, '/privacy/', ...STIJLFIX_PADEN, ...TRAFFIC_PADEN, ...WONING_PADEN, ...PICTO_PADEN])].sort());
+  // Een latere laag (Golf 1, 3-12) gaat voor: revisieDatum bepaalt de verwachte datum.
+  assert.deepEqual(op30, [...new Set([...DAISYCON_PADEN, '/privacy/', ...STIJLFIX_PADEN, ...TRAFFIC_PADEN, ...WONING_PADEN, ...PICTO_PADEN])].filter((p) => revisieDatum(p) === '2026-11-30').sort());
   for (const p of DAISYCON_PADEN) {
     const h = lees(p);
-    assert.match(h, /Laatst bijgewerkt <time datetime="2026-11-30">/, p);
-    assert.match(h, /"dateModified":"2026-11-30"/, p);
+    const d = revisieDatum(p);
+    assert.ok(d >= '2026-11-30', p);
+    assert.ok(h.includes(`Laatst bijgewerkt <time datetime="${d}">`), p);
+    assert.ok(h.includes(`"dateModified":"${d}"`), p);
   }
   assert.match(lees('/hybride-warmtepomp-kosten/'), /"datePublished":"2026-10-20"/);
   assert.match(lees('/warmtepomp-terugverdientijd/'), /"datePublished":"2026-10-17"/);

@@ -95,6 +95,7 @@ ${others.length ? `<h2>Meer op de blog</h2><div class="grid cards two">${others.
   };
 }
 
+export const BLOG_HUB_UPD = '2026-11-30';
 export function blogIndex(posts) {
   const body = `
 <h1>Blog: warmtepomp kiezen</h1>
@@ -104,7 +105,9 @@ ${posts.map((x) => `<a class="card${x.image ? ' has-img' : ''}" href="${x.path}"
 </div>
 <p>Liever alles naast elkaar? <a href="/vergelijken/">Vergelijk alle merken</a>.</p>
 ${matchCta()}`;
-  const upd = posts.map((x) => x.updated).sort().at(-1);
+  // Hub /blog/ volgt alleen eigen bodywijzigingen (L7): nieuwste postdatum, maar nooit vóór de laatste
+  // eigen indexwijziging (30-11: stijl-PR #8 toont de nieuwe titel en meta). Een child-update tilt de hub niet.
+  const upd = [BLOG_HUB_UPD, ...posts.map((x) => x.date)].sort().at(-1);
   return {
     path: '/blog/', title: 'Blog: warmtepomp kiezen | WarmtepompenMatch', h1: 'Blog', ogTitle: 'Blog: warmtepomp kiezen',
     description: 'Artikelen over het kiezen van een warmtepomp: kosten, subsidie, merken en wat past bij jouw huis. Met bronnen.',

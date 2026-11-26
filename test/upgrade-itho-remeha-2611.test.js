@@ -96,7 +96,7 @@ test('upgrade L7: hub /merken/ blijft 2026-11-26; itho en remeha later op 30-11 
   assert.ok(!op26.includes(IT) && !op26.includes(RM), 'sectiepictogrammen tillen de merkpagina\'s naar 30-11');
   assert.ok(!op26.includes('/vergelijken/quatt-vs-remeha/'), 'traffic 30-11 tilt quatt-vs-remeha voorbij 26-11');
   assert.match(sm, /<loc>https:\/\/warmtepompenmatch\.nl\/vergelijken\/quatt-vs-remeha\/<\/loc><lastmod>2026-11-30<\/lastmod>/);
-  assert.ok(lm.every((m) => m[2] <= '2026-11-30'));
+  assert.ok(lm.every((m) => m[2] <= '2026-12-03'));
   assert.ok(!op26.includes('/vergelijken/'), 'hub /vergelijken/ niet gelift');
   for (const p of [IT, RM]) {
     const h = lees(p);

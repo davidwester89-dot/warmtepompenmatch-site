@@ -3,7 +3,7 @@ title: Hybride warmtepomp 2026: merken vergelijken per situatie
 seo_title: Hybride warmtepomp 2026: merken vergelijken per situatie
 description: Hybride warmtepomp 2026: 7 merken op rendement, geluid en vermogen volgens de fabrikant. Kosten, terugverdientijd en ISDE. Geen beste voor iedereen.
 date: 2026-10-20
-updated: 2026-11-30
+updated: 2026-12-03
 checked: 2026-10-20
 image: beste-hybride-warmtepomp
 image_alt: Witte paneelradiator met thermostaatknop
@@ -30,11 +30,9 @@ sources:
 - Vaillant: hybride verwarmingssystemen | https://www.vaillant.nl/advies/technologie-begrijpen/hybride-verwarmingssystemen/
 - Vaillant: aroTHERM plus | https://www.vaillant.nl/producten/arothermplus/
 ---
-Je wilt van een flink deel van je gasrekening af, maar je cv-ketel nog niet helemaal wegdoen. Een hybride warmtepomp past daar goed bij. Welke is de beste? Elk merk noemt zichzelf stil en zuinig. Hier zie je waar je op let, wat de fabrikanten zelf opgeven en welk type bij jouw huis past.
+Er is geen hybride warmtepomp die voor elk huis de beste is: kies eerst het juiste vermogen (meestal 2 tot 6 kW), check of je later all-electric wilt en vergelijk daarna rendement (SCOP) en geluid op gelijke meetmethode. Een hybride van 4 kW kost gemiddeld **€ 6.200** inclusief installatie, met **€ 2.125** ISDE-subsidie in 2026 (Milieu Centraal).
 
-> **Kort gezegd:** er is geen hybride warmtepomp die voor iedereen de beste is. Kies eerst het vermogen dat bij je huis past en bepaal of je later all-electric wilt. Vergelijk daarna rendement en geluid, maar alleen als ze op dezelfde manier gemeten zijn. Milieu Centraal rekent voor een hybride van 4 kW gemiddeld **€ 6.200**, en je krijgt in 2026 **€ 2.125** ISDE-subsidie.
-
-Wil je meteen weten welk type bij je huis past? Doe de [warmtepomp-keuzehulp](/warmtepomp-keuzehulp/).
+> **Direct kiezen:** [doe de warmtepomp-keuzehulp](/warmtepomp-keuzehulp/) voor het type dat bij jouw woning past en vraag direct offertes aan, of [bereken je terugverdientijd](/terugverdientijd-berekenen/).
 
 ## Waar beoordeel je een hybride warmtepomp op?
 
@@ -108,4 +106,10 @@ Er is geen beste voor iedereen. De juiste keuze hangt af van het vermogen dat je
 
 ### Kan ik mijn huidige cv-ketel houden?
 Meestal wel. Veel hybride warmtepompen werken met je bestaande ketel. Sommige sets, zoals de Daikin Altherma H Hybride, horen bij een eigen ketel.
+
+### Wat kost een hybride warmtepomp in 2026 na subsidie?
+Milieu Centraal rekent voor een hybride van 4 kW bij je bestaande cv-ketel gemiddeld € 6.200 inclusief plaatsen. Na € 2.125 ISDE-subsidie (bij energielabel A+++) betaal je netto ongeveer € 4.075.
+
+### Welk vermogen hybride warmtepomp heb ik nodig?
+Milieu Centraal noemt 2 tot 6 kW gebruikelijk; 4 kW past meestal bij een tussenwoning, hoekwoning of kleine 2-onder-1-kapwoning. Wil je later volledig elektrisch verwarmen, kies dan direct een all-electric-ready vermogen.
 

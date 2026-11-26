@@ -170,6 +170,9 @@ export const UPGRADE_PADEN = new Set(['/merken/itho-daalderop/', '/merken/remeha
 // /merken/remeha/ had al 26-11 via UPGRADE; /vergelijken/ (hub) heeft geen eigen bodywijziging en blijft staan (bodyOnlyHubs).
 export const GROENPAND_UPD = '2026-11-26';
 export const GROENPAND_PADEN = new Set(['/merken/', '/vergelijken/quatt-vs-remeha/', '/merken/remeha/']);
+// AEO + CRO Golf 1 (push 3-12-2026): zichtbare bodywijziging op 4 top-URL's.
+export const AEO_GOLF1_UPD = '2026-12-03';
+export const AEO_GOLF1_PADEN = new Set(['/vergelijken/vaillant-vs-nefit-bosch/', '/hybride-warmtepomp-kosten/', '/blog/beste-hybride-warmtepomp/', '/blog/lucht-lucht-warmtepomp-kosten/']);
 const UPGRADE = {
   itho: {
     description: 'Itho Daalderop warmtepomp prijs 2026: Amber 65, 95 en 120 volgens de prijslijst per 1-1-2026 (bruto, excl. btw), plus checklist van 10 punten met bron.',
@@ -331,14 +334,19 @@ export const vsPages = [
     slug: 'vaillant-vs-nefit-bosch', a: 'vaillant', b: 'nefitbosch', h1: 'Vaillant of Nefit Bosch: welke warmtepomp kies je?',
     title: 'Vaillant vs Nefit Bosch warmtepomp 2026',
     description: 'Vaillant aroTHERM plus of Nefit Bosch Compress 5800i? Allebei met propaan en stil. Verschillen in geluid, bodem, koelen en garantie naast elkaar.',
-    intro: 'Twee grote ketelmerken met lucht-waterwarmtepompen op propaan (R290). Vaillant noemt 27,5 dB(A) op 3 meter voor de aroTHERM plus, Nefit Bosch 26,5 dB(A) op 3 meter voor de Compress 5800i AW.',
+    intro: 'Vaillant (aroTHERM plus, 3 tot 12 kW, 27,5 dB(A) op 3 meter) en Nefit Bosch (Compress 5800i AW, 26,5 dB(A) op 3 meter) bieden allebei stille lucht-waterwarmtepompen met propaan (R290) voor hybride en all-electric. Kies Vaillant voor direct leverbare bodem- en brede vermogenskeuze, of Nefit Bosch voor 7 jaar onderdelengarantie bij inbedrijfname door het merk.',
     rows: [['Lucht-water', 'aroTHERM plus, 3 tot 12 kW', 'Compress 5800i AW, hybride en all-electric'], ['Geluid op 3 meter', '27,5 dB(A)', '26,5 dB(A)'], ['Bodem', 'geoCOMPACT exclusive (R290)', 'Compress 7801i LW(M) (R290), eind 2026'], ['Koelen met lucht-water', 'Ja', 'Ja, alle all-electric modellen'], ['App', 'myVAILLANT', 'HomeCom Easy'], ['Garantie', '2 jaar, plus 3 jaar als de installateur die aanvraagt', '7 jaar op onderdelen bij inbedrijfname door Nefit Bosch']],
     kiesA: ['je een lucht-waterwarmtepomp zoekt in vermogens van 3 tot 12 kW', 'je nu al een bodemwarmtepomp met propaan wilt'],
     kiesB: ['je als hybride wilt beginnen en later all-electric wilt', 'je de langste garantie op onderdelen wilt (7 jaar, met inbedrijfname door Nefit Bosch)'],
-    faq: [['Welke is stiller, Vaillant of Nefit Bosch?', 'Volgens de merken zelf: Nefit Bosch Compress 5800i AW 26,5 dB(A) op 3 meter, Vaillant aroTHERM plus 27,5 dB(A) op 3 meter. Het verschil is klein; de plek van de buitenunit telt meer. Zie <a href="/warmtepomp-geluid/">warmtepomp en geluid</a>.'], ['Hebben beide een bodemwarmtepomp?', 'Ja. Vaillant heeft de geoCOMPACT exclusive, Nefit Bosch de Compress 7801i LW(M), die eind 2026 komt.']],
+    faq: [
+      ['Welke is stiller, Vaillant of Nefit Bosch?', 'Volgens de merken zelf: Nefit Bosch Compress 5800i AW 26,5 dB(A) op 3 meter, Vaillant aroTHERM plus 27,5 dB(A) op 3 meter. Het verschil is klein; de plek van de buitenunit telt meer. Zie <a href="/warmtepomp-geluid/">warmtepomp en geluid</a>.'],
+      ['Hebben beide een bodemwarmtepomp?', 'Ja. Vaillant heeft de geoCOMPACT exclusive, Nefit Bosch de Compress 7801i LW(M), die eind 2026 komt.'],
+      ['Wat kost een Vaillant of Nefit Bosch warmtepomp?', 'Beide merken noemen geen consumentenprijzen op de eigen site; de totaalprijs staat in de offerte van je installateur. Gemiddeld kost een hybride warmtepomp € 6.200 en een all-electric lucht-waterwarmtepomp € 12.000 vóór ISDE-subsidie (Milieu Centraal).'],
+      ['Welk merk geeft de langste garantie?', 'Nefit Bosch geeft 7 jaar garantie op onderdelen bij inbedrijfname door Nefit Bosch. Vaillant geeft 2 jaar garantie, plus 3 jaar extra als de installateur die aanvraagt.'],
+    ],
     landing: true,
   }),
-].map((pg) => bijgewerkt(pg, SCORE_WEG));
+].map((pg) => bijgewerkt(pg, pg.path === '/vergelijken/vaillant-vs-nefit-bosch/' ? '2026-12-03' : SCORE_WEG));
 
 // ---- Gidsen ----
 const G = [['/gidsen/', 'Gidsen']];
@@ -460,6 +468,7 @@ export const hybrideKosten = {
   crumb: 'Hybride warmtepomp kosten',
   navPath: '/gidsen/',
   body: `<article class="prose"><h1>Wat kost een hybride warmtepomp in 2026?</h1>${by('2026-10-20')}<p class="lead">Een hybride warmtepomp van 4 kW kost gemiddeld ${eur(TYPES.hybride.kosten)}, inclusief btw en plaatsen. Na ${eur(TYPES.hybride.subsidie)} ISDE-subsidie betaal je zo’n ${eur(hkNetto)}. Hij werkt samen met je cv-ketel. Zo bespaar je ongeveer 60% gas voor verwarming, en met goede isolatie nog meer (Milieu Centraal).</p>
+<p class="note"><strong>Direct rekenen of kiezen:</strong> <a href="/warmtepomp-keuzehulp/">doe de warmtepomp-keuzehulp</a> om te zien welk vermogen bij jouw huis past, of <a href="/terugverdientijd-berekenen/">bereken je terugverdientijd</a>.</p>
 <h2>Prijs inclusief installatie</h2><div class="table-wrap"><table class="data stack"><thead><tr><th scope="col">Situatie</th><th scope="col">Prijs (incl. btw en plaatsen)</th><th scope="col">ISDE 2026</th><th scope="col">Netto</th></tr></thead><tbody>
 <tr><th scope="row">Hybride, 4 kW, bij je bestaande cv-ketel</th><td class="n" data-l="Prijs">${eur(TYPES.hybride.kosten)}</td><td class="n" data-l="ISDE 2026">${eur(TYPES.hybride.subsidie)}</td><td class="n" data-l="Netto">${eur(hkNetto)}</td></tr>
 <tr><th scope="row">Hybride, 4 kW, met nieuwe cv-ketel erbij</th><td class="n" data-l="Prijs">€ 8.300</td><td class="n" data-l="ISDE 2026">${eur(TYPES.hybride.subsidie)}</td><td class="n" data-l="Netto">${eur(8300 - TYPES.hybride.subsidie)}</td></tr>
@@ -555,7 +564,7 @@ const LEESOOK = {
   '/is-mijn-huis-geschikt-voor-een-warmtepomp/': [['/hybride-of-all-electric/', 'Hybride of all-electric?'], ['/warmtepomp-geluid/', 'Warmtepomp en geluid'], OFFERTEBLOG],
 };
 const leesOok = (path) => (LEESOOK[path] ? `<h2>Lees ook</h2><ul class="gidslijst">${LEESOOK[path].map(([h, t]) => `<li><a href="${h}">${esc(t)}</a></li>`).join('')}</ul>` : '');
-const BIJGEWERKT = { '/hybride-warmtepomp-kosten/': '2026-10-26', '/warmtepomp-kosten/': '2026-10-20', '/warmtepomp-terugverdientijd/': '2026-10-26', '/isde-subsidie-warmtepomp-2026/': '2026-10-20', '/hybride-of-all-electric/': '2026-10-20', '/is-mijn-huis-geschikt-voor-een-warmtepomp/': '2026-11-09' };
+const BIJGEWERKT = { '/hybride-warmtepomp-kosten/': '2026-12-03', '/warmtepomp-kosten/': '2026-10-20', '/warmtepomp-terugverdientijd/': '2026-10-26', '/isde-subsidie-warmtepomp-2026/': '2026-10-20', '/hybride-of-all-electric/': '2026-10-20', '/is-mijn-huis-geschikt-voor-een-warmtepomp/': '2026-11-09' };
 export const guides = [kosten, hybrideKosten, terugverdientijd, isde, hybrideAe, geluid, geschikt].map((x) => (BIJGEWERKT[x.path] ? { ...x, lastmod: BIJGEWERKT[x.path], ...(x.path === '/is-mijn-huis-geschikt-voor-een-warmtepomp/' ? { stamp: { checked: BIJGEWERKT[x.path], updated: BIJGEWERKT[x.path] } } : {}), article: { ...x.article, updated: BIJGEWERKT[x.path] }, schema: x.schema.map((o) => (o['@type'] === 'Article' ? { ...o, dateModified: BIJGEWERKT[x.path] } : o)) } : x)).map((g) => {
   const i = g.body.lastIndexOf('<p class="src">Bronnen:');
   return i < 0 ? g : { ...g, body: g.body.slice(0, i) + leesOok(g.path) + g.body.slice(i) };

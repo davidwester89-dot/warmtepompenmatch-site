@@ -8,7 +8,7 @@ import assert from 'node:assert/strict';
 import { readFileSync } from 'node:fs';
 import { execSync } from 'node:child_process';
 import { TRAFFIC_PADEN, TRAFFIC_UPD } from '../src/pages.mjs';
-import { TRAFFIC_PADEN as HELPER } from './nuchter-datums-helper.mjs';
+import { TRAFFIC_PADEN as HELPER, revisieDatum } from './nuchter-datums-helper.mjs';
 import { ranglijst } from '../src/lib/checklist.js';
 
 execSync('node build.mjs', { env: { ...process.env, BASE: '', PREVIEW: '' }, stdio: 'ignore' });
@@ -31,11 +31,13 @@ test('traffic: klikpagina\'s linken naar de kostengids en meten de keuzehulp-sta
     const verschillen = h.indexOf('<h2>Verschillen</h2>');
     assert.ok(antwoord >= 0 && antwoord < link && link < cta && cta < verschillen, p);
     assert.ok(h.includes('data-cta="sticky_match" data-vendor="keuzehulp" data-pos="sticky"'), p);
-    assert.match(h, /"dateModified":"2026-11-30"/, p);
-    assert.match(h, /article:modified_time" content="2026-11-30"/, p);
-    assert.match(h, /Laatst bijgewerkt <time datetime="2026-11-30">/, p);
+    const d = revisieDatum(p); // latere laag (Golf 1, 3-12) gaat voor
+    assert.ok(d >= '2026-11-30', p);
+    assert.ok(h.includes(`"dateModified":"${d}"`), p);
+    assert.ok(h.includes(`article:modified_time" content="${d}"`), p);
+    assert.ok(h.includes(`Laatst bijgewerkt <time datetime="${d}">`), p);
     assert.match(h, /"datePublished":"2026-10-17"/, p);
-    assert.match(sm, new RegExp(`<loc>https://warmtepompenmatch\\.nl${p}</loc><lastmod>2026-11-30</lastmod>`), p);
+    assert.ok(sm.includes(`<loc>https://warmtepompenmatch.nl${p}</loc><lastmod>${d}</lastmod>`), p);
     for (const [tag] of h.matchAll(/<a\b[^>]*href="\/(?:warmtepomp-keuzehulp|hybride-warmtepomp-kosten)\/"[^>]*>/g)) assert.doesNotMatch(tag, /sponsored/, tag);
   }
   assert.match(lees('/vergelijken/quatt-vs-remeha/'), /href="\/hybride-warmtepomp-kosten\/">wat een hybride warmtepomp kost<\/a>/);
@@ -46,7 +48,7 @@ test('traffic: klikpagina\'s linken naar de kostengids en meten de keuzehulp-sta
   assert.match(daikin, /<a class="btn" href="\/warmtepomp-keuzehulp\/" data-cta="match">Start de keuzehulp<\/a>/);
   assert.match(sm, /<loc>https:\/\/warmtepompenmatch\.nl\/vergelijken\/<\/loc><lastmod>2026-11-03<\/lastmod>/);
   assert.match(sm, /<loc>https:\/\/warmtepompenmatch\.nl\/warmtepomp-keuzehulp\/<\/loc><lastmod>2026-11-30<\/lastmod>/);
-  assert.match(sm, /<loc>https:\/\/warmtepompenmatch\.nl\/hybride-warmtepomp-kosten\/<\/loc><lastmod>2026-11-30<\/lastmod>/);
+  assert.ok(sm.includes(`<loc>https://warmtepompenmatch.nl/hybride-warmtepomp-kosten/</loc><lastmod>${revisieDatum('/hybride-warmtepomp-kosten/')}</lastmod>`));
   assert.match(lees('/hybride-warmtepomp-kosten/'), /<title>Hybride warmtepomp kosten 2026: prijs en installatie<\/title>/);
   assert.deepEqual(ranglijst(), ['daikin', 'nefitbosch', 'vaillant', 'mitsubishi', 'itho', 'panasonic', 'quatt', 'remeha']);
 });
