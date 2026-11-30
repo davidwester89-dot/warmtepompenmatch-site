@@ -1,5 +1,5 @@
-// Cookiemelding en Google Analytics 4. Doet niets als er geen Metings-ID is (data-ga op <body> ontbreekt).
-// gtag.js wordt pas geladen na "Accepteren". Logica: ./lib/consent.js (getest).
+// Cookiewall en Google Analytics 4. Doet niets als er geen Metings-ID is (data-ga op <body> ontbreekt).
+// gtag.js wordt pas geladen na "Accepteren". "Alleen essentieel" = choice denied. Logica: ./lib/consent.js (getest).
 import { createConsent } from './lib/consent.js';
 
 const body = document.body;
@@ -18,61 +18,93 @@ export const track = (name, params) => consent.track(name, params);
 const BASE = body.dataset.base || '';
 const TOOLS = { [BASE + '/warmtepomp-keuzehulp/']: 'warmtepomp_keuzehulp', [BASE + '/terugverdientijd-berekenen/']: 'terugverdientijd' };
 
-let banner = null;
+const dialog = document.getElementById('consent');
+const root = document.getElementById('pagina');
 let returnFocus = null;
 
+function wallOpen() {
+  return dialog && !dialog.hidden;
+}
+
+function focusables() {
+  return [...dialog.querySelectorAll('a[href], button:not([disabled])')].filter((el) => !el.hasAttribute('disabled'));
+}
+
+function setPressed() {
+  const c = consent.choice();
+  dialog.querySelectorAll('button[data-c]').forEach((b) => {
+    const on = (b.dataset.c === 'yes' && c === 'granted') || (b.dataset.c === 'essential' && c === 'denied');
+    if (c) b.setAttribute('aria-pressed', String(on));
+    else b.removeAttribute('aria-pressed');
+  });
+}
+
 function close() {
-  if (!banner) return;
-  banner.hidden = true;
-  body.classList.remove('has-consent');
-  const wasInside = banner.contains(document.activeElement) || document.activeElement === body;
+  if (!dialog) return;
+  const wasInside = dialog.contains(document.activeElement);
+  dialog.hidden = true;
+  document.documentElement.classList.add('consent-set');
+  if (root) root.removeAttribute('inert');
   if (returnFocus && document.contains(returnFocus)) returnFocus.focus();
-  else if (wasInside) { const m = document.getElementById('inhoud'); if (m) { if (!m.hasAttribute('tabindex')) m.setAttribute('tabindex', '-1'); m.focus({ preventScroll: true }); } }
+  else if (wasInside) {
+    const m = document.getElementById('inhoud');
+    if (m) { if (!m.hasAttribute('tabindex')) m.setAttribute('tabindex', '-1'); m.focus({ preventScroll: true }); }
+  }
   returnFocus = null;
+}
+
+function open(focus) {
+  if (!dialog) return;
+  document.documentElement.classList.remove('consent-set');
+  dialog.hidden = false;
+  if (root) root.setAttribute('inert', '');
+  setPressed();
+  if (focus) {
+    returnFocus = document.activeElement;
+    const btn = dialog.querySelector('button');
+    if (btn) btn.focus();
+  }
 }
 
 function choose(ok) {
   if (ok) consent.accept(); else consent.reject();
-  const msg = banner.querySelector('.consent-status');
+  const msg = document.querySelector('.consent-status');
   if (msg) msg.textContent = ok ? 'Bedankt, statistieken staan aan.' : 'Statistieken staan uit.';
   close();
 }
 
-function build() {
-  const el = document.createElement('section');
-  el.className = 'consent';
-  el.setAttribute('role', 'region');
-  el.setAttribute('aria-label', 'Cookie-instellingen');
-  el.hidden = true;
-  el.innerHTML = '<div class="consent-in"><p id="consent-text">Cookies voor statistieken? <a href="' + BASE + '/privacy/#cookies">Meer info</a></p>'
-    + '<div class="consent-btns"><button type="button" class="consent-btn" data-c="yes" aria-describedby="consent-text">Accepteren</button>'
-    + '<button type="button" class="consent-btn" data-c="no" aria-describedby="consent-text">Weigeren</button></div></div>';
-  el.addEventListener('click', (e) => {
+if (dialog) {
+  dialog.addEventListener('click', (e) => {
     const b = e.target.closest('button[data-c]');
-    if (b) choose(b.dataset.c === 'yes');
+    if (!b) return;
+    choose(b.dataset.c === 'yes');
   });
-  el.addEventListener('keydown', (e) => { if (e.key === 'Escape') close(); });
-  // Vroeg in de tabvolgorde (direct na "Naar de inhoud"), zichtbaar onderaan het scherm.
-  const skip = body.querySelector('.skip');
-  if (skip) skip.after(el); else body.prepend(el);
-  const status = document.createElement('p');
-  status.className = 'consent-status sr';
-  status.setAttribute('role', 'status');
-  body.append(status);
-  return el;
 }
 
-function open(focus) {
-  banner = banner || build();
-  banner.hidden = false;
-  body.classList.add('has-consent');
-  const c = consent.choice();
-  banner.querySelectorAll('button[data-c]').forEach((b) => b.setAttribute('aria-pressed', String((b.dataset.c === 'yes' && c === 'granted') || (b.dataset.c === 'no' && c === 'denied'))));
-  if (focus) { returnFocus = document.activeElement; banner.querySelector('button').focus(); }
-}
+document.addEventListener('keydown', (e) => {
+  if (!wallOpen()) return;
+  if (e.key === 'Escape') {
+    // Eerste bezoek: niet sluiten zonder keuze. Na een keuze (opnieuw geopend via de footer) wel.
+    if (consent.choice()) { e.preventDefault(); close(); }
+    return;
+  }
+  if (e.key !== 'Tab') return;
+  const els = focusables();
+  if (!els.length) return;
+  const first = els[0];
+  const last = els[els.length - 1];
+  const active = document.activeElement;
+  if (e.shiftKey) {
+    if (active === first || !dialog.contains(active)) { e.preventDefault(); last.focus(); }
+  } else if (active === last || !dialog.contains(active)) {
+    e.preventDefault();
+    first.focus();
+  }
+});
 
 if (consent.enabled) {
   if (consent.init()) open(false);
+  else close();
   document.addEventListener('click', (e) => {
     const t = e.target.closest('[data-consent-open], a[data-vendor], a[data-tool], a[data-lead]');
     if (!t) return;
