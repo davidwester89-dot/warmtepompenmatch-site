@@ -19,6 +19,31 @@ export function groenpandRemehaKnop(pos, cls = 'btn') {
   return `<a class="${cls}" href="${escAttr(GROENPAND_TT_URL)}" rel="${ECTA_REL}" target="_blank" data-vendor="groenpand" data-pos="${escAttr(pos)}" data-cta="outbound">${escAttr(GROENPAND_REMEHA_TEKST)}</a> <span class="ecta-label">${ECTA_LABEL}</span>`;
 }
 
+// Standalone Daisycon-partners (media 445224, goedgekeurd). URLs exact: niet inkorten, geen subID.
+// Niet in PARTNERLINKS (dat vult merkenknoppen) en niet in de keuzehulp of de checklist.
+// Energiecontracten: alfabetisch op naam.
+export const ESSENT_ISOLATIE_URL = 'https://glp8.net/c/?si=19832&li=1847641&wi=445224&ws=';
+export const ESSENT_ISOLATIE_TEKST = 'Naar de site van Essent Isolatie';
+export const ENERGIEDIRECT_URL = 'https://lt45.net/c/?si=924&li=1782260&wi=445224&ws=';
+export const FRANK_ENERGIE_URL = 'https://jf79.net/c/?si=16978&li=1838994&wi=445224&ws=';
+export const NEXTENERGY_URL = 'https://partners.nextenergy.nl/c/?si=17689&li=1769268&wi=445224&ws=';
+export const ENERGIE_CONTRACTEN = [
+  { id: 'energiedirect', naam: 'energiedirect', url: ENERGIEDIRECT_URL, tekst: 'Naar de site van energiedirect' },
+  { id: 'frankenergie', naam: 'Frank Energie', url: FRANK_ENERGIE_URL, tekst: 'Naar de site van Frank Energie' },
+  { id: 'nextenergy', naam: 'NextEnergy', url: NEXTENERGY_URL, tekst: 'Naar de site van NextEnergy' },
+];
+function partnerKnop(url, tekst, vendor, pos, cls) {
+  return `<span class="partner-cta"><a class="${cls}" href="${escAttr(url)}" rel="${ECTA_REL}" target="_blank" data-vendor="${escAttr(vendor)}" data-pos="${escAttr(pos)}" data-cta="outbound">${escAttr(tekst)}</a> <span class="ecta-label">${ECTA_LABEL}</span></span>`;
+}
+/** Essent Isolatie op isolatiepagina's. Geen merkenplek. */
+export function essentIsolatieKnop(pos, cls = 'btn') {
+  return partnerKnop(ESSENT_ISOLATIE_URL, ESSENT_ISOLATIE_TEKST, 'essent-isolatie', pos, cls);
+}
+/** energiedirect, Frank Energie en NextEnergy, in ENERGIE_CONTRACTEN-volgorde. */
+export function energieContractKnoppen(pos, cls = 'btn') {
+  return ENERGIE_CONTRACTEN.map((p) => partnerKnop(p.url, p.tekst, p.id, pos, cls)).join('');
+}
+
 /** Uitgaande link: partnerlink (rel sponsored nofollow, zonder zichtbaar label) als die er is, anders de officiële site. */
 export function uitgaand(id, partnerlinks = PARTNERLINKS) {
   const p = MERKEN[id];
