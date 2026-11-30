@@ -1,5 +1,6 @@
 // Huisassist in het bestaande offerteblok van de keuzehulp-uitslag (MM-OK 19-11).
-// Alleen die plek, geen /offerte/-pagina's, ranking ongewijzigd, datumlift 24-11 op /warmtepomp-keuzehulp/.
+// Alleen die plek, geen /offerte/-pagina's, ranking ongewijzigd. De datumlift van 24-11 is
+// op 30-11 opgeschoven door de woningpictogrammen (latere bodywijziging van dezelfde pagina).
 // Zelfstandig t.o.v. ff42883: geen import van e-cta.mjs of e-cta-1.config.mjs (die zitten niet op a1754d4).
 import { test } from 'node:test';
 import assert from 'node:assert/strict';
@@ -46,11 +47,11 @@ test('Huisassist: exacte Daisycon-link, label Partnerlink, alleen keuzehulp-uits
   }
 });
 
-test('Huisassist: keuzehulp datumlift 24-11; ranglijst ongewijzigd', () => {
+test('Huisassist: keuzehulp-datum volgt de latere pictogramwijziging (30-11); ranglijst ongewijzigd', () => {
   const sm = readFileSync('dist/sitemap.xml', 'utf8');
-  assert.match(sm, /<loc>https:\/\/warmtepompenmatch\.nl\/warmtepomp-keuzehulp\/<\/loc><lastmod>2026-11-24<\/lastmod>/);
+  assert.match(sm, /<loc>https:\/\/warmtepompenmatch\.nl\/warmtepomp-keuzehulp\/<\/loc><lastmod>2026-11-30<\/lastmod>/);
   const h = readFileSync('dist/warmtepomp-keuzehulp/index.html', 'utf8');
-  assert.match(h, /"dateModified":"2026-11-24"/);
-  assert.match(h, /Laatst bijgewerkt <time datetime="2026-11-24">/);
+  assert.match(h, /"dateModified":"2026-11-30"/);
+  assert.match(h, /Laatst bijgewerkt <time datetime="2026-11-30">/);
   assert.deepEqual(ranglijst(), ['daikin', 'nefitbosch', 'vaillant', 'mitsubishi', 'itho', 'panasonic', 'quatt', 'remeha']);
 });

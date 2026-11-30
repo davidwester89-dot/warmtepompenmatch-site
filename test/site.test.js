@@ -77,6 +77,22 @@ test('build: componenten, vergelijking in vaste volgorde, keuzehulp en rekenhulp
   assert.equal((h.match(/class="logo-tile"/g) || []).length, 8);
   const q = read('dist/warmtepomp-keuzehulp/index.html');
   assert.match(q, /id="result"/); assert.match(q, /Zo werkt de keuzehulp/); assert.equal((q.match(/<fieldset class="q">/g) || []).length, 6);
+  const woningIds = ['appartement', 'tussen', 'hoek', 'twee', 'vrijstaand'];
+  const paden = [...h.matchAll(/<svg class="wico"[^>]*>([\s\S]*?)<\/svg>/g)].map((m) => m[1]);
+  assert.equal(paden.length, 5, 'homepage: vijf woningpictogrammen');
+  assert.equal(new Set(paden).size, 5, 'homepage: uniek pad per woningtype');
+  for (const id of woningIds) assert.match(h, new RegExp(`href="/warmtepomp-keuzehulp/\\?woning=${id}" rel="nofollow"><svg class="wico"`), id);
+  assert.equal((h.match(/class="choice-go" aria-hidden="true">→/g) || []).length, 5);
+  const velden = [...q.matchAll(/<fieldset class="q">([\s\S]*?)<\/fieldset>/g)].map((m) => m[1]);
+  assert.equal((velden[0].match(/class="wico"/g) || []).length, 5, 'keuzehulp: iconen alleen bij woning');
+  for (const veld of velden.slice(1)) assert.equal((veld.match(/class="wico"/g) || []).length, 0);
+  for (const id of woningIds) assert.match(velden[0], new RegExp(`name="woning" value="${id}" required><span><svg class="wico"`), id);
+  for (const f of htmlFiles()) {
+    const n = (read(f).match(/class="wico"/g) || []).length;
+    const pad = '/' + f.replace(/^dist\/?/, '').replace(/index\.html$/, '');
+    assert.equal(n, pad === '/' || pad === '/warmtepomp-keuzehulp/' ? 5 : 0, pad);
+  }
+  assert.match(read('src/offerte.mjs'), /name === 'woning' \? woningIcoon\(k\)/);
   const c = read('dist/terugverdientijd-berekenen/index.html');
   assert.match(c, /id="r-jaren"/); assert.match(c, /src="\/js\/rekenhulp.js"/);
   for (const id of IDS) assert.match(read(`dist/merken/${MERKEN[id].slug}/index.html`), /Checklist: wat biedt/);

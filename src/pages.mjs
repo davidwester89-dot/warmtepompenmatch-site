@@ -1,4 +1,5 @@
 import { SITE, esc, ORG, GA_ID, ICONS, fmtDate } from './layout.mjs';
+import { woningIcoon } from './woning-iconen.mjs';
 import { PRIVACY_UPDATED, cookieTabel, partnerNetwerk, grondslag, doorgifte, bewaartermijnen, rechten } from './privacy-avg.mjs';
 import { CONSENT_KEY } from './lib/consent.js';
 import { PARTNERLINKS, GROENPAND_TT_URL, HUISASSIST_URL, ESSENT_ISOLATIE_URL, ENERGIEDIRECT_URL, FRANK_ENERGIE_URL, NEXTENERGY_URL, essentIsolatieKnop, energieContractKnoppen } from './lib/partnerlinks.js';
@@ -16,6 +17,10 @@ import { LEADS_AAN } from './leads.config.mjs';
 export const SCORE_WEG = '2026-10-29';
 // Home-FAQ over verdienen via partnerlinks (24-11). Stijl 30-11: "Gratis, zonder account" stond twee keer in de hero; de trustbar houdt het, de quizregel niet. Datumlift 30-11.
 export const HOME_UPD = '2026-11-30';
+// Pictogrammen bij de vijf woningtypes (30-11). Lastmod en dateModified van /warmtepomp-keuzehulp/.
+// De zichtbare bijgewerkt-stempel bestond al via de Huisassist-lift en schuift mee; geen tweede stempel.
+export const WONING_UPD = '2026-11-30';
+export const WONING_PADEN = new Set(['/warmtepomp-keuzehulp/']);
 // Logo's van de merken in de tabellen (30-10-2026): bijgewerkt-datum, lastmod en dateModified van die pagina's (L7). Blogs: updated in de frontmatter.
 export const LOGO_UPD = '2026-10-30';
 export const LOGO_PADEN = new Set(['/merken/quatt/', '/merken/daikin/', '/warmtepomp-geluid/']);
@@ -74,7 +79,7 @@ export const home = {
 </ul>
 </div>
 <div class="hero-art">${HERO_ART}</div></div></section>
-<div class="wrap qwrap"><div class="hero-q"><p class="hero-q-step">Vraag 1 van ${VRAGEN.length}</p><p class="hero-q-title" id="hq">${esc(VRAGEN[0].vraag)}</p><div class="hero-q-opts" role="group" aria-labelledby="hq">${VRAGEN[0].opties.map(([v, l]) => `<a class="choice" href="/warmtepomp-keuzehulp/?woning=${v}" rel="nofollow">${esc(l)}<span aria-hidden="true">→</span></a>`).join('')}</div><p class="hero-q-foot">Daarna nog ${VRAGEN.length - 1} korte vragen.</p></div></div>
+<div class="wrap qwrap"><div class="hero-q"><p class="hero-q-step">Vraag 1 van ${VRAGEN.length}</p><p class="hero-q-title" id="hq">${esc(VRAGEN[0].vraag)}</p><div class="hero-q-opts" role="group" aria-labelledby="hq">${VRAGEN[0].opties.map(([v, l]) => `<a class="choice" href="/warmtepomp-keuzehulp/?woning=${v}" rel="nofollow">${VRAGEN[0].id === 'woning' ? woningIcoon(v) : ''}<span class="choice-lbl">${esc(l)}</span><span class="choice-go" aria-hidden="true">→</span></a>`).join('')}</div><p class="hero-q-foot">Daarna nog ${VRAGEN.length - 1} korte vragen.</p></div></div>
 <section class="logobar" aria-labelledby="h-pl"><div class="wrap"><h2 id="h-pl">Deze 8 merken vergelijken we</h2><div class="logos eight">${[...IDS].sort((a, b) => M[a].naam.localeCompare(M[b].naam, 'nl')).map((id) => `<a class="logo-tile" href="/merken/${M[id].slug}/">${logo(id, 'lg')}</a>`).join('')}</div></div></section>
 <section class="sec tint"><div class="wrap">
 <h2>Drie soorten warmtepomp</h2>
@@ -115,12 +120,12 @@ export const quiz = {
   path: '/warmtepomp-keuzehulp/', title: 'Warmtepomp keuzehulp: welke past bij jouw huis?', h1: 'Welke warmtepomp past bij jouw huis?', crumb: 'Keuzehulp', og: 'match', noCta: true, lastmod: SCORE_WEG,
   description: 'Zes vragen over je huis, isolatie, budget en gasverbruik. Je krijgt advies (hybride of all-electric) met kosten, ISDE-subsidie, besparing en merken.',
   scripts: ['/js/keuzehulp.js'],
-  schema: [{ '@context': 'https://schema.org', '@type': 'WebApplication', name: 'WarmtepompenMatch keuzehulp', applicationCategory: 'UtilitiesApplication', operatingSystem: 'Web', url: SITE.domain + '/warmtepomp-keuzehulp/', offers: { '@type': 'Offer', price: '0', priceCurrency: 'EUR' }, publisher: ORG }],
+  schema: [{ '@context': 'https://schema.org', '@type': 'WebApplication', name: 'WarmtepompenMatch keuzehulp', applicationCategory: 'UtilitiesApplication', operatingSystem: 'Web', url: SITE.domain + '/warmtepomp-keuzehulp/', offers: { '@type': 'Offer', price: '0', priceCurrency: 'EUR' }, publisher: ORG, dateModified: WONING_UPD }],
   body: `<h1>Welke warmtepomp past bij jouw huis?</h1><p class="lead">Beantwoord ${VRAGEN.length} korte vragen. Je ziet meteen welk type past, wat het kost, hoeveel subsidie je krijgt en wanneer je het terugverdient. Liever zelf vergelijken? Bekijk <a href="/merken/">alle warmtepompmerken op een rij</a>.</p>
 <div class="mgrid">
 <form id="form" class="quiz card" novalidate>
 <div class="qprog"><p id="q-prog" aria-live="polite">0 van ${VRAGEN.length} vragen beantwoord</p><div class="qbar"><span id="q-bar"></span></div></div>
-${VRAGEN.map((v, i) => `<fieldset class="q"><legend>${i + 1}. ${esc(v.vraag)}</legend>${v.hint ? `<p class="hint">${esc(v.hint)}</p>` : ''}<div class="opts">${v.opties.map(([val, t]) => `<label><input type="radio" name="${v.id}" value="${val}" required><span>${esc(t)}</span></label>`).join('')}</div></fieldset>`).join('')}
+${VRAGEN.map((v, i) => `<fieldset class="q"><legend>${i + 1}. ${esc(v.vraag)}</legend>${v.hint ? `<p class="hint">${esc(v.hint)}</p>` : ''}<div class="opts">${v.opties.map(([val, t]) => `<label><input type="radio" name="${v.id}" value="${val}" required><span>${v.id === 'woning' ? woningIcoon(val) : ''}${esc(t)}</span></label>`).join('')}</div></fieldset>`).join('')}
 <div class="qdone"><button class="btn" type="submit">Toon mijn advies</button><p class="sub">Gratis, zonder account. Je antwoorden blijven in je browser.</p></div>
 </form>
 <aside class="card mpanel" id="result" aria-live="polite"><h2>Jouw advies</h2><p class="mwait">Beantwoord de vragen. Je advies verschijnt hier, met kosten, subsidie en de merken die het leveren.</p><p class="sub">Of bekijk <a href="/vergelijken/">alle 8 merken naast elkaar</a>.</p></aside>
