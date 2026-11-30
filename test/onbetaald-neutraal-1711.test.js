@@ -9,7 +9,7 @@ import { join } from 'node:path';
 import { execSync } from 'node:child_process';
 import { MERKEN } from '../src/lib/merken.js';
 import { ranglijst } from '../src/lib/checklist.js';
-import { PARTNERLINKS, knop, groenpandRemehaKnop, GROENPAND_TT_URL } from '../src/lib/partnerlinks.js';
+import { PARTNERLINKS, knop, groenpandRemehaKnop, GROENPAND_TT_URL, ESSENT_ISOLATIE_URL, ENERGIEDIRECT_URL, FRANK_ENERGIE_URL, NEXTENERGY_URL } from '../src/lib/partnerlinks.js';
 import { NEUTRAAL_PADEN as HELPER_PADEN, revisieDatum } from './nuchter-datums-helper.mjs';
 import { NEUTRAAL_PADEN, NEUTRAAL_UPD } from '../src/pages.mjs';
 
@@ -20,7 +20,8 @@ const bron = (id) => `<a href="${MERKEN[id].url}" rel="noopener">Bron: ${MERKEN[
 const CTA = /class="[^"]*\bbtn\b|data-cta=|data-vendor=|rel="[^"]*\bsponsored\b/;
 
 test('statisch: geen enkele knop/data-cta/data-vendor/sponsored-link naar een merk zonder goedgekeurde partnerlink', () => {
-  const betaald = new Set([...Object.values(PARTNERLINKS), GROENPAND_TT_URL, GROENPAND_TT_URL.replace(/&/g, '&amp;')]);
+  const extra = [ESSENT_ISOLATIE_URL, ENERGIEDIRECT_URL, FRANK_ENERGIE_URL, NEXTENERGY_URL].flatMap((u) => [u, u.replace(/&/g, '&amp;')]);
+  const betaald = new Set([...Object.values(PARTNERLINKS), GROENPAND_TT_URL, GROENPAND_TT_URL.replace(/&/g, '&amp;'), ...extra]);
   const fout = [];
   for (const f of files('dist')) for (const [tag] of readFileSync(f, 'utf8').matchAll(/<a\b[^>]*>/g)) {
     const href = (tag.match(/href="([^"]*)"/) || [])[1] || '';

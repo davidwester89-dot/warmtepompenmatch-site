@@ -34,12 +34,15 @@ test('Huisassist: exacte Daisycon-link, label Partnerlink, alleen keuzehulp-uits
   assert.match(cta, /si=22344/);
   assert.match(cta, /wi=445224/);
 
-  // Statische HTML: geen Huisassist-knop (alleen in de JS-uitslag). /privacy/ mag het trackingdomein noemen.
+  // Statische HTML: geen Huisassist-knop (alleen in de JS-uitslag).
+  // glp8.net mag op /privacy/ en op de Essent Isolatie-pagina's (zelfde Daisycon-host, andere campagne).
+  const essentPaden = new Set(['/is-mijn-huis-geschikt-voor-een-warmtepomp/', '/hybride-of-all-electric/', '/hybride-warmtepomp-kosten/']);
   for (const f of files('dist')) {
     const url = padVan(f);
     const h = readFileSync(f, 'utf8');
     assert.doesNotMatch(h, /data-vendor="huisassist"/, url);
-    if (url !== '/privacy/') assert.doesNotMatch(h, /glp8\.net/, url);
+    assert.doesNotMatch(h, /si=22344|li=1962824/, url);
+    if (url !== '/privacy/' && !essentPaden.has(url)) assert.doesNotMatch(h, /glp8\.net/, url);
   }
 });
 

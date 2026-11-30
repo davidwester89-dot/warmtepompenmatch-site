@@ -1,12 +1,13 @@
 // Aanvullende AVG-blokken voor /privacy/ (audit beveiliging & juridisch 20-10-2026, punt A.6 / F1).
 // Alleen vaststaande feiten: cookielooptijd uit consent.js (cookie_expires), GA4-bewaartermijn uit de property-instelling.
 // "Wie is verantwoordelijk?" staat hier bewust NIET in: dat volgt na het KvK-besluit.
-export const PRIVACY_UPDATED = '2026-11-26';
+export const PRIVACY_UPDATED = '2026-11-30';
 
 const NETWERKEN = [
   { re: /(^|\.)pxf\.io$|impact\.com$/, naam: 'Impact', privacy: 'https://impact.com/privacy-policy/' },
-  // Daisycon-tracking (Huisassist WPM: glp8.net, campagne 22344, media 445224) plus oudere Daisycon-hosts.
-  { re: /(^|\.)glp8\.net$|(^|\.)jf79\.net$|ds1\.nl$|daisycon\./, naam: 'Daisycon', privacy: 'https://daisycon.com/en/legal-information/privacy-policy/' },
+  // Daisycon-tracking, media 445224: glp8.net (Huisassist 22344, Essent Isolatie 19832),
+  // jf79.net (Frank Energie 16978), partners.nextenergy.nl (NextEnergy 17689), lt45.net (energiedirect 924), plus oudere hosts.
+  { re: /(^|\.)glp8\.net$|(^|\.)jf79\.net$|(^|\.)lt45\.net$|(^|\.)partners\.nextenergy\.nl$|ds1\.nl$|daisycon\./, naam: 'Daisycon', privacy: 'https://daisycon.com/en/legal-information/privacy-policy/' },
   // Groenpand-trackinglink (analytics.groenpand.nl, TT-campagne 40779) en standaard TradeTracker-hosts.
   { re: /(^|\.)analytics\.groenpand\.nl$|(^|\.)tradetracker\.net$|(^|\.)tradetracker\.com$/, naam: 'TradeTracker', privacy: 'https://tradetracker.com/nl/privacy-policy/' },
 ];
@@ -47,8 +48,16 @@ export function partnerNetwerk(siteNaam, partnerlinks) {
   if (urls.some((u) => /analytics\.groenpand\.nl/i.test(u))) {
     html += `<p>Een deel van die partnerlinks gaat naar Groenpand (installateur van Remeha) via TradeTracker. Een klik gaat eerst naar analytics.groenpand.nl en komt daarna terecht op groenpand.nl (met utm_campaign=tradetracker). ${siteNaam} zet zelf geen cookies bij die klik.</p>`;
   }
-  if (urls.some((u) => /glp8\.net/i.test(u))) {
-    html += `<p>Een deel van die partnerlinks gaat naar Huisassist via Daisycon (trackingdomein glp8.net). ${siteNaam} zet zelf geen cookies bij die klik. Over cookies van Daisycon of Huisassist zijn ons geen looptijden bekend.</p>`;
+  // Volgorde: bestaande Huisassist, daarna Essent Isolatie (zelfde host), daarna energiepartners op naam.
+  const daisy = [];
+  if (urls.some((u) => /glp8\.net/i.test(u) && /(?:^|[?&])si=22344(?:&|$)/.test(u))) daisy.push('Huisassist (glp8.net)');
+  if (urls.some((u) => /glp8\.net/i.test(u) && /(?:^|[?&])si=19832(?:&|$)/.test(u))) daisy.push('Essent Isolatie (glp8.net)');
+  if (urls.some((u) => /lt45\.net/i.test(u))) daisy.push('energiedirect (lt45.net)');
+  if (urls.some((u) => /jf79\.net/i.test(u))) daisy.push('Frank Energie (jf79.net)');
+  if (urls.some((u) => /partners\.nextenergy\.nl/i.test(u))) daisy.push('NextEnergy (partners.nextenergy.nl)');
+  if (daisy.length) {
+    const wie = daisy.length === 1 ? daisy[0] : `${daisy.slice(0, -1).join(', ')} en ${daisy[daisy.length - 1]}`;
+    html += `<p>Een deel van die partnerlinks gaat via Daisycon: ${wie}. ${siteNaam} zet zelf geen cookies bij die klik. Over cookies van Daisycon of die adverteerders zijn ons geen looptijden bekend.</p>`;
   }
   return html;
 }

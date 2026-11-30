@@ -341,6 +341,7 @@ fieldset.q legend{display:flex;align-items:center;gap:8px}
 .preview{background:var(--green);color:#fff;text-align:center;font-size:.9rem;padding:6px 12px;margin:0}
 .src{font-size:.94rem;color:var(--muted)}.src a{color:var(--muted)}
 .out{display:flex;flex-wrap:wrap;gap:10px;align-items:center;margin:14px 0}
+.partner-cta{display:inline-flex;flex-wrap:wrap;align-items:center;gap:8px;max-width:100%}
 .partner{white-space:nowrap;font-size:.85rem;font-weight:700;padding:1px 6px;border:1px solid var(--line);border-radius:4px;color:var(--muted)}
 .badge{display:inline-block;background:var(--brand);color:#fff;font-size:.85rem;font-weight:700;padding:2px 10px;border-radius:99px}
 .tag.best{color:var(--brand-d);background:#e6f2e8}

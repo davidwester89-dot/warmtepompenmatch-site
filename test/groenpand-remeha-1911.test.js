@@ -78,7 +78,7 @@ test('Groenpand-Remeha: ranglijst ongewijzigd; datumlift 26-11 op de drie CTA-pa
   assert.match(sm, /<loc>https:\/\/warmtepompenmatch\.nl\/merken\/remeha\/<\/loc><lastmod>2026-11-26<\/lastmod>/);
   assert.match(sm, /<loc>https:\/\/warmtepompenmatch\.nl\/merken\/itho-daalderop\/<\/loc><lastmod>2026-11-26<\/lastmod>/);
   assert.match(sm, /<loc>https:\/\/warmtepompenmatch\.nl\/vergelijken\/quatt-vs-remeha\/<\/loc><lastmod>2026-11-26<\/lastmod>/);
-  assert.match(sm, /<loc>https:\/\/warmtepompenmatch\.nl\/privacy\/<\/loc><lastmod>2026-11-26<\/lastmod>/);
+  assert.match(sm, /<loc>https:\/\/warmtepompenmatch\.nl\/privacy\/<\/loc><lastmod>2026-11-30<\/lastmod>/);
   assert.match(lees('/privacy/'), /Sommige knoppen zijn partnerlinks/);
   assert.match(lees('/privacy/'), /TradeTracker/);
   assert.doesNotMatch(lees('/privacy/'), /Op dit moment staan er geen partnerlinks/);

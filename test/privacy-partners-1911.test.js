@@ -5,18 +5,18 @@ import assert from 'node:assert/strict';
 import { readFileSync } from 'node:fs';
 import { execSync } from 'node:child_process';
 import { PRIVACY_UPDATED, netwerkenVan } from '../src/privacy-avg.mjs';
-import { GROENPAND_TT_URL, HUISASSIST_URL, PARTNERLINKS } from '../src/lib/partnerlinks.js';
+import { GROENPAND_TT_URL, HUISASSIST_URL, ESSENT_ISOLATIE_URL, ENERGIEDIRECT_URL, FRANK_ENERGIE_URL, NEXTENERGY_URL, PARTNERLINKS } from '../src/lib/partnerlinks.js';
 
 execSync('node build.mjs', { env: { ...process.env, BASE: '', PREVIEW: '' }, stdio: 'ignore' });
 const lees = (p) => readFileSync(`dist${p === '/' ? '/index.html' : p + 'index.html'}`, 'utf8');
 
-test('privacy-partners: lastmod 2026-11-26, TradeTracker en Daisycon, geen verzonnen cookies', () => {
-  assert.equal(PRIVACY_UPDATED, '2026-11-26');
+test('privacy-partners: lastmod 2026-11-30, TradeTracker en Daisycon, geen verzonnen cookies', () => {
+  assert.equal(PRIVACY_UPDATED, '2026-11-30');
   assert.equal(Object.keys(PARTNERLINKS).length, 0);
-  const nw = netwerkenVan({ groenpand: GROENPAND_TT_URL, huisassist: HUISASSIST_URL });
+  const nw = netwerkenVan({ groenpand: GROENPAND_TT_URL, huisassist: HUISASSIST_URL, essentisolatie: ESSENT_ISOLATIE_URL, energiedirect: ENERGIEDIRECT_URL, frankenergie: FRANK_ENERGIE_URL, nextenergy: NEXTENERGY_URL });
   assert.deepEqual(nw.map((n) => n.naam), ['TradeTracker', 'Daisycon']);
   const h = lees('/privacy/');
-  assert.match(h, /Laatst bijgewerkt <time datetime="2026-11-26">/);
+  assert.match(h, /Laatst bijgewerkt <time datetime="2026-11-30">/);
   assert.match(h, /Sommige knoppen zijn partnerlinks/);
   assert.match(h, /<span class="ecta-label">Partnerlink<\/span>/);
   assert.match(h, /rel="sponsored nofollow noopener"/);
@@ -30,12 +30,19 @@ test('privacy-partners: lastmod 2026-11-26, TradeTracker en Daisycon, geen verzo
   assert.match(h, /href="https:\/\/daisycon.com\/en\/legal-information\/privacy-policy\/"/);
   assert.match(h, /analytics\.groenpand\.nl/);
   assert.match(h, /glp8\.net/);
+  assert.match(h, /jf79\.net/);
+  assert.match(h, /lt45\.net/);
+  assert.match(h, /partners\.nextenergy\.nl/);
+  assert.match(h, /Essent Isolatie/);
+  assert.match(h, /Frank Energie/);
+  assert.match(h, /NextEnergy/);
+  assert.match(h, /energiedirect/);
   assert.match(h, /zet zelf geen cookies bij die klik/);
   assert.doesNotMatch(h, /__tdat40779/); // geen onbevestigde cookienaam
   assert.doesNotMatch(h, /Op dit moment staan er geen partnerlinks/);
   assert.doesNotMatch(h, /Impact/);
   const sm = readFileSync('dist/sitemap.xml', 'utf8');
-  assert.match(sm, /<loc>https:\/\/warmtepompenmatch\.nl\/privacy\/<\/loc><lastmod>2026-11-26<\/lastmod>/);
+  assert.match(sm, /<loc>https:\/\/warmtepompenmatch\.nl\/privacy\/<\/loc><lastmod>2026-11-30<\/lastmod>/);
   assert.match(sm, /<loc>https:\/\/warmtepompenmatch\.nl\/<\/loc><lastmod>2026-11-24<\/lastmod>/);
 });
 
