@@ -8,6 +8,7 @@ import { parsePost, markdown, inline } from './markdown.mjs';
 import { knop } from './lib/partnerlinks.js';
 import { MERKEN as PLATFORMS } from './lib/merken.js';
 import { faqHtml, matchCta } from './parts.mjs';
+import { kopRij } from './sectie-iconen.mjs';
 
 export const TOOLNAMES = {
   '/warmtepomp-keuzehulp/': 'Welke warmtepomp past bij jouw huis? Doe de keuzehulp',
@@ -115,7 +116,7 @@ ${matchCta()}`;
 
 export function latestHtml(posts, n = 3) {
   if (!posts.length) return '';
-  return `<h2>Nieuw op de blog</h2><ul class="postlist">${posts.slice(0, n).map((x) => `<li><a href="${x.path}">${esc(x.title)}</a><span class="sub"><time datetime="${x.date}">${fmtDate(x.date)}</time> · ${readMin(x.words)} min lezen</span></li>`).join('')}</ul><p><a href="/blog/">Alle artikelen →</a></p>`;
+  return `${kopRij('<h2>Nieuw op de blog</h2>')}<ul class="postlist">${posts.slice(0, n).map((x) => `<li><a href="${x.path}">${esc(x.title)}</a><span class="sub"><time datetime="${x.date}">${fmtDate(x.date)}</time> · ${readMin(x.words)} min lezen</span></li>`).join('')}</ul><p><a href="/blog/">Alle artikelen →</a></p>`;
 }
 
 const rfc822 = (iso) => new Date(iso + 'T08:00:00+02:00').toUTCString();

@@ -72,12 +72,12 @@ test('Groenpand-Remeha: exact 4 CTA’s op 3 pagina’s; Itho neutraal; bronrege
   }
 });
 
-test('Groenpand-Remeha: ranglijst ongewijzigd; datumlift 26-11 op de merkpagina\'s, quatt-vs-remeha later op 30-11', () => {
+test('Groenpand-Remeha: ranglijst ongewijzigd; hub /merken/ blijft 26-11, merkpagina\'s later op 30-11', () => {
   assert.deepEqual(ranglijst(), ['daikin', 'nefitbosch', 'vaillant', 'mitsubishi', 'itho', 'panasonic', 'quatt', 'remeha']);
   const sm = readFileSync('dist/sitemap.xml', 'utf8');
   assert.match(sm, /<loc>https:\/\/warmtepompenmatch\.nl\/merken\/<\/loc><lastmod>2026-11-26<\/lastmod>/);
-  assert.match(sm, /<loc>https:\/\/warmtepompenmatch\.nl\/merken\/remeha\/<\/loc><lastmod>2026-11-26<\/lastmod>/);
-  assert.match(sm, /<loc>https:\/\/warmtepompenmatch\.nl\/merken\/itho-daalderop\/<\/loc><lastmod>2026-11-26<\/lastmod>/);
+  assert.match(sm, /<loc>https:\/\/warmtepompenmatch\.nl\/merken\/remeha\/<\/loc><lastmod>2026-11-30<\/lastmod>/);
+  assert.match(sm, /<loc>https:\/\/warmtepompenmatch\.nl\/merken\/itho-daalderop\/<\/loc><lastmod>2026-11-30<\/lastmod>/);
   assert.match(sm, /<loc>https:\/\/warmtepompenmatch\.nl\/vergelijken\/quatt-vs-remeha\/<\/loc><lastmod>2026-11-30<\/lastmod>/);
   assert.match(sm, /<loc>https:\/\/warmtepompenmatch\.nl\/privacy\/<\/loc><lastmod>2026-11-30<\/lastmod>/);
   assert.match(lees('/privacy/'), /Sommige knoppen zijn partnerlinks/);

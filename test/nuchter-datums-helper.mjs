@@ -44,4 +44,16 @@ export const STIJLFIX_PADEN = new Set(["/", "/blog/", "/blog/beste-hybride-warmt
 export const TRAFFIC_PADEN = new Set(["/vergelijken/quatt-vs-remeha/", "/vergelijken/vaillant-vs-nefit-bosch/"]);
 // Woningpictogrammen 30-11: /warmtepomp-keuzehulp/. Latere bodywijziging dan de Huisassist-lift (24-11).
 export const WONING_PADEN = new Set(["/warmtepomp-keuzehulp/"]);
-export const revisieDatum = (pad, vorige) => (WONING_PADEN.has(pad) || TRAFFIC_PADEN.has(pad) || STIJLFIX_PADEN.has(pad) || DAISYCON_PADEN.has(pad) || pad === '/privacy/') ? '2026-11-30' : (UPGRADE_PADEN.has(pad) || GROENPAND_PADEN.has(pad)) ? '2026-11-26' : NEUTRAAL_PADEN.has(pad) ? '2026-11-25' : (TRANSPARANTIE_PADEN.has(pad) || HUISASSIST_PADEN.has(pad)) ? '2026-11-24' : STIJL_PADEN.has(pad) ? '2026-11-17' : vorige;
+// Sectiepictogrammen 30-11: elke artikelpagina met een h2 (gids, blog, merk, vergelijking, over, privacy).
+// Hubs zonder die layout (/blog/, /gidsen/, /merken/, /vergelijken/) en de keuzehulp blijven erbuiten.
+export const PICTO_PADEN = new Set([
+  "/blog/beste-hybride-warmtepomp/", "/blog/lucht-lucht-warmtepomp-kosten/", "/blog/warmtepomp-huren-of-kopen/",
+  "/blog/warmtepomp-offerte-vergelijken/", "/blog/warmtepompboiler-kosten/",
+  "/hybride-of-all-electric/", "/hybride-warmtepomp-kosten/", "/is-mijn-huis-geschikt-voor-een-warmtepomp/",
+  "/isde-subsidie-warmtepomp-2026/", "/warmtepomp-geluid/", "/warmtepomp-kosten/", "/warmtepomp-terugverdientijd/",
+  "/merken/daikin/", "/merken/itho-daalderop/", "/merken/mitsubishi-electric/", "/merken/nefit-bosch/",
+  "/merken/panasonic/", "/merken/quatt/", "/merken/remeha/", "/merken/vaillant/",
+  "/over/", "/privacy/",
+  "/vergelijken/daikin-vs-mitsubishi-electric/", "/vergelijken/quatt-vs-remeha/", "/vergelijken/vaillant-vs-nefit-bosch/",
+]);
+export const revisieDatum = (pad, vorige) => (PICTO_PADEN.has(pad) || WONING_PADEN.has(pad) || TRAFFIC_PADEN.has(pad) || STIJLFIX_PADEN.has(pad) || DAISYCON_PADEN.has(pad) || pad === '/privacy/') ? '2026-11-30' : (UPGRADE_PADEN.has(pad) || GROENPAND_PADEN.has(pad)) ? '2026-11-26' : NEUTRAAL_PADEN.has(pad) ? '2026-11-25' : (TRANSPARANTIE_PADEN.has(pad) || HUISASSIST_PADEN.has(pad)) ? '2026-11-24' : STIJL_PADEN.has(pad) ? '2026-11-17' : vorige;

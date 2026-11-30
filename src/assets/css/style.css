@@ -642,3 +642,51 @@ footer.site .fine{color:var(--foot-c);border-top:1px solid rgba(255,255,255,.14)
 .ecta-label{font-size:.875rem;color:var(--muted,#555)}
 .ecta-knoppen,.ecta-top{margin:0 0 8px}
 .ecta-alt{margin:8px 0 0}
+
+/* Sectiepictogram: kop links, tekst rechts. Het icoon vult het vlak onder de kop.
+   Mobiel blijft één kolom: het icoon staat naast de kop, vaste maat tegen verspringen. */
+.kopkolom{margin:1.75em 0 0;min-width:0;max-width:100%}
+.sec .kopkolom{margin:0}
+.kop-side,.kop-rij{display:flex;align-items:center;gap:14px;min-width:0}
+.kop-side h2,.kop-rij h2,.kop-side .sec-head{margin:0;min-width:0;flex:1}
+.kop-body{min-width:0;max-width:100%;margin-top:.75em}
+.kop-na{display:grid;grid-template-columns:64px minmax(0,1fr);gap:14px;align-items:start;margin-top:.75em}
+.kop-na .kop-body{margin-top:0}
+.kop-ico{display:block;width:64px;height:64px;flex:none;color:var(--brand);animation:kop-zweef 5.6s ease-in-out infinite}
+.kop-ico svg{display:block;width:64px;height:64px;max-width:none}
+.kop-svg .accent{stroke:var(--amber)}
+.kop-svg .vulvlak{fill:var(--green-soft);stroke:none}
+.kop-svg .draai{transform-box:fill-box;transform-origin:center;animation:kop-draai 18s linear infinite}
+.kop-svg .val{transform-box:fill-box;transform-origin:center;animation:kop-val 4.2s ease-in-out infinite}
+.kop-svg .vul{transform-box:fill-box;transform-origin:center bottom;animation:kop-vul 3.8s ease-in-out infinite}
+@keyframes kop-zweef{0%,100%{transform:translateY(0)}50%{transform:translateY(-6px)}}
+@keyframes kop-draai{to{transform:rotate(360deg)}}
+@keyframes kop-val{0%,100%{transform:translateY(-4px);opacity:.4}40%,70%{transform:translateY(5px);opacity:1}}
+@keyframes kop-vul{0%,100%{transform:scaleY(.42)}50%{transform:scaleY(1)}}
+@media(max-width:899px){
+  article.met-iconen>h2{display:inline;margin:1.5em 12px .2em 0;vertical-align:middle}
+  article.met-iconen .kop-na{display:inline}
+  article.met-iconen .kop-na .kop-ico{display:inline-block;vertical-align:middle}
+  article.met-iconen .kop-body{display:block;margin-top:.7em}
+}
+@media(min-width:900px){
+  .kopkolom{display:grid;grid-template-columns:minmax(168px,210px) minmax(0,1fr);column-gap:48px;align-items:start}
+  .kopkolom .kop-side{display:block;position:sticky;top:16px}
+  .kopkolom .kop-side h2,.kopkolom .kop-side .sec-head{flex:none}
+  .kopkolom .kop-ico{width:152px;height:152px;margin-top:16px}
+  .kopkolom .kop-ico svg{width:152px;height:152px}
+  .kopkolom .kop-body{margin-top:0}
+  .kop-na{grid-template-columns:minmax(168px,210px) minmax(0,1fr);column-gap:48px;margin-top:1.25em}
+  .kop-na .kop-ico{width:152px;height:152px}
+  .kop-na .kop-ico svg{width:152px;height:152px}
+  article.prose:has(.kopkolom),article:has(.kopkolom),article.met-iconen{max-width:none}
+  article.met-iconen>h2{float:left;width:190px;clear:both;margin:1.75em 40px .4em 0}
+  article.met-iconen .kop-na{display:block;margin:1.75em 0 0}
+  article.met-iconen .kop-na .kop-ico{float:left;clear:left;width:152px;height:152px;margin:.2em 48px 1em 0}
+  article.met-iconen .kop-na .kop-ico svg{width:152px;height:152px}
+  article.met-iconen .kop-body{display:flow-root}
+  article.met-iconen .kop-na::after{content:"";display:block;clear:both}
+}
+@media(prefers-reduced-motion:reduce){
+  .kop-ico,.kop-ico *{animation:none!important}
+}
