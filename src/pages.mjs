@@ -18,6 +18,7 @@ import { LEADS_AAN } from './leads.config.mjs';
 export const SCORE_WEG = '2026-10-29';
 // Home-FAQ over verdienen via partnerlinks (24-11). Stijl 30-11: "Gratis, zonder account" stond twee keer in de hero; de trustbar houdt het, de quizregel niet.
 // Keuzehulp-start 30-11: pijl op de woningkaarten en de regel onder de kaarten weg. Datumlift 30-11.
+// Hero-illustratie 30-11: pijlpunten weg, ventilator en luchtstroom bewegen. Zelfde datum.
 export const HOME_UPD = '2026-11-30';
 // Pictogrammen bij de vijf woningtypes (30-11). Lastmod en dateModified van /warmtepomp-keuzehulp/.
 // De zichtbare bijgewerkt-stempel bestond al via de Huisassist-lift en schuift mee; geen tweede stempel.
