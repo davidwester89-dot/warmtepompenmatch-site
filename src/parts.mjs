@@ -36,7 +36,8 @@ export function bronTekst(u) {
   if (slug.split('-').length >= 3) return `${slug.charAt(0).toUpperCase()}${slug.slice(1).replace(/-/g, ' ')} (${host})`;
   return `${host}${url.pathname.replace(/\/$/, '')}`;
 }
-export const matchCta = (t = 'Twijfel je nog?') => `<div class="cta"><h2>${t}</h2><p>Zes vragen over je huis, isolatie, budget en gasverbruik. Je krijgt een advies (hybride of all-electric), wat het kost, de subsidie en de merken die het type leveren.</p><a class="btn" href="/warmtepomp-keuzehulp/" data-cta="match">Start de keuzehulp</a></div>`;
+// pos gezet: dezelfde knop telt mee in vendor_click (consent.js: a[data-vendor]), vendor 'keuzehulp', nooit een merk.
+export const matchCta = (t = 'Twijfel je nog?', pos = '') => `<div class="cta"><h2>${t}</h2><p>Zes vragen over je huis, isolatie, budget en gasverbruik. Je krijgt een advies (hybride of all-electric), wat het kost, de subsidie en de merken die het type leveren.</p><a class="btn" href="/warmtepomp-keuzehulp/" data-cta="match"${pos ? ` data-vendor="keuzehulp" data-pos="${pos}"` : ''}>Start de keuzehulp</a></div>`;
 export const article = ({ path, title, h1, description, og, parents, date = DATE, faq, schemaType = 'Article' }) => ({
   path, title, h1, crumb: h1, description, og, parents, ogType: 'article', lastmod: date,
   article: { date, updated: date }, stamp: { checked: CHECKED },
