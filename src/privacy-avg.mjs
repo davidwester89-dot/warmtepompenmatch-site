@@ -27,12 +27,12 @@ export function netwerkenVan(partnerlinks) {
   return uit;
 }
 
-/** Cookietabel. storageKey = localStorage-sleutel van de cookiekeuze (consent.js). */
+/** Cookietabel. storageKey = sleutel van de cookiekeuze (localStorage én first-party cookie, consent.js). */
 export function cookieTabel(gaId, storageKey) {
-  return `<div class="tbl table-wrap" tabindex="0" role="region" aria-label="Tabel: cookies en lokale opslag"><table><thead><tr><th scope="col">Naam</th><th scope="col">Van</th><th scope="col">Waarvoor</th><th scope="col">Looptijd</th></tr></thead><tbody>
+  return `<div class="tbl table-wrap" tabindex="0" role="region" aria-label="Tabel: cookies en opslag"><table><thead><tr><th scope="col">Naam</th><th scope="col">Van</th><th scope="col">Waarvoor</th><th scope="col">Looptijd</th></tr></thead><tbody>
 <tr><td><code>_ga</code></td><td>Google Analytics, alleen na toestemming</td><td>Herkent je browser met een willekeurig nummer, zodat we bezoekers kunnen tellen</td><td>365 dagen, verlengd bij elk bezoek</td></tr>
 <tr><td><code>_ga_${gaId.replace(/^G-/, '')}</code></td><td>Google Analytics, alleen na toestemming</td><td>Houdt je bezoek (sessie) bij</td><td>365 dagen, verlengd bij elk bezoek</td></tr>
-<tr><td><code>${storageKey}</code> (lokale opslag, geen cookie)</td><td>Deze site</td><td>Onthoudt of je statistieken hebt geaccepteerd of geweigerd</td><td>12 maanden</td></tr>
+<tr><td><code>${storageKey}</code> (cookie en lokale opslag)</td><td>Deze site</td><td>Onthoudt of je statistieken hebt geaccepteerd of alleen essentieel hebt gekozen</td><td>12 maanden</td></tr>
 </tbody></table></div>`;
 }
 

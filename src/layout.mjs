@@ -1,7 +1,8 @@
+import { createHash } from 'node:crypto';
 import { readFileSync } from 'node:fs';
 import { a11yTabellen } from './a11y-tabellen.mjs';
 import { GA_ID as GA_CONFIG } from './analytics.config.mjs';
-import { GA_ID_RE } from './lib/consent.js';
+import { GA_ID_RE, CONSENT_KEY, CONSENT_VERSION, MAX_AGE_DAYS } from './lib/consent.js';
 import { networkFor } from './network.mjs';
 import { FRAMES, LEADS_PREVIEW } from './leads.config.mjs';
 
@@ -45,6 +46,14 @@ export const NAV_OPT = { blog: false };
 const navLinks = (navPath) => NAV.filter(([, , , k]) => !k || NAV_OPT[k]).map(([h, t, c]) => `<a href="${h}"${c ? ` class="${c}"` : ''}${navPath.startsWith(h) ? ' aria-current="page"' : ''}>${esc(t)}</a>`).join('');
 const CSS = readFileSync(new URL('./assets/css/style.css', import.meta.url), 'utf8')
   .replace(/\/\*[\s\S]*?\*\//g, '').replace(/\s*\n\s*/g, '').replace(/\s*([{};:,>])\s*/g, '$1').replace(/;}/g, '}');
+const cspHash = (src) => `'sha256-${createHash('sha256').update(src).digest('base64')}'`;
+// Inline stub: Consent Mode v2 default denied (gtag.js zelf pas na Accepteren) en geen flits van de muur als de keuze al vastligt.
+const CONSENT_BOOT = `(function(){window.dataLayer=window.dataLayer||[];window.gtag=window.gtag||function(){window.dataLayer.push(arguments)};window.gtag("consent","default",{analytics_storage:"denied",ad_storage:"denied",ad_user_data:"denied",ad_personalization:"denied",wait_for_update:500});window.gtag("set","ads_data_redaction",true);window.gtag("set","url_passthrough",false);try{var raw=null;try{raw=localStorage.getItem(${JSON.stringify(CONSENT_KEY)})}catch(e){}if(!raw){var parts=("; "+document.cookie).split("; "+${JSON.stringify(CONSENT_KEY)}+"=");if(parts.length>1)raw=decodeURIComponent(parts.pop().split(";").shift())}if(raw){var c=JSON.parse(raw),t=Date.parse(c&&c.date);if(c&&c.v===${CONSENT_VERSION}&&(c.choice==="granted"||c.choice==="denied")&&Number.isFinite(t)&&Date.now()-t<=${MAX_AGE_DAYS * 864e5}&&t-Date.now()<=864e5)document.documentElement.classList.add("consent-set")}}catch(e){}})();`;
+const CONSENT_UNLOCK = 'if(document.documentElement.classList.contains("consent-set"))document.getElementById("pagina").removeAttribute("inert")';
+const CONSENT_CSP = GA_ID ? ` ${cspHash(CONSENT_BOOT)} ${cspHash(CONSENT_UNLOCK)}` : '';
+function consentDialog() {
+  return `<div class="consent" id="consent" role="dialog" aria-modal="true" aria-labelledby="consent-title" aria-describedby="consent-text"><div class="consent-in"><h2 id="consent-title">Cookies</h2><p id="consent-text">We gebruiken cookies om bezoeken te meten en de site te verbeteren. <a href="/privacy/#cookies">Privacy en cookies</a></p><div class="consent-btns"><button type="button" class="consent-btn" data-c="yes">Accepteren</button><button type="button" class="consent-btn" data-c="essential">Alleen essentieel</button></div></div></div><p class="consent-status sr" role="status"></p>`;
+}
 
 export function networkFooter() {
   return `<div class="net"><p class="fh">Ook van ons</p><ul>${networkFor(SITE.host).map((s) => `<li><a href="${s.url}">${s.logo}</a> · ${esc(s.wat)}</li>`).join('')}</ul></div>`;
@@ -74,7 +83,8 @@ export function layout(p) {
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
-<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self'${G.script}; style-src 'self' 'unsafe-inline'; img-src 'self' data:${G.img}; font-src 'self'; connect-src 'self'${G.connect}; base-uri 'self'; form-action 'self'; object-src 'none'${FRAMES.length ? `; frame-src ${FRAMES.join(' ')}` : ''}">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self'${CONSENT_CSP}${G.script}; style-src 'self' 'unsafe-inline'; img-src 'self' data:${G.img}; font-src 'self'; connect-src 'self'${G.connect}; base-uri 'self'; form-action 'self'; object-src 'none'${FRAMES.length ? `; frame-src ${FRAMES.join(' ')}` : ''}">
+${GA_ID ? `<script>${CONSENT_BOOT}</script>` : ''}
 <meta name="referrer" content="strict-origin-when-cross-origin">
 ${p.path === '/' ? '<meta name="e08923fead07e26" content="c805cc3c2262098e1a99fce841da04b0" />' : ''}
 ${p.path === '/' ? "<meta name='impact-site-verification' value='9cd3c313-da36-4836-8bdd-95e5c7fa5abb'>" : ''}
@@ -94,6 +104,7 @@ ${NAV_OPT.blog ? `<link rel="alternate" type="application/rss+xml" title="${SITE
 ${ld.map((x) => `<script type="application/ld+json">${JSON.stringify(x).replace(/</g, '\\u003c')}</script>`).join('\n')}
 </head>
 <body${hasCta ? ' class="has-cta"' : ''}${GA_ID ? ` data-ga="${GA_ID}"` : ''}${BASE ? ` data-base="${BASE}"` : ''}>
+${GA_ID ? `<div id="pagina" inert><script>${CONSENT_UNLOCK}</script>` : ''}
 <a class="skip" href="#inhoud">Naar de inhoud</a>
 ${PREVIEW ? '<p class="preview">Testversie van WarmtepompenMatch.nl, nog niet live</p>' : ''}
 <header class="site"><div class="wrap">
@@ -119,6 +130,7 @@ ${networkFooter()}
 <p class="fine">© 2026 ${SITE.name}. Partnerlinks hebben nooit invloed op de volgorde of het advies.</p>
 </div></footer>
 ${hasCta ? `<a class="stickycta" href="/warmtepomp-keuzehulp/" data-cta="sticky_match"${p.meetCta ? ' data-vendor="keuzehulp" data-pos="sticky"' : ''}>${ICONS.match}<span>Welke warmtepomp past? Start de keuzehulp</span></a>` : ''}
+${GA_ID ? `</div>${consentDialog()}` : ''}
 ${['/js/menu.js', ...(GA_ID ? ['/js/consent.js'] : []), ...(p.scripts || [])].map((s) => `<script type="module" src="${s}"></script>`).join('\n')}
 </body>
 </html>`;
