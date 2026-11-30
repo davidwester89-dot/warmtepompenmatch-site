@@ -35,5 +35,8 @@ export const DAISYCON_PADEN = new Set([
   "/terugverdientijd-berekenen/",
   "/warmtepomp-terugverdientijd/",
 ]);
-// /privacy/ noemt de nieuwe Daisycon-hosts: datumlift 30-11. Home-FAQ was al 24-11 en wijzigt niet mee.
-export const revisieDatum = (pad, vorige) => (DAISYCON_PADEN.has(pad) || pad === '/privacy/') ? '2026-11-30' : (UPGRADE_PADEN.has(pad) || GROENPAND_PADEN.has(pad)) ? '2026-11-26' : NEUTRAAL_PADEN.has(pad) ? '2026-11-25' : (TRANSPARANTIE_PADEN.has(pad) || HUISASSIST_PADEN.has(pad)) ? '2026-11-24' : STIJL_PADEN.has(pad) ? '2026-11-17' : vorige;
+// /privacy/ noemt de nieuwe Daisycon-hosts: datumlift 30-11.
+// Stijl + title/meta 30-11: /blog/beste-hybride-warmtepomp/ (titel zonder "beste"), / (één keer "Gratis, zonder account")
+// en /blog/ (index toont de nieuwe titel en meta).
+export const STIJLFIX_PADEN = new Set(["/", "/blog/", "/blog/beste-hybride-warmtepomp/"]);
+export const revisieDatum = (pad, vorige) => (STIJLFIX_PADEN.has(pad) || DAISYCON_PADEN.has(pad) || pad === '/privacy/') ? '2026-11-30' : (UPGRADE_PADEN.has(pad) || GROENPAND_PADEN.has(pad)) ? '2026-11-26' : NEUTRAAL_PADEN.has(pad) ? '2026-11-25' : (TRANSPARANTIE_PADEN.has(pad) || HUISASSIST_PADEN.has(pad)) ? '2026-11-24' : STIJL_PADEN.has(pad) ? '2026-11-17' : vorige;

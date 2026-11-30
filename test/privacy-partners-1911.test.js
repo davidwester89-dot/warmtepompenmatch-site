@@ -1,5 +1,5 @@
 // /privacy/ + home-FAQ bij partnerlinks Groenpand/TradeTracker en Huisassist/Daisycon.
-// Privacy-datumlift 26-11 (TradeTracker erbij). Home-FAQ was al 24-11 en krijgt geen nieuwe bodywijziging.
+// Privacy-datumlift 30-11 (Daisycon-hosts). Home-FAQ is ongewijzigd; de hero wel (stijl 30-11), dus de homedatum is 30-11.
 import { test } from 'node:test';
 import assert from 'node:assert/strict';
 import { readFileSync } from 'node:fs';
@@ -43,15 +43,15 @@ test('privacy-partners: lastmod 2026-11-30, TradeTracker en Daisycon, geen verzo
   assert.doesNotMatch(h, /Impact/);
   const sm = readFileSync('dist/sitemap.xml', 'utf8');
   assert.match(sm, /<loc>https:\/\/warmtepompenmatch\.nl\/privacy\/<\/loc><lastmod>2026-11-30<\/lastmod>/);
-  assert.match(sm, /<loc>https:\/\/warmtepompenmatch\.nl\/<\/loc><lastmod>2026-11-24<\/lastmod>/);
+  assert.match(sm, /<loc>https:\/\/warmtepompenmatch\.nl\/<\/loc><lastmod>2026-11-30<\/lastmod>/);
 });
 
-test('home-FAQ: verdienen via partnerlinks, datum blijft 24-11 (geen nieuwe bodywijziging)', () => {
+test('home-FAQ: verdienen via partnerlinks, homedatum 30-11 (hero-stijl, FAQ ongewijzigd)', () => {
   const h = lees('/');
   assert.match(h, /Verdient WarmtepompenMatch aan de merken\?/);
   assert.match(h, /Ja, via partnerlinks/);
   assert.doesNotMatch(h, /Nu niet\. Komt er later een partnerlink/);
-  assert.match(h, /bijgewerkt op <time datetime="2026-11-24">/);
+  assert.match(h, /bijgewerkt op <time datetime="2026-11-30">/);
   assert.match(h, /"name":"Verdient WarmtepompenMatch aan de merken\?"/);
   assert.match(h, /Ja, via partnerlinks/);
 });
