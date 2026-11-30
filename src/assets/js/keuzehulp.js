@@ -15,7 +15,13 @@ const form = document.getElementById('form');
 let qStart = false, qDone = false;
 const quizStart = () => { if (!qStart) { qStart = true; track('quiz_start', {}); } };
 const quizKlaar = (params) => { if (qStart && !qDone) qDone = track('quiz_complete', params); };
-form.addEventListener('change', (e) => { if (e.isTrusted) quizStart(); });
+// E5 (29-10): quiz_step = eerste eigen antwoord per vraag (step = vraagnummer), result_view = uitslag getoond
+// (ook via gedeelde link: bron 'link'). Elk één keer per paginaweergave; nooit de antwoorden zelf.
+const stappen = new Set();
+let rView = false;
+const quizStap = (name) => { const i = VRAGEN.findIndex((v) => v.id === name); if (i < 0 || stappen.has(i)) return; stappen.add(i); track('quiz_step', { step: String(i + 1), site: 'wpm' }); };
+const resultaat = (advies) => { if (!rView) rView = track('result_view', { site: 'wpm', advies, bron: qStart ? 'eigen' : 'link' }); };
+form.addEventListener('change', (e) => { if (e.isTrusted) { quizStart(); if (e.target && e.target.name) quizStap(e.target.name); } });
 const out = document.getElementById('result');
 const prog = document.getElementById('q-prog');
 const bar = document.getElementById('q-bar');
@@ -61,6 +67,7 @@ function toon(a, scroll) {
   history.replaceState(null, '', `${location.pathname}?${new URLSearchParams(a)}`);
   document.getElementById('m-reset').addEventListener('click', () => { form.reset(); history.replaceState(null, '', location.pathname); update(); out.innerHTML = WACHT; form.querySelector('input').focus(); });
   document.getElementById('m-share').addEventListener('click', async (e) => { try { await navigator.clipboard.writeText(location.href); e.target.textContent = 'Link gekopieerd'; } catch { e.target.textContent = location.href; } });
+  resultaat(r.type);
   quizKlaar({ advies: r.type });
   if (scroll && matchMedia('(max-width: 899px)').matches) out.scrollIntoView({ behavior: matchMedia('(prefers-reduced-motion: reduce)').matches ? 'auto' : 'smooth', block: 'start' });
 }

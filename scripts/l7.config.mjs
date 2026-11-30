@@ -24,4 +24,7 @@ export const ALLOW_NAME = [];
 export const BEKEND_ORPHAN = []; // SC 30-10 besluit 2: geserveerd = publiek, geen allowlist; build-only modules uit de output (zie build.mjs)
 // Hub-audit: bestaande bevindingen op origin/main (30-10). Haal een regel weg zodra de hub is gefixt; dan bewaakt de test hem.
 export const BEKEND_HUB = []; // /gidsen/ gefixt 03-11 (zichtbare bijgewerkt-regel + lastmod), hub-audit bewaakt hem weer
-export const BEKEND_L7 = [];
+// E5-events (GB 30-11): keuzehulp.js krijgt alleen quiz_step/result_view (track na consent); uitslag en tekst byte-gelijk, dus geen datumlift. Vraagt SC-OK.
+export const BEKEND_L7 = [
+  { pad: '/warmtepomp-keuzehulp/', reden: 'E5: alleen meet-events in js/keuzehulp.js, gerenderde uitslag ongewijzigd', alleen: /client-side data: js\/keuzehulp\.js/, tot: '2026-12-09' },
+];
