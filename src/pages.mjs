@@ -197,6 +197,11 @@ export const HUISASSIST_PADEN = new Set(['/warmtepomp-keuzehulp/']);
 // Daisycon media 445224 (30-11): isolatie- en energiecontractpartners, los van PARTNERLINKS.
 // De keuzehulp en de checklist lezen deze knoppen niet. Energiepartners staan alfabetisch op naam.
 export const DAISYCON_UPD = '2026-11-30';
+// Traffic 30-11: de twee vergelijkingen die al klikken trekken linken naar de kostengids en krijgen de keuzehulp
+// direct na het snelle antwoord, meetbaar via het bestaande vendor_click (vendor keuzehulp, niet op commissie).
+// Hub /vergelijken/ heeft geen eigen bodywijziging en blijft staan (bodyOnlyHubs).
+export const TRAFFIC_UPD = '2026-11-30';
+export const TRAFFIC_PADEN = new Set(['/vergelijken/quatt-vs-remeha/', '/vergelijken/vaillant-vs-nefit-bosch/']);
 export const ESSENT_PADEN = new Set(['/is-mijn-huis-geschikt-voor-een-warmtepomp/', '/hybride-of-all-electric/', '/hybride-warmtepomp-kosten/']);
 export const ENERGIE_PADEN = new Set(['/warmtepomp-terugverdientijd/', '/hybride-warmtepomp-kosten/', '/terugverdientijd-berekenen/']);
 export const DAISYCON_PADEN = new Set([...ESSENT_PADEN, ...ENERGIE_PADEN]);
@@ -276,18 +281,22 @@ ${methodBox()}
 };
 
 const sideRow = (label, a, b) => `<tr><th scope="row">${label}</th><td>${a}</td><td>${b}</td></tr>`;
-const cmp = ({ slug, a, b, h1, title, description, intro, rows, kiesA, kiesB, faq }) => {
+const KOSTEN_LINK = '<p>Wat een hybride precies kost, met en zonder nieuwe cv-ketel, staat bij <a href="/hybride-warmtepomp-kosten/">kosten van een hybride warmtepomp</a>.</p>';
+const cmp = ({ slug, a, b, h1, title, description, intro, rows, kiesA, kiesB, faq, landing = false }) => {
   const side = (id, kies, posn) => `<div class="card"><span class="pc-logo">${logo(id)}</span><span class="tag best">${esc(STERK_IN[id])}</span><h2>${esc(M[id].naam)}</h2><p class="pc-price"><strong>${esc(aanbodTekst(id))}</strong></p><p class="lbl" style="margin-top:14px">Kies ${esc(M[id].naam)} als</p><ul>${kies.map((x) => `<li>${x}</li>`).join('')}</ul><div class="out"><a href="/merken/${M[id].slug}/">Alles over ${esc(M[id].naam)} →</a></div></div>`;
+  const cta = landing ? matchCta('Twijfel je nog tussen deze twee?', 'vs_antwoord') : matchCta();
   return {
     ...article({ path: `/vergelijken/${slug}/`, title, h1, description, og: `vs-${slug}`, parents: [['/vergelijken/', 'Vergelijken']], faq }),
+    ...(landing ? { meetCta: true } : {}),
     navPath: '/vergelijken/',
     body: `<article><h1>${esc(h1)}</h1>${by()}<p class="lead">${intro}</p>
 <h2>Snel antwoord</h2><div class="verdict">${side(a, kiesA, 'vs_a')}${side(b, kiesB, 'vs_b')}</div>
+${landing ? KOSTEN_LINK + cta : ''}
 <h2>Verschillen</h2><div class="table-wrap"><table class="data side"><thead><tr><th scope="col"></th><th scope="col"><span class="thlogo">${logo(a, 'sm')}</span>${esc(M[a].naam)}</th><th scope="col"><span class="thlogo">${logo(b, 'sm')}</span>${esc(M[b].naam)}</th></tr></thead><tbody>${rows.map((r) => sideRow(...r)).join('')}</tbody></table></div>
 <h2>Checklist naast elkaar</h2><p class="sub">Tien vaste punten uit de sites van de merken. <a href="/over/#methode">Zo tellen we</a></p>
 <div class="table-wrap"><table class="data side"><thead><tr><th scope="col">Checklistpunt</th><th scope="col"><span class="thlogo">${logo(a, 'sm')}</span>${esc(M[a].naam)}</th><th scope="col"><span class="thlogo">${logo(b, 'sm')}</span>${esc(M[b].naam)}</th></tr></thead><tbody>${GROEPEN.map((g) => `<tr><th colspan="3" scope="colgroup" style="background:var(--sand)">${esc(g.naam)}</th></tr>${g.punten.map((k) => sideRow(esc(PUNTEN[k].lang), fv(FEATURES[a][k]), fv(FEATURES[b][k]))).join('')}`).join('')}</tbody></table></div>
 <div class="out">${knop(a, 'vs_a', 'btn ghost')}${knop(b, 'vs_b', 'btn ghost')}</div>
-${faqHtml(faq)}${matchCta()}<p>Meer weten? <a href="/merken/${M[a].slug}/">${esc(M[a].naam)}</a> · <a href="/merken/${M[b].slug}/">${esc(M[b].naam)}</a> · <a href="/vergelijken/">alle merken</a></p>${bron(M[a].bronnen, M[b].bronnen, featureBronnen(a, b))}</article>`,
+${faqHtml(faq)}${landing ? '' : cta}<p>Meer weten? <a href="/merken/${M[a].slug}/">${esc(M[a].naam)}</a> · <a href="/merken/${M[b].slug}/">${esc(M[b].naam)}</a> · <a href="/vergelijken/">alle merken</a></p>${bron(M[a].bronnen, M[b].bronnen, featureBronnen(a, b))}</article>`,
   };
 };
 
@@ -300,7 +309,8 @@ export const vsPages = [
     rows: [['Hybride', 'Hybrid Single (7 kW) en Duo (14 kW)', 'Elga Ace en Confida'], ['All-electric', 'Quatt All-Electric', 'Mercuria Ace en Confida'], ['Prijs op de site', 'Ja: Hybrid Single € 4.449, Duo € 5.399 (na ISDE 2026, incl. basisinstallatie)', 'Niet vermeld'], ['Koelen', 'Met de add-on Chill, via de radiatoren', 'Verwarmen en koelen (all-electric)'], ['Garantie', '2 jaar product, 1 jaar installatie', '2 jaar fabrieksgarantie; tot 10 jaar met een betaald garantieplan via de installateur'], ['Kopen', 'Direct bij Quatt, eigen monteurs', 'Via een installateur']],
     kiesA: ['je vooraf een vaste prijs wilt, inclusief installatie', 'je de subsidieaanvraag uit handen wilt geven', 'je later van hybride naar all-electric wilt (Duo is All-Electric Ready)'],
     kiesB: ['je al een Remeha-ketel hebt en met je eigen installateur werkt', 'je ook wilt koelen met een all-electric model'],
-    faq: [['Is Quatt goedkoper dan Remeha?', 'Quatt noemt vaste prijzen: Hybrid Single € 4.449 en Duo € 5.399, inclusief basisinstallatie en na ISDE 2026. Remeha noemt geen prijzen; de prijs hoor je van je installateur. Gemiddeld kost een hybride warmtepomp € 6.200 vóór subsidie (Milieu Centraal).'], ['Werken beide met propaan?', 'Ja. Quatt Hybrid werkt met propaan, en Remeha heeft de Confida-monoblock met propaan.']],
+    faq: [['Is Quatt goedkoper dan Remeha?', 'Quatt noemt vaste prijzen: Hybrid Single € 4.449 en Duo € 5.399, inclusief basisinstallatie en na ISDE 2026. Remeha noemt geen prijzen; de prijs hoor je van je installateur. Gemiddeld kost een hybride warmtepomp € 6.200 vóór subsidie (Milieu Centraal). Zie <a href="/hybride-warmtepomp-kosten/">wat een hybride warmtepomp kost</a>.'], ['Werken beide met propaan?', 'Ja. Quatt Hybrid werkt met propaan, en Remeha heeft de Confida-monoblock met propaan.']],
+    landing: true,
   }),
   cmp({
     slug: 'daikin-vs-mitsubishi-electric', a: 'daikin', b: 'mitsubishi', h1: 'Daikin of Mitsubishi Electric: welke warmtepomp?',
@@ -321,6 +331,7 @@ export const vsPages = [
     kiesA: ['je een lucht-waterwarmtepomp zoekt in vermogens van 3 tot 12 kW', 'je nu al een bodemwarmtepomp met propaan wilt'],
     kiesB: ['je als hybride wilt beginnen en later all-electric wilt', 'je de langste garantie op onderdelen wilt (7 jaar, met inbedrijfname door Nefit Bosch)'],
     faq: [['Welke is stiller, Vaillant of Nefit Bosch?', 'Volgens de merken zelf: Nefit Bosch Compress 5800i AW 26,5 dB(A) op 3 meter, Vaillant aroTHERM plus 27,5 dB(A) op 3 meter. Het verschil is klein; de plek van de buitenunit telt meer. Zie <a href="/warmtepomp-geluid/">warmtepomp en geluid</a>.'], ['Hebben beide een bodemwarmtepomp?', 'Ja. Vaillant heeft de geoCOMPACT exclusive, Nefit Bosch de Compress 7801i LW(M), die eind 2026 komt.']],
+    landing: true,
   }),
 ].map((pg) => bijgewerkt(pg, SCORE_WEG));
 

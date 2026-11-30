@@ -118,7 +118,7 @@ ${foutGezien(url)}
 ${networkFooter()}
 <p class="fine">© 2026 ${SITE.name}. Partnerlinks hebben nooit invloed op de volgorde of het advies.</p>
 </div></footer>
-${hasCta ? `<a class="stickycta" href="/warmtepomp-keuzehulp/" data-cta="sticky_match">${ICONS.match}<span>Welke warmtepomp past? Start de keuzehulp</span></a>` : ''}
+${hasCta ? `<a class="stickycta" href="/warmtepomp-keuzehulp/" data-cta="sticky_match"${p.meetCta ? ' data-vendor="keuzehulp" data-pos="sticky"' : ''}>${ICONS.match}<span>Welke warmtepomp past? Start de keuzehulp</span></a>` : ''}
 ${['/js/menu.js', ...(GA_ID ? ['/js/consent.js'] : []), ...(p.scripts || [])].map((s) => `<script type="module" src="${s}"></script>`).join('\n')}
 </body>
 </html>`;

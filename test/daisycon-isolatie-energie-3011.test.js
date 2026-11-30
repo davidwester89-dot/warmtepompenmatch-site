@@ -11,7 +11,7 @@ import { PARTNERLINKS, ESSENT_ISOLATIE_URL, ESSENT_ISOLATIE_TEKST, ENERGIEDIRECT
 import { netwerkenVan } from '../src/privacy-avg.mjs';
 import { ECTA } from '../src/e-cta-1.config.mjs';
 import { DAISYCON_UPD, ESSENT_PADEN, ENERGIE_PADEN, DAISYCON_PADEN } from '../src/pages.mjs';
-import { STIJLFIX_PADEN } from './nuchter-datums-helper.mjs';
+import { STIJLFIX_PADEN, TRAFFIC_PADEN } from './nuchter-datums-helper.mjs';
 
 execSync('node build.mjs', { env: { ...process.env, BASE: '', PREVIEW: '' }, stdio: 'ignore' });
 const files = (d) => readdirSync(d).flatMap((f) => { const p = join(d, f); return statSync(p).isDirectory() ? files(p) : p.endsWith('.html') ? [p] : []; });
@@ -102,7 +102,7 @@ test('Daisycon: datumlift 30-11 alleen op de gewijzigde pagina\'s en /privacy/',
   const sm = readFileSync('dist/sitemap.xml', 'utf8');
   const lm = [...sm.matchAll(/<loc>https:\/\/warmtepompenmatch\.nl([^<]*)<\/loc><lastmod>([^<]*)<\/lastmod>/g)];
   const op30 = lm.filter((m) => m[2] === '2026-11-30').map((m) => m[1]).sort();
-  assert.deepEqual(op30, [...new Set([...DAISYCON_PADEN, '/privacy/', ...STIJLFIX_PADEN])].sort());
+  assert.deepEqual(op30, [...new Set([...DAISYCON_PADEN, '/privacy/', ...STIJLFIX_PADEN, ...TRAFFIC_PADEN])].sort());
   for (const p of DAISYCON_PADEN) {
     const h = lees(p);
     assert.match(h, /Laatst bijgewerkt <time datetime="2026-11-30">/, p);

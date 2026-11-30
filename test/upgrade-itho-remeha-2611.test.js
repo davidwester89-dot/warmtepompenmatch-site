@@ -86,14 +86,16 @@ test('upgrade: Itho geen merkknop; Remeha-CTA alleen Groenpand; partnerkaart lee
   assert.doesNotMatch(rm, /Naar de site van/);
 });
 
-test('upgrade L7: itho + remeha op 2026-11-26; Groenpand tilt /merken/ en quatt-vs-remeha mee; geen datum na de pushdatum', () => {
+test('upgrade L7: itho + remeha en /merken/ op 2026-11-26; quatt-vs-remeha later op 30-11; geen datum na de pushdatum', () => {
   assert.equal(UPGRADE_UPD, '2026-11-26');
   assert.deepEqual([...UPGRADE_PADEN].sort(), [...HELPER_PADEN].sort());
   const sm = readFileSync('dist/sitemap.xml', 'utf8');
   const lm = [...sm.matchAll(/<loc>https:\/\/warmtepompenmatch\.nl([^<]*)<\/loc><lastmod>([^<]*)<\/lastmod>/g)];
   const op26 = lm.filter((m) => m[2] === '2026-11-26').map((m) => m[1]).sort();
   assert.ok(op26.includes(IT) && op26.includes(RM), 'upgrade-pagina\'s op 26-11');
-  for (const p of ['/merken/', '/vergelijken/quatt-vs-remeha/', IT, RM]) assert.ok(op26.includes(p), p);
+  for (const p of ['/merken/', IT, RM]) assert.ok(op26.includes(p), p);
+  assert.ok(!op26.includes('/vergelijken/quatt-vs-remeha/'), 'traffic 30-11 tilt quatt-vs-remeha voorbij 26-11');
+  assert.match(sm, /<loc>https:\/\/warmtepompenmatch\.nl\/vergelijken\/quatt-vs-remeha\/<\/loc><lastmod>2026-11-30<\/lastmod>/);
   assert.ok(lm.every((m) => m[2] <= '2026-11-30'));
   assert.ok(!op26.includes('/vergelijken/'), 'hub /vergelijken/ niet gelift');
   for (const p of [IT, RM]) {
