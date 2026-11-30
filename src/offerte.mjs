@@ -1,6 +1,7 @@
 // Offertemodule (van VerduurzaamMatch, leadtest-offerte). Alleen gebouwd als er een actieve offertepartner is (zie leads.config.mjs).
 // Nu: geen partner (Quatt aangevraagd, niet goedgekeurd) → geen pagina's, geen knoppen, geen formulieren.
 import { SITE, esc } from './layout.mjs';
+import { woningIcoon } from './woning-iconen.mjs';
 import { CATEGORIEEN, WANNEER, categorieVan } from './lib/leads.js';
 import { VRAAG } from './lib/match.js';
 import { LEADS, ROUTING, LEADS_AAN, LEADS_PREVIEW } from './leads.config.mjs';
@@ -17,7 +18,7 @@ export function leadCta(type, pos = 'gids') {
   return `<aside class="leadcta" aria-label="Offertes aanvragen"><div><p class="fh">Offertes vergelijken voor een ${esc(c.naam.toLowerCase())}</p><p>Gratis en vrijblijvend, van maximaal ${p.max} vakbedrijven bij jou in de buurt. Vijf korte vragen.</p></div><a class="btn" href="/offerte/?m=${cat}" data-lead="${cat}" data-pos="${pos}">Offertes aanvragen</a><p class="src">Via ${esc(p.type === 'voorbeeld' ? 'onze offertepartner' : p.naam)}. ${LABEL}</p></aside>`;
 }
 
-const radios = (name, opts, req = true) => `<div class="opts">${Object.entries(opts).map(([k, v]) => `<label><input type="radio" name="${name}" value="${k}"${req ? ' required' : ''}><span>${v}</span></label>`).join('')}</div>`;
+const radios = (name, opts, req = true) => `<div class="opts">${Object.entries(opts).map(([k, v]) => `<label><input type="radio" name="${name}" value="${k}"${req ? ' required' : ''}><span>${name === 'woning' ? woningIcoon(k) : ''}${v}</span></label>`).join('')}</div>`;
 const maatOpts = Object.fromEntries(Object.entries(CATEGORIEEN).filter(([k]) => ROUTING[k]).map(([k, c]) => [k, `${esc(c.naam)} <small>${esc(c.kort)}</small>`]));
 const opts = (id) => Object.fromEntries(VRAAG[id].opties);
 

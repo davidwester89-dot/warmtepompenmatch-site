@@ -42,4 +42,6 @@ export const STIJLFIX_PADEN = new Set(["/", "/blog/", "/blog/beste-hybride-warmt
 // Traffic 30-11: quatt-vs-remeha en vaillant-vs-nefit-bosch (kostengidslink + keuzehulp na het snelle antwoord).
 // quatt-vs-remeha zat op 26-11 (Groenpand); deze latere bodywijziging gaat voor.
 export const TRAFFIC_PADEN = new Set(["/vergelijken/quatt-vs-remeha/", "/vergelijken/vaillant-vs-nefit-bosch/"]);
-export const revisieDatum = (pad, vorige) => (TRAFFIC_PADEN.has(pad) || STIJLFIX_PADEN.has(pad) || DAISYCON_PADEN.has(pad) || pad === '/privacy/') ? '2026-11-30' : (UPGRADE_PADEN.has(pad) || GROENPAND_PADEN.has(pad)) ? '2026-11-26' : NEUTRAAL_PADEN.has(pad) ? '2026-11-25' : (TRANSPARANTIE_PADEN.has(pad) || HUISASSIST_PADEN.has(pad)) ? '2026-11-24' : STIJL_PADEN.has(pad) ? '2026-11-17' : vorige;
+// Woningpictogrammen 30-11: /warmtepomp-keuzehulp/. Latere bodywijziging dan de Huisassist-lift (24-11).
+export const WONING_PADEN = new Set(["/warmtepomp-keuzehulp/"]);
+export const revisieDatum = (pad, vorige) => (WONING_PADEN.has(pad) || TRAFFIC_PADEN.has(pad) || STIJLFIX_PADEN.has(pad) || DAISYCON_PADEN.has(pad) || pad === '/privacy/') ? '2026-11-30' : (UPGRADE_PADEN.has(pad) || GROENPAND_PADEN.has(pad)) ? '2026-11-26' : NEUTRAAL_PADEN.has(pad) ? '2026-11-25' : (TRANSPARANTIE_PADEN.has(pad) || HUISASSIST_PADEN.has(pad)) ? '2026-11-24' : STIJL_PADEN.has(pad) ? '2026-11-17' : vorige;

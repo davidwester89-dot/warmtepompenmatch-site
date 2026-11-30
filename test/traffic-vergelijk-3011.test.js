@@ -1,7 +1,8 @@
 // Traffic 30-11: de twee vergelijkingen die al klikken trekken linken naar de kostengids en
 // krijgen de keuzehulp direct na het snelle antwoord. De klik telt via het bestaande vendor_click
 // (data-vendor="keuzehulp"), niet via een nieuw event en niet gerangschikt op commissie.
-// Kostengids-titel ongewijzigd. Hub /vergelijken/ niet gelift. Keuzehulp blijft in de sitemap (lastmod 24-11).
+// Kostengids-titel ongewijzigd. Hub /vergelijken/ niet gelift.
+// De keuzehulp staat nog in de sitemap; de pictogrammen van 30-11 liften die pagina zelf naar 30-11.
 import { test } from 'node:test';
 import assert from 'node:assert/strict';
 import { readFileSync } from 'node:fs';
@@ -44,7 +45,7 @@ test('traffic: klikpagina\'s linken naar de kostengids en meten de keuzehulp-sta
   assert.equal(daikin.includes(KOSTEN), false);
   assert.match(daikin, /<a class="btn" href="\/warmtepomp-keuzehulp\/" data-cta="match">Start de keuzehulp<\/a>/);
   assert.match(sm, /<loc>https:\/\/warmtepompenmatch\.nl\/vergelijken\/<\/loc><lastmod>2026-11-03<\/lastmod>/);
-  assert.match(sm, /<loc>https:\/\/warmtepompenmatch\.nl\/warmtepomp-keuzehulp\/<\/loc><lastmod>2026-11-24<\/lastmod>/);
+  assert.match(sm, /<loc>https:\/\/warmtepompenmatch\.nl\/warmtepomp-keuzehulp\/<\/loc><lastmod>2026-11-30<\/lastmod>/);
   assert.match(sm, /<loc>https:\/\/warmtepompenmatch\.nl\/hybride-warmtepomp-kosten\/<\/loc><lastmod>2026-11-30<\/lastmod>/);
   assert.match(lees('/hybride-warmtepomp-kosten/'), /<title>Hybride warmtepomp kosten 2026: prijs en installatie<\/title>/);
   assert.deepEqual(ranglijst(), ['daikin', 'nefitbosch', 'vaillant', 'mitsubishi', 'itho', 'panasonic', 'quatt', 'remeha']);
