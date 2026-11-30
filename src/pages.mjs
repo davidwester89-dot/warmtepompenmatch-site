@@ -1,5 +1,6 @@
 import { SITE, esc, ORG, GA_ID, ICONS, fmtDate } from './layout.mjs';
 import { woningIcoon } from './woning-iconen.mjs';
+import { kopkolom, kopRij } from './sectie-iconen.mjs';
 import { PRIVACY_UPDATED, cookieTabel, partnerNetwerk, grondslag, doorgifte, bewaartermijnen, rechten } from './privacy-avg.mjs';
 import { CONSENT_KEY } from './lib/consent.js';
 import { PARTNERLINKS, GROENPAND_TT_URL, HUISASSIST_URL, ESSENT_ISOLATIE_URL, ENERGIEDIRECT_URL, FRANK_ENERGIE_URL, NEXTENERGY_URL, essentIsolatieKnop, energieContractKnoppen } from './lib/partnerlinks.js';
@@ -83,30 +84,27 @@ export const home = {
 <div class="wrap qwrap"><div class="hero-q"><p class="hero-q-step">Vraag 1 van ${VRAGEN.length}</p><p class="hero-q-title" id="hq">${esc(VRAGEN[0].vraag)}</p><div class="hero-q-opts" role="group" aria-labelledby="hq">${VRAGEN[0].opties.map(([v, l]) => `<a class="choice" href="/warmtepomp-keuzehulp/?woning=${v}" rel="nofollow">${VRAGEN[0].id === 'woning' ? woningIcoon(v) : ''}<span class="choice-lbl">${esc(l)}</span></a>`).join('')}</div></div></div>
 <section class="logobar" aria-labelledby="h-pl"><div class="wrap"><h2 id="h-pl">Deze 8 merken vergelijken we</h2><div class="logos eight">${[...IDS].sort((a, b) => M[a].naam.localeCompare(M[b].naam, 'nl')).map((id) => `<a class="logo-tile" href="/merken/${M[id].slug}/">${logo(id, 'lg')}</a>`).join('')}</div></div></section>
 <section class="sec tint"><div class="wrap">
-<h2>Drie soorten warmtepomp</h2>
-<p class="sub">Gemiddelde kosten inclusief installatie en het subsidievoorbeeld van Milieu Centraal.</p>
-${typeCards()}
+${kopkolom('<h2>Drie soorten warmtepomp</h2>', `<p class="sub">Gemiddelde kosten inclusief installatie en het subsidievoorbeeld van Milieu Centraal.</p>
+${typeCards()}`)}
 </div></section>
 <section class="sec"><div class="wrap">
-<h2>De merken op een rij</h2>
-<p class="sub">Gesorteerd op het aantal checklistpunten dat het merk zelf op de eigen site noemt, bij gelijke stand op naam.</p>
+${kopkolom('<h2>De merken op een rij</h2>', `<p class="sub">Gesorteerd op het aantal checklistpunten dat het merk zelf op de eigen site noemt, bij gelijke stand op naam.</p>
 <div class="table-wrap"><table class="data stack"><thead><tr><th scope="col">Merk</th><th scope="col">Hybride</th><th scope="col">All-electric</th><th scope="col">Bodem</th><th scope="col">Propaan</th><th scope="col">Prijs openbaar</th></tr></thead><tbody>${miniRows}</tbody></table></div>
-<p><a class="vlink" href="/vergelijken/">Alle 10 checklistpunten, met filters →</a></p>
+<p><a class="vlink" href="/vergelijken/">Alle 10 checklistpunten, met filters →</a></p>`)}
 </div></section>
 <section class="sec warm method-band"><div class="wrap">
-<div class="sec-head"><p class="eyebrow">Onze werkwijze</p><h2>Zo vergelijken we</h2></div>
-<ol class="steps how">
+${kopkolom('<div class="sec-head"><p class="eyebrow">Onze werkwijze</p><h2>Zo vergelijken we</h2></div>', `<ol class="steps how">
 <li><strong>Bron bij alles.</strong> Merkgegevens komen van de site van het merk, kosten van Milieu Centraal en subsidie van RVO.</li>
 <li><strong>Een vaste checklist.</strong> Tien punten, van aanbod en propaan tot garantie. We tellen alleen wat het merk zelf noemt.</li>
 <li><strong>Partners veranderen niets.</strong> Partnerlinks en offertepartners tellen nooit mee in de volgorde of het advies.</li>
 </ol>
-<p class="author">Door <a href="/over/">${SITE.owner}</a> · <a href="/over/#methode">Hoe we vergelijken</a></p>
+<p class="author">Door <a href="/over/">${SITE.owner}</a> · <a href="/over/#methode">Hoe we vergelijken</a></p>`)}
 </div></section>
 <section class="sec"><div class="wrap">
-<h2>Populaire vergelijkingen</h2>${vsCards()}
+${kopkolom('<h2>Populaire vergelijkingen</h2>', vsCards())}
 </div></section>
 <section class="sec tint"><div class="wrap split2"><div>
-<h2>Gidsen</h2><ul class="gidslijst">${GIDSLINKS.map(([h, t]) => `<li><a href="${h}">${esc(t)}</a></li>`).join('')}<li><a href="/terugverdientijd-berekenen/">Rekenhulp: terugverdientijd berekenen</a></li></ul>
+${kopRij('<h2>Gidsen</h2>')}<ul class="gidslijst">${GIDSLINKS.map(([h, t]) => `<li><a href="${h}">${esc(t)}</a></li>`).join('')}<li><a href="/terugverdientijd-berekenen/">Rekenhulp: terugverdientijd berekenen</a></li></ul>
 </div><div>
 {{latest}}
 </div></div></section>
