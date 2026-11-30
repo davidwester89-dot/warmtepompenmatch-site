@@ -32,7 +32,19 @@ test('build (productie): pagina’s, sitemap, robots, IndexNow, CNAME, huisregel
     const title = s.match(/<title>(.*?)<\/title>/)[1]; assert.ok(title.length <= 60, `${f}: titel te lang (${title.length})`);
     assert.match(s, /Ook van ons/); assert.match(s, /https:\/\/thuisaccumatch.nl\//);
     const net = s.slice(s.indexOf('<div class="net">'), s.indexOf('<p class="fine">'));
-    assert.deepEqual([...net.matchAll(/href="([^"]+)"/g)].map((m) => m[1]), ['https://boekhoudmatch.nl/', 'https://verduurzaammatch.nl/', 'https://shopmatch.nl/', 'https://thuisaccumatch.nl/', 'https://kassamatch.nl/'], `${f}: netwerkfooter`);
+    const netItems = [...net.matchAll(/<li><a href="([^"]+)">([^<]+)<b>([^<]+)<\/b>([^<]*)<\/a><span> · ([^<]+)<\/span><\/li>/g)];
+    assert.equal(netItems.length, (net.match(/<a /g) || []).length, `${f}: netwerkfooter alleen kale links`);
+    assert.doesNotMatch(net, /\brel=/, `${f}: netwerkfooter zonder rel`);
+    assert.ok(!net.includes('warmtepompenmatch.nl'), `${f}: eigen site niet in de netwerkfooter`);
+    assert.deepEqual(netItems.map((m) => [m[1], `${m[2]}${m[3]}${m[4]}`, m[5]]), [
+      ['https://boekhoudmatch.nl/', 'BoekhoudMatch.nl', 'Boekhoudprogramma kiezen'],
+      ['https://verduurzaammatch.nl/', 'VerduurzaamMatch.nl', 'Huis verduurzamen'],
+      ['https://shopmatch.nl/', 'ShopMatch.nl', 'Webshopplatform kiezen'],
+      ['https://thuisaccumatch.nl/', 'ThuisaccuMatch.nl', 'Thuisaccu kiezen'],
+      ['https://kassamatch.nl/', 'KassaMatch.nl', 'Kassasysteem kiezen'],
+      ['https://toolmatch.nl/', 'ToolMatch.nl', 'AI-tools kiezen'],
+      ['https://simracingmatch.com/', 'SimracingMatch.com', 'Simrace-setup kiezen'],
+    ], `${f}: netwerkfooter`);
     for (const m of s.matchAll(/<script type="application\/ld\+json">(.*?)<\/script>/g)) JSON.parse(m[1]);
     for (const m of s.matchAll(/(?:href|src)="(\/[^"#?]*)/g)) {
       const p = m[1]; const t = p.endsWith('/') ? join('dist', p, 'index.html') : join('dist', p);
