@@ -94,7 +94,9 @@ test('build: componenten, vergelijking in vaste volgorde, keuzehulp en rekenhulp
   assert.equal(paden.length, 5, 'homepage: vijf woningpictogrammen');
   assert.equal(new Set(paden).size, 5, 'homepage: uniek pad per woningtype');
   for (const id of woningIds) assert.match(h, new RegExp(`href="/warmtepomp-keuzehulp/\\?woning=${id}" rel="nofollow"><svg class="wico"`), id);
-  assert.equal((h.match(/class="choice-go" aria-hidden="true">→/g) || []).length, 5);
+  assert.equal((h.match(/class="choice-go"/g) || []).length, 0, 'keuzehulp-start: geen pijl op de antwoordkaarten');
+  assert.doesNotMatch(h, /hero-q-foot|Daarna nog \d+ korte vragen/, 'keuzehulp-start: geen hint onder de kaarten');
+  for (const label of ['Appartement', 'Tussenwoning', 'Hoekwoning', '2-onder-1-kap', 'Vrijstaand']) assert.match(h, new RegExp(`<span class="choice-lbl">${label}</span>`), label);
   const velden = [...q.matchAll(/<fieldset class="q">([\s\S]*?)<\/fieldset>/g)].map((m) => m[1]);
   assert.equal((velden[0].match(/class="wico"/g) || []).length, 5, 'keuzehulp: iconen alleen bij woning');
   for (const veld of velden.slice(1)) assert.equal((veld.match(/class="wico"/g) || []).length, 0);

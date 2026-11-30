@@ -15,7 +15,8 @@ import { LEADS_AAN } from './leads.config.mjs';
 // Checklistscores weggehaald (29-10-2026): bijgewerkt-datum, lastmod en dateModified van alle pagina's die een score toonden.
 // (Daarvoor: quatt, remeha, vaillant en nefitbosch 2026-10-26, de rest 2026-10-17.)
 export const SCORE_WEG = '2026-10-29';
-// Home-FAQ over verdienen via partnerlinks (24-11). Stijl 30-11: "Gratis, zonder account" stond twee keer in de hero; de trustbar houdt het, de quizregel niet. Datumlift 30-11.
+// Home-FAQ over verdienen via partnerlinks (24-11). Stijl 30-11: "Gratis, zonder account" stond twee keer in de hero; de trustbar houdt het, de quizregel niet.
+// Keuzehulp-start 30-11: pijl op de woningkaarten en de regel onder de kaarten weg. Datumlift 30-11.
 export const HOME_UPD = '2026-11-30';
 // Pictogrammen bij de vijf woningtypes (30-11). Lastmod en dateModified van /warmtepomp-keuzehulp/.
 // De zichtbare bijgewerkt-stempel bestond al via de Huisassist-lift en schuift mee; geen tweede stempel.
@@ -79,7 +80,7 @@ export const home = {
 </ul>
 </div>
 <div class="hero-art">${HERO_ART}</div></div></section>
-<div class="wrap qwrap"><div class="hero-q"><p class="hero-q-step">Vraag 1 van ${VRAGEN.length}</p><p class="hero-q-title" id="hq">${esc(VRAGEN[0].vraag)}</p><div class="hero-q-opts" role="group" aria-labelledby="hq">${VRAGEN[0].opties.map(([v, l]) => `<a class="choice" href="/warmtepomp-keuzehulp/?woning=${v}" rel="nofollow">${VRAGEN[0].id === 'woning' ? woningIcoon(v) : ''}<span class="choice-lbl">${esc(l)}</span><span class="choice-go" aria-hidden="true">→</span></a>`).join('')}</div><p class="hero-q-foot">Daarna nog ${VRAGEN.length - 1} korte vragen.</p></div></div>
+<div class="wrap qwrap"><div class="hero-q"><p class="hero-q-step">Vraag 1 van ${VRAGEN.length}</p><p class="hero-q-title" id="hq">${esc(VRAGEN[0].vraag)}</p><div class="hero-q-opts" role="group" aria-labelledby="hq">${VRAGEN[0].opties.map(([v, l]) => `<a class="choice" href="/warmtepomp-keuzehulp/?woning=${v}" rel="nofollow">${VRAGEN[0].id === 'woning' ? woningIcoon(v) : ''}<span class="choice-lbl">${esc(l)}</span></a>`).join('')}</div></div></div>
 <section class="logobar" aria-labelledby="h-pl"><div class="wrap"><h2 id="h-pl">Deze 8 merken vergelijken we</h2><div class="logos eight">${[...IDS].sort((a, b) => M[a].naam.localeCompare(M[b].naam, 'nl')).map((id) => `<a class="logo-tile" href="/merken/${M[id].slug}/">${logo(id, 'lg')}</a>`).join('')}</div></div></section>
 <section class="sec tint"><div class="wrap">
 <h2>Drie soorten warmtepomp</h2>
