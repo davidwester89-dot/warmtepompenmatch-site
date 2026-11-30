@@ -52,7 +52,7 @@ const CONSENT_BOOT = `(function(){window.dataLayer=window.dataLayer||[];window.g
 const CONSENT_UNLOCK = 'if(document.documentElement.classList.contains("consent-set"))document.getElementById("pagina").removeAttribute("inert")';
 const CONSENT_CSP = GA_ID ? ` ${cspHash(CONSENT_BOOT)} ${cspHash(CONSENT_UNLOCK)}` : '';
 function consentDialog() {
-  return `<div class="consent" id="consent" role="dialog" aria-modal="true" aria-labelledby="consent-title" aria-describedby="consent-text"><div class="consent-in"><h2 id="consent-title">Cookies</h2><p id="consent-text">We gebruiken cookies om bezoeken te meten en de site te verbeteren. <a href="/privacy/#cookies">Privacy en cookies</a></p><div class="consent-btns"><button type="button" class="consent-btn" data-c="yes">Accepteren</button><button type="button" class="consent-btn" data-c="essential">Alleen essentieel</button></div></div></div><p class="consent-status sr" role="status"></p>`;
+  return `<div class="consent" id="consent" role="dialog" aria-modal="true" aria-labelledby="consent-brand consent-title" aria-describedby="consent-text"><div class="consent-in"><div class="logo consent-logo">${LOGO}<span id="consent-brand">${BRAND}</span></div><h2 id="consent-title">Cookies</h2><p id="consent-text">We gebruiken cookies om bezoeken te meten en de site te verbeteren. <a href="/privacy/#cookies">Privacy en cookies</a></p><div class="consent-btns"><button type="button" class="consent-btn" data-c="yes">Accepteren</button><button type="button" class="consent-btn" data-c="essential">Alleen essentieel</button></div></div></div><p class="consent-status sr" role="status"></p>`;
 }
 
 export function networkFooter() {

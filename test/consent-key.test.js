@@ -26,6 +26,12 @@ test('consent-sleutel is wm-consent; geen sm-consent meer in src of dist', () =>
     const html = readFileSync(file, 'utf8');
     assert.match(html, /role="dialog"/, file);
     assert.match(html, /aria-modal="true"/, file);
+    assert.match(html, /aria-labelledby="consent-brand consent-title"/, file);
+    const dialog = html.slice(html.indexOf('id="consent"'), html.indexOf('class="consent-status"'));
+    const header = html.slice(html.indexOf('class="logo"'), html.indexOf('class="logo"') + 900);
+    const svg = (chunk) => (chunk.match(/<svg viewBox="0 0 40 40"[\s\S]*?<\/svg>/) || [])[0];
+    assert.match(dialog, /id="consent-brand">Warmtepompen<b>Match<\/b>/, file + ': sitenaam in het dialoog');
+    assert.equal(svg(dialog), svg(header), file + ': hetzelfde logo als in de header');
     assert.match(html, /id="pagina" inert/, file);
     assert.match(html, />Accepteren</, file);
     assert.match(html, />Alleen essentieel</, file);
