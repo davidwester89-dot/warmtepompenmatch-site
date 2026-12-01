@@ -5,6 +5,7 @@
 // Reflinks: één veld per partner. Leeg = geen CTA. Een reflink invullen + de partner op een pagina zetten activeert hem
 // zonder copywijziging (pas na acceptatie, PM-kaart en MM/SC). subID: alleen Daisycon ws= (wpm-<slug>-top|eind);
 // TradeTracker-notatie onbekend (subid: null zolang open).
+import { KEUZEHULP_HREF, KEUZEHULP_KNOP, VERGELIJKER_HREF, VERGELIJKER_KNOP } from './cta-copy.mjs';
 const KEUZEHULP = { partners: [] };
 
 export const ECTA = {
@@ -12,8 +13,8 @@ export const ECTA = {
   pmKaart: '/workspace/plannen/e-cta-1/partnerkaart-warmtepompenmatch.md',
   ankerA: 'lead',
   ankersC: ['<h2>Veelgestelde vragen</h2>', '<h2>Bronnen</h2>', '<aside class="cta">', '<div class="cta">', '</article>', '<p class="report">'],
-  keuzehulp: { href: '/warmtepomp-keuzehulp/', tekst: 'Doe de keuzehulp' },
-  vergelijker: { href: '/vergelijken/', tekst: 'Vergelijk de warmtepompen' },
+  keuzehulp: { href: KEUZEHULP_HREF, tekst: KEUZEHULP_KNOP },
+  vergelijker: { href: VERGELIJKER_HREF, tekst: VERGELIJKER_KNOP },
   partners: {
     // Wacht (kaart): geen enkele WPM-link geaccepteerd.
     huisassist: { naam: 'Huisassist', reflink: '', subid: { param: 'ws', waarde: '{site}-{slug}-{pos}' } }, // Daisycon 22344, wacht adverteerder

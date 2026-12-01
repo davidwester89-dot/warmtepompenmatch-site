@@ -1,4 +1,5 @@
 import { SITE, esc, ORG, AUTHOR, fmtDate } from './layout.mjs';
+import { KEUZEHULP_HREF, KEUZEHULP_KNOP } from './cta-copy.mjs';
 import { MERKEN, CHECKED, FEATURES, STERK_IN } from './lib/merken.js';
 import { GROEPEN, PUNTEN, IDS_PUNTEN, score, waardeTekst } from './lib/checklist.js';
 import { BRON } from './lib/kosten.js';
@@ -37,7 +38,7 @@ export function bronTekst(u) {
   return `${host}${url.pathname.replace(/\/$/, '')}`;
 }
 // pos gezet: dezelfde knop telt mee in vendor_click (consent.js: a[data-vendor]), vendor 'keuzehulp', nooit een merk.
-export const matchCta = (t = 'Twijfel je nog?', pos = '') => `<div class="cta"><h2>${t}</h2><p>Zes vragen over je huis, isolatie, budget en gasverbruik. Je krijgt een advies (hybride of all-electric), wat het kost, de subsidie en de merken die het type leveren.</p><a class="btn" href="/warmtepomp-keuzehulp/" data-cta="match"${pos ? ` data-vendor="keuzehulp" data-pos="${pos}"` : ''}>Start de keuzehulp</a></div>`;
+export const matchCta = (t = 'Twijfel je nog?', pos = '') => `<div class="cta"><h2>${t}</h2><p>Zes vragen over je huis, isolatie, budget en gasverbruik. Je krijgt een advies (hybride of all-electric), wat het kost, de subsidie en de merken die het type leveren.</p><a class="btn" href="${KEUZEHULP_HREF}" data-cta="match"${pos ? ` data-vendor="keuzehulp" data-pos="${pos}"` : ''}>${KEUZEHULP_KNOP}</a></div>`;
 export const article = ({ path, title, h1, description, og, parents, date = DATE, faq, schemaType = 'Article' }) => ({
   path, title, h1, crumb: h1, description, og, parents, ogType: 'article', lastmod: date,
   article: { date, updated: date }, stamp: { checked: CHECKED },

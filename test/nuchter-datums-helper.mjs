@@ -58,4 +58,15 @@ export const PICTO_PADEN = new Set([
   "/over/", "/privacy/",
   "/vergelijken/daikin-vs-mitsubishi-electric/", "/vergelijken/quatt-vs-remeha/", "/vergelijken/vaillant-vs-nefit-bosch/",
 ]);
-export const revisieDatum = (pad, vorige) => AEO_GOLF1_PADEN.has(pad) ? '2026-12-03' : (PICTO_PADEN.has(pad) || WONING_PADEN.has(pad) || TRAFFIC_PADEN.has(pad) || STIJLFIX_PADEN.has(pad) || DAISYCON_PADEN.has(pad) || pad === '/privacy/') ? '2026-11-30' : (UPGRADE_PADEN.has(pad) || GROENPAND_PADEN.has(pad)) ? '2026-11-26' : NEUTRAAL_PADEN.has(pad) ? '2026-11-25' : (TRANSPARANTIE_PADEN.has(pad) || HUISASSIST_PADEN.has(pad)) ? '2026-11-24' : STIJL_PADEN.has(pad) ? '2026-11-17' : vorige;
+// CTA-copy 1-12 (push 3-12): zichtbare knoptekst in <main> op deze pagina's.
+export const CTA_PADEN = new Set([
+  '/', '/blog/',
+  '/merken/', '/merken/daikin/', '/merken/itho-daalderop/', '/merken/mitsubishi-electric/', '/merken/nefit-bosch/',
+  '/merken/panasonic/', '/merken/quatt/', '/merken/remeha/', '/merken/vaillant/',
+  '/vergelijken/', '/vergelijken/daikin-vs-mitsubishi-electric/', '/vergelijken/quatt-vs-remeha/', '/vergelijken/vaillant-vs-nefit-bosch/',
+  '/gidsen/', '/warmtepomp-kosten/', '/hybride-warmtepomp-kosten/', '/warmtepomp-terugverdientijd/',
+  '/isde-subsidie-warmtepomp-2026/', '/hybride-of-all-electric/', '/warmtepomp-geluid/',
+  '/is-mijn-huis-geschikt-voor-een-warmtepomp/', '/terugverdientijd-berekenen/',
+  '/warmtepomp-keuzehulp/',
+]);
+export const revisieDatum = (pad, vorige) => (AEO_GOLF1_PADEN.has(pad) || CTA_PADEN.has(pad)) ? '2026-12-03' : (PICTO_PADEN.has(pad) || WONING_PADEN.has(pad) || TRAFFIC_PADEN.has(pad) || STIJLFIX_PADEN.has(pad) || DAISYCON_PADEN.has(pad) || pad === '/privacy/') ? '2026-11-30' : (UPGRADE_PADEN.has(pad) || GROENPAND_PADEN.has(pad)) ? '2026-11-26' : NEUTRAAL_PADEN.has(pad) ? '2026-11-25' : (TRANSPARANTIE_PADEN.has(pad) || HUISASSIST_PADEN.has(pad)) ? '2026-11-24' : STIJL_PADEN.has(pad) ? '2026-11-17' : vorige;

@@ -1,3 +1,4 @@
+import { revisieDatum } from './nuchter-datums-helper.mjs';
 // Remeha-CTA → Groenpand (MM-OK 19-11), Itho blijft neutraal. Alleen bestaande knop()-plekken, geen extra plek,
 // bronregels ongewijzigd, ranglijst ongewijzigd. Label "Partnerlink" (WPM E-CTA-1).
 // Datumlift 26-11 op /merken/ en /merken/remeha/ (SEO-review 484cf28; geen stripCta).
@@ -17,11 +18,11 @@ const lees = (p) => readFileSync(`dist${p}index.html`, 'utf8');
 const files = (d) => readdirSync(d).flatMap((f) => { const p = join(d, f); return statSync(p).isDirectory() ? files(p) : p.endsWith('.html') ? [p] : []; });
 const padVan = (f) => '/' + f.replace(/^dist\/?/, '').replace(/index\.html$/, '');
 const gpHref = GROENPAND_TT_URL.replace(/&/g, '&amp;');
-const gpRe = /<a class="[^"]*" href="https:\/\/analytics\.groenpand\.nl\/c\?c=40779&amp;m=12&amp;a=519643&amp;r=&amp;u=%2F" rel="sponsored nofollow noopener" target="_blank" data-vendor="groenpand" data-pos="([^"]*)" data-cta="outbound">Offerte bij Groenpand \(Remeha-installateur\)<\/a> <span class="ecta-label">Partnerlink<\/span>/g;
+const gpRe = /<a class="[^"]*" href="https:\/\/analytics\.groenpand\.nl\/c\?c=40779&amp;m=12&amp;a=519643&amp;r=&amp;u=%2F" rel="sponsored nofollow noopener" target="_blank" data-vendor="groenpand" data-pos="([^"]*)" data-cta="outbound">Vraag een Remeha-offerte aan bij Groenpand<\/a> <span class="ecta-label">Partnerlink<\/span>/g;
 
 test('Groenpand-Remeha: exact 4 CTA’s op 3 pagina’s; Itho neutraal; bronregels blijven; PARTNERLINKS/E-CTA-1-reflink leeg', () => {
   assert.equal(LABEL, 'Partnerlink');
-  assert.equal(GROENPAND_REMEHA_TEKST, 'Offerte bij Groenpand (Remeha-installateur)');
+  assert.equal(GROENPAND_REMEHA_TEKST, 'Vraag een Remeha-offerte aan bij Groenpand');
   assert.equal(GROENPAND_TT_URL, 'https://analytics.groenpand.nl/c?c=40779&m=12&a=519643&r=&u=%2F');
   assert.equal(Object.keys(PARTNERLINKS).length, 0);
   assert.equal(ECTA.partners.groenpand.reflink, '');
@@ -75,11 +76,12 @@ test('Groenpand-Remeha: exact 4 CTA’s op 3 pagina’s; Itho neutraal; bronrege
 test('Groenpand-Remeha: ranglijst ongewijzigd; hub /merken/ blijft 26-11, merkpagina\'s later op 30-11', () => {
   assert.deepEqual(ranglijst(), ['daikin', 'nefitbosch', 'vaillant', 'mitsubishi', 'itho', 'panasonic', 'quatt', 'remeha']);
   const sm = readFileSync('dist/sitemap.xml', 'utf8');
-  assert.match(sm, /<loc>https:\/\/warmtepompenmatch\.nl\/merken\/<\/loc><lastmod>2026-11-26<\/lastmod>/);
-  assert.match(sm, /<loc>https:\/\/warmtepompenmatch\.nl\/merken\/remeha\/<\/loc><lastmod>2026-11-30<\/lastmod>/);
-  assert.match(sm, /<loc>https:\/\/warmtepompenmatch\.nl\/merken\/itho-daalderop\/<\/loc><lastmod>2026-11-30<\/lastmod>/);
-  assert.match(sm, /<loc>https:\/\/warmtepompenmatch\.nl\/vergelijken\/quatt-vs-remeha\/<\/loc><lastmod>2026-11-30<\/lastmod>/);
-  assert.match(sm, /<loc>https:\/\/warmtepompenmatch\.nl\/privacy\/<\/loc><lastmod>2026-11-30<\/lastmod>/);
+  const lm = (p, fallback) => `<loc>https://warmtepompenmatch.nl${p}</loc><lastmod>${revisieDatum(p, fallback)}</lastmod>`;
+  assert.ok(sm.includes(lm('/merken/', '2026-11-26')));
+  assert.ok(sm.includes(lm('/merken/remeha/', '2026-11-30')));
+  assert.ok(sm.includes(lm('/merken/itho-daalderop/', '2026-11-30')));
+  assert.ok(sm.includes(lm('/vergelijken/quatt-vs-remeha/', '2026-11-30')));
+  assert.ok(sm.includes(lm('/privacy/', '2026-11-30')));
   assert.match(lees('/privacy/'), /Sommige knoppen zijn partnerlinks/);
   assert.match(lees('/privacy/'), /TradeTracker/);
   assert.doesNotMatch(lees('/privacy/'), /Op dit moment staan er geen partnerlinks/);

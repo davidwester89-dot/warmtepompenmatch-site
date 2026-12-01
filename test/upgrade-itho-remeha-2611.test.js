@@ -10,7 +10,7 @@ import { MERKEN, FEATURES } from '../src/lib/merken.js';
 import { ranglijst } from '../src/lib/checklist.js';
 import { PARTNERLINKS, GROENPAND_TT_URL, groenpandRemehaKnop } from '../src/lib/partnerlinks.js';
 import { UPGRADE_UPD, UPGRADE_PADEN } from '../src/pages.mjs';
-import { UPGRADE_PADEN as HELPER_PADEN } from './nuchter-datums-helper.mjs';
+import { UPGRADE_PADEN as HELPER_PADEN, revisieDatum } from './nuchter-datums-helper.mjs';
 
 execSync('node build.mjs', { env: { ...process.env, BASE: '', PREVIEW: '' }, stdio: 'ignore' });
 const lees = (p) => readFileSync(`dist${p}index.html`, 'utf8');
@@ -92,17 +92,20 @@ test('upgrade L7: hub /merken/ blijft 2026-11-26; itho en remeha later op 30-11 
   const sm = readFileSync('dist/sitemap.xml', 'utf8');
   const lm = [...sm.matchAll(/<loc>https:\/\/warmtepompenmatch\.nl([^<]*)<\/loc><lastmod>([^<]*)<\/lastmod>/g)];
   const op26 = lm.filter((m) => m[2] === '2026-11-26').map((m) => m[1]).sort();
-  assert.ok(op26.includes('/merken/'), 'hub /merken/ niet gelift');
-  assert.ok(!op26.includes(IT) && !op26.includes(RM), 'sectiepictogrammen tillen de merkpagina\'s naar 30-11');
-  assert.ok(!op26.includes('/vergelijken/quatt-vs-remeha/'), 'traffic 30-11 tilt quatt-vs-remeha voorbij 26-11');
-  assert.match(sm, /<loc>https:\/\/warmtepompenmatch\.nl\/vergelijken\/quatt-vs-remeha\/<\/loc><lastmod>2026-11-30<\/lastmod>/);
+  // CTA-copy 3-12 tilt /merken/ en de merkpagina's voorbij 26-11.
+  assert.equal(revisieDatum('/merken/', '2026-11-26'), '2026-12-03');
+  assert.ok(!op26.includes('/merken/'), 'hub /merken/ later getild');
+  assert.ok(!op26.includes(IT) && !op26.includes(RM), 'merkpagina\'s later getild');
+  assert.ok(!op26.includes('/vergelijken/quatt-vs-remeha/'), 'latere laag tilt quatt-vs-remeha voorbij 26-11');
+  assert.ok(sm.includes(`<loc>https://warmtepompenmatch.nl/vergelijken/quatt-vs-remeha/</loc><lastmod>${revisieDatum('/vergelijken/quatt-vs-remeha/', '2026-11-30')}</lastmod>`));
   assert.ok(lm.every((m) => m[2] <= '2026-12-03'));
-  assert.ok(!op26.includes('/vergelijken/'), 'hub /vergelijken/ niet gelift');
+  assert.ok(!op26.includes('/vergelijken/'), 'hub /vergelijken/ niet op 26-11');
   for (const p of [IT, RM]) {
     const h = lees(p);
-    assert.match(h, /"dateModified":"2026-11-30"/);
-    assert.match(h, /article:modified_time" content="2026-11-30"/);
-    assert.match(h, /Laatst bijgewerkt <time datetime="2026-11-30">/);
+    const d = revisieDatum(p, '2026-11-30');
+    assert.match(h, new RegExp(`"dateModified":"${d}"`));
+    assert.match(h, new RegExp(`article:modified_time" content="${d}"`));
+    assert.match(h, new RegExp(`Laatst bijgewerkt <time datetime="${d}">`));
     assert.match(h, /"datePublished":"2026-10-17"/);
   }
 });

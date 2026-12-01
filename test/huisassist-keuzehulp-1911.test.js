@@ -10,6 +10,7 @@ import { execSync } from 'node:child_process';
 import { HUISASSIST_URL, HUISASSIST_TEKST, huisassistKnop } from '../src/lib/huisassist-cta.js';
 import { LEADPARTNERS } from '../src/lib/leads.js';
 import { ranglijst } from '../src/lib/checklist.js';
+import { revisieDatum } from './nuchter-datums-helper.mjs';
 
 execSync('node build.mjs', { env: { ...process.env, BASE: '', PREVIEW: '' }, stdio: 'ignore' });
 const files = (d) => readdirSync(d).flatMap((f) => { const p = join(d, f); return statSync(p).isDirectory() ? files(p) : p.endsWith('.html') ? [p] : []; });
@@ -17,7 +18,7 @@ const padVan = (f) => '/' + f.replace(/^dist\/?/, '').replace(/index\.html$/, ''
 
 test('Huisassist: exacte Daisycon-link, label Partnerlink, alleen keuzehulp-uitslag', () => {
   assert.equal(HUISASSIST_URL, 'https://glp8.net/c/?si=22344&li=1962824&wi=445224&ws=&dl=');
-  assert.equal(HUISASSIST_TEKST, 'Offertes aanvragen bij Huisassist');
+  assert.equal(HUISASSIST_TEKST, 'Vergelijk offertes via Huisassist');
   assert.deepEqual(LEADPARTNERS, {});
   assert.ok(!existsSync('dist/offerte/index.html'), 'geen /offerte/-pagina');
 
@@ -49,9 +50,10 @@ test('Huisassist: exacte Daisycon-link, label Partnerlink, alleen keuzehulp-uits
 
 test('Huisassist: keuzehulp-datum volgt de latere pictogramwijziging (30-11); ranglijst ongewijzigd', () => {
   const sm = readFileSync('dist/sitemap.xml', 'utf8');
-  assert.match(sm, /<loc>https:\/\/warmtepompenmatch\.nl\/warmtepomp-keuzehulp\/<\/loc><lastmod>2026-11-30<\/lastmod>/);
+  const khd = revisieDatum('/warmtepomp-keuzehulp/', '2026-11-30');
+  assert.ok(sm.includes(`<loc>https://warmtepompenmatch.nl/warmtepomp-keuzehulp/</loc><lastmod>${khd}</lastmod>`));
   const h = readFileSync('dist/warmtepomp-keuzehulp/index.html', 'utf8');
-  assert.match(h, /"dateModified":"2026-11-30"/);
-  assert.match(h, /Laatst bijgewerkt <time datetime="2026-11-30">/);
+  assert.match(h, new RegExp(`"dateModified":"${khd}"`));
+  assert.match(h, new RegExp(`Laatst bijgewerkt <time datetime="${khd}">`));
   assert.deepEqual(ranglijst(), ['daikin', 'nefitbosch', 'vaillant', 'mitsubishi', 'itho', 'panasonic', 'quatt', 'remeha']);
 });

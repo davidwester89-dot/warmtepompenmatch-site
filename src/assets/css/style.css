@@ -711,3 +711,13 @@ footer.site .fine{color:var(--foot-c);border-top:1px solid rgba(255,255,255,.14)
 @media(prefers-reduced-motion:reduce){
   .kop-ico,.kop-ico *{animation:none!important}
 }
+
+
+/* CTA-copy 1-12: primaire knop boven de vouw, volle breedte en tikbaar op mobiel. */
+.cta > .btn{width:100%;max-width:28rem}
+.ecta-fallback .ecta-knoppen .btn{width:100%;max-width:28rem}
+@media(max-width:899px){
+  .hero-in{padding-top:20px;padding-bottom:40px}
+  .hero .actions .btn:not(.ghost){width:100%}
+  .cta-band .btn{width:100%;min-height:54px}
+}

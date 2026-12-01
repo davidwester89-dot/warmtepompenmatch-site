@@ -14,7 +14,7 @@ import { ranglijst } from '../src/lib/checklist.js';
 execSync('node build.mjs', { env: { ...process.env, BASE: '', PREVIEW: '' }, stdio: 'ignore' });
 const lees = (p) => readFileSync(`dist${p}index.html`, 'utf8');
 const KOSTEN = '<a href="/hybride-warmtepomp-kosten/">kosten van een hybride warmtepomp</a>';
-const CTA = '<a class="btn" href="/warmtepomp-keuzehulp/" data-cta="match" data-vendor="keuzehulp" data-pos="vs_antwoord">Start de keuzehulp</a>';
+const CTA = '<a class="btn" href="/warmtepomp-keuzehulp/" data-cta="match" data-vendor="keuzehulp" data-pos="vs_antwoord">Krijg advies in 6 vragen</a>';
 
 test('traffic: klikpagina\'s linken naar de kostengids en meten de keuzehulp-stap', () => {
   assert.equal(TRAFFIC_UPD, '2026-11-30');
@@ -45,9 +45,9 @@ test('traffic: klikpagina\'s linken naar de kostengids en meten de keuzehulp-sta
   assert.equal(daikin.includes('data-pos="vs_antwoord"'), false);
   assert.equal(daikin.includes('data-pos="sticky"'), false);
   assert.equal(daikin.includes(KOSTEN), false);
-  assert.match(daikin, /<a class="btn" href="\/warmtepomp-keuzehulp\/" data-cta="match">Start de keuzehulp<\/a>/);
-  assert.match(sm, /<loc>https:\/\/warmtepompenmatch\.nl\/vergelijken\/<\/loc><lastmod>2026-11-03<\/lastmod>/);
-  assert.match(sm, /<loc>https:\/\/warmtepompenmatch\.nl\/warmtepomp-keuzehulp\/<\/loc><lastmod>2026-11-30<\/lastmod>/);
+  assert.match(daikin, /<a class="btn" href="\/warmtepomp-keuzehulp\/" data-cta="match">Krijg advies in 6 vragen<\/a>/);
+  assert.ok(sm.includes(`<loc>https://warmtepompenmatch.nl/vergelijken/</loc><lastmod>${revisieDatum('/vergelijken/', '2026-11-03')}</lastmod>`));
+  assert.ok(sm.includes(`<loc>https://warmtepompenmatch.nl/warmtepomp-keuzehulp/</loc><lastmod>${revisieDatum('/warmtepomp-keuzehulp/', '2026-11-30')}</lastmod>`));
   assert.ok(sm.includes(`<loc>https://warmtepompenmatch.nl/hybride-warmtepomp-kosten/</loc><lastmod>${revisieDatum('/hybride-warmtepomp-kosten/')}</lastmod>`));
   assert.match(lees('/hybride-warmtepomp-kosten/'), /<title>Hybride warmtepomp kosten 2026: prijs en installatie<\/title>/);
   assert.deepEqual(ranglijst(), ['daikin', 'nefitbosch', 'vaillant', 'mitsubishi', 'itho', 'panasonic', 'quatt', 'remeha']);

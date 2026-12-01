@@ -74,6 +74,6 @@ test('L7 neutraal: precies de 12 gewijzigde pagina\'s op 2026-11-25; hub /vergel
     assert.match(sm, new RegExp(`<loc>https://warmtepompenmatch\\.nl${p.replace(/[/.]/g, '\\$&')}</loc><lastmod>${revisieDatum(p)}</lastmod>`), p); // latere upgrade (26-11) mag hoger
     assert.match(lees(p), new RegExp(`bijgewerkt (op )?<time datetime="${revisieDatum(p)}">`, 'i'), p);
   }
-  assert.match(sm, /<loc>https:\/\/warmtepompenmatch\.nl\/vergelijken\/<\/loc><lastmod>2026-11-03<\/lastmod>/);
+  assert.ok(sm.includes(`<loc>https://warmtepompenmatch.nl/vergelijken/</loc><lastmod>${revisieDatum('/vergelijken/', '2026-11-03')}</lastmod>`));
   assert.match(readFileSync('scripts/l7.config.mjs', 'utf8'), /bodyOnlyHubs: \["\/blog\/", "\/gidsen\/", "\/merken\/", "\/vergelijken\/"\]/);
 });

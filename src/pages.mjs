@@ -1,4 +1,5 @@
 import { SITE, esc, ORG, GA_ID, ICONS, fmtDate } from './layout.mjs';
+import { KEUZEHULP_HREF, KEUZEHULP_KNOP } from './cta-copy.mjs';
 import { woningIcoon } from './woning-iconen.mjs';
 import { kopkolom, kopRij } from './sectie-iconen.mjs';
 import { PRIVACY_UPDATED, cookieTabel, partnerNetwerk, grondslag, doorgifte, bewaartermijnen, rechten } from './privacy-avg.mjs';
@@ -73,7 +74,7 @@ export const home = {
 <p class="h1-brand">Warmtepompen<b>Match</b>.nl</p>
 <h1 class="tagline">Warmtepomp kiezen? Vergelijk eerst.</h1>
 <p class="lead">Hybride of all-electric, welk merk en wat kost het? Zes vragen over je huis en je krijgt een advies met kosten, subsidie en terugverdientijd. Acht merken naast elkaar op 10 vaste punten.</p>
-<div class="actions"><a class="btn" href="/warmtepomp-keuzehulp/" data-cta="home_hero">Start de keuzehulp</a><a class="btn ghost" href="/vergelijken/">Vergelijk alle 8 merken</a></div>
+<div class="actions"><a class="btn" href="${KEUZEHULP_HREF}" data-cta="home_hero">${KEUZEHULP_KNOP}</a><a class="btn ghost" href="/vergelijken/">Vergelijk alle 8 merken</a></div>
 <ul class="trustbar">
 <li>${ICONS.kalender}<span>Gegevens gecontroleerd op <time datetime="${CHECKED}">${fmtDate(CHECKED)}</time>, bijgewerkt op <time datetime="${SCORE_WEG}">${fmtDate(SCORE_WEG)}</time></span></li>
 <li>${ICONS.bron}<span>Bron bij elk bedrag en elk punt</span></li>
@@ -111,7 +112,7 @@ ${kopRij('<h2>Gidsen</h2>')}<ul class="gidslijst">${GIDSLINKS.map(([h, t]) => `<
 </div></div></section>
 <section class="sec"><div class="wrap faq">
 ${faqHtml(homeFaq)}
-<div class="cta-band"><div><h2>Welke warmtepomp past bij jouw huis?</h2><p>Zes vragen over je huis en je krijgt een advies met kosten, subsidie en terugverdientijd.</p></div><a class="btn" href="/warmtepomp-keuzehulp/" data-cta="home_band">Start de keuzehulp</a></div>
+<div class="cta-band"><div><h2>Welke warmtepomp past bij jouw huis?</h2><p>Zes vragen over je huis en je krijgt een advies met kosten, subsidie en terugverdientijd.</p></div><a class="btn" href="${KEUZEHULP_HREF}" data-cta="home_band">${KEUZEHULP_KNOP}</a></div>
 </div></section>`,
 };
 
@@ -173,6 +174,18 @@ export const GROENPAND_PADEN = new Set(['/merken/', '/vergelijken/quatt-vs-remeh
 // AEO + CRO Golf 1 (push 3-12-2026): zichtbare bodywijziging op 4 top-URL's.
 export const AEO_GOLF1_UPD = '2026-12-03';
 export const AEO_GOLF1_PADEN = new Set(['/vergelijken/vaillant-vs-nefit-bosch/', '/hybride-warmtepomp-kosten/', '/blog/beste-hybride-warmtepomp/', '/blog/lucht-lucht-warmtepomp-kosten/']);
+// CTA-copy (1-12, push 3-12 bovenop Golf 1): zichtbare knoptekst in <main> (niet nav/sticky/E-CTA, die tellen niet als body).
+export const CTA_UPD = '2026-12-03';
+export const CTA_PADEN = new Set([
+  '/', '/blog/',
+  '/merken/', '/merken/daikin/', '/merken/itho-daalderop/', '/merken/mitsubishi-electric/', '/merken/nefit-bosch/',
+  '/merken/panasonic/', '/merken/quatt/', '/merken/remeha/', '/merken/vaillant/',
+  '/vergelijken/', '/vergelijken/daikin-vs-mitsubishi-electric/', '/vergelijken/quatt-vs-remeha/', '/vergelijken/vaillant-vs-nefit-bosch/',
+  '/gidsen/', '/warmtepomp-kosten/', '/hybride-warmtepomp-kosten/', '/warmtepomp-terugverdientijd/',
+  '/isde-subsidie-warmtepomp-2026/', '/hybride-of-all-electric/', '/warmtepomp-geluid/',
+  '/is-mijn-huis-geschikt-voor-een-warmtepomp/', '/terugverdientijd-berekenen/',
+  '/warmtepomp-keuzehulp/',
+]);
 const UPGRADE = {
   itho: {
     description: 'Itho Daalderop warmtepomp prijs 2026: Amber 65, 95 en 120 volgens de prijslijst per 1-1-2026 (bruto, excl. btw), plus checklist van 10 punten met bron.',
@@ -234,7 +247,7 @@ const merkPagesRaw = IDS.map((id) => {
     body: `<article><div class="phead"><span class="phead-logo">${logoImg(id, { maat: 'lg', eager: true })}</span><span class="tag best">${esc(STERK_IN[id])}</span></div><h1>${esc(h1)}</h1>${by()}<p class="lead">${esc(p.kort)}</p>${VS_CONTEXT[id] || ''}
 <div class="pcard first"><div class="pc-head"><span class="sc-lbl">Aanbod</span><p class="pc-price"><strong>${esc(aanbodTekst(id))}</strong></p></div>
 <ul class="pc-facts"><li><span>Propaan (R290)</span><span>${fv(FEATURES[id].propaan, false)}</span></li><li><span>Prijs openbaar</span><span>${fv(FEATURES[id].prijs, false)}</span></li><li><span>Garantie 5 jaar</span><span>${fv(FEATURES[id].garantie, false)}</span></li><li><span>Plek in de vergelijking</span><span>${pos} van ${IDS.length}</span></li></ul>
-<div class="pc-cta">${knop(id, 'merk_top')}<a href="/warmtepomp-keuzehulp/">Past het bij mijn huis? Start de keuzehulp →</a></div></div>
+<div class="pc-cta">${knop(id, 'merk_top')}<a href="${KEUZEHULP_HREF}">Past het bij mijn huis? ${KEUZEHULP_KNOP} →</a></div></div>
 <h2>Modellen</h2><div class="table-wrap"><table class="data stack"><thead><tr><th scope="col">Model of lijn</th><th scope="col">Wat</th></tr></thead><tbody>${[...p.lijnen, ...(u.lijnen || [])].map(([n, w]) => `<tr><th scope="row">${esc(n)}</th><td data-l="Wat">${esc(w)}</td></tr>`).join('')}</tbody></table></div>
 ${LL_CONTEXT[id] || ''}${p.extra || ''}${prijsBlok}${u.extra || ''}
 <h2>Checklist: wat biedt ${esc(p.naam)}?</h2><p class="sub">Tien vaste punten, uit de site van het merk. Niet vermeld levert geen punt op, net als nee. <a href="/over/#methode">Zo tellen we</a></p>${checklistTable(id)}
@@ -261,7 +274,7 @@ export const merkHub = {
     { '@context': 'https://schema.org', '@type': 'ItemList', itemListElement: RANG.map((id, i) => ({ '@type': 'ListItem', position: i + 1, url: `${SITE.domain}/merken/${M[id].slug}/`, name: M[id].naam })) },
   ],
   body: `<h1>Alle warmtepompmerken op een rij</h1><p class="lead">Acht merken die in Nederland warmtepompen leveren. Gesorteerd op het aantal checklistpunten, bij gelijke stand op naam.</p>
-<div class="actions"><a class="btn" href="/warmtepomp-keuzehulp/">Liever advies op maat? Start de keuzehulp</a><a class="btn ghost" href="/vergelijken/">Filter en vergelijk</a></div>
+<div class="actions"><a class="btn" href="${KEUZEHULP_HREF}">${KEUZEHULP_KNOP}</a><a class="btn ghost" href="/vergelijken/">Filter en vergelijk</a></div>
 <ol class="plist">${RANG.map((id, i) => pcard(id, { rank: i + 1, pos: 'lijst' })).join('')}</ol>
 ${methodBox()}`,
 };
@@ -273,8 +286,12 @@ export const vsHub = {
   path: '/vergelijken/', title: 'Warmtepompen vergelijken 2026 | WarmtepompenMatch', h1: 'Warmtepompen vergelijken', crumb: 'Vergelijken', og: 'vergelijken', stamp: { checked: CHECKED, updated: SCORE_WEG }, lastmod: SCORE_WEG,
   scripts: ['/js/vergelijk.js'],
   description: 'Acht warmtepompmerken in één tabel: hybride, all-electric, bodem, lucht-lucht, propaan, koelen, app, prijs en garantie. Filter op wat jij nodig hebt.',
+  // CollectionPage met dateModified: elke lastmod-lift vereist dateModified (les 19-11).
+  schema: [
+    { '@context': 'https://schema.org', '@type': 'CollectionPage', name: 'Warmtepompen vergelijken', url: SITE.domain + '/vergelijken/', description: 'Acht warmtepompmerken in één tabel: hybride, all-electric, bodem, lucht-lucht, propaan, koelen, app, prijs en garantie. Filter op wat jij nodig hebt.', inLanguage: 'nl-NL', dateModified: SCORE_WEG },
+  ],
   body: `<h1>Warmtepompen vergelijken (2026)</h1><p class="lead">Acht merken op 10 vaste punten. Filter op wat jij zoekt. Zoek je een hybride? In onze blog staan <a href="/blog/beste-hybride-warmtepomp/">de hybride modellen per merk naast elkaar</a>.</p>
-<div class="actions"><a class="btn" href="/warmtepomp-keuzehulp/">Liever advies op maat? Start de keuzehulp</a></div>
+<div class="actions"><a class="btn" href="${KEUZEHULP_HREF}">${KEUZEHULP_KNOP}</a></div>
 <form class="filters card" id="filters" aria-labelledby="h-f"><h2 id="h-f">Filter de merken</h2>
 <fieldset class="q"><legend>Moet het merk hebben</legend><div class="fchecks">${FILTERS.map((k) => `<label class="check"><input type="checkbox" name="need" value="${k}"><span>${esc(PUNTEN[k].lang)}</span></label>`).join('')}</div></fieldset>
 <p class="sub">"Deels" telt mee. Niet vermeld telt, net als nee, niet mee.</p>
@@ -598,9 +615,12 @@ ${partnerBlok('De stroomprijs hierboven is het gemiddelde van Milieu Centraal. V
 
 export const gidsHub = {
   path: '/gidsen/', title: 'Gidsen over warmtepompen | WarmtepompenMatch', h1: 'Warmtepomp kiezen: alle gidsen', crumb: 'Gidsen', og: 'gidsen',
-  // L7-hubregel D: zichtbare bijgewerkt-regel + lastmod = deploydatum nieuwste kind (2026-10-30), niet de pushdatum: de hub zelf verandert niet.
+  // L7-hubregel D gold zolang de hub zelf niet wijzigde. CTA-copy 3-12 is een eigen bodywijziging: lastmod + dateModified mee.
   stamp: { updated: GIDSEN_UPD }, lastmod: GIDSEN_UPD,
   description: 'Gidsen over de kosten van een warmtepomp, de terugverdientijd, de ISDE-subsidie van 2026, hybride of all-electric, geluid en of je huis geschikt is.',
+  schema: [
+    { '@context': 'https://schema.org', '@type': 'CollectionPage', name: 'Warmtepomp kiezen: alle gidsen', url: SITE.domain + '/gidsen/', description: 'Gidsen over de kosten van een warmtepomp, de terugverdientijd, de ISDE-subsidie van 2026, hybride of all-electric, geluid en of je huis geschikt is.', inLanguage: 'nl-NL', dateModified: GIDSEN_UPD },
+  ],
   body: `<h1>Warmtepomp kiezen: alle gidsen</h1><div class="grid cards two">${guides.map((g) => `<a class="card" href="${g.path}"><h2 class="h3">${esc(g.h1)}</h2><p>${esc(g.description)}</p><span class="more">Lees de gids →</span></a>`).join('')}<a class="card" href="/terugverdientijd-berekenen/"><h2 class="h3">Rekenhulp: terugverdientijd berekenen</h2><p>${esc(calc.description)}</p><span class="more">Naar de rekenhulp →</span></a></div>${matchCta()}`,
 };
 
@@ -642,5 +662,5 @@ ${rechten(SITE.email)}</article>`,
 export const notfound = {
   path: '/404.html', title: 'Pagina niet gevonden | WarmtepompenMatch', h1: 'Niet gevonden', noindex: true, og: 'home',
   description: 'Deze pagina bestaat niet.',
-  body: `<div class="notfound"><h1>Deze pagina bestaat niet</h1><div class="actions"><a class="btn" href="/warmtepomp-keuzehulp/">Start de keuzehulp</a><a class="btn ghost" href="/merken/">Alle merken</a><a class="btn ghost" href="/">Homepage</a></div></div>`,
+  body: `<div class="notfound"><h1>Deze pagina bestaat niet</h1><div class="actions"><a class="btn" href="${KEUZEHULP_HREF}">${KEUZEHULP_KNOP}</a><a class="btn ghost" href="/merken/">Alle merken</a><a class="btn ghost" href="/">Homepage</a></div></div>`,
 };

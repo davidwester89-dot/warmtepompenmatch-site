@@ -24,7 +24,7 @@ test('Daisycon: exacte tracking-URL\'s, media 445224, PARTNERLINKS en E-CTA-1 le
   assert.equal(NEXTENERGY_URL, 'https://partners.nextenergy.nl/c/?si=17689&li=1769268&wi=445224&ws=');
   assert.equal(FRANK_ENERGIE_URL, 'https://jf79.net/c/?si=16978&li=1838994&wi=445224&ws=');
   assert.equal(ENERGIEDIRECT_URL, 'https://lt45.net/c/?si=924&li=1782260&wi=445224&ws=');
-  assert.equal(ESSENT_ISOLATIE_TEKST, 'Naar de site van Essent Isolatie');
+  assert.equal(ESSENT_ISOLATIE_TEKST, 'Vraag een isolatie-offerte aan bij Essent Isolatie');
   for (const url of [ESSENT_ISOLATIE_URL, NEXTENERGY_URL, FRANK_ENERGIE_URL, ENERGIEDIRECT_URL]) {
     const u = new URL(url);
     assert.equal(u.searchParams.get('wi'), '445224', url);

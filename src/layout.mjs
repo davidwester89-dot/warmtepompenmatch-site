@@ -5,6 +5,7 @@ import { GA_ID as GA_CONFIG } from './analytics.config.mjs';
 import { GA_ID_RE, CONSENT_KEY, CONSENT_VERSION, MAX_AGE_DAYS } from './lib/consent.js';
 import { networkFor } from './network.mjs';
 import { FRAMES, LEADS_PREVIEW } from './leads.config.mjs';
+import { KEUZEHULP_HREF, KEUZEHULP_KNOP } from './cta-copy.mjs';
 
 export const GA_ID = (process.env.GA_ID ?? GA_CONFIG).trim();
 if (GA_ID && !GA_ID_RE.test(GA_ID)) throw new Error(`Ongeldige GA_ID "${GA_ID}"`);
@@ -33,7 +34,7 @@ export const ICONS = {
 };
 
 const NAV = [
-  ['/warmtepomp-keuzehulp/', 'Start de keuzehulp', 'nav-cta'],
+  [KEUZEHULP_HREF, KEUZEHULP_KNOP, 'nav-cta'],
   ['/vergelijken/', 'Vergelijken'],
   ['/merken/', 'Merken'],
   ['/terugverdientijd-berekenen/', 'Rekenhulp'],
@@ -129,7 +130,7 @@ ${foutGezien(url)}
 ${networkFooter()}
 <p class="fine">© 2026 ${SITE.name}. Partnerlinks hebben nooit invloed op de volgorde of het advies.</p>
 </div></footer>
-${hasCta ? `<a class="stickycta" href="/warmtepomp-keuzehulp/" data-cta="sticky_match"${p.meetCta ? ' data-vendor="keuzehulp" data-pos="sticky"' : ''}>${ICONS.match}<span>Welke warmtepomp past? Start de keuzehulp</span></a>` : ''}
+${hasCta ? `<a class="stickycta" href="${KEUZEHULP_HREF}" data-cta="sticky_match"${p.meetCta ? ' data-vendor="keuzehulp" data-pos="sticky"' : ''}>${ICONS.match}<span>${KEUZEHULP_KNOP}</span></a>` : ''}
 ${GA_ID ? `</div>${consentDialog()}` : ''}
 ${['/js/menu.js', ...(GA_ID ? ['/js/consent.js'] : []), ...(p.scripts || [])].map((s) => `<script type="module" src="${s}"></script>`).join('\n')}
 </body>
