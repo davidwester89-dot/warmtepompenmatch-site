@@ -3,7 +3,7 @@ title: Lucht-lucht warmtepomp kosten: prijs single- en multisplit
 seo_title: Wat kost een lucht-luchtwarmtepomp? Prijs per bron
 description: Lucht-luchtwarmtepomp: Milieu Centraal noemt € 2.500 voor single-split, btw niet vermeld. Bekijk bronprijzen, installatie en stroom. Geen ISDE.
 date: 2026-10-27
-updated: 2026-12-03
+updated: 2026-12-01
 checked: 2026-11-09
 tools: /warmtepomp-keuzehulp/, /vergelijken/
 sources:

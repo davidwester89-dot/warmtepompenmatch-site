@@ -3,7 +3,7 @@ title: Hybride warmtepomp 2026: merken vergelijken per situatie
 seo_title: Hybride warmtepomp 2026: merken vergelijken per situatie
 description: Hybride warmtepomp 2026: 7 merken op rendement, geluid en vermogen volgens de fabrikant. Kosten, terugverdientijd en ISDE. Geen beste voor iedereen.
 date: 2026-10-20
-updated: 2026-12-03
+updated: 2026-12-01
 checked: 2026-10-20
 image: beste-hybride-warmtepomp
 image_alt: Witte paneelradiator met thermostaatknop

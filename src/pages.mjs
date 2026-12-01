@@ -172,10 +172,10 @@ export const UPGRADE_PADEN = new Set(['/merken/itho-daalderop/', '/merken/remeha
 export const GROENPAND_UPD = '2026-11-26';
 export const GROENPAND_PADEN = new Set(['/merken/', '/vergelijken/quatt-vs-remeha/', '/merken/remeha/']);
 // AEO + CRO Golf 1 (push 3-12-2026): zichtbare bodywijziging op 4 top-URL's.
-export const AEO_GOLF1_UPD = '2026-12-03';
+export const AEO_GOLF1_UPD = '2026-12-01';
 export const AEO_GOLF1_PADEN = new Set(['/vergelijken/vaillant-vs-nefit-bosch/', '/hybride-warmtepomp-kosten/', '/blog/beste-hybride-warmtepomp/', '/blog/lucht-lucht-warmtepomp-kosten/']);
 // CTA-copy (1-12, push 3-12 bovenop Golf 1): zichtbare knoptekst in <main> (niet nav/sticky/E-CTA, die tellen niet als body).
-export const CTA_UPD = '2026-12-03';
+export const CTA_UPD = '2026-12-01';
 export const CTA_PADEN = new Set([
   '/', '/blog/',
   '/merken/', '/merken/daikin/', '/merken/itho-daalderop/', '/merken/mitsubishi-electric/', '/merken/nefit-bosch/',
@@ -363,7 +363,7 @@ export const vsPages = [
     ],
     landing: true,
   }),
-].map((pg) => bijgewerkt(pg, pg.path === '/vergelijken/vaillant-vs-nefit-bosch/' ? '2026-12-03' : SCORE_WEG));
+].map((pg) => bijgewerkt(pg, pg.path === '/vergelijken/vaillant-vs-nefit-bosch/' ? '2026-12-01' : SCORE_WEG));
 
 // ---- Gidsen ----
 const G = [['/gidsen/', 'Gidsen']];
@@ -581,7 +581,7 @@ const LEESOOK = {
   '/is-mijn-huis-geschikt-voor-een-warmtepomp/': [['/hybride-of-all-electric/', 'Hybride of all-electric?'], ['/warmtepomp-geluid/', 'Warmtepomp en geluid'], OFFERTEBLOG],
 };
 const leesOok = (path) => (LEESOOK[path] ? `<h2>Lees ook</h2><ul class="gidslijst">${LEESOOK[path].map(([h, t]) => `<li><a href="${h}">${esc(t)}</a></li>`).join('')}</ul>` : '');
-const BIJGEWERKT = { '/hybride-warmtepomp-kosten/': '2026-12-03', '/warmtepomp-kosten/': '2026-10-20', '/warmtepomp-terugverdientijd/': '2026-10-26', '/isde-subsidie-warmtepomp-2026/': '2026-10-20', '/hybride-of-all-electric/': '2026-10-20', '/is-mijn-huis-geschikt-voor-een-warmtepomp/': '2026-11-09' };
+const BIJGEWERKT = { '/hybride-warmtepomp-kosten/': '2026-12-01', '/warmtepomp-kosten/': '2026-10-20', '/warmtepomp-terugverdientijd/': '2026-10-26', '/isde-subsidie-warmtepomp-2026/': '2026-10-20', '/hybride-of-all-electric/': '2026-10-20', '/is-mijn-huis-geschikt-voor-een-warmtepomp/': '2026-11-09' };
 export const guides = [kosten, hybrideKosten, terugverdientijd, isde, hybrideAe, geluid, geschikt].map((x) => (BIJGEWERKT[x.path] ? { ...x, lastmod: BIJGEWERKT[x.path], ...(x.path === '/is-mijn-huis-geschikt-voor-een-warmtepomp/' ? { stamp: { checked: BIJGEWERKT[x.path], updated: BIJGEWERKT[x.path] } } : {}), article: { ...x.article, updated: BIJGEWERKT[x.path] }, schema: x.schema.map((o) => (o['@type'] === 'Article' ? { ...o, dateModified: BIJGEWERKT[x.path] } : o)) } : x)).map((g) => {
   const i = g.body.lastIndexOf('<p class="src">Bronnen:');
   return i < 0 ? g : { ...g, body: g.body.slice(0, i) + leesOok(g.path) + g.body.slice(i) };
