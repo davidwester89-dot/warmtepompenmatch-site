@@ -18,7 +18,7 @@ sources:
 ---
 Een lucht-water warmtepomp haalt warmte uit de buitenlucht en verwarmt daarmee het water in je radiatoren of vloerverwarming. Wat kost dat in 2026, en hoeveel subsidie krijg je terug? Hier staan de bedragen op een rij.
 
-> **Kort gezegd:** een hybride lucht-water warmtepomp kost gemiddeld **€ 6.200**, een all-electric **€ 12.000**, steeds inclusief installatie. Met ISDE-subsidie krijg je daarvan **€ 2.125** (hybride, 4 kW) of **€ 3.025** (all-electric, 8 kW) terug. Moet je verwarming worden aangepast, dan komen daar nog kosten bij.
+> **Kort gezegd:** een hybride lucht-water warmtepomp kost gemiddeld **€ 6.200**, een all-electric **€ 12.000**, steeds inclusief installatie. Met ISDE-subsidie krijg je daarvan voor je eerste lucht-water warmtepomp **€ 2.125** (hybride, 4 kW) of **€ 3.025** (all-electric, 8 kW) terug, steeds bij energielabel A+++. Moet je verwarming worden aangepast, dan komen daar nog kosten bij.
 
 Wil je eerst weten welke warmtepomp bij jouw huis past? Doe de [warmtepomp-keuzehulp](/warmtepomp-keuzehulp/).
 
@@ -26,7 +26,7 @@ Wil je eerst weten welke warmtepomp bij jouw huis past? Doe de [warmtepomp-keuze
 
 Er zijn twee soorten lucht-water warmtepompen. Een hybride werkt samen met je cv-ketel, een all-electric vervangt de ketel helemaal. Dit zijn landelijke gemiddelden, inclusief installatie:
 
-| Soort | Gemiddelde prijs | ISDE (voorbeeld) | Na subsidie |
+| Soort | Gemiddelde prijs | ISDE (voorbeeld, label A+++) | Na subsidie (onze rekensom) |
 | --- | --- | --- | --- |
 | Hybride, 4 kW | € 6.200 | € 2.125 | € 4.075 |
 | All-electric, 8 kW | € 12.000 | € 3.025 | € 8.975 |
@@ -62,7 +62,7 @@ Voor een lucht-water warmtepomp kun je in 2026 ISDE-subsidie aanvragen bij RVO. 
 - plus € 225 per kW vermogen,
 - plus € 200 als de warmtepomp energielabel A+++ heeft.
 
-Daarmee kom je bij 4 kW op € 2.125 en bij 8 kW op € 3.025. Alle voorwaarden en wat er in 2027 verandert, staan bij [ISDE-subsidie voor een warmtepomp in 2026](/isde-subsidie-warmtepomp-2026/).
+Daarmee kom je met energielabel A+++ bij 4 kW op € 2.125 (€ 1.025 + 4 × € 225 + € 200) en bij 8 kW op € 3.025 (€ 1.025 + 8 × € 225 + € 200). Alle voorwaarden en wat er in 2027 verandert, staan bij [ISDE-subsidie voor een warmtepomp in 2026](/isde-subsidie-warmtepomp-2026/).
 
 Benieuwd hoe snel je de warmtepomp terugverdient? Reken het uit met de [terugverdientijd-rekenhulp](/terugverdientijd-berekenen/).
 
@@ -74,7 +74,7 @@ Een hybride lucht-water warmtepomp kost gemiddeld € 6.200 en een all-electric 
 
 ### Hoeveel subsidie krijg je op een lucht-water warmtepomp?
 
-De ISDE is in 2026 € 1.025 plus € 225 per kW, plus € 200 bij energielabel A+++. Voor een hybride van 4 kW is dat € 2.125, voor een all-electric van 8 kW € 3.025.
+De ISDE is in 2026 € 1.025 plus € 225 per kW, plus € 200 bij energielabel A+++. Met energielabel A+++ is dat voor een hybride van 4 kW € 2.125 en voor een all-electric van 8 kW € 3.025.
 
 ### Is een monoblock duurder dan een split?
 
