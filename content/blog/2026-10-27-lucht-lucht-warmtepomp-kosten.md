@@ -3,7 +3,7 @@ title: Lucht-lucht warmtepomp kosten: prijs single- en multisplit
 seo_title: Wat kost een lucht-luchtwarmtepomp? Prijs per bron
 description: Lucht-luchtwarmtepomp: Milieu Centraal noemt € 2.500 voor single-split, btw niet vermeld. Bekijk bronprijzen, installatie en stroom. Geen ISDE.
 date: 2026-10-27
-updated: 2026-12-01
+updated: 2026-12-02
 checked: 2026-11-09
 tools: /warmtepomp-keuzehulp/, /vergelijken/
 sources:
@@ -28,7 +28,7 @@ Een single-split lucht-luchtwarmtepomp kost volgens Milieu Centraal gemiddeld **
 
 Een lucht-luchtwarmtepomp is een airco met een buitenunit die je ook omgekeerd kunt laten werken. Hij haalt warmte uit de buitenlucht en blaast die als warme lucht de kamer in. Milieu Centraal beschrijft dat hij alleen de ruimte verwarmt waar een binnenunit hangt, aan de muur of op de vloer.
 
-Het verschil met een lucht-waterwarmtepomp:
+Het verschil met een [lucht-waterwarmtepomp](/blog/lucht-water-warmtepomp-kosten/):
 
 - **Lucht-water** verwarmt het water in je cv-systeem. Je radiatoren of vloerverwarming geven de warmte af, en vaak maakt hij ook warm water.
 - **Lucht-lucht** verwarmt de lucht in één ruimte per binnenunit. Voor warm water heb je een aparte installatie nodig, zoals je cv-ketel.

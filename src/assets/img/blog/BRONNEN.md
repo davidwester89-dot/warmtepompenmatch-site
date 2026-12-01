@@ -42,3 +42,11 @@ Regel: geen foto's met een zichtbaar merk of logo (een vergelijkingssite mag gee
 - Licentie: Public domain (door de maker vrijgegeven), zoals vermeld op de Commons-bestandspagina
 - Aanpassingen: merkplaatje op de bovenkap weggeretoucheerd (02-11-2026), bijgesneden tot 2400 × 1260 (x = 168, y = 40), verkleind naar 1200, 900 en 600 breed, omgezet naar WebP (kwaliteit 72).
 - Merkcontrole 02-11-2026: na retouche geen merknaam of logo zichtbaar op de boiler; de circulatiepomp (linksonder in het origineel) valt buiten de uitsnede; geen personen.
+
+## lucht-water-warmtepomp-kosten-{600,900,1200}.webp
+
+- Gebruikt in: /blog/lucht-water-warmtepomp-kosten/ (kopfoto) en og-kaart `src/assets/og/blog-lucht-water-warmtepomp-kosten.png`
+- Origineel: productfoto Daikin Altherma-buitenunit bij een woning (2480 × 2480), van de fabrikant
+- Bron: Daikin Nederland, warmtepompen, https://www.daikin.nl/nl_nl/consument/products-and-advice/product-categories/heat-pumps.html (og:image https://my.daikin.eu/content/dam/global-assets/b2c/b2c/shared/images/installation-images/EPRA_1_1_1A.jpg), opgehaald 1-12-2026
+- Aanpassingen: bijgesneden tot 2480 × 1302 (y = 1060), verkleind naar 1200, 900 en 600 breed, WebP kwaliteit 60.
+- Uitzondering op de merkregel hierboven: opdracht Dave 1-12-2026 (HQ-fabrikantfoto's in nieuwe blogs, geen bronvermelding op de pagina). Merknaam op de unit is klein en nauwelijks leesbaar; Daikin is geen WPM-partner.

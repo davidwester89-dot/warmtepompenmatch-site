@@ -50,5 +50,6 @@ export const ECTA = {
     '/blog/beste-hybride-warmtepomp/': KEUZEHULP,
     '/blog/warmtepomp-offerte-vergelijken/': KEUZEHULP,
     '/blog/warmtepomp-huren-of-kopen/': KEUZEHULP, // niet op de kaart (post 18-11): ook alleen keuzehulp
+    '/blog/lucht-water-warmtepomp-kosten/': KEUZEHULP, // post 2-12, niet op de kaart: alleen keuzehulp
   },
 };

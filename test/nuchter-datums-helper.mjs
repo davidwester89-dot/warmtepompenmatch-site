@@ -49,6 +49,7 @@ export const WONING_PADEN = new Set(["/warmtepomp-keuzehulp/"]);
 // Sectiepictogrammen 30-11: elke artikelpagina met een h2 (gids, blog, merk, vergelijking, over, privacy).
 // Hubs zonder die layout (/blog/, /gidsen/, /merken/, /vergelijken/) en de keuzehulp blijven erbuiten.
 export const PICTO_PADEN = new Set([
+  '/blog/lucht-water-warmtepomp-kosten/',
   "/blog/beste-hybride-warmtepomp/", "/blog/lucht-lucht-warmtepomp-kosten/", "/blog/warmtepomp-huren-of-kopen/",
   "/blog/warmtepomp-offerte-vergelijken/", "/blog/warmtepompboiler-kosten/",
   "/hybride-of-all-electric/", "/hybride-warmtepomp-kosten/", "/is-mijn-huis-geschikt-voor-een-warmtepomp/",
@@ -69,4 +70,6 @@ export const CTA_PADEN = new Set([
   '/is-mijn-huis-geschikt-voor-een-warmtepomp/', '/terugverdientijd-berekenen/',
   '/warmtepomp-keuzehulp/',
 ]);
-export const revisieDatum = (pad, vorige) => (AEO_GOLF1_PADEN.has(pad) || CTA_PADEN.has(pad)) ? '2026-12-01' : (PICTO_PADEN.has(pad) || WONING_PADEN.has(pad) || TRAFFIC_PADEN.has(pad) || STIJLFIX_PADEN.has(pad) || DAISYCON_PADEN.has(pad) || pad === '/privacy/') ? '2026-11-30' : (UPGRADE_PADEN.has(pad) || GROENPAND_PADEN.has(pad)) ? '2026-11-26' : NEUTRAAL_PADEN.has(pad) ? '2026-11-25' : (TRANSPARANTIE_PADEN.has(pad) || HUISASSIST_PADEN.has(pad)) ? '2026-11-24' : STIJL_PADEN.has(pad) ? '2026-11-17' : vorige;
+// 2-12 (blog lucht-water warmtepomp prijs): nieuwe post, inlinks op /warmtepomp-kosten/ en lucht-lucht, /blog/ en home.
+export const LW_PADEN = new Set(['/blog/lucht-water-warmtepomp-kosten/', '/warmtepomp-kosten/', '/blog/lucht-lucht-warmtepomp-kosten/', '/blog/', '/']);
+export const revisieDatum = (pad, vorige) => LW_PADEN.has(pad) ? '2026-12-02' : (AEO_GOLF1_PADEN.has(pad) || CTA_PADEN.has(pad)) ? '2026-12-01' : (PICTO_PADEN.has(pad) || WONING_PADEN.has(pad) || TRAFFIC_PADEN.has(pad) || STIJLFIX_PADEN.has(pad) || DAISYCON_PADEN.has(pad) || pad === '/privacy/') ? '2026-11-30' : (UPGRADE_PADEN.has(pad) || GROENPAND_PADEN.has(pad)) ? '2026-11-26' : NEUTRAAL_PADEN.has(pad) ? '2026-11-25' : (TRANSPARANTIE_PADEN.has(pad) || HUISASSIST_PADEN.has(pad)) ? '2026-11-24' : STIJL_PADEN.has(pad) ? '2026-11-17' : vorige;
