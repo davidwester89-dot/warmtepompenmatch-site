@@ -25,6 +25,11 @@ export const HOME_UPD = '2026-11-30';
 // De zichtbare bijgewerkt-stempel bestond al via de Huisassist-lift en schuift mee; geen tweede stempel.
 export const WONING_UPD = '2026-11-30';
 export const WONING_PADEN = new Set(['/warmtepomp-keuzehulp/']);
+// Golf A (push 8-12): de PICTO_UPD-regexlift (elke <article> met <h2> → 30-11) is uit build.mjs. Die lift tilde elke nieuwe
+// artikelpagina ongemerkt naar 30-11. Vaste vloer voor de vier pagina's die live op 30-11 staan en geen latere laag hebben,
+// zodat hun lastmod/dateModified niet terugvalt (L7: nooit terug). Dist byte-gelijk aan cfae9ab na deze stap.
+export const VAST_1130 = '2026-11-30';
+export const VAST_1130_PADEN = new Set(['/blog/warmtepomp-huren-of-kopen/', '/blog/warmtepompboiler-kosten/', '/blog/warmtepomp-offerte-vergelijken/', '/over/']);
 // Logo's van de merken in de tabellen (30-10-2026): bijgewerkt-datum, lastmod en dateModified van die pagina's (L7). Blogs: updated in de frontmatter.
 export const LOGO_UPD = '2026-10-30';
 export const LOGO_PADEN = new Set(['/merken/quatt/', '/merken/daikin/', '/warmtepomp-geluid/']);
