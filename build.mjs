@@ -1,5 +1,5 @@
 import { nuchterDatum } from './src/nuchter-datums.mjs';
-import { iconenInHtml, PICTO_UPD } from './src/sectie-iconen.mjs';
+import { iconenInHtml } from './src/sectie-iconen.mjs';
 import { mkdirSync, writeFileSync, cpSync, rmSync } from 'node:fs';
 import { dirname, join } from 'node:path';
 import { layout, SITE, BASE, PREVIEW, NAV_OPT, fmtDate } from './src/layout.mjs';
@@ -12,6 +12,9 @@ import { maakLogoCellen } from './src/lib/logo-cellen.mjs';
 import { MERKEN } from './src/lib/merken.js';
 import { ZONDER_LOGO } from './src/lib/logo-rechten.js';
 const OUT = 'dist';
+// Vloer, geen regel (SC 1-12): deze vier pagina's kregen op 30-11 (live) een datumlift door de sectiepictogrammen. De regex-lift op elke <article> met een h2 (PICTO_UPD) is weg:
+// pictogrammen liften nooit meer. Vaste padenlijst, zodat lastmod/dateModified/zichtbare datum niet terugvallen (L7: nooit terug). Nieuwe pagina's horen hier niet bij.
+const VAST_1130 = new Set(['/blog/warmtepomp-huren-of-kopen/', '/blog/warmtepompboiler-kosten/', '/blog/warmtepomp-offerte-vergelijken/', '/over/']);
 rmSync(OUT, { recursive: true, force: true });
 // Logo's in tabelcellen met precies de naam van een aanbieder (30-10); zelfde vak voor iedereen, alleen beeld.
 // Niet voor merken in ZONDER_LOGO (merkrichtlijn vraagt toestemming; SC 30-10): daar blijft alleen de naam.
@@ -26,7 +29,7 @@ const { offertePages } = await import('./src/offerte.mjs');
 const homeUpd = [P.SCORE_WEG, P.LL_UPD, P.HOME_UPD, P.CTA_UPD, ...posts.slice(0, 3).map((x) => x.date)].sort().at(-1);
 const homeBody = P.home.body.replace('{{latest}}', latestHtml(posts)).replace(`bijgewerkt op <time datetime="${P.SCORE_WEG}">${fmtDate(P.SCORE_WEG)}</time>`, `bijgewerkt op <time datetime="${homeUpd}">${fmtDate(homeUpd)}</time>`);
 const home = { ...P.home, body: homeBody, lastmod: homeUpd, schema: (P.home.schema || []).map((x) => ('dateModified' in x ? { ...x, dateModified: homeUpd } : x)) };
-export const pages = [home, P.quiz, P.calc, P.merkHub, ...P.merkPages, P.vsHub, ...P.vsPages, P.gidsHub, ...P.guides, ...(posts.length ? [blogIndex(posts), ...posts.map((x) => postPage(x, posts))] : []), ...offertePages, P.over, P.privacy, P.notfound].map((p) => (P.LOGO_PADEN.has(p.path) ? P.bijgewerkt(p, P.LOGO_UPD) : p)).map((p) => (P.EF_PADEN.has(p.path) ? P.bijgewerkt(p, P.EF_UPD) : p)).map((p) => (P.LL_PADEN.has(p.path) ? P.bijgewerkt(p, P.LL_UPD) : p)).map((p) => (P.NEUTRAAL_PADEN.has(p.path) ? P.bijgewerkt(p, P.NEUTRAAL_UPD) : p)).map((p) => (P.UPGRADE_PADEN.has(p.path) ? P.bijgewerkt(p, P.UPGRADE_UPD) : p)).map((p) => (P.GROENPAND_PADEN.has(p.path) ? P.bijgewerkt(p, P.GROENPAND_UPD) : p)).map((p) => (P.HUISASSIST_PADEN.has(p.path) ? P.bijgewerkt(p, P.HUISASSIST_UPD) : p)).map((p) => (P.DAISYCON_PADEN.has(p.path) ? P.bijgewerkt(p, P.DAISYCON_UPD) : p)).map((p) => (P.TRAFFIC_PADEN.has(p.path) ? P.bijgewerkt(p, P.TRAFFIC_UPD) : p)).map((p) => (P.WONING_PADEN.has(p.path) ? P.bijgewerkt(p, P.WONING_UPD) : p)).map((p) => (/<article\b/i.test(p.body) && /<h2\b/i.test(p.body) ? P.bijgewerkt(p, PICTO_UPD) : p)).map((p) => (P.AEO_GOLF1_PADEN.has(p.path) ? P.bijgewerkt(p, P.AEO_GOLF1_UPD) : p)).map((p) => (P.CTA_PADEN.has(p.path) ? P.bijgewerkt(p, P.CTA_UPD) : p)).map((p) => (P.LW_PADEN.has(p.path) ? P.bijgewerkt(p, P.LW_UPD) : p)).map(nuchterDatum);
+export const pages = [home, P.quiz, P.calc, P.merkHub, ...P.merkPages, P.vsHub, ...P.vsPages, P.gidsHub, ...P.guides, ...(posts.length ? [blogIndex(posts), ...posts.map((x) => postPage(x, posts))] : []), ...offertePages, P.over, P.privacy, P.notfound].map((p) => (P.LOGO_PADEN.has(p.path) ? P.bijgewerkt(p, P.LOGO_UPD) : p)).map((p) => (P.EF_PADEN.has(p.path) ? P.bijgewerkt(p, P.EF_UPD) : p)).map((p) => (P.LL_PADEN.has(p.path) ? P.bijgewerkt(p, P.LL_UPD) : p)).map((p) => (P.NEUTRAAL_PADEN.has(p.path) ? P.bijgewerkt(p, P.NEUTRAAL_UPD) : p)).map((p) => (P.UPGRADE_PADEN.has(p.path) ? P.bijgewerkt(p, P.UPGRADE_UPD) : p)).map((p) => (P.GROENPAND_PADEN.has(p.path) ? P.bijgewerkt(p, P.GROENPAND_UPD) : p)).map((p) => (P.HUISASSIST_PADEN.has(p.path) ? P.bijgewerkt(p, P.HUISASSIST_UPD) : p)).map((p) => (P.DAISYCON_PADEN.has(p.path) ? P.bijgewerkt(p, P.DAISYCON_UPD) : p)).map((p) => (P.TRAFFIC_PADEN.has(p.path) ? P.bijgewerkt(p, P.TRAFFIC_UPD) : p)).map((p) => (P.WONING_PADEN.has(p.path) ? P.bijgewerkt(p, P.WONING_UPD) : p)).map((p) => (VAST_1130.has(p.path) ? P.bijgewerkt(p, '2026-11-30') : p)).map((p) => (P.AEO_GOLF1_PADEN.has(p.path) ? P.bijgewerkt(p, P.AEO_GOLF1_UPD) : p)).map((p) => (P.CTA_PADEN.has(p.path) ? P.bijgewerkt(p, P.CTA_UPD) : p)).map((p) => (P.LW_PADEN.has(p.path) ? P.bijgewerkt(p, P.LW_UPD) : p)).map((p) => (P.GOLFA_PADEN.has(p.path) ? P.bijgewerkt(p, P.GOLFA_UPD) : p)).map(nuchterDatum);
 for (const p of pages) write(p.path.endsWith('.html') ? join(OUT, p.path) : join(OUT, p.path, 'index.html'), iconenInHtml(partnerNoten(applyEcta(layout(p), p.path, ECTA)))); // E-CTA-1 eerst (ankers op de kale h2), pictogrammen daarna
 // Offertemodule uit (geen offertepagina's): offerte.js, offerte-bedankt.js en partnerlinks.js niet publiceren (SC 30-10, geen slapende scripts).
 const OFFERTE_AAN = offertePages.length > 0;

@@ -1,10 +1,10 @@
 ---
-title: Lucht-lucht warmtepomp kosten: prijs single- en multisplit
-seo_title: Wat kost een lucht-luchtwarmtepomp? Prijs per bron
-description: Lucht-luchtwarmtepomp: Milieu Centraal noemt € 2.500 voor single-split, btw niet vermeld. Bekijk bronprijzen, installatie en stroom. Geen ISDE.
+title: Lucht-lucht warmtepomp kosten en prijzen in 2026
+seo_title: Lucht-lucht warmtepomp kosten 2026: prijzen per type
+description: Wat kost een lucht-lucht warmtepomp in 2026? Bekijk de prijzen per aantal binnenunits, met uitleg over installatie en lopende kosten.
 date: 2026-10-27
-updated: 2026-12-02
-checked: 2026-11-09
+updated: 2026-12-08
+checked: 2026-12-02
 tools: /warmtepomp-keuzehulp/, /vergelijken/
 sources:
 - Milieu Centraal: Welke warmtepompen zijn er? | https://www.milieucentraal.nl/energie-besparen/duurzaam-verwarmen-en-koelen/welke-warmtepompen-zijn-er/
@@ -20,7 +20,7 @@ sources:
 - Panasonic: airconditioners | https://www.aircon.panasonic.eu/NL_nl/
 - Vaillant: airconditioning | https://www.vaillant.nl/producten/airconditioning/
 ---
-Een single-split lucht-luchtwarmtepomp kost volgens Milieu Centraal gemiddeld **€ 2.500**; Vereniging Eigen Huis noemt **€ 1.500 tot € 3.500** voor een single-split en **€ 3.000 tot € 6.000** voor een multi-split (btw-basis niet vermeld). Voor een lucht-luchtwarmtepomp geldt in 2026 **geen ISDE-subsidie** (RVO), en hij maakt geen warm tapwater.
+In 2026 kost een lucht-luchtwarmtepomp met één binnenunit (single-split) volgens Vereniging Eigen Huis **€ 1.500 tot € 3.500**; Milieu Centraal noemt gemiddeld **€ 2.500**. Met meerdere binnenunits (multi-split) is dat **€ 3.000 tot € 6.000**. Bij vaste airco's komen installatiekosten erbij. Er is **geen ISDE-subsidie**, en hij maakt geen warm tapwater.
 
 > **Twijfel je tussen lucht-lucht of lucht-water?** [Doe de warmtepomp-keuzehulp](/warmtepomp-keuzehulp/) of [vergelijk alle warmtepompmerken naast elkaar](/vergelijken/).
 
@@ -35,28 +35,37 @@ Het verschil met een [lucht-waterwarmtepomp](/blog/lucht-water-warmtepomp-kosten
 
 Milieu Centraal vergelijkt het rendement met dat van een lucht-waterwarmtepomp: ongeveer gelijk, maar alleen bij een moderne airco met energielabel A++ of hoger. Lees [hybride of all-electric](/hybride-of-all-electric/).
 
-## Wat kost een lucht-luchtwarmtepomp?
+## Prijs per aantal binnenunits in 2026
 
-Milieu Centraal, de Eigen Huis-kostenpagina en Verwarmen met airco zeggen niet of installatie erbij zit. Op Airco kopen zegt Vereniging Eigen Huis dat bij vaste airco's (€ 1.500 tot € 3.500) installatiekosten bijkomen, en de ingebouwde monoblock (€ 1.000 tot € 1.500) is exclusief montage.
-
-## Prijs single-split en multi-split
-
-| Wat de bron noemt | Bedrag | Bron | Gecontroleerd |
-|---|---|---|---|
-| Single-split lucht-luchtwarmtepomp | € 2.500 | Milieu Centraal | 9-11-2026 |
-| Single split lucht-lucht (airco) | € 1.500 tot € 3.500 | Vereniging Eigen Huis, kostenpagina | 9-11-2026 |
-| Multisplit lucht-lucht (airco) | € 3.000 tot € 6.000 | Vereniging Eigen Huis, kostenpagina | 9-11-2026 |
-| Split-airco met één binnenunit | zo'n € 1.800 tot € 3.500 | Vereniging Eigen Huis, verwarmen met airco | 9-11-2026 |
-| Extra binnenunit | zo'n € 1.500 tot € 2.000 | Vereniging Eigen Huis, verwarmen met airco | 9-11-2026 |
-| Monoblock-airco | zo'n € 1.500 tot € 3.000 | Vereniging Eigen Huis, verwarmen met airco | 9-11-2026 |
-| Ingebouwde monoblock (airco) | € 1.000 tot € 1.500, exclusief montage | Vereniging Eigen Huis, airco kopen | 9-11-2026 |
-| ISDE-subsidie | geen | RVO | 9-11-2026 |
+| Aantal binnenunits | Wat de bron noemt | Bedrag | Bron | Gecontroleerd |
+|---|---|---|---|---|
+| 1 (single-split) | Single-split lucht-luchtwarmtepomp | € 2.500 | Milieu Centraal | 2-12-2026 |
+| 1 (single-split) | Single split lucht-lucht (airco) | € 1.500 tot € 3.500 | Vereniging Eigen Huis, kostenpagina | 2-12-2026 |
+| 1 (single-split) | Split-airco met één binnenunit | zo'n € 1.800 tot € 3.500 | Vereniging Eigen Huis, verwarmen met airco | 2-12-2026 |
+| Elke extra binnenunit | Extra binnenunit | zo'n € 1.500 tot € 2.000 | Vereniging Eigen Huis, verwarmen met airco | 2-12-2026 |
+| 2 of meer (multi-split) | Multisplit lucht-lucht (airco) | € 3.000 tot € 6.000 | Vereniging Eigen Huis, kostenpagina | 2-12-2026 |
+| Geen buitenunit | Monoblock-airco | zo'n € 1.500 tot € 3.000 | Vereniging Eigen Huis, verwarmen met airco | 2-12-2026 |
+| Geen buitenunit | Ingebouwde monoblock (airco) | € 1.000 tot € 1.500, exclusief montage | Vereniging Eigen Huis, airco kopen | 2-12-2026 |
+| Niet van toepassing | ISDE-subsidie | geen | RVO | 9-11-2026 |
 
 Tel deze regels niet bij elkaar op. Dit zijn aanschaframingen, geen offertes. Btw-basis niet vermeld. De prijs hangt onder andere af van het vermogen. Vereniging Eigen Huis noemt één of twee binnenunits meestal goedkoper; meer binnenunits al snel duurder. Lucht-water is een ander systeem: [warmtepomp kosten](/warmtepomp-kosten/).
 
-Milieu Centraal noemt multi-split minder efficiënt dan losse single-splits.
+## Wat zit er wel en niet in de prijs?
 
-Bij kamers aan verschillende kanten lopen multi-splitleidingen door het huis, waarschuwt Vereniging Eigen Huis.
+| Onderdeel | In de bronprijs? | Wat de bron zegt |
+|---|---|---|
+| Buitenunit en binnenunit(s) | Ja | Het zijn aanschafbedragen van het systeem, geen offertes. |
+| Installatie en montage | Nee bij vaste airco's | Vereniging Eigen Huis: bij vaste airco's (€ 1.500 tot € 3.500) komen installatiekosten erbij. Een ingebouwde monoblock (€ 1.000 tot € 1.500) is exclusief montage en het boren van gaten. Milieu Centraal en de overige Eigen Huis-pagina's zeggen niet of installatie erbij zit. |
+| Leidingwerk | Niet vermeld | Bij kamers aan verschillende kanten lopen multi-splitleidingen door het huis (Vereniging Eigen Huis). Een bedrag noemt de bron niet. |
+| Elektra en eigen groep | Niet vermeld | Milieu Centraal en Vereniging Eigen Huis noemen hier geen bedrag voor. |
+| Btw | Niet vermeld | Milieu Centraal en Vereniging Eigen Huis noemen de btw-basis niet. |
+| Subsidie | Geen | Voor een lucht-luchtwarmtepomp geldt geen ISDE (RVO). |
+| Stroom bij koelen | Nee, lopende kosten | € 17 voor een single-split en € 37 voor een multi-split per 110 uur koelen, met 21 cent per kWh (Milieu Centraal). |
+| Onderhoud | Nee, lopende kosten | Voor een airco noemt geen bron een bedrag. Voor een warmtepomp in het algemeen noemt Vereniging Eigen Huis ongeveer € 120 tot € 200 per jaar voor een basisabonnement. |
+
+Een totaalprijs inclusief installatie noemt geen van deze bronnen. Die krijg je pas met een offerte van een installateur.
+
+Milieu Centraal noemt multi-split minder efficiënt dan losse single-splits.
 
 Laat een split-airco plaatsen door een monteur met een F-gassendiploma. Milieu Centraal vraagt dat het bedrijf het BRL 100-certificaat heeft. Het STEK-logo is een extra kwaliteitskenmerk.
 

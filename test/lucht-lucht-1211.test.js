@@ -27,13 +27,13 @@ test('L7 12-11: blog lucht-lucht en /merken/daikin/ dragen de pushdatum', () => 
   }
 });
 
-test('lucht-lucht 12-11: title/meta 41d6eaa, nieuwe H2\'s en contextlink', () => {
+test('lucht-lucht 12-11: title/meta Golf A, nieuwe H2\'s en contextlink', () => {
   const h = lees('/blog/lucht-lucht-warmtepomp-kosten/');
   const t = h.match(/<title>([^<]+)<\/title>/)[1].replace(/&amp;/g, '&');
   const d = h.match(/<meta name="description" content="([^"]+)"/)[1];
-  // SEO-B1 df9584c: title en meta blijven exact de versie van 41d6eaa (7-11; nog geen hercrawl + 7 dagen).
-  assert.ok(t.startsWith('Wat kost een lucht-luchtwarmtepomp? Prijs per bron'), t);
-  assert.equal(d, 'Lucht-luchtwarmtepomp: Milieu Centraal noemt € 2.500 voor single-split, btw niet vermeld. Bekijk bronprijzen, installatie en stroom. Geen ISDE.');
+  // Golf A (opdracht t572u, push 8-12): title, meta en H1 volgens de opdracht; de meta noemt installatie en lopende kosten als uitleg, niet als 'inclusief'.
+  assert.equal(t, 'Lucht-lucht warmtepomp kosten 2026: prijzen per type');
+  assert.equal(d, 'Wat kost een lucht-lucht warmtepomp in 2026? Bekijk de prijzen per aantal binnenunits, met uitleg over installatie en lopende kosten.');
   assert.ok(d.length >= 120 && d.length <= 155, String(d.length));
   assert.match(h, /<h2[^>]*>Als hoofdverwarming: wat kost dat\?<\/h2>/);
   assert.match(h, /<h2[^>]*>Onderhoud: wat kost het\?<\/h2>/);
