@@ -181,6 +181,9 @@ export const AEO_GOLF1_UPD = '2026-12-01';
 export const AEO_GOLF1_PADEN = new Set(['/vergelijken/vaillant-vs-nefit-bosch/', '/hybride-warmtepomp-kosten/', '/blog/beste-hybride-warmtepomp/', '/blog/lucht-lucht-warmtepomp-kosten/']);
 // CTA-copy (1-12, push 3-12 bovenop Golf 1): zichtbare knoptekst in <main> (niet nav/sticky/E-CTA, die tellen niet als body).
 // Blog lucht-water warmtepomp prijs (SEO wk49 doel 1, push 2-12): nieuwe post (na PICTO), inlinks op /warmtepomp-kosten/ en de lucht-lucht-blog, /blog/ en home ('Nieuw op de blog'). Laatste in de keten in build.mjs.
+// Golf A (push di 8-12): title/meta/H1 + prijsblok 'wat zit erin' op twee posts; /blog/ toont de nieuwe titels en meta (eigen bodywijziging).
+export const GOLFA_UPD = '2026-12-08';
+export const GOLFA_PADEN = new Set(['/blog/lucht-lucht-warmtepomp-kosten/', '/blog/beste-hybride-warmtepomp/', '/blog/']);
 export const LW_UPD = '2026-12-02';
 export const LW_PADEN = new Set(['/blog/lucht-water-warmtepomp-kosten/', '/warmtepomp-kosten/', '/blog/lucht-lucht-warmtepomp-kosten/', '/blog/', '/']);
 export const CTA_UPD = '2026-12-01';

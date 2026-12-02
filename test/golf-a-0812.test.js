@@ -1,0 +1,72 @@
+// WPM Golf A (push di 8-12-2026): title/meta/H1 + prijsblok 'wat zit erin' op lucht-lucht-kosten en beste-hybride,
+// /blog/ toont de nieuwe kaarten. PICTO_UPD-regexlift uit build.mjs met vaste vloer 30-11 (VAST_1130_PADEN).
+// L7: dateModified = zichtbare bijgewerkt-regel = lastmod = 2026-12-08 op de twee posts en hub /blog/; rest ongewijzigd.
+import test from 'node:test';
+import assert from 'node:assert/strict';
+import { readFileSync } from 'node:fs';
+import { GOLFA_UPD, GOLFA_PADEN, VAST_1130, VAST_1130_PADEN } from '../src/pages.mjs';
+import { GOLFA_PADEN as HELPER_PADEN } from './nuchter-datums-helper.mjs';
+import { buildLive } from './helpers.js';
+
+buildLive();
+const lees = (p) => readFileSync(`dist${p}index.html`, 'utf8');
+const sm = () => readFileSync('dist/sitemap.xml', 'utf8');
+const lastmod = (p) => sm().match(new RegExp(`<loc>https://warmtepompenmatch\\.nl${p.replace(/[/.]/g, '\\$&')}</loc><lastmod>([^<]+)</lastmod>`))?.[1];
+const title = (h) => h.match(/<title>([^<]+)<\/title>/)[1].replace(/&amp;/g, '&');
+const meta = (h) => h.match(/<meta name="description" content="([^"]+)"/)[1];
+const LL = '/blog/lucht-lucht-warmtepomp-kosten/';
+const HY = '/blog/beste-hybride-warmtepomp/';
+
+test('Golf A L7: twee posts en /blog/ dragen 2026-12-08 overal; set gelijk aan helper', () => {
+  assert.equal(GOLFA_UPD, '2026-12-08');
+  assert.deepEqual([...GOLFA_PADEN].sort(), [...HELPER_PADEN].sort());
+  for (const p of GOLFA_PADEN) {
+    const h = lees(p);
+    assert.equal(lastmod(p), GOLFA_UPD, p);
+    assert.match(h, new RegExp(`"dateModified": ?"${GOLFA_UPD}"`), p);
+    assert.match(h, new RegExp(`bijgewerkt (op )?<time datetime="${GOLFA_UPD}">`, 'i'), p);
+  }
+});
+
+test('Golf A: alleen deze drie URL\'s op 8-12; keuzehulp en home niet getild', () => {
+  const op = [...sm().matchAll(/<loc>https:\/\/warmtepompenmatch\.nl([^<]*)<\/loc><lastmod>2026-12-08<\/lastmod>/g)].map((m) => m[1]).sort();
+  assert.deepEqual(op, [...GOLFA_PADEN].sort());
+  assert.equal(lastmod('/warmtepomp-keuzehulp/'), '2026-12-01');
+  assert.equal(lastmod('/'), '2026-12-02');
+});
+
+test('PICTO_UPD-lift weg: vaste vloer 30-11 houdt vier pagina\'s op hun live datum', () => {
+  assert.doesNotMatch(readFileSync('build.mjs', 'utf8'), /PICTO_UPD/);
+  assert.equal(VAST_1130, '2026-11-30');
+  for (const p of VAST_1130_PADEN) assert.equal(lastmod(p), '2026-11-30', p);
+});
+
+test('Golf A title/meta/H1: lengtes en exacte teksten', () => {
+  const ll = lees(LL), hy = lees(HY);
+  assert.equal(title(ll), 'Lucht-lucht warmtepomp kosten 2026: prijzen per type');
+  assert.match(ll, /<h1>Lucht-lucht warmtepomp kosten en prijzen in 2026<\/h1>/);
+  assert.equal(title(hy), 'Beste hybride warmtepomp 2026: vergelijking en keuzehulp');
+  assert.match(hy, /<h1>De beste hybride warmtepomp van 2026<\/h1>/);
+  for (const h of [ll, hy]) {
+    assert.ok(title(h).length <= 60, title(h));
+    assert.ok(meta(h).length >= 120 && meta(h).length <= 155, meta(h));
+    assert.equal((h.match(/<h1\b/g) || []).length, 1);
+  }
+  // 'Inclusief installatie' zou onwaar zijn: de bronprijzen zijn aanschafbedragen.
+  assert.doesNotMatch(meta(ll), /inclusief installatie/i);
+  // /blog/ toont de nieuwe titels en meta.
+  const b = lees('/blog/');
+  assert.ok(b.includes('Lucht-lucht warmtepomp kosten en prijzen in 2026') && b.includes('De beste hybride warmtepomp van 2026'));
+});
+
+test('Golf A prijsblok: prijstabel bovenaan en wel/niet-tabel, geen partnerlinks', () => {
+  const ll = lees(LL), hy = lees(HY);
+  const pos = (h, s) => h.indexOf(s);
+  assert.ok(pos(ll, '>Prijs per aantal binnenunits</h2>') > 0 && pos(ll, '>Prijs per aantal binnenunits</h2>') < pos(ll, '>Wat is een lucht-luchtwarmtepomp?</h2>'), 'prijstabel boven de uitleg');
+  assert.ok(pos(ll, '>Wat zit er wel en niet in de prijs?</h2>') > 0);
+  assert.ok(pos(hy, '>Prijs in 2026: wat zit erin en wat niet?</h2>') > 0 && pos(hy, '>Prijs in 2026: wat zit erin en wat niet?</h2>') < pos(hy, '>Waar beoordeel je een hybride warmtepomp op?</h2>'));
+  for (const s of ['€ 4.449', '€ 4.750', '€ 3.154', '€ 8.300', 'Niet vermeld']) assert.ok(hy.includes(s), s);
+  assert.equal((hy.match(/€ 4\.449/g) || []).length, 1, 'fabrikantprijzen alleen in de tabel');
+  assert.match(hy, /href="https:\/\/www\.eigenhuis\.nl\/kennisbank\/wat-kost-een-warmtepomp-5016"/);
+  for (const h of [ll, hy]) assert.doesNotMatch(h, /rel="[^"]*sponsored/);
+});
