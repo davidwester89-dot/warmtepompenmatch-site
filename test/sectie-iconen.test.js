@@ -4,7 +4,7 @@ import assert from 'node:assert/strict';
 import { readFileSync } from 'node:fs';
 import { loadPosts, postPage } from '../src/blog.mjs';
 import { home, guides, merkPages, vsPages, over, privacy } from '../src/pages.mjs';
-import { PICTO_PADEN } from './nuchter-datums-helper.mjs';
+import { PICTO_PADEN, VS2_NIEUW } from './nuchter-datums-helper.mjs';
 import { icoonVoor, iconenInHtml, metKopkolommen, topElementen, SLEUTEL } from '../src/sectie-iconen.mjs';
 
 const css = readFileSync(new URL('../src/assets/css/style.css', import.meta.url), 'utf8');
@@ -32,7 +32,7 @@ test('trefwoordtabel: onderwerp naar icoon, onbekend naar algemeen', () => {
 test('elke topniveau-kop in een artikel krijgt een icoon', () => {
   const posts = loadPosts();
   const paginas = [...guides, ...merkPages, ...vsPages, over, privacy, ...posts.map((p) => postPage(p, posts))];
-  assert.deepEqual(paginas.map((p) => p.path).sort(), [...PICTO_PADEN].sort());
+  assert.deepEqual(paginas.map((p) => p.path).sort(), [...PICTO_PADEN, ...VS2_NIEUW].sort()); // vs-pagina's van 2-12 krijgen de iconen vanaf de start
   for (const p of paginas) {
     const uit = iconenInHtml(p.body);
     let verwacht = 0;

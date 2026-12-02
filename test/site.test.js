@@ -16,7 +16,7 @@ const HUISASSIST_ECTA = /^https:\/\/glp8\.net\/c\/\?si=22344&amp;li=1962824&amp;
 test('build (productie): pagina’s, sitemap, robots, IndexNow, CNAME, huisregels', () => {
   buildLive();
   const html = htmlFiles();
-  assert.equal(html.length, 28 + loadPosts().length); // 27 (incl. /hybride-warmtepomp-kosten/) + blogindex + gepubliceerde blogposts (datum <= vandaag)
+  assert.equal(html.length, 32 + loadPosts().length); // 27 (incl. /hybride-warmtepomp-kosten/) + 4 vs-pagina's (2-12) + blogindex + gepubliceerde blogposts (datum <= vandaag)
   const sm = read('dist/sitemap.xml');
   assert.equal((sm.match(/<loc>/g) || []).length, html.length - 1);
   assert.match(read('dist/robots.txt'), /Sitemap: https:\/\/warmtepompenmatch.nl\/sitemap.xml/);
