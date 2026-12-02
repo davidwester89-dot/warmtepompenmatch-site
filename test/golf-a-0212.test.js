@@ -17,6 +17,8 @@ const meta = (h) => h.match(/<meta name="description" content="([^"]+)"/)[1];
 const LL = '/blog/lucht-lucht-warmtepomp-kosten/';
 const HY = '/blog/beste-hybride-warmtepomp/';
 
+const zonderEcta = (h) => h.replace(/<aside class="ecta[^"]*"[^>]*data-ecta="[AC]"[^>]*>[\s\S]*?<\/aside>/g, ''); // Huisassist in E-CTA A/C sinds 2-12
+
 test('Golf A L7: twee posts en /blog/ dragen 2026-12-02 overal; set gelijk aan helper', () => {
   assert.equal(GOLFA_UPD, '2026-12-02');
   assert.deepEqual([...GOLFA_PADEN].sort(), [...HELPER_PADEN].sort());
@@ -69,5 +71,5 @@ test('Golf A prijsblok: prijstabel bovenaan en wel/niet-tabel, geen partnerlinks
   for (const s of ['€ 4.449', '€ 4.750', '€ 3.154', '€ 8.300', 'Niet vermeld']) assert.ok(hy.includes(s), s);
   assert.equal((hy.match(/€ 4\.449/g) || []).length, 1, 'fabrikantprijzen alleen in de tabel');
   assert.match(hy, /href="https:\/\/www\.eigenhuis\.nl\/kennisbank\/wat-kost-een-warmtepomp-5016"/);
-  for (const h of [ll, hy]) assert.doesNotMatch(h, /rel="[^"]*sponsored/);
+  for (const h of [ll, hy]) assert.doesNotMatch(zonderEcta(h), /rel="[^"]*sponsored/); // E-CTA-blok (Huisassist, 2-12) telt niet als prijsblok
 });

@@ -6,50 +6,57 @@
 // zonder copywijziging (pas na acceptatie, PM-kaart en MM/SC). subID: alleen Daisycon ws= (wpm-<slug>-top|eind);
 // TradeTracker-notatie onbekend (subid: null zolang open).
 import { KEUZEHULP_HREF, KEUZEHULP_KNOP, VERGELIJKER_HREF, VERGELIJKER_KNOP } from './cta-copy.mjs';
+import { HUISASSIST_URL, HUISASSIST_TEKST } from './lib/huisassist-cta.js';
 const KEUZEHULP = { partners: [] };
+// 2-12-2026 (analyse affiliate-kliks, Dave 2-12): Huisassist (Daisycon 22344, goedgekeurd, al live in de keuzehulp sinds 19-11)
+// ook in blok A/C op de pagina's met offerte-intentie: merken, vergelijkingen, kosten en keuzevragen. Eén betaalde partner is
+// genoeg (minBetaald: 1): Huisassist is zelf een offertevergelijker, dus er wordt geen merk voorgetrokken.
+const OFFERTE = { partners: ['huisassist'] };
 
 export const ECTA = {
   site: 'wpm',
   pmKaart: '/workspace/plannen/e-cta-1/partnerkaart-warmtepompenmatch.md',
   ankerA: 'lead',
+  minBetaald: 1,
+  knop: { tekst: (p) => p.tekst || `Bekijk ${p.naam}` },
   ankersC: ['<h2>Veelgestelde vragen</h2>', '<h2>Bronnen</h2>', '<aside class="cta">', '<div class="cta">', '</article>', '<p class="report">'],
   keuzehulp: { href: KEUZEHULP_HREF, tekst: KEUZEHULP_KNOP },
   vergelijker: { href: VERGELIJKER_HREF, tekst: VERGELIJKER_KNOP },
   partners: {
     // Wacht (kaart): geen enkele WPM-link geaccepteerd.
-    huisassist: { naam: 'Huisassist', reflink: '', subid: { param: 'ws', waarde: '{site}-{slug}-{pos}' } }, // Daisycon 22344, wacht adverteerder
+    huisassist: { naam: 'Huisassist', reflink: HUISASSIST_URL, tekst: HUISASSIST_TEKST, subid: { param: 'ws', waarde: '{site}-{slug}-{pos}' } }, // Daisycon 22344, goedgekeurd (MM-OK 19-11)
     adlar: { naam: 'Adlår', reflink: '', subid: null }, // TradeTracker 39211, onder beoordeling
     groenpand: { naam: 'Groenpand', reflink: '', subid: null }, // TradeTracker 40779, onder beoordeling
     quatt: { naam: 'Quatt', reflink: '', subid: false }, // direct, aangevraagd
   },
   pages: {
-    '/merken/': KEUZEHULP,
-    '/merken/quatt/': KEUZEHULP,
-    '/merken/daikin/': KEUZEHULP,
-    '/merken/mitsubishi-electric/': KEUZEHULP,
-    '/merken/vaillant/': KEUZEHULP,
-    '/merken/nefit-bosch/': KEUZEHULP,
-    '/merken/itho-daalderop/': KEUZEHULP,
-    '/merken/remeha/': KEUZEHULP,
-    '/merken/panasonic/': KEUZEHULP,
-    '/vergelijken/': KEUZEHULP,
-    '/vergelijken/quatt-vs-remeha/': KEUZEHULP,
-    '/vergelijken/daikin-vs-mitsubishi-electric/': KEUZEHULP,
-    '/vergelijken/vaillant-vs-nefit-bosch/': KEUZEHULP,
+    '/merken/': OFFERTE,
+    '/merken/quatt/': OFFERTE,
+    '/merken/daikin/': OFFERTE,
+    '/merken/mitsubishi-electric/': OFFERTE,
+    '/merken/vaillant/': OFFERTE,
+    '/merken/nefit-bosch/': OFFERTE,
+    '/merken/itho-daalderop/': KEUZEHULP, // Itho blijft neutraal (upgrade 26-11)
+    '/merken/remeha/': KEUZEHULP, // Remeha heeft al de Groenpand-offerteknop (19-11)
+    '/merken/panasonic/': OFFERTE,
+    '/vergelijken/': OFFERTE,
+    '/vergelijken/quatt-vs-remeha/': OFFERTE,
+    '/vergelijken/daikin-vs-mitsubishi-electric/': OFFERTE,
+    '/vergelijken/vaillant-vs-nefit-bosch/': OFFERTE,
     '/gidsen/': KEUZEHULP,
-    '/warmtepomp-kosten/': KEUZEHULP,
-    '/hybride-warmtepomp-kosten/': KEUZEHULP,
-    '/warmtepomp-terugverdientijd/': KEUZEHULP,
-    '/isde-subsidie-warmtepomp-2026/': KEUZEHULP,
-    '/hybride-of-all-electric/': KEUZEHULP,
+    '/warmtepomp-kosten/': OFFERTE,
+    '/hybride-warmtepomp-kosten/': OFFERTE,
+    '/warmtepomp-terugverdientijd/': OFFERTE,
+    '/isde-subsidie-warmtepomp-2026/': OFFERTE,
+    '/hybride-of-all-electric/': OFFERTE,
     '/warmtepomp-geluid/': KEUZEHULP,
-    '/is-mijn-huis-geschikt-voor-een-warmtepomp/': KEUZEHULP,
+    '/is-mijn-huis-geschikt-voor-een-warmtepomp/': OFFERTE,
     '/blog/': KEUZEHULP,
     '/blog/warmtepompboiler-kosten/': KEUZEHULP,
     '/blog/lucht-lucht-warmtepomp-kosten/': KEUZEHULP,
-    '/blog/beste-hybride-warmtepomp/': KEUZEHULP,
-    '/blog/warmtepomp-offerte-vergelijken/': KEUZEHULP,
-    '/blog/warmtepomp-huren-of-kopen/': KEUZEHULP, // niet op de kaart (post 18-11): ook alleen keuzehulp
-    '/blog/lucht-water-warmtepomp-kosten/': KEUZEHULP, // post 2-12, niet op de kaart: alleen keuzehulp
+    '/blog/beste-hybride-warmtepomp/': OFFERTE,
+    '/blog/warmtepomp-offerte-vergelijken/': OFFERTE,
+    '/blog/warmtepomp-huren-of-kopen/': OFFERTE, // niet op de kaart (post 18-11); Huisassist sinds 2-12
+    '/blog/lucht-water-warmtepomp-kosten/': OFFERTE, // post 2-12, niet op de kaart; Huisassist sinds 2-12
   },
 };
