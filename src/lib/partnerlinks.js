@@ -65,7 +65,7 @@ export function knop(id, pos, cls = 'btn', partnerlinks = PARTNERLINKS) {
 
 // Partnerzin: geen label per knop, maar precies één korte zin direct na elk blok waarin een partnerlink staat
 // (rel sponsored). Werkt automatisch: staat er geen partnerlink in een blok, dan komt er ook geen zin.
-export const PARTNER_NOOT = 'Sommige links zijn partnerlinks; dat verandert de volgorde nooit.';
+export const PARTNER_NOOT = 'Sommige links zijn partnerlinks; het advies van de keuzehulp verandert daar nooit door.';
 export const NOOT_HTML = `<p class="pnoot">${PARTNER_NOOT}</p>`;
 const SPONSORED = /<a\s[^>]*rel="[^"]*\bsponsored\b/;
 /** Eén blok als string: de zin erachter als er een partnerlink in staat. */

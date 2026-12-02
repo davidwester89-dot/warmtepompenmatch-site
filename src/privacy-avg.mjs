@@ -1,7 +1,7 @@
 // Aanvullende AVG-blokken voor /privacy/ (audit beveiliging & juridisch 20-10-2026, punt A.6 / F1).
 // Alleen vaststaande feiten: cookielooptijd uit consent.js (cookie_expires), GA4-bewaartermijn uit de property-instelling.
 // "Wie is verantwoordelijk?" staat hier bewust NIET in: dat volgt na het KvK-besluit.
-export const PRIVACY_UPDATED = '2026-11-30';
+export const PRIVACY_UPDATED = '2026-12-02';
 
 const NETWERKEN = [
   { re: /(^|\.)pxf\.io$|impact\.com$/, naam: 'Impact', privacy: 'https://impact.com/privacy-policy/' },
@@ -43,7 +43,7 @@ export function partnerNetwerk(siteNaam, partnerlinks) {
   const lijst = nw.map((n) => `<a href="${n.privacy}" rel="noopener">${n.naam}</a>`).join(' en ');
   const namen = nw.map((n) => n.naam).join(' en ');
   const viaNet = nw.length === 1 ? `het affiliatenetwerk ${namen}` : `de affiliatenetwerken ${namen}`;
-  let html = `<p>Sommige knoppen zijn partnerlinks. Die herken je aan het label <span class="ecta-label">Partnerlink</span> bij de knop; de link heeft rel="sponsored nofollow noopener". Klik je daarop en sluit je bijvoorbeeld een offerte of een overeenkomst af, dan kunnen wij daardoor een vergoeding krijgen. Dat kost jou niets extra en verandert de volgorde op deze site niet. De klik loopt via ${viaNet}; zie het privacybeleid van ${lijst}.</p>`;
+  let html = `<p>Sommige knoppen zijn partnerlinks. Die herken je aan het label <span class="ecta-label">Partnerlink</span> bij de knop; de link heeft rel="sponsored nofollow noopener". Klik je daarop en sluit je bijvoorbeeld een offerte of een overeenkomst af, dan kunnen wij daardoor een vergoeding krijgen. Dat kost jou niets extra en verandert het advies van de keuzehulp niet. In overzichten staan partners bovenaan, met de tag Partner. De klik loopt via ${viaNet}; zie het privacybeleid van ${lijst}.</p>`;
   const urls = Object.values(partnerlinks || {});
   if (urls.some((u) => /analytics\.groenpand\.nl/i.test(u))) {
     html += `<p>Een deel van die partnerlinks gaat naar Groenpand (installateur van Remeha) via TradeTracker. Een klik gaat eerst naar analytics.groenpand.nl en komt daarna terecht op groenpand.nl (met utm_campaign=tradetracker). ${siteNaam} zet zelf geen cookies bij die klik.</p>`;

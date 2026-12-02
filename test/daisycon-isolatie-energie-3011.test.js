@@ -85,7 +85,7 @@ test('Daisycon: Essent Isolatie alleen op isolatiepagina\'s, energiepartners all
     assert.match(h, new RegExp(esc(ENERGIEDIRECT_URL).replace(/[.*+?^${}()|[\]\\]/g, '\\$&')));
     assert.match(h, new RegExp(esc(FRANK_ENERGIE_URL).replace(/[.*+?^${}()|[\]\\]/g, '\\$&')));
     assert.match(h, new RegExp(esc(NEXTENERGY_URL).replace(/[.*+?^${}()|[\]\\]/g, '\\$&')));
-    assert.match(h, /Sommige links zijn partnerlinks; dat verandert de volgorde nooit\./);
+    assert.match(h, /Sommige links zijn partnerlinks; het advies van de keuzehulp verandert daar nooit door\./);
   }
   for (const p of ESSENT_PADEN) {
     const h = lees(p);
@@ -103,7 +103,7 @@ test('Daisycon: datumlift 30-11 alleen op de gewijzigde pagina\'s en /privacy/',
   const lm = [...sm.matchAll(/<loc>https:\/\/warmtepompenmatch\.nl([^<]*)<\/loc><lastmod>([^<]*)<\/lastmod>/g)];
   const op30 = lm.filter((m) => m[2] === '2026-11-30').map((m) => m[1]).sort();
   // Een latere laag (Golf 1, 3-12) gaat voor: revisieDatum bepaalt de verwachte datum.
-  assert.deepEqual(op30, [...new Set([...DAISYCON_PADEN, '/privacy/', ...STIJLFIX_PADEN, ...TRAFFIC_PADEN, ...WONING_PADEN, ...PICTO_PADEN])].filter((p) => revisieDatum(p) === '2026-11-30').sort());
+  assert.deepEqual(op30, [...new Set([...DAISYCON_PADEN, ...STIJLFIX_PADEN, ...TRAFFIC_PADEN, ...WONING_PADEN, ...PICTO_PADEN])].filter((p) => revisieDatum(p) === '2026-11-30').sort());
   for (const p of DAISYCON_PADEN) {
     const h = lees(p);
     const d = revisieDatum(p);

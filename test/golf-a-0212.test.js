@@ -5,7 +5,7 @@ import test from 'node:test';
 import assert from 'node:assert/strict';
 import { readFileSync } from 'node:fs';
 import { GOLFA_UPD, GOLFA_PADEN, LW_PADEN, VAST_1130, VAST_1130_PADEN } from '../src/pages.mjs';
-import { GOLFA_PADEN as HELPER_PADEN, VS2_PADEN, VS2_NIEUW, DR_PADEN_TEST } from './nuchter-datums-helper.mjs';
+import { GOLFA_PADEN as HELPER_PADEN, VS2_PADEN, VS2_NIEUW, DR_PADEN_TEST, NOOT_PADEN_TEST } from './nuchter-datums-helper.mjs';
 import { buildLive } from './helpers.js';
 
 buildLive();
@@ -32,7 +32,7 @@ test('Golf A L7: twee posts en /blog/ dragen 2026-12-02 overal; set gelijk aan h
 
 test('Golf A: alleen Golf A + lucht-water + vier vs-pagina\'s met inlinks (2-12) op 2-12; niets later; keuzehulp niet getild', () => {
   const op = [...sm().matchAll(/<loc>https:\/\/warmtepompenmatch\.nl([^<]*)<\/loc><lastmod>2026-12-02<\/lastmod>/g)].map((m) => m[1]).sort();
-  assert.deepEqual(op, [...new Set([...GOLFA_PADEN, ...LW_PADEN, ...VS2_PADEN, ...VS2_NIEUW, ...DR_PADEN_TEST])].sort());
+  assert.deepEqual(op, [...new Set([...GOLFA_PADEN, ...LW_PADEN, ...VS2_PADEN, ...VS2_NIEUW, ...DR_PADEN_TEST, ...NOOT_PADEN_TEST, '/privacy/'])].sort());
   assert.doesNotMatch(sm(), /<lastmod>2026-12-(0[3-9]|[12]\d|3[01])<\/lastmod>/);
   assert.equal(lastmod('/warmtepomp-keuzehulp/'), '2026-12-01');
   assert.equal(lastmod('/'), '2026-12-02');
