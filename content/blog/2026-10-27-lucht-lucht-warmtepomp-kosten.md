@@ -3,7 +3,7 @@ title: Lucht-lucht warmtepomp kosten en prijzen in 2026
 seo_title: Lucht-lucht warmtepomp kosten 2026: prijzen per type
 description: Lucht-luchtwarmtepomp 2026: single-split vanaf € 1.500, multi-split tot € 6.000 per bron, met uitleg over installatie en lopende kosten.
 date: 2026-10-27
-updated: 2026-12-08
+updated: 2026-12-02
 checked: 2026-12-02
 tools: /warmtepomp-keuzehulp/, /vergelijken/
 sources:

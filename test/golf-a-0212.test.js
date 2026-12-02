@@ -1,10 +1,10 @@
-// WPM Golf A (push di 8-12-2026): title/meta/H1 + prijsblok 'wat zit erin' op lucht-lucht-kosten en beste-hybride,
+// WPM Golf A (push wo 2-12-2026, vervroegd van di 8-12 op verzoek Dave): title/meta/H1 + prijsblok 'wat zit erin' op lucht-lucht-kosten en beste-hybride,
 // /blog/ toont de nieuwe kaarten. PICTO_UPD-regexlift uit build.mjs met vaste vloer 30-11 (VAST_1130_PADEN).
-// L7: dateModified = zichtbare bijgewerkt-regel = lastmod = 2026-12-08 op de twee posts en hub /blog/; rest ongewijzigd.
+// L7: dateModified = zichtbare bijgewerkt-regel = lastmod = 2026-12-02 op de twee posts en hub /blog/; rest ongewijzigd.
 import test from 'node:test';
 import assert from 'node:assert/strict';
 import { readFileSync } from 'node:fs';
-import { GOLFA_UPD, GOLFA_PADEN, VAST_1130, VAST_1130_PADEN } from '../src/pages.mjs';
+import { GOLFA_UPD, GOLFA_PADEN, LW_PADEN, VAST_1130, VAST_1130_PADEN } from '../src/pages.mjs';
 import { GOLFA_PADEN as HELPER_PADEN } from './nuchter-datums-helper.mjs';
 import { buildLive } from './helpers.js';
 
@@ -17,8 +17,8 @@ const meta = (h) => h.match(/<meta name="description" content="([^"]+)"/)[1];
 const LL = '/blog/lucht-lucht-warmtepomp-kosten/';
 const HY = '/blog/beste-hybride-warmtepomp/';
 
-test('Golf A L7: twee posts en /blog/ dragen 2026-12-08 overal; set gelijk aan helper', () => {
-  assert.equal(GOLFA_UPD, '2026-12-08');
+test('Golf A L7: twee posts en /blog/ dragen 2026-12-02 overal; set gelijk aan helper', () => {
+  assert.equal(GOLFA_UPD, '2026-12-02');
   assert.deepEqual([...GOLFA_PADEN].sort(), [...HELPER_PADEN].sort());
   for (const p of GOLFA_PADEN) {
     const h = lees(p);
@@ -28,9 +28,10 @@ test('Golf A L7: twee posts en /blog/ dragen 2026-12-08 overal; set gelijk aan h
   }
 });
 
-test('Golf A: alleen deze drie URL\'s op 8-12; keuzehulp en home niet getild', () => {
-  const op = [...sm().matchAll(/<loc>https:\/\/warmtepompenmatch\.nl([^<]*)<\/loc><lastmod>2026-12-08<\/lastmod>/g)].map((m) => m[1]).sort();
-  assert.deepEqual(op, [...GOLFA_PADEN].sort());
+test('Golf A: alleen Golf A + lucht-water (2-12) op 2-12; niets later; keuzehulp niet getild', () => {
+  const op = [...sm().matchAll(/<loc>https:\/\/warmtepompenmatch\.nl([^<]*)<\/loc><lastmod>2026-12-02<\/lastmod>/g)].map((m) => m[1]).sort();
+  assert.deepEqual(op, [...new Set([...GOLFA_PADEN, ...LW_PADEN])].sort());
+  assert.doesNotMatch(sm(), /<lastmod>2026-12-(0[3-9]|[12]\d|3[01])<\/lastmod>/);
   assert.equal(lastmod('/warmtepomp-keuzehulp/'), '2026-12-01');
   assert.equal(lastmod('/'), '2026-12-02');
 });

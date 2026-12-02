@@ -27,11 +27,11 @@ test('L7 12-11: blog lucht-lucht en /merken/daikin/ dragen de pushdatum', () => 
   }
 });
 
-test('lucht-lucht: title/meta Golf A (8-12), H2\'s van 12-11 en contextlink', () => {
+test('lucht-lucht: title/meta Golf A (2-12), H2\'s van 12-11 en contextlink', () => {
   const h = lees('/blog/lucht-lucht-warmtepomp-kosten/');
   const t = h.match(/<title>([^<]+)<\/title>/)[1].replace(/&amp;/g, '&');
   const d = h.match(/<meta name="description" content="([^"]+)"/)[1];
-  // Golf A 8-12 vervangt de title van 41d6eaa (7-11) en PR #17 ('… Prijs per bron 2026'): één versie.
+  // Golf A (2-12) vervangt de title van 41d6eaa (7-11) en PR #17 ('… Prijs per bron 2026'): één versie.
   assert.equal(t, 'Lucht-lucht warmtepomp kosten 2026: prijzen per type');
   assert.equal(d, 'Lucht-luchtwarmtepomp 2026: single-split vanaf € 1.500, multi-split tot € 6.000 per bron, met uitleg over installatie en lopende kosten.');
   assert.ok(d.length >= 120 && d.length <= 155, String(d.length));
