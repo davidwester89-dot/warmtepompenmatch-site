@@ -68,6 +68,26 @@ const VS = [['/vergelijken/quatt-vs-remeha/', 'Quatt of Remeha', 'Twee hybrides 
 const vsCards = (n = VS.length) => `<div class="grid cards">${VS.slice(0, n).map(([h, t, d]) => `<a class="card" href="${h}"><span class="ci" aria-hidden="true">${VS_ICO}</span><h3>${esc(t)}</h3><p>${esc(d)}</p><span class="more">Bekijk de vergelijking →</span></a>`).join('')}</div>`;
 const GIDSLINKS = [['/warmtepomp-kosten/', 'Wat kost een warmtepomp in 2026?'], ['/warmtepomp-terugverdientijd/', 'Terugverdientijd van een warmtepomp'], ['/isde-subsidie-warmtepomp-2026/', 'ISDE-subsidie voor een warmtepomp in 2026'], ['/hybride-of-all-electric/', 'Hybride of all-electric: wat past bij jouw huis?'], ['/warmtepomp-geluid/', 'Warmtepomp en geluid: regels en afstand'], ['/is-mijn-huis-geschikt-voor-een-warmtepomp/', 'Is mijn huis geschikt voor een warmtepomp?']];
 
+// Beste keuze per situatie (2-12-2026): vaste regels op de checklist; winnaar = eerste merk in de ranglijst dat aan de regel voldoet.
+// Partners bepalen de winnaar niet; staat een partner als winnaar, dan komt die kaart vooraan (tag Partner).
+export const SITUATIES = [
+  { id: 'vast', titel: 'Hybride met een vaste prijs', regel: 'Hybride warmtepomp en een consumentenprijs op de eigen site. Bij meer merken: meeste checklistpunten, dan naam.', past: (f) => f.hybride.v === 'ja' && f.prijs.v === 'ja' },
+  { id: 'alles', titel: 'Alle soorten van één merk', regel: 'Hybride, all-electric, bodem én lucht-lucht. Bij meer merken: meeste checklistpunten, dan naam.', past: (f) => ['hybride', 'allelectric', 'bodem', 'luchtlucht'].every((k) => f[k].v === 'ja') },
+];
+export const situaties = () => SITUATIES.map((x) => ({ ...x, top: RANG.find((id) => x.past(FEATURES[id])) || null }));
+const PICK_PUNTEN = ['propaan', 'koelen', 'app', 'garantie', 'installateur'];
+const pickKnop = (id) => (isPartner(id) ? knop(id, 'home_pick', 'btn') : `<a class="btn" href="/merken/${M[id].slug}/" data-cta="home_pick">Bekijk ${esc(M[id].naam)}</a>`);
+const pickCard = (x) => { const id = x.top; return `<article class="pick"><p class="pick-badge">${esc(x.titel)}</p>${ptag(id)}<div class="pick-logo">${logo(id)}</div><h3 class="pick-name">${esc(M[id].naam)}</h3><p class="pick-price"><b>${esc(aanbodTekst(id))}</b></p><ul class="pick-pts">${PICK_PUNTEN.filter((k) => FEATURES[id][k].v === 'ja').slice(0, 3).map((k) => `<li>${esc(PUNTEN[k].lang)}</li>`).join('')}</ul><p class="pick-rule">${esc(x.regel)}</p><div class="pick-act">${pickKnop(id)}${isPartner(id) ? `<a class="pick-why" href="/merken/${M[id].slug}/">Waarom deze?<span class="sr-only"> ${esc(M[id].naam)}</span></a>` : ''}</div></article>`; };
+const PICKS = situaties().filter((x) => x.top);
+const PICKS_HTML = `<section class="sec picks-sec" aria-labelledby="h-picks"><div class="wrap">
+<h2 id="h-picks">Beste keuze per situatie</h2>
+<p class="sub">Per situatie bepaalt een vaste regel op de checklist de keuze. Twijfel je, doe dan de keuzehulp.</p>
+<div class="picks out">
+${[...PICKS.filter((x) => isPartner(x.top)), ...PICKS.filter((x) => !isPartner(x.top))].map(pickCard).join('\n')}
+<article class="pick pick-q"><p class="pick-badge">Twijfel je nog?</p><h3 class="pick-name">Advies voor jouw huis</h3><p class="pick-price"><b>6 vragen</b></p><ul class="pick-pts"><li>Hybride of all-electric</li><li>Kosten en ISDE-subsidie</li><li>Terugverdientijd</li></ul><p class="pick-rule">Gratis, zonder account. Je antwoorden blijven in je browser.</p><div class="pick-act"><a class="btn" href="${KEUZEHULP_HREF}" data-cta="home_pick">${KEUZEHULP_KNOP}</a></div></article>
+</div>
+</div></section>`;
+
 export const home = {
   path: '/', title: 'Warmtepomp kiezen? Vergelijk eerst | WarmtepompenMatch', ogTitle: 'WarmtepompenMatch: welke warmtepomp past bij jouw huis?', h1: 'Warmtepomp kiezen? Vergelijk eerst.', og: 'home', lastmod: SCORE_WEG,
   description: 'Hybride of all-electric? Doe de keuzehulp, vergelijk 8 merken op een vaste checklist en zie wat een warmtepomp kost met de ISDE-subsidie van 2026.',
@@ -91,11 +111,8 @@ export const home = {
 </div>
 <div class="hero-art">${HERO_ART}</div></div></section>
 <div class="wrap qwrap"><div class="hero-q"><p class="hero-q-step">Vraag 1 van ${VRAGEN.length}</p><p class="hero-q-title" id="hq">${esc(VRAGEN[0].vraag)}</p><div class="hero-q-opts" role="group" aria-labelledby="hq">${VRAGEN[0].opties.map(([v, l]) => `<a class="choice" href="/warmtepomp-keuzehulp/?woning=${v}" rel="nofollow">${VRAGEN[0].id === 'woning' ? woningIcoon(v) : ''}<span class="choice-lbl">${esc(l)}</span></a>`).join('')}</div></div></div>
+${PICKS_HTML}
 <section class="logobar" aria-labelledby="h-pl"><div class="wrap"><h2 id="h-pl">Deze 8 merken vergelijken we</h2><div class="logos eight">${[...IDS].sort((a, b) => M[a].naam.localeCompare(M[b].naam, 'nl')).map((id) => `<a class="logo-tile" href="/merken/${M[id].slug}/">${logo(id, 'lg')}</a>`).join('')}</div></div></section>
-<section class="sec tint"><div class="wrap">
-${kopkolom('<h2>Drie soorten warmtepomp</h2>', `<p class="sub">Gemiddelde kosten inclusief installatie en het subsidievoorbeeld van Milieu Centraal.</p>
-${typeCards()}`)}
-</div></section>
 <section class="sec"><div class="wrap">
 ${kopkolom('<h2>De merken op een rij</h2>', `<p class="sub">Partners eerst, daarna op het aantal checklistpunten dat het merk zelf op de eigen site noemt.</p>
 <div class="table-wrap out"><table class="data stack"><thead><tr><th scope="col">Merk</th><th scope="col">Hybride</th><th scope="col">All-electric</th><th scope="col">Bodem</th><th scope="col">Propaan</th><th scope="col">Prijs openbaar</th></tr></thead><tbody>${miniRows}</tbody></table></div>
@@ -108,6 +125,10 @@ ${kopkolom('<div class="sec-head"><p class="eyebrow">Onze werkwijze</p><h2>Zo ve
 <li><strong>De keuzehulp is eerlijk.</strong> Eerst wat past bij je huis. In overzichten staan partners bovenaan, met de tag Partner.</li>
 </ol>
 <p class="author">Door <a href="/over/">${SITE.owner}</a> · <a href="/over/#methode">Hoe we vergelijken</a></p>`)}
+</div></section>
+<section class="sec tint"><div class="wrap">
+${kopkolom('<h2>Drie soorten warmtepomp</h2>', `<p class="sub">Gemiddelde kosten inclusief installatie en het subsidievoorbeeld van Milieu Centraal.</p>
+${typeCards()}`)}
 </div></section>
 <section class="sec"><div class="wrap">
 ${kopkolom('<h2>Populaire vergelijkingen</h2>', vsCards(3))}
