@@ -25,6 +25,11 @@ export const HOME_UPD = '2026-11-30';
 // De zichtbare bijgewerkt-stempel bestond al via de Huisassist-lift en schuift mee; geen tweede stempel.
 export const WONING_UPD = '2026-11-30';
 export const WONING_PADEN = new Set(['/warmtepomp-keuzehulp/']);
+// Golf A (push 2-12): de PICTO_UPD-regexlift (elke <article> met <h2> → 30-11) is uit build.mjs. Die lift tilde elke nieuwe
+// artikelpagina ongemerkt naar 30-11. Vaste vloer voor de vier pagina's die live op 30-11 staan en geen latere laag hebben,
+// zodat hun lastmod/dateModified niet terugvalt (L7: nooit terug). Dist byte-gelijk aan cfae9ab na deze stap.
+export const VAST_1130 = '2026-11-30';
+export const VAST_1130_PADEN = new Set(['/blog/warmtepomp-huren-of-kopen/', '/blog/warmtepompboiler-kosten/', '/blog/warmtepomp-offerte-vergelijken/', '/over/']);
 // Logo's van de merken in de tabellen (30-10-2026): bijgewerkt-datum, lastmod en dateModified van die pagina's (L7). Blogs: updated in de frontmatter.
 export const LOGO_UPD = '2026-10-30';
 export const LOGO_PADEN = new Set(['/merken/quatt/', '/merken/daikin/', '/warmtepomp-geluid/']);
@@ -176,6 +181,9 @@ export const AEO_GOLF1_UPD = '2026-12-01';
 export const AEO_GOLF1_PADEN = new Set(['/vergelijken/vaillant-vs-nefit-bosch/', '/hybride-warmtepomp-kosten/', '/blog/beste-hybride-warmtepomp/', '/blog/lucht-lucht-warmtepomp-kosten/']);
 // CTA-copy (1-12, push 3-12 bovenop Golf 1): zichtbare knoptekst in <main> (niet nav/sticky/E-CTA, die tellen niet als body).
 // Blog lucht-water warmtepomp prijs (SEO wk49 doel 1, push 2-12): nieuwe post (na PICTO), inlinks op /warmtepomp-kosten/ en de lucht-lucht-blog, /blog/ en home ('Nieuw op de blog'). Laatste in de keten in build.mjs.
+// Golf A (vervroegd: push wo 2-12 op verzoek Dave, gepland was di 8-12): title/meta/H1 + prijsblok 'wat zit erin' op twee posts; /blog/ toont de nieuwe titels en meta (eigen bodywijziging).
+export const GOLFA_UPD = '2026-12-02';
+export const GOLFA_PADEN = new Set(['/blog/lucht-lucht-warmtepomp-kosten/', '/blog/beste-hybride-warmtepomp/', '/blog/']);
 export const LW_UPD = '2026-12-02';
 export const LW_PADEN = new Set(['/blog/lucht-water-warmtepomp-kosten/', '/warmtepomp-kosten/', '/blog/lucht-lucht-warmtepomp-kosten/', '/blog/', '/']);
 export const CTA_UPD = '2026-12-01';
