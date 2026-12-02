@@ -16,7 +16,7 @@ export const POS = { A: 'top', C: 'eind' }; // subID-posities volgens de partner
 const esc = (s) => String(s).replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;').replace(/"/g, '&quot;');
 const BLOK_RE = /<aside class="ecta[^"]*"[^>]*data-ecta="[AC]"[^>]*>[\s\S]*?<\/aside>\n?/g;
 
-/** Betaalde partners voor een pagina in configvolgorde; partners zonder reflink vallen weg; < 2 over = fallback. */
+/** Betaalde partners voor een pagina in configvolgorde; partners zonder reflink vallen weg; < minBetaald (standaard 2) over = fallback. */
 export function resolve(cfg, path) {
   const entry = cfg.pages[path];
   if (!entry) return null;
@@ -25,9 +25,10 @@ export function resolve(cfg, path) {
     const p = cfg.partners[id];
     if (!p) throw new Error(`E-CTA-1 ${path}: onbekende partner ${id}`);
     if (!p.reflink) continue; // geen (goedgekeurde) reflink = geen CTA
-    partners.push({ id, naam: p.naam, href: p.reflink, subid: p.subid, vendor: p.vendor || id, zelfdeTab: !!p.zelfdeTab });
+    partners.push({ id, naam: p.naam, href: p.reflink, subid: p.subid, vendor: p.vendor || id, zelfdeTab: !!p.zelfdeTab, tekst: p.tekst || '' });
   }
-  return { path, partners, fallback: partners.length < 2 };
+  // Minimum aantal betaalde partners voor een partnerblok: standaard 2; een site kan dit in de config verlagen (cfg.minBetaald).
+  return { path, partners, fallback: partners.length < (cfg.minBetaald || 2) };
 }
 
 export const slugVan = (path) => path.replace(/\/$/, '').split('/').pop() || 'home';

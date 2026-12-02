@@ -9,7 +9,7 @@ import { execSync } from 'node:child_process';
 import { applyEcta, resolve, placeholders, metSubid, LABEL, REL, MAX_A, POS, INTERN_VENDORS } from '../src/e-cta.mjs';
 import { MERKEN } from '../src/lib/merken.js';
 import { ECTA } from '../src/e-cta-1.config.mjs';
-import { PARTNERLINKS } from '../src/lib/partnerlinks.js';
+import { PARTNERLINKS, HUISASSIST_URL } from '../src/lib/partnerlinks.js';
 import * as P from '../src/pages.mjs';
 import { loadPosts } from '../src/blog.mjs';
 
@@ -20,7 +20,7 @@ const SITE = {
   build: () => execSync('node build.mjs', { stdio: 'ignore', env: { ...process.env, BASE: '', PREVIEW: '' } }),
   file: (p) => join('dist', p, 'index.html'),
   gidsBlog: () => [...P.guides.map((g) => g.path), ...loadPosts().map((x) => x.path), '/gidsen/', '/blog/'],
-  betaald: () => Object.values(PARTNERLINKS),
+  betaald: () => [...Object.values(PARTNERLINKS), HUISASSIST_URL], // Huisassist: Daisycon 22344, goedgekeurd (MM-OK 19-11)
   datumvelden: (s) => [...s.matchAll(/"date(?:Published|Modified)":\s*"[^"]*"|datetime="[^"]*"|<lastmod>[^<]*/g)].map((m) => m[0]),
   onbetaald: 'quatt',
   eenBetaald: [],
@@ -159,13 +159,24 @@ test('E-CTA-1: placeholders zijn zichtbaar in de HTML en blokkeren CI tot de PM-
   }
 });
 
-test('E-CTA-1 WPM: geen goedgekeurde partner → overal alleen keuzehulp; een reflink invullen activeert pas bij ≥ 2', () => {
-  assert.deepEqual(Object.keys(PARTNERLINKS), [], 'PARTNERLINKS leeg op 17-11');
-  for (const [id, x] of Object.entries(ECTA.partners)) assert.equal(x.reflink, '', `${id}: geen reflink zonder acceptatie`);
-  for (const p of paden) assert.equal(resolve(ECTA, p).fallback, true, p);
-  const cfg = { ...ECTA, partners: { ...ECTA.partners, quatt: { ...ECTA.partners.quatt, reflink: 'https://example.test/q' } }, pages: { '/t/': { partners: ['quatt', 'adlar'] } } };
-  const r = resolve(cfg, '/t/');
-  assert.equal(r.partners.length, 1); assert.equal(r.fallback, true, 'één gevulde reflink = nog steeds fallback');
+test('E-CTA-1 WPM (2-12): Huisassist op de offertepagina\'s, de rest alleen keuzehulp; minBetaald 1; overige reflinks leeg', () => {
+  assert.deepEqual(Object.keys(PARTNERLINKS), [], 'PARTNERLINKS (merkenknoppen) blijft leeg');
+  assert.equal(ECTA.minBetaald, 1);
+  assert.equal(ECTA.partners.huisassist.reflink, HUISASSIST_URL);
+  for (const [id, x] of Object.entries(ECTA.partners)) if (id !== 'huisassist') assert.equal(x.reflink, '', `${id}: geen reflink zonder acceptatie`);
+  const alleenKeuzehulp = ['/gidsen/', '/blog/', '/warmtepomp-geluid/', '/blog/warmtepompboiler-kosten/', '/blog/lucht-lucht-warmtepomp-kosten/', '/merken/itho-daalderop/', '/merken/remeha/'];
+  for (const p of paden) {
+    const r = resolve(ECTA, p);
+    if (alleenKeuzehulp.includes(p)) assert.equal(r.fallback, true, p);
+    else { assert.equal(r.fallback, false, p); assert.deepEqual(r.partners.map((x) => x.id), ['huisassist'], p); }
+  }
+  const s = lees('/vergelijken/vaillant-vs-nefit-bosch/');
+  const [a, c] = blokken(s);
+  for (const b of [a, c]) {
+    assert.match(b.html, /href="https:\/\/glp8\.net\/c\/\?si=22344&amp;li=1962824&amp;wi=445224&amp;ws=wpm-vaillant-vs-nefit-bosch-(top|eind)&amp;dl="/);
+    assert.match(b.html, />Vergelijk offertes via Huisassist<\/a> <span class="ecta-label">Partnerlink<\/span>/);
+    assert.match(b.html, /rel="sponsored nofollow noopener"/);
+  }
 });
 
 test('E-CTA-1 meting (SEO-review c120387): elke fallbacklink heeft data-vendor keuzehulp|vergelijker en data-pos top|eind', () => {
@@ -195,6 +206,6 @@ test('E-CTA-1 meting (SEO-review c120387): elke fallbacklink heeft data-vendor k
       n++;
     }
   }
-  assert.equal(n, SITE.aantal * 4, 'A en C, elk keuzehulp + vergelijker');
+  assert.equal(n, paden.filter((p) => resolve(ECTA, p).fallback).length * 4, 'A en C, elk keuzehulp + vergelijker (alleen fallbackpagina\'s)');
   console.log(`# E-CTA-1 meting: ${n} fallbacklinks met data-vendor + data-pos`);
 });

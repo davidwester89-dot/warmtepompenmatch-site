@@ -11,6 +11,8 @@ import { loadPosts } from '../src/blog.mjs';
 const VERBODEN = [/Dave/i, /Wester/i, /batterijmatch/i, /goodfellas/i, /reddit/i, /geraadpleegd op/i, /check altijd/i, /controleer altijd/i, /kan veranderen/i, /dit is geen advies/i, /shopmatch-site/i];
 const NEP = [/★/, /aggregateRating/, /reviewCount/, /ratingValue/, /sterren/i, /klantbeoordeling/i, /AI-gegenereerd/i, /gemaakt met AI/i, /\bAI-disclaimer/i, /trustpilot/i];
 
+const HUISASSIST_ECTA = /^https:\/\/glp8\.net\/c\/\?si=22344&amp;li=1962824&amp;wi=445224&amp;ws=wpm-[a-z0-9-]+-(top|eind)&amp;dl=$/; // Huisassist in E-CTA A/C sinds 2-12
+
 test('build (productie): pagina’s, sitemap, robots, IndexNow, CNAME, huisregels', () => {
   buildLive();
   const html = htmlFiles();
@@ -59,7 +61,7 @@ test('build (productie): pagina’s, sitemap, robots, IndexNow, CNAME, huisregel
     for (const [tag] of s.matchAll(/<a\b[^>]*>/g)) {
       if (!/rel="[^"]*sponsored/.test(tag)) continue;
       const href = (tag.match(/href="([^"]*)"/) || [])[1] || '';
-      assert.ok(sponsoredOk.has(href), `${f}: onverwachte sponsored link ${tag}`);
+      assert.ok(sponsoredOk.has(href) || HUISASSIST_ECTA.test(href), `${f}: onverwachte sponsored link ${tag}`);
       assert.match(tag, /rel="sponsored nofollow noopener"/);
       assert.match(tag, /data-vendor="[^"]+"/);
       assert.match(tag, /data-cta="outbound"/);
