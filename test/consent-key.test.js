@@ -24,15 +24,11 @@ test('consent-sleutel is wm-consent; geen sm-consent meer in src of dist', () =>
   assert.doesNotMatch(priv, />Weigeren</);
   for (const file of ['dist/index.html', 'dist/hybride-warmtepomp-kosten/index.html']) {
     const html = readFileSync(file, 'utf8');
-    assert.match(html, /role="dialog"/, file);
-    assert.match(html, /aria-modal="true"/, file);
-    assert.match(html, /aria-labelledby="consent-brand consent-title"/, file);
-    const dialog = html.slice(html.indexOf('id="consent"'), html.indexOf('class="consent-status"'));
-    const header = html.slice(html.indexOf('class="logo"'), html.indexOf('class="logo"') + 900);
-    const svg = (chunk) => (chunk.match(/<svg viewBox="0 0 40 40"[\s\S]*?<\/svg>/) || [])[0];
-    assert.match(dialog, /id="consent-brand">Warmtepompen<b>Match<\/b>/, file + ': sitenaam in het dialoog');
-    assert.equal(svg(dialog), svg(header), file + ': hetzelfde logo als in de header');
-    assert.match(html, /id="pagina" inert/, file);
+    // Cookiebanner (2-12-2026), geen muur: geen dialoog, aria-modal of inert.
+    assert.doesNotMatch(html, /role="dialog"|aria-modal|\binert\b/, file);
+    assert.match(html, /<section class="consent" id="consent" aria-labelledby="consent-title"/, file);
+    assert.match(html, /<div id="pagina">/, file);
+    assert.match(html, /data-c="essential">Alleen essentieel<\/button><button type="button" class="consent-btn" data-c="yes">Accepteren</, file);
     assert.match(html, />Accepteren</, file);
     assert.match(html, />Alleen essentieel</, file);
     assert.doesNotMatch(html, />Weigeren</, file);
@@ -46,11 +42,7 @@ test('consent-sleutel is wm-consent; geen sm-consent meer in src of dist', () =>
     assert.match(boot, /ad_personalization:"denied"/);
     assert.doesNotMatch(boot, /analytics_storage:"granted"/);
     assert.ok(html.includes(`'sha256-${createHash('sha256').update(boot).digest('base64')}'`), file + ': CSP-hash stub');
-    const unlock = (html.match(/<div id="pagina" inert><script>([^<]*)<\/script>/) || [])[1];
-    assert.ok(unlock, file + ': inert-script');
-    assert.ok(html.includes(`'sha256-${createHash('sha256').update(unlock).digest('base64')}'`), file + ': CSP-hash inert');
     new Function(boot);
-    new Function(unlock);
     const run = (ls, cookie) => {
       const classes = [];
       const sandbox = {

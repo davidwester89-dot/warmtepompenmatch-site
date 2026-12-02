@@ -50,10 +50,9 @@ const CSS = readFileSync(new URL('./assets/css/style.css', import.meta.url), 'ut
 const cspHash = (src) => `'sha256-${createHash('sha256').update(src).digest('base64')}'`;
 // Inline stub: Consent Mode v2 default denied (gtag.js zelf pas na Accepteren) en geen flits van de muur als de keuze al vastligt.
 const CONSENT_BOOT = `(function(){window.dataLayer=window.dataLayer||[];window.gtag=window.gtag||function(){window.dataLayer.push(arguments)};window.gtag("consent","default",{analytics_storage:"denied",ad_storage:"denied",ad_user_data:"denied",ad_personalization:"denied",wait_for_update:500});window.gtag("set","ads_data_redaction",true);window.gtag("set","url_passthrough",false);try{var raw=null;try{raw=localStorage.getItem(${JSON.stringify(CONSENT_KEY)})}catch(e){}if(!raw){var parts=("; "+document.cookie).split("; "+${JSON.stringify(CONSENT_KEY)}+"=");if(parts.length>1)raw=decodeURIComponent(parts.pop().split(";").shift())}if(raw){var c=JSON.parse(raw),t=Date.parse(c&&c.date);if(c&&c.v===${CONSENT_VERSION}&&(c.choice==="granted"||c.choice==="denied")&&Number.isFinite(t)&&Date.now()-t<=${MAX_AGE_DAYS * 864e5}&&t-Date.now()<=864e5)document.documentElement.classList.add("consent-set")}}catch(e){}})();`;
-const CONSENT_UNLOCK = 'if(document.documentElement.classList.contains("consent-set"))document.getElementById("pagina").removeAttribute("inert")';
-const CONSENT_CSP = GA_ID ? ` ${cspHash(CONSENT_BOOT)} ${cspHash(CONSENT_UNLOCK)}` : '';
+const CONSENT_CSP = GA_ID ? ` ${cspHash(CONSENT_BOOT)}` : '';
 function consentDialog() {
-  return `<div class="consent" id="consent" role="dialog" aria-modal="true" aria-labelledby="consent-brand consent-title" aria-describedby="consent-text"><div class="consent-in"><div class="logo consent-logo">${LOGO}<span id="consent-brand">${BRAND}</span></div><h2 id="consent-title">Cookies</h2><p id="consent-text">We gebruiken cookies om bezoeken te meten en de site te verbeteren. <a href="/privacy/#cookies">Privacy en cookies</a></p><div class="consent-btns"><button type="button" class="consent-btn" data-c="yes">Accepteren</button><button type="button" class="consent-btn" data-c="essential">Alleen essentieel</button></div></div></div><p class="consent-status sr" role="status"></p>`;
+  return `<section class="consent" id="consent" aria-labelledby="consent-title" aria-describedby="consent-text"><div class="consent-in"><p id="consent-text"><strong id="consent-title">Cookies</strong> Mogen we bezoeken meten met Google Analytics? Zonder toestemming plaatsen we geen statistiekcookies. <a href="/privacy/#cookies">Privacy en cookies</a></p><div class="consent-btns"><button type="button" class="consent-btn" data-c="essential">Alleen essentieel</button><button type="button" class="consent-btn" data-c="yes">Accepteren</button></div></div></section><p class="consent-status sr" role="status"></p>`;
 }
 
 export function networkFooter() {
@@ -105,7 +104,7 @@ ${NAV_OPT.blog ? `<link rel="alternate" type="application/rss+xml" title="${SITE
 ${ld.map((x) => `<script type="application/ld+json">${JSON.stringify(x).replace(/</g, '\\u003c')}</script>`).join('\n')}
 </head>
 <body${hasCta ? ' class="has-cta"' : ''}${GA_ID ? ` data-ga="${GA_ID}"` : ''}${BASE ? ` data-base="${BASE}"` : ''}>
-${GA_ID ? `<div id="pagina" inert><script>${CONSENT_UNLOCK}</script>` : ''}
+${GA_ID ? '<div id="pagina">' : ''}
 <a class="skip" href="#inhoud">Naar de inhoud</a>
 ${PREVIEW ? '<p class="preview">Testversie van WarmtepompenMatch.nl, nog niet live</p>' : ''}
 <header class="site"><div class="wrap">

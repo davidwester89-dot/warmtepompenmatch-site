@@ -1,4 +1,4 @@
-// Cookiewall en Google Analytics 4. Doet niets als er geen Metings-ID is (data-ga op <body> ontbreekt).
+// Cookiebanner en Google Analytics 4. Doet niets als er geen Metings-ID is (data-ga op <body> ontbreekt).
 // gtag.js wordt pas geladen na "Accepteren". "Alleen essentieel" = choice denied. Logica: ./lib/consent.js (getest).
 import { createConsent } from './lib/consent.js';
 
@@ -19,15 +19,10 @@ const BASE = body.dataset.base || '';
 const TOOLS = { [BASE + '/warmtepomp-keuzehulp/']: 'warmtepomp_keuzehulp', [BASE + '/terugverdientijd-berekenen/']: 'terugverdientijd' };
 
 const dialog = document.getElementById('consent');
-const root = document.getElementById('pagina');
 let returnFocus = null;
 
 function wallOpen() {
   return dialog && !dialog.hidden;
-}
-
-function focusables() {
-  return [...dialog.querySelectorAll('a[href], button:not([disabled])')].filter((el) => !el.hasAttribute('disabled'));
 }
 
 function setPressed() {
@@ -44,7 +39,6 @@ function close() {
   const wasInside = dialog.contains(document.activeElement);
   dialog.hidden = true;
   document.documentElement.classList.add('consent-set');
-  if (root) root.removeAttribute('inert');
   if (returnFocus && document.contains(returnFocus)) returnFocus.focus();
   else if (wasInside) {
     const m = document.getElementById('inhoud');
@@ -57,7 +51,8 @@ function open(focus) {
   if (!dialog) return;
   document.documentElement.classList.remove('consent-set');
   dialog.hidden = false;
-  if (root) root.setAttribute('inert', '');
+  // Banner, geen muur: niets wordt inert. Alleen ruimte onderaan zodat de footer bereikbaar blijft.
+  document.documentElement.style.setProperty('--consent-h', `${dialog.offsetHeight}px`);
   setPressed();
   if (focus) {
     returnFocus = document.activeElement;
@@ -88,19 +83,9 @@ document.addEventListener('keydown', (e) => {
     if (consent.choice()) { e.preventDefault(); close(); }
     return;
   }
-  if (e.key !== 'Tab') return;
-  const els = focusables();
-  if (!els.length) return;
-  const first = els[0];
-  const last = els[els.length - 1];
-  const active = document.activeElement;
-  if (e.shiftKey) {
-    if (active === first || !dialog.contains(active)) { e.preventDefault(); last.focus(); }
-  } else if (active === last || !dialog.contains(active)) {
-    e.preventDefault();
-    first.focus();
-  }
 });
+
+window.addEventListener('resize', () => { if (wallOpen()) document.documentElement.style.setProperty('--consent-h', `${dialog.offsetHeight}px`); });
 
 if (consent.enabled) {
   if (consent.init()) open(false);
