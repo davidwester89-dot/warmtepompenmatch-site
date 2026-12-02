@@ -1,3 +1,4 @@
+import { peerst } from '../src/parts.mjs';
 // Upgrade positie 8–20, batch 1 (upgradelijst E-CTA-1 17-11; bouw 19-11, push 26-11): /merken/itho-daalderop/ en /merken/remeha/.
 // Controleert: title/meta (Itho-title ongewijzigd), prijs-H2's met alleen bronbedragen uit de eigen prijslijst van het merk,
 // Amber 120 in het modelblok, propaanblok Remeha, FAQ (+ FAQPage), interne links, geen merkknop (WPM heeft geen betaalde partner),
@@ -93,7 +94,7 @@ test('upgrade L7: hub /merken/ blijft 2026-11-26; itho en remeha later op 30-11 
   const lm = [...sm.matchAll(/<loc>https:\/\/warmtepompenmatch\.nl([^<]*)<\/loc><lastmod>([^<]*)<\/lastmod>/g)];
   const op26 = lm.filter((m) => m[2] === '2026-11-26').map((m) => m[1]).sort();
   // CTA-copy 3-12 tilt /merken/ en de merkpagina's voorbij 26-11.
-  assert.equal(revisieDatum('/merken/', '2026-11-26'), '2026-12-01');
+  assert.equal(revisieDatum('/merken/', '2026-11-26'), '2026-12-02'); // design partners eerst 2-12
   assert.ok(!op26.includes('/merken/'), 'hub /merken/ later getild');
   assert.ok(!op26.includes(IT) && !op26.includes(RM), 'merkpagina\'s later getild');
   assert.ok(!op26.includes('/vergelijken/quatt-vs-remeha/'), 'latere laag tilt quatt-vs-remeha voorbij 26-11');
@@ -114,7 +115,7 @@ test('upgrade: ranglijst en clientmodule ongewijzigd', () => {
   const RANG = ranglijst();
   assert.deepEqual(RANG, ['daikin', 'nefitbosch', 'vaillant', 'mitsubishi', 'itho', 'panasonic', 'quatt', 'remeha'], 'ranglijst gelijk aan 1109607');
   const hub = lees('/merken/');
-  assert.deepEqual([...hub.matchAll(/<li class="pcard" data-id="([a-z-]+)"/g)].map((m) => m[1]), RANG);
+  assert.deepEqual([...hub.matchAll(/<li class="pcard" data-id="([a-z-]+)"/g)].map((m) => m[1]), peerst(RANG)); // partners eerst (Dave 2-12)
   assert.doesNotMatch(readFileSync('src/lib/merken.js', 'utf8'), /Amber 120', 'Grootste|Remeha warmtepomp met propaan/);
   assert.equal(FEATURES.itho.prijs.v, null); assert.equal(FEATURES.remeha.prijs.v, null);
   assert.equal(MERKEN.remeha.bronnen.length, 5);

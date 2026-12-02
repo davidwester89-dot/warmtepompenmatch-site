@@ -1,3 +1,4 @@
+import { peerst } from '../src/parts.mjs';
 import { test } from 'node:test';
 import assert from 'node:assert/strict';
 import { readFileSync, existsSync, readdirSync } from 'node:fs';
@@ -84,7 +85,7 @@ test('build: componenten, vergelijking in vaste volgorde, keuzehulp en rekenhulp
   assert.ok(!/#b44d22|#0e6b63|#4b3fc4/i.test(css), 'geen BM-, VM- of SM-accent');
   const v = read('dist/vergelijken/index.html');
   const rows = [...v.matchAll(/<tr data-id="(\w+)" data-naam="[^"]+" data-score="([\d.]+)"/g)];
-  assert.deepEqual(rows.map((r) => r[1]), ranglijst());
+  assert.deepEqual(rows.map((r) => r[1]), peerst(ranglijst())); // partners eerst (Dave 2-12)
   for (const [, id, sc] of rows) assert.equal(Number(sc), score(id).totaal);
   const h = read('dist/index.html');
   for (const k of ['class="hero-q"', 'class="trustbar"', 'class="logobar"', 'method-band']) assert.ok(h.includes(k), k);

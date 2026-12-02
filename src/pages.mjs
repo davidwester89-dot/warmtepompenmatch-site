@@ -11,7 +11,7 @@ import { knop } from './lib/partnerlinks.js';
 import { VRAGEN } from './lib/match.js';
 import { TYPES, bereken, isde2026, GASPRIJS, STROOMPRIJS, VASTRECHT_GAS } from './lib/kosten.js';
 import { GROEPEN, PUNTEN, IDS_PUNTEN, ranglijst, metType } from './lib/checklist.js';
-import { M, by, bron, B, featureBronnen, matchCta, article, faqHtml, pcard, matrix, methodBox, fv, checklistTable, aanbodTekst, logoImg, eur } from './parts.mjs';
+import { peerst, ptag, isPartner, M, by, bron, B, featureBronnen, matchCta, article, faqHtml, pcard, matrix, methodBox, fv, checklistTable, aanbodTekst, logoImg, eur } from './parts.mjs';
 import { leadCta, privacyOffertes } from './offerte.mjs';
 import { LEADS_AAN } from './leads.config.mjs';
 // Checklistscores weggehaald (29-10-2026): bijgewerkt-datum, lastmod en dateModified van alle pagina's die een score toonden.
@@ -41,6 +41,7 @@ export const EF_PADEN = new Set(['/vergelijken/', '/over/', '/merken/', '/merken
 export const bijgewerkt = (pg, upd) => ({ ...pg, lastmod: upd, stamp: { ...pg.stamp, updated: upd }, ...(pg.article ? { article: { ...pg.article, updated: upd } } : {}), ...(pg.schema ? { schema: pg.schema.map((x, j) => (j === 0 && 'dateModified' in x ? { ...x, dateModified: upd } : x)) } : {}) });
 
 const RANG = ranglijst();
+const PRANG = peerst(RANG); // overzichten: partners eerst (Dave 2-12)
 const logo = (id, maat = 'md') => logoImg(id, { maat });
 const komma = (n) => String(n).replace('.', ',');
 const jr = (n) => n.toFixed(1).replace('.', ',');
@@ -53,10 +54,11 @@ const faqSchema = (faq) => ({ '@context': 'https://schema.org', '@type': 'FAQPag
 const homeFaq = [
   ['Hybride of all-electric: wat past bij mijn huis?', 'Is je huis matig of slecht geïsoleerd, dan past een hybride warmtepomp naast je cv-ketel. Een all-electric warmtepomp vraagt minstens redelijke isolatie: Rc 2,5 in dak en vloer, een geïsoleerde spouwmuur en hr++-glas. Zie <a href="/hybride-of-all-electric/">hybride of all-electric</a>.'],
   ['Hoeveel subsidie krijg ik in 2026?', 'Voor je eerste lucht-waterwarmtepomp € 1.025 plus € 225 per kW, en € 200 extra bij energielabel A+++. Een hybride van 4 kW met A+++ geeft € 2.125. Zie <a href="/isde-subsidie-warmtepomp-2026/">ISDE-subsidie 2026</a>.'],
-  ['Hoe komt de volgorde tot stand?', 'We kijken naar 10 vaste punten, zoals het aanbod (hybride, all-electric, bodem, lucht-lucht), propaan, garantie en of de prijs openbaar is. Merken die meer van die punten zelf noemen, staan hoger. Zie <a href="/over/#methode">zo vergelijken we</a>.'],
-  ['Verdient WarmtepompenMatch aan de merken?', 'Ja, via partnerlinks. Die herken je aan het label Partnerlink bij de knop. Sluit je via zo\'n link bijvoorbeeld een offerte af, dan kunnen wij daardoor een vergoeding krijgen. Dat kost jou niets extra en telt nooit mee in de volgorde of het advies.'],
+  ['Hoe komt de volgorde tot stand?', 'Partners staan bovenaan, met de tag Partner. Daarna kijken we naar 10 vaste punten, zoals het aanbod (hybride, all-electric, bodem, lucht-lucht), propaan, garantie en of de prijs openbaar is. Merken die meer van die punten zelf noemen, staan hoger. Het advies van de keuzehulp volgt alleen je huis. Zie <a href="/over/#methode">zo vergelijken we</a>.'],
+  ['Verdient WarmtepompenMatch aan de merken?', 'Ja, via partnerlinks. Die herken je aan het label Partnerlink bij de knop. Sluit je via zo\'n link bijvoorbeeld een offerte af, dan kunnen wij daardoor een vergoeding krijgen. Dat kost jou niets extra. In overzichten staan partners bovenaan; in het advies van de keuzehulp telt het nooit mee.'],
 ];
-const miniRows = RANG.map((id) => `<tr><th scope="row"><span class="rowlogo">${logo(id, 'sm')}</span><a href="/merken/${M[id].slug}/">${esc(M[id].naam)}</a></th>${[['hybride', 'Hybride'], ['allelectric', 'All-electric'], ['bodem', 'Bodem'], ['propaan', 'Propaan'], ['prijs', 'Prijs openbaar']].map(([k, l]) => `<td data-l="${l}">${fv(FEATURES[id][k], false)}</td>`).join('')}</tr>`).join('');
+const rijKnop = (id) => (isPartner(id) ? knop(id, 'home_tabel', 'btn sm') : `<a class="btn ghost sm" href="/merken/${M[id].slug}/">Bekijk ${esc(M[id].naam)}</a>`);
+const miniRows = PRANG.map((id) => `<tr><th scope="row"><span class="rowlogo">${logo(id, 'sm')}</span><a href="/merken/${M[id].slug}/">${esc(M[id].naam)}</a>${ptag(id)}<span class="ov-cta">${rijKnop(id)}</span></th>${[['hybride', 'Hybride'], ['allelectric', 'All-electric'], ['bodem', 'Bodem'], ['propaan', 'Propaan'], ['prijs', 'Prijs openbaar']].map(([k, l]) => `<td data-l="${l}">${fv(FEATURES[id][k], false)}</td>`).join('')}</tr>`).join('');
 // Lijn-iconen voor de kaarten (redesign-v1, Lucide-stijl): hybride = vlam, all-electric = bliksem, bodem = lagen, vergelijking = pijlen.
 const svgI = (d) => `<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">${d}</svg>`;
 const TYPE_ICO = { hybride: svgI('<path d="M12 3c2.5 3 5.5 5.2 5.5 9.5a5.5 5.5 0 0 1-11 0c0-2.2 1-3.6 2.2-4.6.1 2 1 3.2 2.3 3.6-.3-3.3.2-5.8 1-8.5z"/>'), allelectric: svgI('<path d="M13 2 4 14h7l-1 8 9-12h-7z"/>'), bodem: svgI('<path d="m12 3 9 5-9 5-9-5z"/><path d="m3 13 9 5 9-5"/><path d="m3 17.5 9 5 9-5"/>') };
@@ -83,7 +85,7 @@ export const home = {
 <ul class="trustbar">
 <li>${ICONS.kalender}<span>Gegevens gecontroleerd op <time datetime="${CHECKED}">${fmtDate(CHECKED)}</time>, bijgewerkt op <time datetime="${SCORE_WEG}">${fmtDate(SCORE_WEG)}</time></span></li>
 <li>${ICONS.bron}<span>Bron bij elk bedrag en elk punt</span></li>
-<li>${ICONS.schild}<span>Volgorde nooit betaald</span></li>
+<li>${ICONS.schild}<span>Keuzehulp altijd onafhankelijk</span></li>
 <li>${ICONS.gratis}<span>Gratis, zonder account</span></li>
 </ul>
 </div>
@@ -95,15 +97,15 @@ ${kopkolom('<h2>Drie soorten warmtepomp</h2>', `<p class="sub">Gemiddelde kosten
 ${typeCards()}`)}
 </div></section>
 <section class="sec"><div class="wrap">
-${kopkolom('<h2>De merken op een rij</h2>', `<p class="sub">Gesorteerd op het aantal checklistpunten dat het merk zelf op de eigen site noemt, bij gelijke stand op naam.</p>
-<div class="table-wrap"><table class="data stack"><thead><tr><th scope="col">Merk</th><th scope="col">Hybride</th><th scope="col">All-electric</th><th scope="col">Bodem</th><th scope="col">Propaan</th><th scope="col">Prijs openbaar</th></tr></thead><tbody>${miniRows}</tbody></table></div>
+${kopkolom('<h2>De merken op een rij</h2>', `<p class="sub">Partners eerst, daarna op het aantal checklistpunten dat het merk zelf op de eigen site noemt.</p>
+<div class="table-wrap out"><table class="data stack"><thead><tr><th scope="col">Merk</th><th scope="col">Hybride</th><th scope="col">All-electric</th><th scope="col">Bodem</th><th scope="col">Propaan</th><th scope="col">Prijs openbaar</th></tr></thead><tbody>${miniRows}</tbody></table></div>
 <p><a class="vlink" href="/vergelijken/">Alle 10 checklistpunten, met filters →</a></p>`)}
 </div></section>
 <section class="sec warm method-band"><div class="wrap">
 ${kopkolom('<div class="sec-head"><p class="eyebrow">Onze werkwijze</p><h2>Zo vergelijken we</h2></div>', `<ol class="steps how">
 <li><strong>Bron bij alles.</strong> Merkgegevens komen van de site van het merk, kosten van Milieu Centraal en subsidie van RVO.</li>
 <li><strong>Een vaste checklist.</strong> Tien punten, van aanbod en propaan tot garantie. We tellen alleen wat het merk zelf noemt.</li>
-<li><strong>Partners veranderen niets.</strong> Partnerlinks en offertepartners tellen nooit mee in de volgorde of het advies.</li>
+<li><strong>De keuzehulp is eerlijk.</strong> Eerst wat past bij je huis. In overzichten staan partners bovenaan, met de tag Partner.</li>
 </ol>
 <p class="author">Door <a href="/over/">${SITE.owner}</a> · <a href="/over/#methode">Hoe we vergelijken</a></p>`)}
 </div></section>
@@ -298,11 +300,11 @@ export const merkHub = {
   // CollectionPage met dateModified: elke lastmod-lift vereist dateModified (les 19-11 / SEO-review inhaal L2).
   schema: [
     { '@context': 'https://schema.org', '@type': 'CollectionPage', name: 'Alle warmtepompmerken op een rij', url: SITE.domain + '/merken/', description: 'Quatt, Daikin, Mitsubishi Electric, Vaillant, Nefit Bosch, Itho Daalderop, Remeha en Panasonic: per merk het aanbod, de checklist en voor wie het past.', inLanguage: 'nl-NL', dateModified: SCORE_WEG },
-    { '@context': 'https://schema.org', '@type': 'ItemList', itemListElement: RANG.map((id, i) => ({ '@type': 'ListItem', position: i + 1, url: `${SITE.domain}/merken/${M[id].slug}/`, name: M[id].naam })) },
+    { '@context': 'https://schema.org', '@type': 'ItemList', itemListElement: PRANG.map((id, i) => ({ '@type': 'ListItem', position: i + 1, url: `${SITE.domain}/merken/${M[id].slug}/`, name: M[id].naam })) },
   ],
-  body: `<h1>Alle warmtepompmerken op een rij</h1><p class="lead">Acht merken die in Nederland warmtepompen leveren. Gesorteerd op het aantal checklistpunten, bij gelijke stand op naam.</p>
+  body: `<h1>Alle warmtepompmerken op een rij</h1><p class="lead">Acht merken die in Nederland warmtepompen leveren. Partners eerst, daarna op het aantal checklistpunten.</p>
 <div class="actions"><a class="btn" href="${KEUZEHULP_HREF}">${KEUZEHULP_KNOP}</a><a class="btn ghost" href="/vergelijken/">Filter en vergelijk</a></div>
-<ol class="plist">${RANG.map((id, i) => pcard(id, { rank: i + 1, pos: 'lijst' })).join('')}</ol>
+<ol class="plist">${PRANG.map((id, i) => pcard(id, { rank: i + 1, pos: 'lijst' })).join('')}</ol>
 ${methodBox()}`,
 };
 
@@ -324,8 +326,8 @@ export const vsHub = {
 <p class="sub">"Deels" telt mee. Niet vermeld telt, net als nee, niet mee.</p>
 <p class="count" id="f-count" aria-live="polite">${IDS.length} van ${IDS.length} merken</p>
 </form>
-<div class="sortbar"><h2 style="margin:0">Alle merken naast elkaar</h2>${sel('f-sort', 'Sorteer op', [['score', 'Meeste checklistpunten'], ['naam', 'Naam']])}</div>
-${matrix(RANG)}
+<div class="sortbar"><h2 style="margin:0">Alle merken naast elkaar</h2>${sel('f-sort', 'Sorteer op', [['standaard', 'Standaard'], ['score', 'Meeste checklistpunten'], ['naam', 'Naam']])}</div>
+${matrix(PRANG)}
 <p class="empty" id="f-empty" hidden>Geen merk voldoet aan alles. Zet een filter uit of <a href="/warmtepomp-keuzehulp/">start de keuzehulp</a>.</p>
 <p class="src">De bron van elk punt staat op de pagina van elk merk.</p>
 ${methodBox()}
@@ -744,7 +746,7 @@ export const over = {
   schema: [{ '@context': 'https://schema.org', '@type': 'AboutPage', name: 'Over WarmtepompenMatch', about: ORG }],
   body: `<article class="prose"><h1>Over ons</h1><p class="lead">WarmtepompenMatch komt van het team achter BoekhoudMatch, VerduurzaamMatch en ShopMatch. We horen steeds dezelfde vragen: hybride of all-electric, welk merk, en wat kost het nu echt?</p>
 <p>Veel informatie over warmtepompen komt van installateurs en merken die je hun eigen product willen verkopen. Wij zetten de merken naast elkaar met wat ze zelf op hun site zetten, en rekenen met de onafhankelijke cijfers van Milieu Centraal en RVO.</p>
-<h2>Hoe we werken</h2><ul><li><strong>Alleen de bron.</strong> Elk checklistpunt komt van de site van het merk, elk bedrag van Milieu Centraal, RVO of het merk zelf, met link.</li><li><strong>Niets verzonnen.</strong> Staat iets niet op de site van het merk, dan staat er "niet vermeld". We plaatsen geen reviews of beoordelingen.</li><li><strong>Onafhankelijk.</strong> We installeren geen warmtepompen en verkopen niets.</li><li><strong>Partners tellen nooit mee</strong> in de volgorde of het advies. Partnerlinks worden bij de knoppen vermeld met één zin per blok.</li></ul>
+<h2>Hoe we werken</h2><ul><li><strong>Alleen de bron.</strong> Elk checklistpunt komt van de site van het merk, elk bedrag van Milieu Centraal, RVO of het merk zelf, met link.</li><li><strong>Niets verzonnen.</strong> Staat iets niet op de site van het merk, dan staat er "niet vermeld". We plaatsen geen reviews of beoordelingen.</li><li><strong>Onafhankelijk.</strong> We installeren geen warmtepompen en verkopen niets.</li><li><strong>Partners staan bovenaan</strong> in overzichten, met de tag Partner. In het advies van de keuzehulp tellen ze nooit mee. Partnerlinks worden bij de knoppen vermeld.</li></ul>
 </article>${methodBox()}<article class="prose"><h2>Wat telt de checklist?</h2><ul>${GROEPEN.map((g) => `<li><strong>${esc(g.naam)}:</strong> ${g.punten.map((k) => esc(PUNTEN[k].lang[0].toLowerCase() + PUNTEN[k].lang.slice(1))).join(', ')}.</li>`).join('')}</ul><p>"Standaard minstens 5 jaar garantie" is ja als het merk dat zonder voorwaarden geeft, deels als het alleen met een voorwaarde kan (zoals registratie of inbedrijfname door het merk) en nee als de standaardgarantie korter is. Noemt een merk een punt niet op de eigen site, dan staat er "niet vermeld". Dat levert geen punt op, net als nee. Zo kan een merk in de volgorde lager uitkomen omdat het minder openbaar maakt. In de keuzehulp tonen we alleen merken die het geadviseerde type zelf noemen (ja of deels), in dezelfde volgorde. Mist er iets? Mail ons, dan passen we het aan met bron.</p>
 <p>Fout gezien? Mail naar <a href="mailto:${SITE.email}">${SITE.email}</a>.</p>${LEADS_AAN ? `<p>Offertes vraag je aan via een offertepartner. ${SITE.name} is geen partij bij de offerte of de opdracht en ontvangt een vergoeding per aanvraag.</p>` : ''}</article>`,
 };

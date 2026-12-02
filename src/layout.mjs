@@ -127,7 +127,7 @@ ${foutGezien(url)}
 <div><p class="fh">Gidsen</p><ul><li><a href="/warmtepomp-kosten/">Wat kost een warmtepomp?</a></li><li><a href="/isde-subsidie-warmtepomp-2026/">ISDE-subsidie 2026</a></li><li><a href="/hybride-of-all-electric/">Hybride of all-electric</a></li><li><a href="/is-mijn-huis-geschikt-voor-een-warmtepomp/">Is mijn huis geschikt?</a></li><li><a href="/warmtepomp-terugverdientijd/">Terugverdientijd</a></li><li><a href="/warmtepomp-geluid/">Geluid en regels</a></li><li><a href="/gidsen/">Alle gidsen</a></li>${NAV_OPT.blog ? '<li><a href="/blog/">Blog</a></li>' : ''}</ul></div>
 </div>
 ${networkFooter()}
-<p class="fine">© 2026 ${SITE.name}. Partnerlinks hebben nooit invloed op de volgorde of het advies.</p>
+<p class="fine">© 2026 ${SITE.name}. Partners staan bovenaan in overzichten; in de keuzehulp tellen partnerlinks nooit mee.</p>
 </div></footer>
 ${hasCta ? `<a class="stickycta" href="${KEUZEHULP_HREF}" data-cta="sticky_match"${p.meetCta ? ' data-vendor="keuzehulp" data-pos="sticky"' : ''}>${ICONS.match}<span>${KEUZEHULP_KNOP}</span></a>` : ''}
 ${GA_ID ? `</div>${consentDialog()}` : ''}

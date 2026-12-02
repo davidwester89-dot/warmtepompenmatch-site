@@ -6,7 +6,7 @@ import { read, buildLive, htmlFiles } from './helpers.js';
 test('footer: geen "score", wel volgorde (partnerlinks)', () => {
   const fine = read('src/layout.mjs').match(/<p class="fine">.*?<\/p>/)[0];
   assert.doesNotMatch(fine, /score/i);
-  assert.match(fine, /nooit invloed op de volgorde/);
+  assert.match(fine, /Partners staan bovenaan in overzichten; in de keuzehulp tellen partnerlinks nooit mee/); // partners eerst (Dave 2-12)
 });
 
 test('privacy: vergoeding is een mogelijkheid ("kunnen ... krijgen"), geen zekerheid', () => {

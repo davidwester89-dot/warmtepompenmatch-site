@@ -1,7 +1,8 @@
-// Filters en sortering op /vergelijken/. Alleen tonen of verbergen; de volgorde komt uit de data (score, dan naam).
+// Filters en sortering op /vergelijken/. Alleen tonen of verbergen; standaard = buildvolgorde (partners eerst), anders score of naam.
 const form = document.getElementById('filters');
 const tbody = document.querySelector('#matrix tbody');
 const rows = [...tbody.rows];
+const start = [...rows]; // standaardvolgorde uit de build: partners eerst, dan checklist
 const count = document.getElementById('f-count');
 const empty = document.getElementById('f-empty');
 const sort = document.getElementById('f-sort');
@@ -18,6 +19,7 @@ function apply() {
 }
 function order() {
   const naam = (a, b) => a.dataset.naam.localeCompare(b.dataset.naam, 'nl');
+  if (sort.value === 'standaard') { start.forEach((r) => tbody.appendChild(r)); return; }
   const by = sort.value === 'naam' ? naam : (a, b) => b.dataset.score - a.dataset.score || naam(a, b);
   [...rows].sort(by).forEach((r) => tbody.appendChild(r));
 }

@@ -40,7 +40,7 @@ test('Groenpand-Remeha: exact 6 CTA’s op 5 pagina’s (vs-pagina’s Remeha/Va
     ['/vergelijken/quatt-vs-remeha/', 'vs_b'],
     ['/vergelijken/remeha-vs-nefit-bosch/', 'vs_a'], // nieuwe vs-pagina 2-12 (plan verkeer)
     ['/vergelijken/remeha-vs-vaillant/', 'vs_a'], // nieuwe vs-pagina 2-12: de gewone knop()-plek van Remeha
-  ], JSON.stringify(hits));
+  ].concat([['/', 'home_tabel']]).sort((a, b) => key(a).localeCompare(key(b))), JSON.stringify(hits)); // home-tabel: partners eerst met knop (2-12)
 
   const hub = lees('/merken/');
   assert.ok(hub.includes(groenpandRemehaKnop('lijst', 'btn ghost sm')));
@@ -67,10 +67,10 @@ test('Groenpand-Remeha: exact 6 CTA’s op 5 pagina’s (vs-pagina’s Remeha/Va
   assert.match(it, /<a href="https:\/\/www\.ithodaalderop\.nl\/" rel="noopener">Bron: Itho Daalderop<\/a>/);
   assert.equal((hub.match(/Bron: Itho Daalderop/g) || []).length, 1);
 
-  // Geen Groenpand op andere pagina's (blogs, geluid, privacy, home, Itho).
+  // Geen Groenpand op andere pagina's (blogs, geluid, privacy, Itho). Home sinds 2-12 wel: tabel partners eerst.
   for (const f of files('dist')) {
     const url = padVan(f);
-    if (['/merken/', '/merken/remeha/', '/vergelijken/quatt-vs-remeha/', '/vergelijken/remeha-vs-vaillant/', '/vergelijken/remeha-vs-nefit-bosch/', '/privacy/'].includes(url)) continue;
+    if (['/', '/merken/', '/merken/remeha/', '/vergelijken/quatt-vs-remeha/', '/vergelijken/remeha-vs-vaillant/', '/vergelijken/remeha-vs-nefit-bosch/', '/privacy/'].includes(url)) continue;
     assert.doesNotMatch(readFileSync(f, 'utf8'), /analytics\.groenpand\.nl/, url);
   }
 });

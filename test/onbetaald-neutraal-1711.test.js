@@ -1,3 +1,4 @@
+import { peerst } from '../src/parts.mjs';
 // Onbetaalde merkknoppen neutraal (besluit Moneymaker 17-11-2026, zoals TM dee721c): zonder goedgekeurde partnerlink geen knop
 // meer, maar een neutrale bronlink <a href="officiële site" rel="noopener">Bron: Merk</a> (geen class, target, data-cta,
 // data-vendor of sponsored). Info, checklist en ranglijst blijven gelijk. L7: alleen de 12 pagina's met een zichtbare
@@ -40,7 +41,7 @@ test('bronlink in plaats van knop op /merken/*, /merken/ en de 3 vs-pagina\'s; R
   const gpTop = groenpandRemehaKnop('merk_top');
   const gpBottom = groenpandRemehaKnop('merk_bottom');
   const gpVsB = groenpandRemehaKnop('vs_b', 'btn ghost');
-  assert.deepEqual([...hub.matchAll(/<li class="pcard" data-id="([a-z-]+)"/g)].map((m) => m[1]), RANG);
+  assert.deepEqual([...hub.matchAll(/<li class="pcard" data-id="([a-z-]+)"/g)].map((m) => m[1]), peerst(RANG)); // partners eerst (Dave 2-12)
   for (const id of RANG) {
     if (id === 'remeha') { assert.equal(hub.split(gpLijst).length - 1, 1, '/merken/ remeha groenpand'); assert.equal(hub.split(bron(id)).length - 1, 0, '/merken/ remeha geen bronknop'); }
     else assert.equal(hub.split(bron(id)).length - 1, 1, '/merken/ ' + id);
