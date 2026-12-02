@@ -47,6 +47,7 @@ export const ECTA = {
     '/vergelijken/quatt-vs-nefit-bosch/': OFFERTE, // nieuw 2-12 (actie 8)
     '/vergelijken/vaillant-vs-daikin/': OFFERTE, // nieuw 2-12 (actie 8)
     '/vergelijken/remeha-vs-vaillant/': OFFERTE, // nieuw 2-12 (actie 8)
+    '/vergelijken/remeha-vs-nefit-bosch/': OFFERTE, // nieuw 2-12 (plan verkeer)
     '/gidsen/': KEUZEHULP,
     '/warmtepomp-kosten/': OFFERTE,
     '/hybride-warmtepomp-kosten/': OFFERTE,
