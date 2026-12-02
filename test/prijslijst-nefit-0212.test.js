@@ -1,0 +1,31 @@
+// Prijslijst-upgrade 2-12-2026: /merken/nefit-bosch/ krijgt title/meta, H2 'Nefit Bosch prijslijst 2026',
+// drie hybride Box-bedragen uit de materiaallijsten (prijspeil 1-7-2026), FAQ + FAQPage en L7 op 2026-12-02. Geen merkknop.
+import { test } from 'node:test';
+import assert from 'node:assert/strict';
+import { readFileSync } from 'node:fs';
+import { execSync } from 'node:child_process';
+import { PRIJS_UPD, PRIJS_PADEN } from '../src/pages.mjs';
+
+execSync('node build.mjs', { env: { ...process.env, BASE: '', PREVIEW: '' }, stdio: 'ignore' });
+const h = readFileSync('dist/merken/nefit-bosch/index.html', 'utf8');
+const title = (x) => (x.match(/<title>([^<]*)<\/title>/) || [])[1];
+const meta = (x, n) => (x.match(new RegExp(`<meta name="${n}" content="([^"]*)"`)) || [])[1];
+
+test('nefit prijslijst: title en meta binnen de lengte', () => {
+  assert.equal(title(h), 'Nefit Bosch warmtepomp 2026: prijslijst en checklist');
+  assert.ok(title(h).length <= 60);
+  assert.ok(meta(h, 'description').length <= 155, meta(h, 'description'));
+});
+
+test('nefit prijslijst: H2 met Tower- en hybride Box-bedragen en bron', () => {
+  assert.match(h, /<h2>Nefit Bosch prijslijst 2026<\/h2>[\s\S]*€ 10\.743[\s\S]*€ 7\.644[\s\S]*€ 8\.084[\s\S]*€ 8\.523[\s\S]*prijspeil 1 juli 2026/);
+  assert.match(h, /materiaaloverzichten/);
+});
+
+test('nefit prijslijst: FAQ met 3 vragen en FAQPage; L7 2026-12-02 alleen op deze pagina', () => {
+  assert.match(h, /"@type":"FAQPage"/);
+  assert.match(h, /<summary>Wat kost een Nefit Bosch hybride warmtepomp volgens de prijslijst 2026\?<\/summary>/);
+  assert.equal(PRIJS_UPD, '2026-12-02');
+  assert.deepEqual([...PRIJS_PADEN], ['/merken/nefit-bosch/']);
+  assert.match(h, /"dateModified":"2026-12-02/);
+});
