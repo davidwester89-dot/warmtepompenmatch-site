@@ -721,3 +721,10 @@ footer.site .fine{color:var(--foot-c);border-top:1px solid rgba(255,255,255,.14)
   .hero .actions .btn:not(.ghost){width:100%}
   .cta-band .btn{width:100%;min-height:54px}
 }
+/* Tapdoelen op touchschermen minimaal 44x44 px (mobiel-optimalisatie 2-12-2026). Alleen layout. */
+@media (pointer:coarse){
+.report a,.ecta-alt a,.sub>a,.sec>p>a:only-child,.post-meta a,.wrap>p>a:only-child{display:inline-block;padding:12px 0;margin:-12px 0}
+.sources li,.article ul li{margin:0}.sources li>a,.article ul li>a:only-child{display:block;padding:10px 0}
+a.src,.sub>a{display:inline-block;min-width:44px;text-align:center}
+footer.site li a,.crumbs a,table a{display:inline-block;min-width:44px}
+}

@@ -20,7 +20,8 @@ const readMin = (w) => Math.max(1, Math.round(w / 200));
 const IMG = (name, w) => `/img/blog/${name}-${w}.webp`;
 /** Kopfoto: WebP in 600/900/1200 breed (1200×630), vaste maat tegen layoutverschuiving. */
 const heroHtml = (img) => `<figure class="post-hero"><img src="${IMG(img.name, 1200)}" srcset="${[600, 900, 1200].map((w) => `${IMG(img.name, w)} ${w}w`).join(', ')}" sizes="(max-width: 760px) calc(100vw - 40px), 700px" width="1200" height="630" alt="${esc(img.alt)}" fetchpriority="high" decoding="async">${img.caption ? `<figcaption class="src">${esc(img.caption)}</figcaption>` : ''}</figure>`;
-const thumbHtml = (img) => `<img class="post-thumb" src="${IMG(img.name, 600)}" width="600" height="315" alt="${esc(img.alt)}" loading="lazy" decoding="async">`;
+// Eerste kaart staat boven de vouw en is vaak de LCP: niet lazy laden (mobiel-optimalisatie 2-12-2026).
+const thumbHtml = (img, eerste = false) => `<img class="post-thumb" src="${IMG(img.name, 600)}" width="600" height="315" alt="${esc(img.alt)}" ${eerste ? 'fetchpriority="high"' : 'loading="lazy"'} decoding="async">`;
 /** HowTo uit de markdown: de genummerde lijst direct onder de kop uit frontmatter 'howto'. Stap = **Naam.** uitleg */
 function howtoSteps(md, kop) {
   const i = md.indexOf(`## ${kop}`);
@@ -101,7 +102,7 @@ export function blogIndex(posts) {
 <h1>Blog: warmtepomp kiezen</h1>
 <p class="lead">Welke warmtepomp past bij jouw huis en wat kost het? Kort uitgelegd, met bronnen.</p>
 <div class="postlist">
-${posts.map((x) => `<a class="card${x.image ? ' has-img' : ''}" href="${x.path}">${x.image ? thumbHtml(x.image) + '<div>' : ''}<time datetime="${x.date}">${fmtDate(x.date)}</time><h2 style="margin:.2em 0 .3em;font-size:1.3rem">${esc(x.title)}</h2><p>${esc(x.description)}</p><span class="more">Lees verder →</span>${x.image ? '</div>' : ''}</a>`).join('\n')}
+${posts.map((x, i) => `<a class="card${x.image ? ' has-img' : ''}" href="${x.path}">${x.image ? thumbHtml(x.image, i === 0) + '<div>' : ''}<time datetime="${x.date}">${fmtDate(x.date)}</time><h2 style="margin:.2em 0 .3em;font-size:1.3rem">${esc(x.title)}</h2><p>${esc(x.description)}</p><span class="more">Lees verder →</span>${x.image ? '</div>' : ''}</a>`).join('\n')}
 </div>
 <p>Liever alles naast elkaar? <a href="/vergelijken/">Vergelijk alle merken</a>.</p>
 ${matchCta()}`;
