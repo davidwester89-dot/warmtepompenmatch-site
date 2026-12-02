@@ -172,6 +172,9 @@ const LL_CONTEXT = {
 // Geen betaalde partner op WPM: geen merkknop, de bronlink en de keuzehulp-CTA blijven zoals ze zijn. Bodywijziging: UPGRADE_UPD (L7).
 export const UPGRADE_UPD = '2026-11-26';
 export const UPGRADE_PADEN = new Set(['/merken/itho-daalderop/', '/merken/remeha/']);
+// Prijslijst-upgrade 2-12-2026 (plan verkeer, WPM prio 1): Nefit Bosch hybride Box-bedragen uit de materiaallijsten (prijspeil 1-7-2026).
+export const PRIJS_UPD = '2026-12-02';
+export const PRIJS_PADEN = new Set(['/merken/nefit-bosch/']);
 // Groenpand-Remeha (SEO-review 484cf28): zichtbare knoptekst + partnerzin op deze pagina's, echte datumlift 26-11.
 // /merken/remeha/ had al 26-11 via UPGRADE; /vergelijken/ (hub) heeft geen eigen bodywijziging en blijft staan (bodyOnlyHubs).
 export const GROENPAND_UPD = '2026-11-26';
@@ -198,6 +201,18 @@ export const CTA_PADEN = new Set([
   '/warmtepomp-keuzehulp/',
 ]);
 const UPGRADE = {
+  nefitbosch: {
+    title: 'Nefit Bosch warmtepomp 2026: prijslijst en checklist',
+    description: 'Nefit Bosch prijslijst 2026: bruto prijzen van de Compress 5800i AW hybride Box en Tower uit de materiaallijsten (prijspeil 1-7-2026, excl. btw).',
+    prijsH2: 'Nefit Bosch prijslijst 2026',
+    rijen: [['Compress 5800i AW hybride Box, 4 kW', '€ 7.644'], ['Compress 5800i AW hybride Box, 5 kW', '€ 8.084'], ['Compress 5800i AW hybride Box, 7 kW', '€ 8.523']],
+    prijsNoot: 'Hybride Box: standaard materiaallijsten Compress 5800i AW 4, 5 en 7 hybride Box (buitenunit, hybride set box en toebehoren, zonder cv-ketel), gecontroleerd op 2 december 2026, prijspeil 1 juli 2026',
+    faq: [
+      ['Wat kost een Nefit Bosch hybride warmtepomp volgens de prijslijst 2026?', 'In de standaard materiaallijsten van Nefit Bosch (prijspeil 1 juli 2026) kost een Compress 5800i AW hybride Box bruto € 7.644 (4 kW), € 8.084 (5 kW) of € 8.523 (7 kW), exclusief btw. Dat is de buitenunit met de hybride set box en standaard toebehoren. De cv-ketel en de installatie komen erbij. Wat je echt betaalt, staat in de offerte van je installateur. Zie ook <a href="/hybride-warmtepomp-kosten/">wat een hybride warmtepomp kost</a>.'],
+      ['Wat kost een Nefit Bosch all-electric warmtepomp?', 'Volgens dezelfde materiaallijsten kost een Compress 5800i AW Tower all-electric bruto € 10.743 (5 kW), € 11.182 (7 kW) of € 13.833 (10 kW), exclusief btw en installatie. De Tower is een binnenunit met boiler voor warm tapwater.'],
+      ['Waar vind ik de Nefit Bosch prijslijst?', 'Nefit Bosch zet per warmtepomp een <a href="https://www.nefit-bosch.nl/professioneel/installateurs/documenten/materiaaloverzichten/" rel="noopener">standaard materiaallijst</a> op de site, met bruto prijzen exclusief btw voor installateurs. Netto prijzen en voorwaarden lopen via de groothandel.'],
+    ],
+  },
   itho: {
     description: 'Itho Daalderop warmtepomp prijs 2026: Amber 65, 95 en 120 volgens de prijslijst per 1-1-2026 (bruto, excl. btw), plus checklist van 10 punten met bron.',
     prijsH2: 'Itho Daalderop warmtepomp prijs 2026',
@@ -242,6 +257,7 @@ const typeVan = (id) => (FEATURES[id].hybride.v === 'ja' ? 'hybride' : 'allelect
 const merkPagesRaw = IDS.map((id) => {
   const p = M[id];
   const u = UPGRADE[id] || {};
+  const faqAll = (p.faq || u.faq) ? [...(p.faq || []), ...(u.faq || [])] : null;
   const path = `/merken/${p.slug}/`;
   const h1 = `${p.naam} warmtepomp: aanbod, checklist en voor wie`;
   const pos = RANG.indexOf(id) + 1;
@@ -252,7 +268,7 @@ const merkPagesRaw = IDS.map((id) => {
     ? `<h2>Prijzen</h2><p class="sub">Zoals ${esc(p.naam)} ze op de eigen site toont.</p><div class="table-wrap"><table class="data stack"><thead><tr><th scope="col">Model</th><th scope="col">Prijs</th><th scope="col">Toelichting</th></tr></thead><tbody>${p.prijzen.map(([n, pr, w]) => `<tr><th scope="row">${esc(n)}</th><td data-l="Prijs"><strong>${esc(pr)}</strong></td><td data-l="Toelichting">${esc(w)}</td></tr>`).join('')}</tbody></table></div>`
     : `<h2>${esc(u.prijsH2 || 'Prijzen (indicatief)')}</h2><p>${esc(p.naam)} noemt geen consumentenprijzen op de eigen site; je koopt via een installateur en de prijs staat in je offerte.</p>${p.indicatief ? `<p class="sub">${esc(p.indicatief.intro)}</p><div class="table-wrap"><table class="data stack"><caption class="sr-only">Indicatieve prijzen ${esc(p.naam)}</caption><thead><tr><th scope="col">Model</th><th scope="col">Indicatieve prijs</th></tr></thead><tbody>${[...p.indicatief.rijen, ...(u.rijen || [])].map(([n, pr]) => `<tr><th scope="row">${esc(n)}</th><td data-l="Indicatieve prijs"><strong>${esc(pr)}</strong></td></tr>`).join('')}</tbody></table></div><p class="src">Indicatief. Bron: <a href="${p.indicatief.bron[1]}" rel="noopener">${esc(p.indicatief.bron[0])}</a>${u.prijsNoot ? `. ${esc(u.prijsNoot)}` : ''}</p>` : ''}<p>Indicatief voor alle merken: een hybride warmtepomp kost gemiddeld ${eur(TYPES.hybride.kosten)} en een all-electric ${eur(TYPES.allelectric.kosten)}, inclusief installatie en btw, vóór subsidie (Milieu Centraal). De ISDE-subsidie van 2026 is daarvan nog niet afgetrokken. Zie <a href="/warmtepomp-kosten/">wat een warmtepomp kost</a> en <a href="/isde-subsidie-warmtepomp-2026/">de ISDE-subsidie</a>.</p>`;
   return {
-    ...article({ path, title: t, h1, description: d, og: `merk-${id}`, parents: [['/merken/', 'Merken']], faq: p.faq || u.faq }),
+    ...article({ path, title: t, h1, description: d, og: `merk-${id}`, parents: [['/merken/', 'Merken']], faq: faqAll }),
     ...(p.extraChecked ? { stamp: { checked: p.extraChecked }, lastmod: p.extraChecked } : {}),
     navPath: '/merken/',
     body: `<article><div class="phead"><span class="phead-logo">${logoImg(id, { maat: 'lg', eager: true })}</span><span class="tag best">${esc(STERK_IN[id])}</span></div><h1>${esc(h1)}</h1>${by()}<p class="lead">${esc(p.kort)}</p>${VS_CONTEXT[id] || ''}
@@ -264,7 +280,7 @@ ${LL_CONTEXT[id] || ''}${p.extra || ''}${prijsBlok}${u.extra || ''}
 <h2>Checklist: wat biedt ${esc(p.naam)}?</h2><p class="sub">Tien vaste punten, uit de site van het merk. Niet vermeld levert geen punt op, net als nee. <a href="/over/#methode">Zo tellen we</a></p>${checklistTable(id)}
 <h2>Sterk en let op</h2><div class="pm"><div class="card plus"><h3>Sterk</h3><ul>${p.plus.map((x) => `<li>${esc(x)}</li>`).join('')}</ul></div><div class="card min"><h3>Let op</h3><ul>${p.min.map((x) => `<li>${esc(x)}</li>`).join('')}</ul></div></div>
 <h2>Voor wie?</h2><p>${esc(p.voor)}</p>
-${(p.faq || u.faq) ? faqHtml(p.faq || u.faq) : ''}${leadCta(typeVan(id), 'merk')}
+${faqAll ? faqHtml(faqAll) : ''}${leadCta(typeVan(id), 'merk')}
 <div class="out">${knop(id, 'merk_bottom')}</div>
 <h2>Alternatieven</h2><ul class="gidslijst">${alt.map((x) => `<li class="withlogo">${logo(x, 'sm')}<a href="/merken/${M[x].slug}/">${esc(M[x].naam)}</a> · ${esc(STERK_IN[x])}</li>`).join('')}${(RELATED[id] || []).map(([h, tt]) => `<li><a href="${h}">${esc(tt)}</a></li>`).join('')}<li><a href="/vergelijken/">Alle merken naast elkaar</a></li></ul>
 <p class="sub">Alle merken: ${IDS.filter((x) => x !== id).map((x) => `<a href="/merken/${M[x].slug}/">${esc(M[x].naam)}</a>`).join(' · ')}</p>
