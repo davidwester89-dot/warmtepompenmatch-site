@@ -25,6 +25,7 @@ cards={
  'vs-quatt-vs-nefit-bosch':('Quatt of Nefit Bosch?','Hybride warmtepomp vergelijken'),
  'vs-vaillant-vs-daikin':('Vaillant of Daikin?','Verschillen op een rij'),
  'vs-remeha-vs-vaillant':('Remeha of Vaillant?','Verschillen op een rij'),
+ 'vs-remeha-vs-nefit-bosch':('Remeha of Nefit Bosch?','Prijslijsten 2026 vergelijken'),
  'warmtepomp-kosten':('Wat kost een warmtepomp in 2026?','Kosten per type en de subsidie'),
  'warmtepomp-terugverdientijd':('Terugverdientijd van een warmtepomp','Zo reken je het uit'),
  'isde-subsidie-warmtepomp-2026':('ISDE-subsidie warmtepomp 2026','Bedragen, voorwaarden en 2027'),
