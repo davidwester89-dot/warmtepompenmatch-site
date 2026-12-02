@@ -20,7 +20,7 @@ const padVan = (f) => '/' + f.replace(/^dist\/?/, '').replace(/index\.html$/, ''
 const gpHref = GROENPAND_TT_URL.replace(/&/g, '&amp;');
 const gpRe = /<a class="[^"]*" href="https:\/\/analytics\.groenpand\.nl\/c\?c=40779&amp;m=12&amp;a=519643&amp;r=&amp;u=%2F" rel="sponsored nofollow noopener" target="_blank" data-vendor="groenpand" data-pos="([^"]*)" data-cta="outbound">Vraag een Remeha-offerte aan bij Groenpand<\/a> <span class="ecta-label">Partnerlink<\/span>/g;
 
-test('Groenpand-Remeha: exact 4 CTA’s op 3 pagina’s; Itho neutraal; bronregels blijven; PARTNERLINKS/E-CTA-1-reflink leeg', () => {
+test('Groenpand-Remeha: exact 5 CTA’s op 4 pagina’s (vs-pagina Remeha/Vaillant sinds 2-12); Itho neutraal; bronregels blijven; PARTNERLINKS/E-CTA-1-reflink leeg', () => {
   assert.equal(LABEL, 'Partnerlink');
   assert.equal(GROENPAND_REMEHA_TEKST, 'Vraag een Remeha-offerte aan bij Groenpand');
   assert.equal(GROENPAND_TT_URL, 'https://analytics.groenpand.nl/c?c=40779&m=12&a=519643&r=&u=%2F');
@@ -38,6 +38,7 @@ test('Groenpand-Remeha: exact 4 CTA’s op 3 pagina’s; Itho neutraal; bronrege
     ['/merken/remeha/', 'merk_bottom'],
     ['/merken/remeha/', 'merk_top'],
     ['/vergelijken/quatt-vs-remeha/', 'vs_b'],
+    ['/vergelijken/remeha-vs-vaillant/', 'vs_a'], // nieuwe vs-pagina 2-12: de gewone knop()-plek van Remeha
   ], JSON.stringify(hits));
 
   const hub = lees('/merken/');
@@ -68,7 +69,7 @@ test('Groenpand-Remeha: exact 4 CTA’s op 3 pagina’s; Itho neutraal; bronrege
   // Geen Groenpand op andere pagina's (blogs, geluid, privacy, home, Itho).
   for (const f of files('dist')) {
     const url = padVan(f);
-    if (['/merken/', '/merken/remeha/', '/vergelijken/quatt-vs-remeha/', '/privacy/'].includes(url)) continue;
+    if (['/merken/', '/merken/remeha/', '/vergelijken/quatt-vs-remeha/', '/vergelijken/remeha-vs-vaillant/', '/privacy/'].includes(url)) continue;
     assert.doesNotMatch(readFileSync(f, 'utf8'), /analytics\.groenpand\.nl/, url);
   }
 });

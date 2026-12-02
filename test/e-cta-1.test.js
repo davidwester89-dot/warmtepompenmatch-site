@@ -13,10 +13,10 @@ import { PARTNERLINKS, HUISASSIST_URL } from '../src/lib/partnerlinks.js';
 import * as P from '../src/pages.mjs';
 import { loadPosts } from '../src/blog.mjs';
 
-// Site-adapter WarmtepompenMatch: 26 kaartpagina's + nieuwe posts 18-11 en 2-12 = 28, allemaal alleen keuzehulp.
+// Site-adapter WarmtepompenMatch: 26 kaartpagina's + nieuwe posts 18-11 en 2-12 = 28, + 4 nieuwe vs-pagina's 2-12 = 32.
 const SITE = {
   root: 'dist',
-  aantal: 28,
+  aantal: 32,
   build: () => execSync('node build.mjs', { stdio: 'ignore', env: { ...process.env, BASE: '', PREVIEW: '' } }),
   file: (p) => join('dist', p, 'index.html'),
   gidsBlog: () => [...P.guides.map((g) => g.path), ...loadPosts().map((x) => x.path), '/gidsen/', '/blog/'],

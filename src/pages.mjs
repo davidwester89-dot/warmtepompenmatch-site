@@ -62,8 +62,8 @@ const svgI = (d) => `<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" 
 const TYPE_ICO = { hybride: svgI('<path d="M12 3c2.5 3 5.5 5.2 5.5 9.5a5.5 5.5 0 0 1-11 0c0-2.2 1-3.6 2.2-4.6.1 2 1 3.2 2.3 3.6-.3-3.3.2-5.8 1-8.5z"/>'), allelectric: svgI('<path d="M13 2 4 14h7l-1 8 9-12h-7z"/>'), bodem: svgI('<path d="m12 3 9 5-9 5-9-5z"/><path d="m3 13 9 5 9-5"/><path d="m3 17.5 9 5 9-5"/>') };
 const VS_ICO = svgI('<path d="M7 4 3 8l4 4"/><path d="M3 8h14"/><path d="m17 20 4-4-4-4"/><path d="M21 16H7"/>');
 const typeCards = () => `<div class="grid cards">${[['hybride', '/hybride-of-all-electric/'], ['allelectric', '/hybride-of-all-electric/'], ['bodem', '/warmtepomp-kosten/']].map(([k, h]) => { const t = TYPES[k]; return `<a class="card" href="${h}"><span class="ci" aria-hidden="true">${TYPE_ICO[k]}</span><h3>${esc(t.naam)}</h3><p>${esc(t.kort)}. Gemiddeld ${eur(t.kosten)}, subsidie ${eur(t.subsidie)}.</p><span class="more">Lees meer →</span></a>`; }).join('')}</div>`;
-const VS = [['/vergelijken/quatt-vs-remeha/', 'Quatt of Remeha', 'Twee hybrides met propaan: vaste prijs of via de installateur.'], ['/vergelijken/daikin-vs-mitsubishi-electric/', 'Daikin of Mitsubishi Electric', 'Twee Japanse merken met lucht-water en lucht-lucht.'], ['/vergelijken/vaillant-vs-nefit-bosch/', 'Vaillant of Nefit Bosch', 'Twee grote ketelmerken met propaanwarmtepompen.']];
-const vsCards = () => `<div class="grid cards">${VS.map(([h, t, d]) => `<a class="card" href="${h}"><span class="ci" aria-hidden="true">${VS_ICO}</span><h3>${esc(t)}</h3><p>${esc(d)}</p><span class="more">Bekijk de vergelijking →</span></a>`).join('')}</div>`;
+const VS = [['/vergelijken/quatt-vs-remeha/', 'Quatt of Remeha', 'Twee hybrides met propaan: vaste prijs of via de installateur.'], ['/vergelijken/daikin-vs-mitsubishi-electric/', 'Daikin of Mitsubishi Electric', 'Twee Japanse merken met lucht-water en lucht-lucht.'], ['/vergelijken/vaillant-vs-nefit-bosch/', 'Vaillant of Nefit Bosch', 'Twee grote ketelmerken met propaanwarmtepompen.'], ['/vergelijken/quatt-vs-nefit-bosch/', 'Quatt of Nefit Bosch', 'Twee hybrides met propaan: vaste prijs of 7 jaar onderdelengarantie.'], ['/vergelijken/vaillant-vs-daikin/', 'Vaillant of Daikin', 'Allebei stil en met propaan; het verschil zit in de garantie.'], ['/vergelijken/remeha-vs-vaillant/', 'Remeha of Vaillant', 'Twee ketelmerken: lijstprijzen of een bodemwarmtepomp.'], ['/vergelijken/daikin-vs-panasonic/', 'Daikin of Panasonic', 'Twee Japanse merken: breed aanbod of water tot 75 °C.']];
+const vsCards = (n = VS.length) => `<div class="grid cards">${VS.slice(0, n).map(([h, t, d]) => `<a class="card" href="${h}"><span class="ci" aria-hidden="true">${VS_ICO}</span><h3>${esc(t)}</h3><p>${esc(d)}</p><span class="more">Bekijk de vergelijking →</span></a>`).join('')}</div>`;
 const GIDSLINKS = [['/warmtepomp-kosten/', 'Wat kost een warmtepomp in 2026?'], ['/warmtepomp-terugverdientijd/', 'Terugverdientijd van een warmtepomp'], ['/isde-subsidie-warmtepomp-2026/', 'ISDE-subsidie voor een warmtepomp in 2026'], ['/hybride-of-all-electric/', 'Hybride of all-electric: wat past bij jouw huis?'], ['/warmtepomp-geluid/', 'Warmtepomp en geluid: regels en afstand'], ['/is-mijn-huis-geschikt-voor-een-warmtepomp/', 'Is mijn huis geschikt voor een warmtepomp?']];
 
 export const home = {
@@ -108,7 +108,7 @@ ${kopkolom('<div class="sec-head"><p class="eyebrow">Onze werkwijze</p><h2>Zo ve
 <p class="author">Door <a href="/over/">${SITE.owner}</a> · <a href="/over/#methode">Hoe we vergelijken</a></p>`)}
 </div></section>
 <section class="sec"><div class="wrap">
-${kopkolom('<h2>Populaire vergelijkingen</h2>', vsCards())}
+${kopkolom('<h2>Populaire vergelijkingen</h2>', vsCards(3))}
 </div></section>
 <section class="sec tint"><div class="wrap split2"><div>
 ${kopRij('<h2>Gidsen</h2>')}<ul class="gidslijst">${GIDSLINKS.map(([h, t]) => `<li><a href="${h}">${esc(t)}</a></li>`).join('')}<li><a href="/terugverdientijd-berekenen/">Rekenhulp: terugverdientijd berekenen</a></li></ul>
@@ -142,10 +142,10 @@ ${VRAGEN.map((v, i) => `<fieldset class="q"><legend>${i + 1}. ${esc(v.vraag)}</l
 
 // ---- Merkpagina's ----
 const RELATED = {
-  quatt: [['/vergelijken/quatt-vs-remeha/', 'Quatt of Remeha'], ['/hybride-warmtepomp-kosten/', 'Wat kost een hybride warmtepomp?']], remeha: [['/vergelijken/quatt-vs-remeha/', 'Quatt of Remeha'], ['/hybride-warmtepomp-kosten/', 'Wat kost een hybride warmtepomp?']],
-  daikin: [['/vergelijken/daikin-vs-mitsubishi-electric/', 'Daikin of Mitsubishi Electric']], mitsubishi: [['/vergelijken/daikin-vs-mitsubishi-electric/', 'Daikin of Mitsubishi Electric']],
-  vaillant: [['/vergelijken/vaillant-vs-nefit-bosch/', 'Vaillant of Nefit Bosch']], nefitbosch: [['/vergelijken/vaillant-vs-nefit-bosch/', 'Vaillant of Nefit Bosch']],
-  itho: [['/warmtepomp-kosten/', 'Wat kost een warmtepomp?'], ['/hybride-warmtepomp-kosten/', 'Wat kost een hybride warmtepomp?'], ['/vergelijken/quatt-vs-remeha/', 'Quatt of Remeha']], panasonic: [['/hybride-of-all-electric/', 'Hybride of all-electric']],
+  quatt: [['/vergelijken/quatt-vs-remeha/', 'Quatt of Remeha'], ['/vergelijken/quatt-vs-nefit-bosch/', 'Quatt of Nefit Bosch'], ['/hybride-warmtepomp-kosten/', 'Wat kost een hybride warmtepomp?']], remeha: [['/vergelijken/quatt-vs-remeha/', 'Quatt of Remeha'], ['/vergelijken/remeha-vs-vaillant/', 'Remeha of Vaillant'], ['/hybride-warmtepomp-kosten/', 'Wat kost een hybride warmtepomp?']],
+  daikin: [['/vergelijken/daikin-vs-mitsubishi-electric/', 'Daikin of Mitsubishi Electric'], ['/vergelijken/vaillant-vs-daikin/', 'Vaillant of Daikin'], ['/vergelijken/daikin-vs-panasonic/', 'Daikin of Panasonic']], mitsubishi: [['/vergelijken/daikin-vs-mitsubishi-electric/', 'Daikin of Mitsubishi Electric']],
+  vaillant: [['/vergelijken/vaillant-vs-nefit-bosch/', 'Vaillant of Nefit Bosch'], ['/vergelijken/vaillant-vs-daikin/', 'Vaillant of Daikin'], ['/vergelijken/remeha-vs-vaillant/', 'Remeha of Vaillant']], nefitbosch: [['/vergelijken/vaillant-vs-nefit-bosch/', 'Vaillant of Nefit Bosch'], ['/vergelijken/quatt-vs-nefit-bosch/', 'Quatt of Nefit Bosch']],
+  itho: [['/warmtepomp-kosten/', 'Wat kost een warmtepomp?'], ['/hybride-warmtepomp-kosten/', 'Wat kost een hybride warmtepomp?'], ['/vergelijken/quatt-vs-remeha/', 'Quatt of Remeha']], panasonic: [['/vergelijken/daikin-vs-panasonic/', 'Daikin of Panasonic'], ['/hybride-of-all-electric/', 'Hybride of all-electric']],
 };
 // Contextlink naar de vergelijking die dicht bij pagina 1 staat (GSC wk 43: quatt-vs-remeha pos. 5, vaillant-vs-nefit-bosch pos. 10).
 const VS_CONTEXT = {
@@ -318,16 +318,16 @@ ${methodBox()}
 
 const sideRow = (label, a, b) => `<tr><th scope="row">${label}</th><td>${a}</td><td>${b}</td></tr>`;
 const KOSTEN_LINK = '<p>Wat een hybride precies kost, met en zonder nieuwe cv-ketel, staat bij <a href="/hybride-warmtepomp-kosten/">kosten van een hybride warmtepomp</a>.</p>';
-const cmp = ({ slug, a, b, h1, title, description, intro, rows, kiesA, kiesB, faq, landing = false }) => {
+const cmp = ({ slug, a, b, h1, title, description, intro, rows, kiesA, kiesB, faq, landing = false, date, kosten = KOSTEN_LINK }) => {
   const side = (id, kies, posn) => `<div class="card"><span class="pc-logo">${logo(id)}</span><span class="tag best">${esc(STERK_IN[id])}</span><h2>${esc(M[id].naam)}</h2><p class="pc-price"><strong>${esc(aanbodTekst(id))}</strong></p><p class="lbl" style="margin-top:14px">Kies ${esc(M[id].naam)} als</p><ul>${kies.map((x) => `<li>${x}</li>`).join('')}</ul><div class="out"><a href="/merken/${M[id].slug}/">Alles over ${esc(M[id].naam)} →</a></div></div>`;
   const cta = landing ? matchCta('Twijfel je nog tussen deze twee?', 'vs_antwoord') : matchCta();
   return {
-    ...article({ path: `/vergelijken/${slug}/`, title, h1, description, og: `vs-${slug}`, parents: [['/vergelijken/', 'Vergelijken']], faq }),
+    ...article({ path: `/vergelijken/${slug}/`, title, h1, description, og: `vs-${slug}`, parents: [['/vergelijken/', 'Vergelijken']], faq, ...(date ? { date } : {}) }),
     ...(landing ? { meetCta: true } : {}),
     navPath: '/vergelijken/',
-    body: `<article><h1>${esc(h1)}</h1>${by()}<p class="lead">${intro}</p>
+    body: `<article><h1>${esc(h1)}</h1>${by(date)}<p class="lead">${intro}</p>
 <h2>Snel antwoord</h2><div class="verdict">${side(a, kiesA, 'vs_a')}${side(b, kiesB, 'vs_b')}</div>
-${landing ? KOSTEN_LINK + cta : ''}
+${landing ? kosten + cta : ''}
 <h2>Verschillen</h2><div class="table-wrap"><table class="data side"><thead><tr><th scope="col"></th><th scope="col"><span class="thlogo">${logo(a, 'sm')}</span>${esc(M[a].naam)}</th><th scope="col"><span class="thlogo">${logo(b, 'sm')}</span>${esc(M[b].naam)}</th></tr></thead><tbody>${rows.map((r) => sideRow(...r)).join('')}</tbody></table></div>
 <h2>Checklist naast elkaar</h2><p class="sub">Tien vaste punten uit de sites van de merken. <a href="/over/#methode">Zo tellen we</a></p>
 <div class="table-wrap"><table class="data side"><thead><tr><th scope="col">Checklistpunt</th><th scope="col"><span class="thlogo">${logo(a, 'sm')}</span>${esc(M[a].naam)}</th><th scope="col"><span class="thlogo">${logo(b, 'sm')}</span>${esc(M[b].naam)}</th></tr></thead><tbody>${GROEPEN.map((g) => `<tr><th colspan="3" scope="colgroup" style="background:var(--sand)">${esc(g.naam)}</th></tr>${g.punten.map((k) => sideRow(esc(PUNTEN[k].lang), fv(FEATURES[a][k]), fv(FEATURES[b][k]))).join('')}`).join('')}</tbody></table></div>
@@ -336,7 +336,7 @@ ${faqHtml(faq)}${landing ? '' : cta}<p>Meer weten? <a href="/merken/${M[a].slug}
   };
 };
 
-export const vsPages = [
+const vsPagesOud = [
   cmp({
     slug: 'quatt-vs-remeha', a: 'quatt', b: 'remeha', h1: 'Quatt of Remeha: welke hybride warmtepomp kies je?',
     title: 'Quatt vs Remeha 2026: hybride warmtepomp',
@@ -375,6 +375,77 @@ export const vsPages = [
     landing: true,
   }),
 ].map((pg) => bijgewerkt(pg, pg.path === '/vergelijken/vaillant-vs-nefit-bosch/' ? '2026-12-01' : SCORE_WEG));
+
+// Vier nieuwe vergelijkingen (actie 8 affiliate-analyse 2-12-2026): vs-pagina's ranken al op positie 4-5, dus meer paren.
+// Alleen feiten uit src/lib/merken.js (bron per merk, gecontroleerd), UPGRADE (Remeha-prijslijst 19-11) en de geluidsgids.
+// Huisassist-offerteknop via E-CTA-1 (OFFERTE), merkknoppen blijven neutraal (Remeha: Groenpand, zoals overal).
+export const VS2_UPD = '2026-12-02';
+const LW_KOSTEN_LINK = '<p>Wat een lucht-waterwarmtepomp kost, met en zonder subsidie, staat bij <a href="/blog/lucht-water-warmtepomp-kosten/">lucht-water warmtepomp prijs 2026</a>.</p>';
+const vsPagesNieuw = [
+  cmp({
+    slug: 'daikin-vs-panasonic', a: 'daikin', b: 'panasonic', h1: 'Daikin of Panasonic: welke warmtepomp kies je?', date: VS2_UPD, landing: true, kosten: LW_KOSTEN_LINK,
+    title: 'Daikin vs Panasonic warmtepomp 2026: verschillen',
+    description: 'Daikin Altherma of Panasonic Aquarea? Twee Japanse merken met propaan. De verschillen in hybride, bodem, watertemperatuur, koelen en garantie op een rij.',
+    intro: 'Daikin en Panasonic zijn twee Japanse merken die je via een installateur koopt. Allebei hebben ze een lucht-waterwarmtepomp met propaan (R290) en airconditioners. Kies Daikin als je ook een hybride of bodemwarmtepomp wilt overwegen. Kies Panasonic als je meteen all-electric wilt en hoge watertemperaturen nodig hebt: de Aquarea L-serie levert water tot 75 °C.',
+    rows: [['Lucht-water met propaan', 'Altherma 4 H (R-290)', 'Aquarea L-serie (R290), water tot 75 °C'], ['Hybride', 'Ja, naast je cv-ketel', 'Niet vermeld'], ['Bodem', 'Altherma 3 GEO', 'Niet vermeld'], ['Lucht-lucht (airco)', 'Ja', 'Ja'], ['App', 'Onecta', 'Bediening via app'], ['Garantie', 'Tot 5 jaar na registratie (Stand By Me)', '2 jaar; 5 jaar via een Panasonic PRO Partner'], ['Kopen', 'Via een installateur', 'Via een installateur']],
+    kiesA: ['je wilt beginnen met een hybride naast je cv-ketel', 'je ook een bodemwarmtepomp wilt overwegen', 'je tot 5 jaar garantie wilt door de warmtepomp te registreren'],
+    kiesB: ['je meteen all-electric wilt en water tot 75 °C nodig hebt', 'je installateur Panasonic PRO Partner is (dan 5 jaar garantie)'],
+    faq: [
+      ['Wat is het verschil tussen Daikin en Panasonic?', 'Daikin heeft hybride, all-electric, bodem en lucht-lucht. Panasonic noemt op de consumentensite lucht-water (Aquarea) en airconditioners, maar geen hybride of bodemwarmtepomp. De Aquarea L-serie levert water tot 75 °C. Beide werken met propaan (R290).'],
+      ['Wat kost een Daikin of Panasonic warmtepomp?', 'Beide merken noemen geen consumentenprijzen; je koopt via een installateur. Gemiddeld kost een all-electric lucht-waterwarmtepomp € 12.000 vóór subsidie (Milieu Centraal). Zie <a href="/blog/lucht-water-warmtepomp-kosten/">wat een lucht-waterwarmtepomp kost</a>.'],
+      ['Welk merk geeft de langste garantie?', 'Daikin geeft tot 5 jaar garantie als je de warmtepomp registreert (Stand By Me). Panasonic geeft standaard 2 jaar, en 5 jaar als een Panasonic PRO Partner de installatie doet.'],
+      ['Kunnen beide koelen?', 'Ja. Daikin noemt verwarmen en koelen, en de Aquarea L-serie van Panasonic kan ook koelen. Beide merken verkopen daarnaast airconditioners (lucht-lucht).'],
+    ],
+  }),
+  cmp({
+    slug: 'quatt-vs-nefit-bosch', a: 'quatt', b: 'nefitbosch', h1: 'Quatt of Nefit Bosch: welke hybride warmtepomp kies je?', date: VS2_UPD, landing: true,
+    title: 'Quatt vs Nefit Bosch 2026: hybride warmtepomp',
+    description: 'Quatt Hybrid met vaste prijs vanaf € 4.449 na subsidie, of Nefit Bosch Compress 5800i AW via de installateur. De verschillen in prijs, koelen en garantie.',
+    intro: 'Quatt en Nefit Bosch leveren allebei een hybride warmtepomp met propaan en een all-electric model. Quatt verkoopt en installeert zelf, met vaste prijzen: de Hybrid Single (7 kW) kost € 4.449 na ISDE 2026. Nefit Bosch verkoopt via installateurs en geeft 7 jaar garantie op onderdelen als Nefit Bosch de inbedrijfname doet.',
+    rows: [['Hybride', 'Hybrid Single (7 kW) en Duo (14 kW)', 'Compress 5800i AW en 2000 AWF'], ['All-electric', 'Quatt All-Electric', 'Compress 5800i AW, 3800i AW en 2000 AWF'], ['Later all-electric', 'Hybrid Duo is All-Electric Ready', 'Alle hybride warmtepompen zijn all-electric ready'], ['Prijs', 'Hybrid Single € 4.449, Duo € 5.399 (na ISDE 2026, incl. basisinstallatie)', 'Geen consumentenprijs; materiaallijst Compress 5800i AW Tower all-electric 7 kW € 11.182 (bruto, excl. btw en installatie)'], ['Bodem', 'Niet vermeld', 'Compress 7000 LW; Compress 7801i LW(M) eind 2026'], ['Koelen', 'Met de add-on Chill, via de radiatoren', 'Ja, alle all-electric modellen'], ['Garantie', '2 jaar product, 1 jaar installatie', '7 jaar op onderdelen bij inbedrijfname door Nefit Bosch'], ['Kopen', 'Direct bij Quatt, eigen monteurs', 'Via een installateur']],
+    kiesA: ['je vooraf een vaste prijs wilt, inclusief installatie', 'je de subsidieaanvraag uit handen wilt geven', 'je één partij wilt voor de warmtepomp en de installatie'],
+    kiesB: ['je al een cv-ketel van Nefit Bosch hebt (die zijn allemaal geschikt voor hybride)', 'je de langste garantie op onderdelen wilt (7 jaar, met inbedrijfname door Nefit Bosch)', 'je ook een bodemwarmtepomp wilt overwegen'],
+    faq: [
+      ['Is Quatt goedkoper dan Nefit Bosch?', 'Quatt noemt vaste prijzen: Hybrid Single € 4.449 en Duo € 5.399, inclusief basisinstallatie en na ISDE 2026. Nefit Bosch noemt geen consumentenprijzen; de prijs staat in de offerte van je installateur. Gemiddeld kost een hybride warmtepomp € 6.200 vóór subsidie (Milieu Centraal). Zie <a href="/hybride-warmtepomp-kosten/">wat een hybride warmtepomp kost</a>.'],
+      ['Past een Nefit Bosch hybride op mijn huidige cv-ketel?', 'Nefit Bosch schrijft dat al zijn eigen cv-ketels geschikt zijn voor hybride gebruik. Heb je een ketel van een ander merk, vraag dan je installateur of die samenwerkt met de warmtepomp.'],
+      ['Welk merk geeft de langste garantie?', 'Nefit Bosch geeft 7 jaar garantie op onderdelen als Nefit Bosch de inbedrijfname doet. Quatt geeft standaard 2 jaar productgarantie en 1 jaar installatiegarantie.'],
+      ['Kan ik later van hybride naar all-electric?', 'Ja, bij allebei. De Quatt Hybrid Duo is All-Electric Ready. Volgens Nefit Bosch zijn alle hybride warmtepompen van het merk all-electric ready. Zie <a href="/hybride-of-all-electric/">hybride of all-electric</a>.'],
+    ],
+  }),
+  cmp({
+    slug: 'vaillant-vs-daikin', a: 'vaillant', b: 'daikin', h1: 'Vaillant of Daikin: welke warmtepomp kies je?', date: VS2_UPD, landing: true, kosten: LW_KOSTEN_LINK,
+    title: 'Vaillant vs Daikin warmtepomp 2026: verschillen',
+    description: 'Vaillant aroTHERM plus of Daikin Altherma 4 H? Allebei met propaan en stil. De verschillen in geluid, bodem, koelen, app en garantie naast elkaar.',
+    intro: 'Vaillant (aroTHERM plus, 3 tot 12 kW, 27,5 dB(A) op 3 meter) en Daikin (Altherma 4 H, 28 dB op 3 meter) hebben allebei een lucht-waterwarmtepomp met propaan, een bodemwarmtepomp, hybride systemen en airco. Het grootste verschil zit in de garantie: Vaillant 2 jaar plus 3 jaar via de installateur, Daikin tot 5 jaar na registratie.',
+    rows: [['Lucht-water met propaan', 'aroTHERM plus (R290), 3 tot 12 kW', 'Altherma 4 H (R-290)'], ['Geluid op 3 meter', '27,5 dB(A)', '28 dB'], ['Bodem', 'geoCOMPACT exclusive (R290)', 'Altherma 3 GEO'], ['Hybride', 'Ja, warmtepomp met cv-ketel', 'Ja, naast je cv-ketel'], ['Koelen met lucht-water', 'Ja', 'Ja'], ['App', 'myVAILLANT', 'Onecta'], ['Garantie', '2 jaar, plus 3 jaar als de installateur die aanvraagt', 'Tot 5 jaar na registratie (Stand By Me)'], ['Richtprijs van het merk', '€ 10.000 tot € 20.000 voor lucht-water, inclusief installatie, vóór ISDE', 'Niet vermeld']],
+    kiesA: ['je een lucht-waterwarmtepomp zoekt in vermogens van 3 tot 12 kW', 'je vooraf een richtprijs van het merk wilt zien', 'je installateur de extra 3 jaar garantie voor je aanvraagt'],
+    kiesB: ['je zelf tot 5 jaar garantie wilt regelen door te registreren', 'je installateur al met Daikin werkt'],
+    faq: [
+      ['Welke is stiller, Vaillant of Daikin?', 'Volgens de merken zelf: Vaillant aroTHERM plus 27,5 dB(A) op 3 meter en Daikin Altherma 4 H 28 dB op 3 meter. Het verschil is klein; de plek van de buitenunit telt meer. Zie <a href="/warmtepomp-geluid/">warmtepomp en geluid</a>.'],
+      ['Wat kost een Vaillant of Daikin warmtepomp?', 'Daikin noemt geen consumentenprijzen. Vaillant noemt een richtprijs voor een lucht-waterwarmtepomp: € 7.000 tot € 15.000 aanschaf en € 3.000 tot € 5.000 installatie, samen € 10.000 tot € 20.000 vóór ISDE-subsidie, voor een vrijstaande woning van 120 m². De echte prijs staat in je offerte.'],
+      ['Hebben beide een bodemwarmtepomp?', 'Ja. Vaillant heeft de geoCOMPACT exclusive met propaan (R290), Daikin de Altherma 3 GEO.'],
+      ['Welk merk geeft de langste garantie?', 'Allebei tot 5 jaar, op een andere manier. Daikin geeft tot 5 jaar als je de warmtepomp registreert (Stand By Me). Vaillant geeft 2 jaar, plus 3 jaar extra als de installateur die aanvraagt.'],
+    ],
+  }),
+  cmp({
+    slug: 'remeha-vs-vaillant', a: 'remeha', b: 'vaillant', h1: 'Remeha of Vaillant: welke warmtepomp kies je?', date: VS2_UPD, landing: true,
+    title: 'Remeha vs Vaillant warmtepomp 2026: verschillen',
+    description: 'Remeha Elga Ace en Confida of Vaillant aroTHERM plus? Twee ketelmerken met propaanwarmtepompen. De verschillen in aanbod, prijs en garantie op een rij.',
+    intro: 'Remeha en Vaillant zijn twee ketelmerken die je via een installateur koopt. Allebei hebben ze een hybride en een all-electric warmtepomp met propaan. Vaillant heeft ook een bodemwarmtepomp en noemt 27,5 dB(A) op 3 meter voor de aroTHERM plus. Remeha publiceert lijstprijzen: een Elga Ace hybride van 4 kW kost € 3.154 exclusief btw en installatie.',
+    rows: [['Hybride', 'Elga Ace en Confida', 'Hybride systemen (warmtepomp met cv-ketel)'], ['All-electric', 'Mercuria Ace en Confida', 'aroTHERM plus, 3 tot 12 kW'], ['Propaan (R290)', 'Confida, 4 tot 14 kW (Elga Ace werkt met R32)', 'aroTHERM plus'], ['Bodem', 'Niet vermeld', 'geoCOMPACT exclusive (R290)'], ['Koelen', 'Ja, de all-electric modellen', 'Ja, de aroTHERM plus'], ['App', 'Remeha Home-app', 'myVAILLANT'], ['Prijs', 'Prijslijst 2026: Elga Ace 4 kW € 3.154, Mercuria Ace E 4,5 kW € 4.364 (bruto, excl. btw en installatie)', 'Richtprijs lucht-water € 10.000 tot € 20.000, inclusief installatie, vóór ISDE'], ['Garantie', '2 jaar; tot 10 jaar met een betaald garantieplan via de installateur', '2 jaar, plus 3 jaar als de installateur die aanvraagt']],
+    kiesA: ['je al een Remeha-ketel hebt en met je eigen installateur werkt', 'je vooraf lijstprijzen wilt zien (prijslijst 2026)', 'je de garantie wilt verlengen tot 10 jaar (betaald plan)'],
+    kiesB: ['je ook een bodemwarmtepomp wilt overwegen', 'je een stille buitenunit zoekt (27,5 dB(A) op 3 meter)'],
+    faq: [
+      ['Wat kost een Remeha of Vaillant warmtepomp?', 'In de product-prijslijst 2026 van Remeha kost een Elga Ace hybride van 4 kW € 3.154 en een Mercuria Ace E all-electric van 4,5 kW € 4.364, bruto en exclusief btw en installatie. Vaillant noemt een richtprijs van € 10.000 tot € 20.000 voor een lucht-waterwarmtepomp inclusief installatie, vóór ISDE-subsidie. De echte prijs staat in je offerte.'],
+      ['Werken beide met propaan?', 'Ja. Bij Remeha werken de Confida 10 en Confida 40 met propaan (R290); de Elga Ace werkt met R32. Bij Vaillant werken de aroTHERM plus en de bodemwarmtepomp geoCOMPACT exclusive met propaan.'],
+      ['Welk merk geeft de langste garantie?', 'Standaard geven beide 2 jaar. Bij Vaillant komt er 3 jaar bij als de installateur die aanvraagt. Bij Remeha kun je via de installateur tegen betaling verlengen tot 10 jaar (Onderdelen Garantie Plan).'],
+      ['Heeft Remeha een bodemwarmtepomp?', 'Niet op de consumentensite. Vaillant heeft de geoCOMPACT exclusive met propaan. Ook Daikin, Nefit Bosch en Itho Daalderop hebben een bodemwarmtepomp; zie <a href="/vergelijken/">alle merken naast elkaar</a>.'],
+    ],
+  }),
+].map((pg) => bijgewerkt(pg, VS2_UPD));
+export const vsPages = [...vsPagesOud, ...vsPagesNieuw];
+// Inlinks naar de nieuwe vergelijkingen: hub /vergelijken/ (kaarten) en alle 8 merkpagina's (regel "Vergelijkingen:", plus Alternatieven bij de 6 merken in een nieuw paar). Eigen bodywijziging: VS2_UPD (L7).
+export const VS2_PADEN = new Set(['/vergelijken/', '/merken/daikin/', '/merken/itho-daalderop/', '/merken/mitsubishi-electric/', '/merken/nefit-bosch/', '/merken/panasonic/', '/merken/quatt/', '/merken/remeha/', '/merken/vaillant/']);
 
 // ---- Gidsen ----
 const G = [['/gidsen/', 'Gidsen']];
