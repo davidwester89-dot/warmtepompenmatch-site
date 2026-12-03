@@ -765,3 +765,6 @@ footer.site li a,.crumbs a,table a{display:inline-block;min-width:44px}
 
 /* Partnertag: label "Official Partner" (3-12) */
 .ptag::before{content:"Official";margin-right:.25em}
+
+/* Dave 3-12-2026: geen "Partnerlink" onder partnerknoppen; de tag Official Partner is genoeg. rel="sponsored" blijft. */
+.ecta-label,.ov-cta .ecta-label{display:none!important}

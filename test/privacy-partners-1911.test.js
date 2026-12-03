@@ -13,14 +13,14 @@ const lees = (p) => readFileSync(`dist${p === '/' ? '/index.html' : p + 'index.h
 const homeD = revisieDatum('/', '2026-11-30');
 
 test('privacy-partners: lastmod 2026-11-30, TradeTracker en Daisycon, geen verzonnen cookies', () => {
-  assert.equal(PRIVACY_UPDATED, '2026-12-02');
+  assert.equal(PRIVACY_UPDATED, '2026-12-03');
   assert.equal(Object.keys(PARTNERLINKS).length, 0);
   const nw = netwerkenVan({ groenpand: GROENPAND_TT_URL, huisassist: HUISASSIST_URL, essentisolatie: ESSENT_ISOLATIE_URL, energiedirect: ENERGIEDIRECT_URL, frankenergie: FRANK_ENERGIE_URL, nextenergy: NEXTENERGY_URL });
   assert.deepEqual(nw.map((n) => n.naam), ['TradeTracker', 'Daisycon']);
   const h = lees('/privacy/');
-  assert.match(h, /Laatst bijgewerkt <time datetime="2026-12-02">/);
+  assert.match(h, /Laatst bijgewerkt <time datetime="2026-12-03">/);
   assert.match(h, /Sommige knoppen zijn partnerlinks/);
-  assert.match(h, /<span class="ecta-label">Partnerlink<\/span>/);
+  assert.match(h, /de tag Official Partner/);
   assert.match(h, /rel="sponsored nofollow noopener"/);
   assert.match(h, /dan kunnen wij daardoor een vergoeding krijgen/);
   assert.match(h, /Dat kost jou niets extra/);
@@ -44,7 +44,7 @@ test('privacy-partners: lastmod 2026-11-30, TradeTracker en Daisycon, geen verzo
   assert.doesNotMatch(h, /Op dit moment staan er geen partnerlinks/);
   assert.doesNotMatch(h, /Impact/);
   const sm = readFileSync('dist/sitemap.xml', 'utf8');
-  assert.match(sm, /<loc>https:\/\/warmtepompenmatch\.nl\/privacy\/<\/loc><lastmod>2026-12-02<\/lastmod>/);
+  assert.match(sm, /<loc>https:\/\/warmtepompenmatch\.nl\/privacy\/<\/loc><lastmod>2026-12-03<\/lastmod>/);
   assert.ok(sm.includes(`<loc>https://warmtepompenmatch.nl/</loc><lastmod>${homeD}</lastmod>`));
 });
 
