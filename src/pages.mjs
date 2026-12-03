@@ -216,6 +216,9 @@ export const LW_PADEN = new Set(['/blog/lucht-water-warmtepomp-kosten/', '/warmt
 export const SPELL_UPD = '2026-12-03';
 export const SPELL_PADEN = new Set(['/warmtepomp-geluid/']);
 // Prijzencheck (3-12-2026): ISDE 2027 is definitief (RVO, Staatscourant 27-11-2026); tekst 'voorgenomen' aangepast (L7).
+// Partnerblog energiecontract (inhaalslag partnerblogs 3-12): nieuwe post + /blog/ (nieuwste post). Laatste in de keten in build.mjs.
+export const PB_UPD = '2026-12-03';
+export const PB_PADEN = new Set(['/blog/energiecontract-warmtepomp/', '/blog/']);
 export const ISDE27_UPD = '2026-12-03';
 export const ISDE27_PADEN = new Set(['/blog/beste-hybride-warmtepomp/', '/blog/warmtepomp-huren-of-kopen/', '/blog/warmtepomp-offerte-vergelijken/', '/hybride-warmtepomp-kosten/', '/isde-subsidie-warmtepomp-2026/', '/warmtepomp-kosten/', '/warmtepomp-terugverdientijd/']);
 export const CTA_UPD = '2026-12-01';
@@ -279,7 +282,7 @@ export const DAISYCON_UPD = '2026-11-30';
 export const TRAFFIC_UPD = '2026-11-30';
 export const TRAFFIC_PADEN = new Set(['/vergelijken/quatt-vs-remeha/', '/vergelijken/vaillant-vs-nefit-bosch/']);
 export const ESSENT_PADEN = new Set(['/is-mijn-huis-geschikt-voor-een-warmtepomp/', '/hybride-of-all-electric/', '/hybride-warmtepomp-kosten/']);
-export const ENERGIE_PADEN = new Set(['/warmtepomp-terugverdientijd/', '/hybride-warmtepomp-kosten/', '/terugverdientijd-berekenen/']);
+export const ENERGIE_PADEN = new Set(['/warmtepomp-terugverdientijd/', '/hybride-warmtepomp-kosten/', '/terugverdientijd-berekenen/', '/blog/energiecontract-warmtepomp/']); // + partnerblog 3-12
 export const DAISYCON_PADEN = new Set([...ESSENT_PADEN, ...ENERGIE_PADEN]);
 const partnerBlok = (zin, knoppen) => `<p>${zin}</p><div class="out">${knoppen}</div>`;
 const typeVan = (id) => (FEATURES[id].hybride.v === 'ja' ? 'hybride' : 'allelectric');

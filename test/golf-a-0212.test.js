@@ -25,7 +25,7 @@ test('Golf A L7: twee posts en /blog/ dragen 2026-12-02 overal; set gelijk aan h
   assert.deepEqual([...GOLFA_PADEN].sort(), [...HELPER_PADEN].sort());
   for (const p of GOLFA_PADEN) {
     const h = lees(p);
-    const d = ISDE27.has(p) ? '2026-12-03' : GOLFA_UPD;
+    const d = (ISDE27.has(p) || p === '/blog/') ? '2026-12-03' : GOLFA_UPD; // /blog/: partnerblog 3-12
     assert.equal(lastmod(p), d, p);
     assert.match(h, new RegExp(`"dateModified": ?"${d}"`), p);
     assert.match(h, new RegExp(`bijgewerkt (op )?<time datetime="${d}">`, 'i'), p);
@@ -34,8 +34,8 @@ test('Golf A L7: twee posts en /blog/ dragen 2026-12-02 overal; set gelijk aan h
 
 test('Golf A: alleen Golf A + lucht-water + vier vs-pagina\'s met inlinks (2-12) op 2-12; niets later; keuzehulp niet getild', () => {
   const op = [...sm().matchAll(/<loc>https:\/\/warmtepompenmatch\.nl([^<]*)<\/loc><lastmod>2026-12-02<\/lastmod>/g)].map((m) => m[1]).sort();
-  assert.deepEqual(op, [...new Set([...GOLFA_PADEN, ...LW_PADEN, ...VS2_PADEN, ...VS2_NIEUW, ...DR_PADEN_TEST, ...NOOT_PADEN_TEST])].filter((x) => x !== '/' && !ISDE27.has(x)).sort()); // '/' en '/privacy/': 3-12 (Partnerlink-label weg)
-  assert.deepEqual([...sm().matchAll(/<loc>https:\/\/warmtepompenmatch\.nl([^<]*)<\/loc><lastmod>2026-12-(?:0[3-9]|[12]\d|3[01])<\/lastmod>/g)].map((m) => m[1]).sort(), ['/', '/blog/beste-hybride-warmtepomp/', '/blog/warmtepomp-huren-of-kopen/', '/blog/warmtepomp-offerte-vergelijken/', '/hybride-warmtepomp-kosten/', '/isde-subsidie-warmtepomp-2026/', '/privacy/', '/warmtepomp-geluid/', '/warmtepomp-kosten/', '/warmtepomp-terugverdientijd/']); // geluid: spellingcheck 3-12; overige: ISDE 2027 definitief (prijzencheck 3-12)
+  assert.deepEqual(op, [...new Set([...GOLFA_PADEN, ...LW_PADEN, ...VS2_PADEN, ...VS2_NIEUW, ...DR_PADEN_TEST, ...NOOT_PADEN_TEST])].filter((x) => x !== '/' && x !== '/blog/' && !ISDE27.has(x)).sort()); // '/' en '/privacy/': 3-12 (Partnerlink-label weg)
+  assert.deepEqual([...sm().matchAll(/<loc>https:\/\/warmtepompenmatch\.nl([^<]*)<\/loc><lastmod>2026-12-(?:0[3-9]|[12]\d|3[01])<\/lastmod>/g)].map((m) => m[1]).sort(), ['/', '/blog/', '/blog/beste-hybride-warmtepomp/', '/blog/energiecontract-warmtepomp/', '/blog/warmtepomp-huren-of-kopen/', '/blog/warmtepomp-offerte-vergelijken/', '/hybride-warmtepomp-kosten/', '/isde-subsidie-warmtepomp-2026/', '/privacy/', '/warmtepomp-geluid/', '/warmtepomp-kosten/', '/warmtepomp-terugverdientijd/']); // geluid: spellingcheck 3-12; overige: ISDE 2027 definitief (prijzencheck 3-12)
   assert.equal(lastmod('/warmtepomp-keuzehulp/'), '2026-12-01');
   assert.equal(lastmod('/'), '2026-12-03');
 });
