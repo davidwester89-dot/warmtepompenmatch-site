@@ -25,7 +25,7 @@ export const LEADPARTNERS = {};
 
 /** Alleen voor een preview-build (LEADS_PREVIEW=1): nepformulier dat niets verstuurt of bewaart. */
 export const VOORBEELD = {
-  voorbeeld: { naam: 'Voorbeeldpartner', type: 'voorbeeld', privacy: '/privacy/#offertes', voor: Object.keys(CATEGORIEEN), max: 3 },
+  voorbeeld: { naam: 'Voorbeeldpartner', type: 'voorbeeld', privacy: '/privacy/#offertes', voor: Object.keys(CATEGORIEEN), max: 4 },
 };
 
 export function actievePartners({ preview = false, partners = LEADPARTNERS } = {}) {
