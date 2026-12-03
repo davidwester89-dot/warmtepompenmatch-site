@@ -227,6 +227,9 @@ export const ISDE27_UPD = '2026-12-03';
 export const NEXT_UPD = '2026-12-03';
 export const NEXT_PADEN = new Set(['/terugverdientijd-berekenen/']);
 export const ISDE27_PADEN = new Set(['/blog/beste-hybride-warmtepomp/', '/blog/warmtepomp-huren-of-kopen/', '/blog/warmtepomp-offerte-vergelijken/', '/hybride-warmtepomp-kosten/', '/isde-subsidie-warmtepomp-2026/', '/warmtepomp-kosten/', '/warmtepomp-terugverdientijd/']);
+// Offertemodule aan met Slimster (3-12-2026): offerteblok (leadCta) zichtbaar op gidsen en merkpagina's; /over/ wijzigt mee. Bodywijziging (L7).
+export const OFFERTE_UPD = '2026-12-03';
+export const OFFERTE_PADEN = new Set(['/hybride-of-all-electric/', '/merken/daikin/', '/merken/itho-daalderop/', '/merken/mitsubishi-electric/', '/merken/nefit-bosch/', '/merken/panasonic/', '/merken/quatt/', '/merken/vaillant/', '/over/']);
 export const CTA_UPD = '2026-12-01';
 export const CTA_PADEN = new Set([
   '/', '/blog/',

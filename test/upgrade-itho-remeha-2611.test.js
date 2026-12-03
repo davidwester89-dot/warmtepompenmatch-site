@@ -4,6 +4,7 @@ import { peerst } from '../src/parts.mjs';
 // Amber 120 in het modelblok, propaanblok Remeha, FAQ (+ FAQPage), interne links, geen merkknop (WPM heeft geen betaalde partner),
 // L7 alleen op deze twee pagina's (2026-11-26, hub /merken/ niet gelift), ranglijst en clientmodule merken.js ongewijzigd.
 import { test } from 'node:test';
+import { OFFERTE_PADEN } from '../src/pages.mjs';
 import assert from 'node:assert/strict';
 import { readFileSync } from 'node:fs';
 import { execSync } from 'node:child_process';
@@ -100,7 +101,7 @@ test('upgrade L7: hub /merken/ blijft 2026-11-26; itho en remeha later op 30-11 
   assert.ok(!op26.includes(IT) && !op26.includes(RM), 'merkpagina\'s later getild');
   assert.ok(!op26.includes('/vergelijken/quatt-vs-remeha/'), 'latere laag tilt quatt-vs-remeha voorbij 26-11');
   assert.ok(sm.includes(`<loc>https://warmtepompenmatch.nl/vergelijken/quatt-vs-remeha/</loc><lastmod>${revisieDatum('/vergelijken/quatt-vs-remeha/', '2026-11-30')}</lastmod>`));
-  assert.ok(lm.every((m) => m[2] <= '2026-12-02' || (m[2] === '2026-12-03' && ['/', '/privacy/', '/warmtepomp-geluid/', '/blog/', '/blog/energiecontract-warmtepomp/', '/merken/', '/merken/remeha/', '/vergelijken/quatt-vs-remeha/', '/vergelijken/remeha-vs-nefit-bosch/', '/vergelijken/remeha-vs-vaillant/', '/warmtepomp-keuzehulp/', ...ISDE27].includes(m[1])))); // 3-12: Partnerlink-label weg // 2-12: blog lucht-water (LW_PADEN) en Golf A (GOLFA_PADEN)
+  assert.ok(lm.every((m) => m[2] <= '2026-12-02' || (m[2] === '2026-12-03' && [...OFFERTE_PADEN, '/', '/privacy/', '/warmtepomp-geluid/', '/blog/', '/blog/energiecontract-warmtepomp/', '/merken/', '/merken/remeha/', '/vergelijken/quatt-vs-remeha/', '/vergelijken/remeha-vs-nefit-bosch/', '/vergelijken/remeha-vs-vaillant/', '/warmtepomp-keuzehulp/', ...ISDE27].includes(m[1])))); // 3-12: Partnerlink-label weg // 2-12: blog lucht-water (LW_PADEN) en Golf A (GOLFA_PADEN)
   assert.ok(!op26.includes('/vergelijken/'), 'hub /vergelijken/ niet op 26-11');
   for (const p of [IT, RM]) {
     const h = lees(p);

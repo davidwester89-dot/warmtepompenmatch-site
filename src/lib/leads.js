@@ -1,7 +1,7 @@
 // Offertemodule WarmtepompenMatch (overgenomen van VerduurzaamMatch, branch leadtest-offerte, aangepast naar één categorie).
 // Regels:
-// - LEADPARTNERS blijft LEEG tot er een partner is goedgekeurd (beoogd: Quatt, aangevraagd, nog niet goedgekeurd).
-//   Leeg = geen offertepagina, geen offerteknoppen, geen formulieren.
+// - LEADPARTNERS: alleen goedgekeurde partners. Leeg = geen offertepagina, geen offerteknoppen, geen formulieren.
+//   Sinds 3-12-2026: Slimster (partnerovereenkomst 3-12, €20 per netto aanvraag, exclusief per aanvraag, max. 4 installateurs).
 // - Elke aanvraag gaat naar precies één partner.
 // - Contactgegevens vult de bezoeker in het formulier van de partner in (iframe of doorverwijzing). Wij ontvangen en bewaren ze niet.
 // - De keuzehulp (match.js) en de checklist lezen dit bestand NOOIT: offertepartners hebben geen invloed op advies, score of volgorde.
@@ -18,10 +18,21 @@ export const POSTCODE_RE = /^[1-9][0-9]{3} ?[A-Za-z]{2}$/;
  * Goedgekeurde offertepartners. Volgorde = voorkeur per categorie.
  * type 'iframe': formulier van de partner op onze pagina (url + origin verplicht; prefill: ons veld -> hun parameter).
  * type 'redirect': trackinglink naar het formulier op de site van de partner.
+ * type 'embed': script van de partner dat het formulier in een container zet (script = https-url, origins = https-origins voor de CSP,
+ *   product = productcode van de partner). Laadt pas na het toestemmingsvinkje en een klik.
  * Voorbeeld (pas invullen na goedkeuring en akkoord):
  * quatt: { naam: 'Quatt', type: 'redirect', url: 'https://…', privacy: 'https://www.quatt.io/privacy', voor: ['hybride', 'allelectric'], max: 1 },
  */
-export const LEADPARTNERS = {};
+export const LEADPARTNERS = {
+  slimster: {
+    naam: 'Slimster', type: 'embed',
+    script: 'https://slimster.nl/embed/01a23ca8-7bd6-800f-813b-233c7179ae26/embed.js',
+    origins: ['https://slimster.nl', 'https://*.slimster.nl'],
+    product: 'HeatPump',
+    privacy: 'https://slimster.nl/over/privacy-en-cookiebeleid/',
+    voor: ['hybride', 'allelectric'], max: 4,
+  },
+};
 
 /** Alleen voor een preview-build (LEADS_PREVIEW=1): nepformulier dat niets verstuurt of bewaart. */
 export const VOORBEELD = {
@@ -34,7 +45,8 @@ export function actievePartners({ preview = false, partners = LEADPARTNERS } = {
     if (!x.naam || !Array.isArray(x.voor) || !x.voor.every((c) => c in CATEGORIEEN)) throw new Error(`Leadpartner ${id}: naam/voor ongeldig`);
     if (x.type === 'iframe' && !(/^https:\/\//.test(x.url) && /^https:\/\/[^/]+$/.test(x.origin) && x.url.startsWith(x.origin))) throw new Error(`Leadpartner ${id}: iframe vraagt https-url binnen origin`);
     if (x.type === 'redirect' && !/^https:\/\//.test(x.url)) throw new Error(`Leadpartner ${id}: redirect vraagt https-url`);
-    if (!['iframe', 'redirect', 'voorbeeld'].includes(x.type)) throw new Error(`Leadpartner ${id}: onbekend type ${x.type}`);
+    if (x.type === 'embed' && !(/^https:\/\/[^/]+\/.+\.js$/.test(x.script) && Array.isArray(x.origins) && x.origins.length && x.origins.every((o) => /^https:\/\/(\*\.)?[a-z0-9.-]+$/.test(o)) && x.origins.some((o) => x.script.startsWith(o + '/')) && /^[A-Za-z]+$/.test(x.product || ''))) throw new Error(`Leadpartner ${id}: embed vraagt https-script binnen origins en een product`);
+    if (!['iframe', 'redirect', 'embed', 'voorbeeld'].includes(x.type)) throw new Error(`Leadpartner ${id}: onbekend type ${x.type}`);
   }
   return p;
 }
@@ -75,5 +87,7 @@ export function iframeUrl(partner, a, subid = 'wpm') {
 /** Parameters voor GA4. Bewust zonder postcode, woning of bouwjaar. */
 export const analytics = (a, partnerId) => ({ maatregel: a.maatregel in CATEGORIEEN ? a.maatregel : 'onbekend', termijn: a.wanneer in WANNEER ? a.wanneer : 'onbekend', partner: partnerId || 'geen' });
 
-/** Origins voor frame-src in de CSP (alleen iframe-partners). */
-export const frameOrigins = (partners) => [...new Set(Object.values(partners).filter((x) => x.type === 'iframe').map((x) => x.origin))];
+/** Origins voor frame-src in de CSP (iframe- en embed-partners). */
+export const frameOrigins = (partners) => [...new Set(Object.values(partners).flatMap((x) => (x.type === 'iframe' ? [x.origin] : x.type === 'embed' ? x.origins : [])))];
+/** Origins voor script-, connect-, img- en form-action in de CSP (alleen embed-partners: hun script bouwt het formulier). */
+export const embedOrigins = (partners) => [...new Set(Object.values(partners).filter((x) => x.type === 'embed').flatMap((x) => x.origins))];

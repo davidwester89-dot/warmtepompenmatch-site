@@ -33,7 +33,7 @@ export const ENERGIE_CONTRACTEN = [
 function partnerKnop(url, tekst, vendor, pos, cls) {
   return `<span class="partner-cta"><a class="${cls}" href="${escAttr(url)}" rel="${ECTA_REL}" target="_blank" data-vendor="${escAttr(vendor)}" data-pos="${escAttr(pos)}" data-cta="outbound">${escAttr(tekst)}</a> <span class="ecta-label">${ECTA_LABEL}</span></span>`;
 }
-/** Compacte partnerkaarten (blog energiecontract, Dave 3-12 'strakker'): naam + tag, één regel, kleine knop. Volgorde = ENERGIE_CONTRACTEN (alfabetisch). */
+/** Compacte partnerkaarten (blog energiecontract, eigenaar 3-12 'strakker'): naam + tag, één regel, kleine knop. Volgorde = ENERGIE_CONTRACTEN (alfabetisch). */
 export const ENERGIE_USP = { energiedirect: 'Dynamisch, vast of variabel stroomcontract', frankenergie: 'App met actuele prijzen en slim laden voor je auto' };
 export function energieKaarten(pos, ptag = '') {
   return `<div class="out ekaarten">${ENERGIE_CONTRACTEN.map((p) => `<div class="ekaart"><p class="ekaart-naam"><strong>${escAttr(p.naam)}</strong>${ptag}</p><p class="ekaart-usp">${escAttr(ENERGIE_USP[p.id])}</p>${partnerKnop(p.url, `Bekijk ${p.naam}`, p.id, pos, 'btn sm')}</div>`).join('')}</div>`;

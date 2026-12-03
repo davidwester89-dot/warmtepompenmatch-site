@@ -27,5 +27,5 @@ test('nefit prijslijst: FAQ met 3 vragen en FAQPage; L7 2026-12-02 alleen op dez
   assert.match(h, /<summary>Wat kost een Nefit Bosch hybride warmtepomp volgens de prijslijst 2026\?<\/summary>/);
   assert.equal(PRIJS_UPD, '2026-12-02');
   assert.deepEqual([...PRIJS_PADEN], ['/merken/nefit-bosch/']);
-  assert.match(h, /"dateModified":"2026-12-02/);
+  assert.match(h, /"dateModified":"2026-12-03/); // offerteblok Slimster 3-12 (OFFERTE_PADEN) tilt de pagina verder
 });

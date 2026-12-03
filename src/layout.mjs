@@ -4,7 +4,7 @@ import { a11yTabellen } from './a11y-tabellen.mjs';
 import { GA_ID as GA_CONFIG } from './analytics.config.mjs';
 import { GA_ID_RE, CONSENT_KEY, CONSENT_VERSION, MAX_AGE_DAYS } from './lib/consent.js';
 import { networkFor } from './network.mjs';
-import { FRAMES, LEADS_PREVIEW } from './leads.config.mjs';
+import { FRAMES, EMBEDS, LEADS_PREVIEW } from './leads.config.mjs';
 import { KEUZEHULP_HREF, KEUZEHULP_KNOP } from './cta-copy.mjs';
 
 export const GA_ID = (process.env.GA_ID ?? GA_CONFIG).trim();
@@ -12,6 +12,7 @@ if (GA_ID && !GA_ID_RE.test(GA_ID)) throw new Error(`Ongeldige GA_ID "${GA_ID}"`
 // Test-site op GitHub Pages (davidwester89-dot.github.io/warmtepompenmatch-site/): BASE=/warmtepompenmatch-site, altijd noindex.
 export const BASE = (process.env.BASE || '').replace(/\/$/, '');
 export const PREVIEW = BASE !== '' || process.env.PREVIEW === '1' || LEADS_PREVIEW;
+const EMB = EMBEDS.length ? ' ' + EMBEDS.join(' ') : ''; // embed-partner (Slimster): alleen op /offerte/ in de CSP
 const G = GA_ID ? { script: ' https://www.googletagmanager.com', connect: ' https://*.google-analytics.com https://*.analytics.google.com https://www.googletagmanager.com', img: ' https://*.google-analytics.com https://www.googletagmanager.com' } : { script: '', connect: '', img: '' };
 
 export const SITE = {
@@ -77,13 +78,14 @@ export function layout(p) {
   const hasCta = !p.noCta && p.path !== '/warmtepomp-keuzehulp/' && p.path !== '/404.html';
   const og = `${SITE.domain}/og/${p.og || 'home'}.png`;
   const navPath = p.navPath || p.path;
+  const emb = p.path === '/offerte/' ? EMB : '';
   const robots = PREVIEW || p.noindex ? '<meta name="robots" content="noindex">' : '';
   const html = `<!doctype html>
 <html lang="nl">
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
-<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self'${CONSENT_CSP}${G.script}; style-src 'self' 'unsafe-inline'; img-src 'self' data:${G.img}; font-src 'self'; connect-src 'self'${G.connect} https://klikteller.matchteller.workers.dev; base-uri 'self'; form-action 'self'; object-src 'none'${FRAMES.length ? `; frame-src ${FRAMES.join(' ')}` : ''}">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self'${CONSENT_CSP}${G.script}${emb}; style-src 'self' 'unsafe-inline'${emb}; img-src 'self' data:${G.img}${emb}; font-src 'self'${emb}; connect-src 'self'${G.connect} https://klikteller.matchteller.workers.dev${emb}; base-uri 'self'; form-action 'self'${emb}; object-src 'none'${FRAMES.length ? `; frame-src ${FRAMES.join(' ')}` : ''}">
 ${GA_ID ? `<script>${CONSENT_BOOT}</script>` : ''}
 <meta name="referrer" content="strict-origin-when-cross-origin">
 ${p.path === '/' ? '<meta name="e08923fead07e26" content="c805cc3c2262098e1a99fce841da04b0" />' : ''}

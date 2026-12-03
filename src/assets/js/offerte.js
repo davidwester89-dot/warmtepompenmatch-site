@@ -4,7 +4,8 @@ import { LEADS, ROUTING } from './lib/leads.config.js';
 import { CATEGORIEEN, WANNEER, valideer, iframeUrl, analytics, normPostcode, POSTCODE_RE } from './lib/leads.js';
 import { OPTIES } from './lib/match.js';
 import { track } from './consent.js';
-import { metNoot } from './lib/partnerlinks.js';
+// Partnernoot hier lokaal (zelfde tekst als PARTNER_NOOT in src/lib/partnerlinks.js): partnerlinks.js is build-time en gaat niet naar de client.
+const metNoot = (html) => html + '<p class="pnoot">Sommige links zijn partnerlinks; het advies van de keuzehulp verandert daar nooit door.</p>';
 
 const form = document.getElementById('lead');
 const sets = [...form.querySelectorAll('fieldset[data-q]')];
@@ -99,6 +100,21 @@ function iframe(a, id, p) {
     });
   }
 }
+// Embed (Slimster): pas na toestemming + klik het script van de partner laden; dat zet het formulier in de container.
+function embed(a, id, p) {
+  const box = document.createElement('div');
+  box.id = 'slimster-form-container'; box.className = 'pembed'; box.style.width = '100%'; box.style.minHeight = '400px';
+  vak.replaceChildren(box);
+  const terug = new URL(bedankt(a, id), location.origin).href;
+  const fout = () => { vak.innerHTML = `<p class="alert">Het formulier van ${p.naam} kon niet laden. Probeer het later opnieuw of zet een adblocker voor deze pagina uit.</p>`; track('lead_partner_error', analytics(a, id)); };
+  const s = document.createElement('script');
+  s.src = p.script; s.async = true; s.referrerPolicy = 'strict-origin-when-cross-origin';
+  s.onload = () => {
+    try { const f = new window.SlimsterEmbed(p.product, terug, true, false); f.embed(box.id); track('lead_partner_view', analytics(a, id)); } catch { fout(); }
+  };
+  s.onerror = fout;
+  document.head.appendChild(s);
+}
 function redirect(a, id, p) {
   vak.innerHTML = metNoot(`<p><a class="btn" href="${p.url}" rel="sponsored nofollow noopener" target="_blank" data-lead-out="${id}">Naar het formulier van ${p.naam}</a></p><p class="src">Het formulier opent in een nieuw venster op de site van ${p.naam}.</p>`);
   vak.querySelector('a').addEventListener('click', () => track('lead_partner_click', analytics(a, id)));
@@ -109,7 +125,7 @@ document.getElementById('l-door').addEventListener('click', () => {
   if (verder) return; verder = true;
   const a = antwoorden(), id = pid(), p = LEADS[id];
   track('lead_consent', analytics(a, id));
-  if (p.type === 'iframe') iframe(a, id, p); else if (p.type === 'redirect') redirect(a, id, p); else voorbeeld(a, id);
+  if (p.type === 'iframe') iframe(a, id, p); else if (p.type === 'embed') embed(a, id, p); else if (p.type === 'redirect') redirect(a, id, p); else voorbeeld(a, id);
   vak.scrollIntoView({ block: 'start', behavior: reduce ? 'auto' : 'smooth' });
 });
 ok.addEventListener('change', () => { if (ok.checked) okFout.hidden = true; });

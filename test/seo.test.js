@@ -7,7 +7,7 @@ const unesc = (s) => s.replace(/&amp;/g, '&').replace(/&quot;/g, '"').replace(/&
 
 test('on-page SEO: unieke titels, meta 70-155, één H1, canonical = eigen URL, og, schema', () => {
   buildLive();
-  const files = htmlFiles().filter((f) => !f.endsWith('404.html'));
+  const files = htmlFiles().filter((f) => !f.endsWith('404.html') && !f.includes('offerte')); // offertepagina's zijn noindex (geen canonical, niet in sitemap)
   const sm = read('dist/sitemap.xml');
   const titles = new Map(); const descs = new Map();
   for (const f of files) {

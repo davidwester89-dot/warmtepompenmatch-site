@@ -2,7 +2,7 @@ import test from 'node:test';
 import assert from 'node:assert/strict';
 import { execSync } from 'node:child_process';
 import { readFileSync, existsSync } from 'node:fs';
-import { actievePartners, routing, categorieVan, valideer, iframeUrl, analytics, frameOrigins, LEADPARTNERS, CATEGORIEEN } from '../src/lib/leads.js';
+import { actievePartners, routing, categorieVan, valideer, iframeUrl, analytics, frameOrigins, embedOrigins, LEADPARTNERS, CATEGORIEEN } from '../src/lib/leads.js';
 import { OPTIES } from '../src/lib/match.js';
 import { buildLive, htmlFiles } from './helpers.js';
 
@@ -10,13 +10,23 @@ const IF = { naam: 'X', type: 'iframe', url: 'https://x.nl/form?a=1', origin: 'h
 const RD = { naam: 'Y', type: 'redirect', url: 'https://y.nl/c?x', privacy: 'https://y.nl/p', voor: ['hybride', 'allelectric'], max: 1 };
 const A = { maatregel: 'hybride', postcode: '3512ab', woning: 'hoek', bouwjaar: '1975', wanneer: 'direct' };
 
-test('leads: leeg tot goedkeuring; build zonder offertepagina, -knoppen of formulieren', () => {
-  assert.deepEqual(LEADPARTNERS, {});
+test('leads: Slimster actief (3-12); offertepagina noindex en niet in sitemap, embed-CSP alleen op /offerte/', () => {
+  assert.deepEqual(Object.keys(LEADPARTNERS), ['slimster']);
+  const s = LEADPARTNERS.slimster;
+  assert.equal(s.type, 'embed'); assert.equal(s.max, 4); assert.equal(s.product, 'HeatPump');
+  assert.deepEqual(s.voor, ['hybride', 'allelectric']);
+  assert.match(s.script, /^https:\/\/slimster\.nl\/embed\/[0-9a-f-]+\/embed\.js$/);
+  assert.deepEqual(embedOrigins(LEADPARTNERS), ['https://slimster.nl', 'https://*.slimster.nl']);
   buildLive();
-  assert.ok(!existsSync('dist/offerte/index.html'));
-  for (const f of htmlFiles()) { const h = readFileSync(f, 'utf8'); assert.doesNotMatch(h, /class="leadcta"|data-lead=|id="offertes"|Offertes aanvragen|frame-src|id="lead"/, f); }
-  assert.match(readFileSync('dist/js/lib/leads.config.js', 'utf8'), /export const LEADS = \{\};/);
+  const o = readFileSync('dist/offerte/index.html', 'utf8');
+  assert.match(o, /noindex/); assert.match(o, /maximaal <span data-pmax><\/span> installateurs/);
+  assert.match(o, /script-src[^;]*https:\/\/slimster\.nl/);
+  assert.doesNotMatch(o, /<script[^>]+slimster\.nl/, 'script van Slimster pas na toestemming en klik, niet in de HTML');
+  for (const f of htmlFiles()) if (!f.includes('offerte')) assert.doesNotMatch(readFileSync(f, 'utf8'), /script-src[^;]*slimster/, f);
+  assert.match(readFileSync('dist/js/lib/leads.config.js', 'utf8'), /"slimster":\{"naam":"Slimster","type":"embed"/);
   assert.ok(!readFileSync('dist/sitemap.xml', 'utf8').includes('/offerte/'));
+  assert.match(readFileSync('dist/hybride-warmtepomp-kosten/index.html', 'utf8'), /class="leadcta"/);
+  assert.match(readFileSync('dist/js/offerte.js', 'utf8'), /if \(!ok\.checked\)[\s\S]*p\.type === 'embed'/);
 });
 test('leads: één partner per categorie, eerste wint; validatie partners', () => {
   assert.deepEqual(routing(actievePartners({ partners: { x: IF, y: RD } })), { hybride: 'x', allelectric: 'y' });
