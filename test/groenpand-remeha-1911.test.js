@@ -51,7 +51,7 @@ test('Groenpand-Remeha: exact 6 CTA’s op 5 pagina’s (vs-pagina’s Remeha/Va
   assert.ok(rm.includes(`<div class="out">${groenpandRemehaKnop('merk_bottom')}</div>`));
   assert.equal((rm.match(new RegExp(gpRe.source, 'g')) || []).length, 2);
   // Bronregels naar remeha.nl blijven (prijslijst, productpagina's); geen CTA-attributen.
-  assert.match(rm, /<p class="src">Bronnen:[\s\S]*href="https:\/\/www\.remeha\.nl\/producten\/warmtepompen\/hybride-warmtepompen"/);
+  assert.match(rm, /<p class="src bronregel">Bronnen:[\s\S]*href="https:\/\/www\.remeha\.nl\/producten\/warmtepompen\/hybride-warmtepompen"/);
   assert.match(rm, /href="https:\/\/www\.remeha\.nl\/zakelijk\/documentatie\/product-prijslijst"/);
   for (const [tag] of rm.matchAll(/<a\b[^>]*>/g)) {
     const href = (tag.match(/href="([^"]*)"/) || [])[1] || '';
