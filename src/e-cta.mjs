@@ -25,7 +25,7 @@ export function resolve(cfg, path) {
     const p = cfg.partners[id];
     if (!p) throw new Error(`E-CTA-1 ${path}: onbekende partner ${id}`);
     if (!p.reflink) continue; // geen (goedgekeurde) reflink = geen CTA
-    partners.push({ id, naam: p.naam, href: p.reflink, subid: p.subid, vendor: p.vendor || id, zelfdeTab: !!p.zelfdeTab, tekst: p.tekst || '', intern: !!p.intern });
+    partners.push({ id, naam: p.naam, href: p.reflink, subid: p.subid, vendor: p.vendor || id, zelfdeTab: !!p.zelfdeTab, tekst: p.tekst || '', intern: !!p.intern, logo: p.logo || null });
   }
   // Minimum aantal betaalde partners voor een partnerblok: standaard 2; een site kan dit in de config verlagen (cfg.minBetaald).
   return { path, partners, fallback: partners.length < (cfg.minBetaald || 2) };
@@ -76,7 +76,9 @@ export function blokA(cfg, r) {
   if (r.fallback) {
     return `<aside class="ecta ecta-a ecta-fallback" data-ecta="A"${pmAttr(cfg)} aria-label="Direct vergelijken"><p class="ecta-kop"><strong>Direct vergelijken</strong></p><p class="ecta-knoppen">${intern(cfg, 'keuzehulp', 'A', 'btn')}</p><p class="ecta-alt">${intern(cfg, 'vergelijker', 'A')}</p></aside>`;
   }
-  const kaarten = r.partners.slice(0, MAX_A).map((p, i) => `<li class="ecta-kaart"><span class="ecta-naam">${esc(p.naam)}</span> ${knop(cfg, p, r.path, 'A', i + 1, 'btn ecta-knop')}</li>`).join('');
+  // Optioneel: logo (cfg.partners.x.logo = { src, w, h }) i.p.v. de naam, en cfg.ptag (tag Official Partner) achter elke betaalde partner.
+  const naam = (p) => (p.logo ? `<img class="ecta-logo" src="${esc(p.logo.src)}" alt="${esc(p.naam)}" width="${p.logo.w}" height="${p.logo.h}" loading="lazy" decoding="async">` : esc(p.naam)) + (cfg.ptag || '');
+  const kaarten = r.partners.slice(0, MAX_A).map((p, i) => `<li class="ecta-kaart"><span class="ecta-naam">${naam(p)}</span> ${knop(cfg, p, r.path, 'A', i + 1, 'btn ecta-knop')}</li>`).join('');
   return `<aside class="ecta ecta-a" data-ecta="A"${pmAttr(cfg)} aria-label="Direct vergelijken"><p class="ecta-kop"><strong>Direct vergelijken</strong></p><ul class="ecta-lijst">${kaarten}</ul><p class="ecta-alt"><a href="${cfg.keuzehulp.href}" data-cta="ecta-a">Of doe de keuzehulp</a></p>${noot(cfg)}</aside>`;
 }
 

@@ -7,6 +7,7 @@
 // TradeTracker-notatie onbekend (subid: null zolang open).
 import { KEUZEHULP_HREF, KEUZEHULP_KNOP, VERGELIJKER_HREF, VERGELIJKER_KNOP } from './cta-copy.mjs';
 import { HUISASSIST_URL, HUISASSIST_TEKST } from './lib/huisassist-cta.js';
+import { PTAG } from './parts.mjs';
 const KEUZEHULP = { partners: [] };
 // 2-12-2026 (analyse affiliate-kliks, Dave 2-12): Huisassist (Daisycon 22344, goedgekeurd, al live in de keuzehulp sinds 19-11)
 // ook in blok A/C op de pagina's met offerte-intentie: merken, vergelijkingen, kosten en keuzevragen. Eén betaalde partner is
@@ -20,13 +21,14 @@ export const ECTA = {
   ankerA: 'lead',
   minBetaald: 1,
   knop: { tekst: (p) => p.tekst || `Bekijk ${p.naam}` },
+  ptag: PTAG, // 3-12 (Dave): Official Partner-tag + logo per partner in blok A
   ankersC: ['<h2>Veelgestelde vragen</h2>', '<h2>Bronnen</h2>', '<aside class="cta">', '<div class="cta">', '</article>', '<p class="report">'],
   keuzehulp: { href: KEUZEHULP_HREF, tekst: KEUZEHULP_KNOP },
   vergelijker: { href: VERGELIJKER_HREF, tekst: VERGELIJKER_KNOP },
   partners: {
     // Wacht (kaart): geen enkele WPM-link geaccepteerd.
-    slimster: { naam: 'Slimster', reflink: '/offerte/', tekst: 'Vergelijk offertes via Slimster', subid: false, intern: true }, // eigen offertestap met Slimster-formulier (contract 3-12)
-    huisassist: { naam: 'Huisassist', reflink: HUISASSIST_URL, tekst: HUISASSIST_TEKST, subid: { param: 'ws', waarde: '{site}-{slug}-{pos}' } }, // Daisycon 22344, goedgekeurd (MM-OK 19-11)
+    slimster: { naam: 'Slimster', reflink: '/offerte/', tekst: 'Vergelijk offertes via Slimster', subid: false, intern: true, logo: { src: '/img/partners/slimster.webp', w: 120, h: 20 } }, // eigen offertestap met Slimster-formulier (contract 3-12)
+    huisassist: { naam: 'Huisassist', reflink: HUISASSIST_URL, tekst: HUISASSIST_TEKST, logo: { src: '/img/partners/huisassist.webp', w: 120, h: 25 }, subid: { param: 'ws', waarde: '{site}-{slug}-{pos}' } }, // Daisycon 22344, goedgekeurd (MM-OK 19-11)
     adlar: { naam: 'Adlår', reflink: '', subid: null }, // TradeTracker 39211, onder beoordeling
     groenpand: { naam: 'Groenpand', reflink: '', subid: null }, // TradeTracker 40779, onder beoordeling
     quatt: { naam: 'Quatt', reflink: '', subid: false }, // direct, aangevraagd
