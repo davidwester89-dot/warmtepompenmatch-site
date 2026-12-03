@@ -12,6 +12,7 @@ import { ranglijst } from '../src/lib/checklist.js';
 import { PARTNERLINKS, GROENPAND_TT_URL, groenpandRemehaKnop } from '../src/lib/partnerlinks.js';
 import { UPGRADE_UPD, UPGRADE_PADEN } from '../src/pages.mjs';
 import { UPGRADE_PADEN as HELPER_PADEN, revisieDatum } from './nuchter-datums-helper.mjs';
+const ISDE27 = ['/blog/beste-hybride-warmtepomp/', '/blog/warmtepomp-huren-of-kopen/', '/blog/warmtepomp-offerte-vergelijken/', '/hybride-warmtepomp-kosten/', '/isde-subsidie-warmtepomp-2026/', '/warmtepomp-kosten/', '/warmtepomp-terugverdientijd/']; // prijzencheck 3-12: ISDE 2027 definitief
 
 execSync('node build.mjs', { env: { ...process.env, BASE: '', PREVIEW: '' }, stdio: 'ignore' });
 const lees = (p) => readFileSync(`dist${p}index.html`, 'utf8');
@@ -99,7 +100,7 @@ test('upgrade L7: hub /merken/ blijft 2026-11-26; itho en remeha later op 30-11 
   assert.ok(!op26.includes(IT) && !op26.includes(RM), 'merkpagina\'s later getild');
   assert.ok(!op26.includes('/vergelijken/quatt-vs-remeha/'), 'latere laag tilt quatt-vs-remeha voorbij 26-11');
   assert.ok(sm.includes(`<loc>https://warmtepompenmatch.nl/vergelijken/quatt-vs-remeha/</loc><lastmod>${revisieDatum('/vergelijken/quatt-vs-remeha/', '2026-11-30')}</lastmod>`));
-  assert.ok(lm.every((m) => m[2] <= '2026-12-02' || (m[2] === '2026-12-03' && ['/', '/privacy/', '/warmtepomp-geluid/'].includes(m[1])))); // 3-12: Partnerlink-label weg // 2-12: blog lucht-water (LW_PADEN) en Golf A (GOLFA_PADEN)
+  assert.ok(lm.every((m) => m[2] <= '2026-12-02' || (m[2] === '2026-12-03' && ['/', '/privacy/', '/warmtepomp-geluid/', ...ISDE27].includes(m[1])))); // 3-12: Partnerlink-label weg // 2-12: blog lucht-water (LW_PADEN) en Golf A (GOLFA_PADEN)
   assert.ok(!op26.includes('/vergelijken/'), 'hub /vergelijken/ niet op 26-11');
   for (const p of [IT, RM]) {
     const h = lees(p);

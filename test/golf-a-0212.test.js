@@ -16,6 +16,7 @@ const title = (h) => h.match(/<title>([^<]+)<\/title>/)[1].replace(/&amp;/g, '&'
 const meta = (h) => h.match(/<meta name="description" content="([^"]+)"/)[1];
 const LL = '/blog/lucht-lucht-warmtepomp-kosten/';
 const HY = '/blog/beste-hybride-warmtepomp/';
+const ISDE27 = new Set(['/blog/beste-hybride-warmtepomp/', '/blog/warmtepomp-huren-of-kopen/', '/blog/warmtepomp-offerte-vergelijken/', '/hybride-warmtepomp-kosten/', '/isde-subsidie-warmtepomp-2026/', '/warmtepomp-kosten/', '/warmtepomp-terugverdientijd/']); // prijzencheck 3-12: ISDE 2027 definitief (latere bodywijziging gaat voor)
 
 const zonderEcta = (h) => h.replace(/<aside class="ecta[^"]*"[^>]*data-ecta="[AC]"[^>]*>[\s\S]*?<\/aside>/g, ''); // Huisassist in E-CTA A/C sinds 2-12
 
@@ -24,16 +25,17 @@ test('Golf A L7: twee posts en /blog/ dragen 2026-12-02 overal; set gelijk aan h
   assert.deepEqual([...GOLFA_PADEN].sort(), [...HELPER_PADEN].sort());
   for (const p of GOLFA_PADEN) {
     const h = lees(p);
-    assert.equal(lastmod(p), GOLFA_UPD, p);
-    assert.match(h, new RegExp(`"dateModified": ?"${GOLFA_UPD}"`), p);
-    assert.match(h, new RegExp(`bijgewerkt (op )?<time datetime="${GOLFA_UPD}">`, 'i'), p);
+    const d = ISDE27.has(p) ? '2026-12-03' : GOLFA_UPD;
+    assert.equal(lastmod(p), d, p);
+    assert.match(h, new RegExp(`"dateModified": ?"${d}"`), p);
+    assert.match(h, new RegExp(`bijgewerkt (op )?<time datetime="${d}">`, 'i'), p);
   }
 });
 
 test('Golf A: alleen Golf A + lucht-water + vier vs-pagina\'s met inlinks (2-12) op 2-12; niets later; keuzehulp niet getild', () => {
   const op = [...sm().matchAll(/<loc>https:\/\/warmtepompenmatch\.nl([^<]*)<\/loc><lastmod>2026-12-02<\/lastmod>/g)].map((m) => m[1]).sort();
-  assert.deepEqual(op, [...new Set([...GOLFA_PADEN, ...LW_PADEN, ...VS2_PADEN, ...VS2_NIEUW, ...DR_PADEN_TEST, ...NOOT_PADEN_TEST])].filter((x) => x !== '/').sort()); // '/' en '/privacy/': 3-12 (Partnerlink-label weg)
-  assert.deepEqual([...sm().matchAll(/<loc>https:\/\/warmtepompenmatch\.nl([^<]*)<\/loc><lastmod>2026-12-(?:0[3-9]|[12]\d|3[01])<\/lastmod>/g)].map((m) => m[1]).sort(), ['/', '/privacy/', '/warmtepomp-geluid/']); // geluid: spellingcheck 3-12
+  assert.deepEqual(op, [...new Set([...GOLFA_PADEN, ...LW_PADEN, ...VS2_PADEN, ...VS2_NIEUW, ...DR_PADEN_TEST, ...NOOT_PADEN_TEST])].filter((x) => x !== '/' && !ISDE27.has(x)).sort()); // '/' en '/privacy/': 3-12 (Partnerlink-label weg)
+  assert.deepEqual([...sm().matchAll(/<loc>https:\/\/warmtepompenmatch\.nl([^<]*)<\/loc><lastmod>2026-12-(?:0[3-9]|[12]\d|3[01])<\/lastmod>/g)].map((m) => m[1]).sort(), ['/', '/blog/beste-hybride-warmtepomp/', '/blog/warmtepomp-huren-of-kopen/', '/blog/warmtepomp-offerte-vergelijken/', '/hybride-warmtepomp-kosten/', '/isde-subsidie-warmtepomp-2026/', '/privacy/', '/warmtepomp-geluid/', '/warmtepomp-kosten/', '/warmtepomp-terugverdientijd/']); // geluid: spellingcheck 3-12; overige: ISDE 2027 definitief (prijzencheck 3-12)
   assert.equal(lastmod('/warmtepomp-keuzehulp/'), '2026-12-01');
   assert.equal(lastmod('/'), '2026-12-03');
 });
@@ -41,7 +43,7 @@ test('Golf A: alleen Golf A + lucht-water + vier vs-pagina\'s met inlinks (2-12)
 test('PICTO_UPD-lift weg: vaste vloer 30-11 houdt vier pagina\'s op hun live datum', () => {
   assert.doesNotMatch(readFileSync('build.mjs', 'utf8'), /PICTO_UPD/);
   assert.equal(VAST_1130, '2026-11-30');
-  for (const p of VAST_1130_PADEN) assert.equal(lastmod(p), DR_PADEN_TEST.has(p) ? '2026-12-02' : '2026-11-30', p); // /over/: design 2-12
+  for (const p of VAST_1130_PADEN) assert.equal(lastmod(p), ISDE27.has(p) ? '2026-12-03' : DR_PADEN_TEST.has(p) ? '2026-12-02' : '2026-11-30', p); // /over/: design 2-12
 });
 
 test('Golf A title/meta/H1: lengtes en exacte teksten', () => {
