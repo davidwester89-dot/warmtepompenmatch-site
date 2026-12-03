@@ -21,8 +21,8 @@ const zonderEcta = (h) => h.replace(/<aside class="ecta[^"]*"[^>]*data-ecta="[AC
 test('Huisassist: exacte Daisycon-link, label Partnerlink, keuzehulp-uitslag + E-CTA-blokken (2-12)', () => {
   assert.equal(HUISASSIST_URL, 'https://glp8.net/c/?si=22344&li=1962824&wi=445224&ws=&dl=warmtepomp%2Fvergelijk%2F');
   assert.equal(HUISASSIST_TEKST, 'Vergelijk offertes via Huisassist');
-  assert.deepEqual(LEADPARTNERS, {});
-  assert.ok(!existsSync('dist/offerte/index.html'), 'geen /offerte/-pagina');
+  assert.deepEqual(Object.keys(LEADPARTNERS), ['slimster']); // offertemodule aan sinds 3-12 (Slimster); Huisassist blijft een gewone link
+  assert.ok(existsSync('dist/offerte/index.html'), '/offerte/-pagina (Slimster)');
 
   const knop = huisassistKnop('keuzehulp');
   assert.match(knop, /rel="sponsored nofollow noopener"/);

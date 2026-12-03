@@ -1,4 +1,4 @@
-// E-CTA-1 (plan MM 17-11-2026, addendum Dave via GB2): vaste CTA-component op de pagina's van de PM-partnerkaart.
+// E-CTA-1 (plan MM 17-11-2026, addendum eigenaar via GB2): vaste CTA-component op de pagina's van de PM-partnerkaart.
 // A = keuzebox direct na de intro, C = afsluiter (vóór FAQ/Verder lezen/Bronnen/slotnoot, de vroegste die er is).
 // B (tekstlinks) is werk van Blogschrijver en zit hier niet in.
 // Regels: alleen betaalde partners met een reflink in de config (één veld per partner), label "Partnerlink" bij elke
