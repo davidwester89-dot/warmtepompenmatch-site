@@ -21,8 +21,8 @@ const esc = (u) => u.replace(/&/g, '&amp;');
 
 test('Daisycon: exacte tracking-URL\'s, media 445224, PARTNERLINKS en E-CTA-1 leeg', () => {
   assert.equal(ESSENT_ISOLATIE_URL, 'https://glp8.net/c/?si=19832&li=1847641&wi=445224&ws=');
-  assert.equal(FRANK_ENERGIE_URL, 'https://jf79.net/c/?si=16978&li=1838994&wi=445224&ws=');
-  assert.equal(ENERGIEDIRECT_URL, 'https://lt45.net/c/?si=924&li=1782260&wi=445224&ws=');
+  assert.equal(FRANK_ENERGIE_URL, 'https://jf79.net/c/?si=16978&li=1731992&wi=445224&ws=&dl=nl%2Fdynamisch-energiecontract');
+  assert.equal(ENERGIEDIRECT_URL, 'https://lt45.net/c/?si=924&li=55221&wi=445224&ws=&dl=energie%2Fenergiecontract');
   assert.equal(ESSENT_ISOLATIE_TEKST, 'Vraag een isolatie-offerte aan bij Essent Isolatie');
   for (const url of [ESSENT_ISOLATIE_URL, FRANK_ENERGIE_URL, ENERGIEDIRECT_URL]) {
     const u = new URL(url);
