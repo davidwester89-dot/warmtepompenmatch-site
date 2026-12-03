@@ -1,13 +1,14 @@
 // Blog: content/blog/JJJJ-MM-DD-slug.md → /blog/<slug>/. Zelfde opbouw als de BoekhoudMatch-blog.
 // Extra tokens in de markdown: {{knop:<merk-id>}} op een eigen regel = knop naar de aanbieder (partnerlink zodra goedgekeurd,
-// via partnerlinks.js; heeft nooit invloed op de volgorde). Scores tonen we niet meer (29-10-2026); een {{score:...}}-token geeft een buildfout.
+// via partnerlinks.js; heeft nooit invloed op de volgorde). {{energiecontracten}} op een eigen regel = de drie energiecontract-
+// partnerknoppen (alfabetisch); {{ptag}} = tag Official Partner achter een naam (3-12-2026). Scores tonen we niet meer (29-10-2026); een {{score:...}}-token geeft een buildfout.
 import { readdirSync, readFileSync } from 'node:fs';
 import { join } from 'node:path';
 import { SITE, esc, fmtDate, ORG, AUTHOR } from './layout.mjs';
 import { parsePost, markdown, inline } from './markdown.mjs';
-import { knop } from './lib/partnerlinks.js';
+import { knop, energieContractKnoppen } from './lib/partnerlinks.js';
 import { MERKEN as PLATFORMS } from './lib/merken.js';
-import { faqHtml, matchCta } from './parts.mjs';
+import { faqHtml, matchCta, PTAG } from './parts.mjs';
 import { kopRij } from './sectie-iconen.mjs';
 
 export const TOOLNAMES = {
@@ -41,6 +42,8 @@ function tokens(html, slug) {
   let n = 0;
   return html
     .replace(/<p>\{\{knop:([a-z]+)\}\}<\/p>/g, (_, id) => { if (!PLATFORMS[id]) throw new Error(`${slug}: onbekend merk ${id}`); return `<div class="out">${knop(id, `blog_${++n}`)}</div>`; })
+    .replace(/<p>\{\{energiecontracten\}\}<\/p>/g, () => `<div class="out">${energieContractKnoppen(`blog_${++n}`)}</div>`)
+    .replace(/\{\{ptag\}\}/g, PTAG)
     .replace(/\{\{score:([a-z]+)\}\}/g, () => { throw new Error(`${slug}: {{score}}-token wordt niet meer getoond`); });
 }
 

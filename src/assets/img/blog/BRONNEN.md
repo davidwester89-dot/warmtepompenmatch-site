@@ -50,3 +50,12 @@ Regel: geen foto's met een zichtbaar merk of logo (een vergelijkingssite mag gee
 - Bron: Daikin Nederland, warmtepompen, https://www.daikin.nl/nl_nl/consument/products-and-advice/product-categories/heat-pumps.html (og:image https://my.daikin.eu/content/dam/global-assets/b2c/b2c/shared/images/installation-images/EPRA_1_1_1A.jpg), opgehaald 1-12-2026
 - Aanpassingen: bijgesneden tot 2480 × 1302 (y = 1060), verkleind naar 1200, 900 en 600 breed, WebP kwaliteit 60.
 - Uitzondering op de merkregel hierboven: opdracht Dave 1-12-2026 (HQ-fabrikantfoto's in nieuwe blogs, geen bronvermelding op de pagina). Merknaam op de unit is klein en nauwelijks leesbaar; Daikin is geen WPM-partner.
+
+## energiecontract-warmtepomp-{600,900,1200}.webp
+
+- Gebruikt in: /blog/energiecontract-warmtepomp/ (kopfoto) en og-kaart `src/assets/og/blog-energiecontract-warmtepomp.png`
+- Origineel: "Electricity pylons 70 kV Engsbergen BE 2015" (4000 × 3000, 27-10-2015)
+- Bron: Wikimedia Commons, https://commons.wikimedia.org/wiki/File:Electricity_pylons_70_kV_Engsbergen_BE_2015.jpg
+- Licentie: CC0 1.0 Universal (Public Domain Dedication), https://creativecommons.org/publicdomain/zero/1.0/deed.nl
+- Aanpassingen: dezelfde uitsnede als op ThuisaccuMatch (/blog/thuisbatterij-dynamisch-contract/), 3-12-2026 overgenomen; 1200, 900 en 600 breed, WebP kwaliteit 72.
+- Merkcontrole 3-12-2026: hoogspanningsmasten en bomen; geen merknaam, logo of personen.
