@@ -4,7 +4,7 @@ import { woningIcoon } from './woning-iconen.mjs';
 import { kopkolom, kopRij } from './sectie-iconen.mjs';
 import { PRIVACY_UPDATED, cookieTabel, partnerNetwerk, grondslag, doorgifte, bewaartermijnen, rechten } from './privacy-avg.mjs';
 import { CONSENT_KEY } from './lib/consent.js';
-import { PARTNERLINKS, GROENPAND_TT_URL, HUISASSIST_URL, ESSENT_ISOLATIE_URL, ENERGIEDIRECT_URL, FRANK_ENERGIE_URL, NEXTENERGY_URL, essentIsolatieKnop, energieContractKnoppen } from './lib/partnerlinks.js';
+import { PARTNERLINKS, GROENPAND_TT_URL, HUISASSIST_URL, ESSENT_ISOLATIE_URL, ENERGIEDIRECT_URL, FRANK_ENERGIE_URL, essentIsolatieKnop, energieContractKnoppen } from './lib/partnerlinks.js';
 import { HERO_ART } from './hero-art.mjs';
 import { IDS, CHECKED, FEATURES, STERK_IN } from './lib/merken.js';
 import { knop } from './lib/partnerlinks.js';
@@ -220,6 +220,9 @@ export const SPELL_PADEN = new Set(['/warmtepomp-geluid/']);
 export const PB_UPD = '2026-12-03';
 export const PB_PADEN = new Set(['/blog/energiecontract-warmtepomp/', '/blog/']);
 export const ISDE27_UPD = '2026-12-03';
+// NextEnergy-knop weg (campagne gestopt, 3-12): body van deze pagina's verandert.
+export const NEXT_UPD = '2026-12-03';
+export const NEXT_PADEN = new Set(['/terugverdientijd-berekenen/']);
 export const ISDE27_PADEN = new Set(['/blog/beste-hybride-warmtepomp/', '/blog/warmtepomp-huren-of-kopen/', '/blog/warmtepomp-offerte-vergelijken/', '/hybride-warmtepomp-kosten/', '/isde-subsidie-warmtepomp-2026/', '/warmtepomp-kosten/', '/warmtepomp-terugverdientijd/']);
 export const CTA_UPD = '2026-12-01';
 export const CTA_PADEN = new Set([
@@ -795,7 +798,7 @@ ${GA_ID ? `<h2 id="cookies">Cookies en statistieken</h2><p>We gebruiken geen adv
 <p>Je keuze bewaren we 12 maanden in je browser: in lokale opslag (<code>${CONSENT_KEY}</code>) en in een cookie van deze site met dezelfde naam. De cookie geldt alleen via https (Secure), met SameSite=Lax en pad /. Je kunt je keuze altijd wijzigen via <a href="/privacy/#cookies" data-consent-open>Cookie-instellingen</a> (ook onderaan elke pagina). Kies je daarna "Alleen essentieel", dan stoppen we Google Analytics en wissen we de <code>_ga</code>-cookies.</p>
 <h3>Welke cookies en opslag?</h3>${cookieTabel(GA_ID, CONSENT_KEY)}` : '<h2 id="cookies">Cookies en statistieken</h2><p>We plaatsen geen cookies: geen advertentiecookies en geen statistiekcookies. Zetten we later statistieken aan, dan vragen we eerst je toestemming in een cookiemelding en passen we deze pagina aan.</p>'}
 <h2>Links naar merken</h2><p>Klik je door naar een merk, dan geldt de privacyverklaring van dat merk.</p>
-${partnerNetwerk(SITE.name, { ...PARTNERLINKS, groenpand: GROENPAND_TT_URL, huisassist: HUISASSIST_URL, essentisolatie: ESSENT_ISOLATIE_URL, energiedirect: ENERGIEDIRECT_URL, frankenergie: FRANK_ENERGIE_URL, nextenergy: NEXTENERGY_URL })}
+${partnerNetwerk(SITE.name, { ...PARTNERLINKS, groenpand: GROENPAND_TT_URL, huisassist: HUISASSIST_URL, essentisolatie: ESSENT_ISOLATIE_URL, energiedirect: ENERGIEDIRECT_URL, frankenergie: FRANK_ENERGIE_URL })}
 ${privacyOffertes()}
 ${grondslag()}
 ${doorgifte()}

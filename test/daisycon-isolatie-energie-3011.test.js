@@ -7,7 +7,7 @@ import { join } from 'node:path';
 import { execSync } from 'node:child_process';
 import { MERKEN } from '../src/lib/merken.js';
 import { ranglijst } from '../src/lib/checklist.js';
-import { PARTNERLINKS, ESSENT_ISOLATIE_URL, ESSENT_ISOLATIE_TEKST, ENERGIEDIRECT_URL, FRANK_ENERGIE_URL, NEXTENERGY_URL, ENERGIE_CONTRACTEN, essentIsolatieKnop, energieContractKnoppen } from '../src/lib/partnerlinks.js';
+import { PARTNERLINKS, ESSENT_ISOLATIE_URL, ESSENT_ISOLATIE_TEKST, ENERGIEDIRECT_URL, FRANK_ENERGIE_URL, ENERGIE_CONTRACTEN, essentIsolatieKnop, energieContractKnoppen } from '../src/lib/partnerlinks.js';
 import { netwerkenVan } from '../src/privacy-avg.mjs';
 import { ECTA } from '../src/e-cta-1.config.mjs';
 import { DAISYCON_UPD, ESSENT_PADEN, ENERGIE_PADEN, DAISYCON_PADEN } from '../src/pages.mjs';
@@ -21,11 +21,10 @@ const esc = (u) => u.replace(/&/g, '&amp;');
 
 test('Daisycon: exacte tracking-URL\'s, media 445224, PARTNERLINKS en E-CTA-1 leeg', () => {
   assert.equal(ESSENT_ISOLATIE_URL, 'https://glp8.net/c/?si=19832&li=1847641&wi=445224&ws=');
-  assert.equal(NEXTENERGY_URL, 'https://partners.nextenergy.nl/c/?si=17689&li=1769268&wi=445224&ws=');
   assert.equal(FRANK_ENERGIE_URL, 'https://jf79.net/c/?si=16978&li=1838994&wi=445224&ws=');
   assert.equal(ENERGIEDIRECT_URL, 'https://lt45.net/c/?si=924&li=1782260&wi=445224&ws=');
   assert.equal(ESSENT_ISOLATIE_TEKST, 'Vraag een isolatie-offerte aan bij Essent Isolatie');
-  for (const url of [ESSENT_ISOLATIE_URL, NEXTENERGY_URL, FRANK_ENERGIE_URL, ENERGIEDIRECT_URL]) {
+  for (const url of [ESSENT_ISOLATIE_URL, FRANK_ENERGIE_URL, ENERGIEDIRECT_URL]) {
     const u = new URL(url);
     assert.equal(u.searchParams.get('wi'), '445224', url);
     assert.equal(u.searchParams.get('ws'), '', url);
@@ -79,12 +78,11 @@ test('Daisycon: Essent Isolatie alleen op isolatiepagina\'s, energiepartners all
     const h = lees(p);
     const iE = h.indexOf('data-vendor="energiedirect"');
     const iF = h.indexOf('data-vendor="frankenergie"');
-    const iN = h.indexOf('data-vendor="nextenergy"');
-    assert.ok(iE >= 0 && iE < iF && iF < iN, p);
+    assert.ok(iE >= 0 && iE < iF, p);
+    assert.doesNotMatch(h, /nextenergy/i, p);
     assert.match(h, /alfabetisch op naam/);
     assert.match(h, new RegExp(esc(ENERGIEDIRECT_URL).replace(/[.*+?^${}()|[\]\\]/g, '\\$&')));
     assert.match(h, new RegExp(esc(FRANK_ENERGIE_URL).replace(/[.*+?^${}()|[\]\\]/g, '\\$&')));
-    assert.match(h, new RegExp(esc(NEXTENERGY_URL).replace(/[.*+?^${}()|[\]\\]/g, '\\$&')));
     assert.match(h, /Sommige links zijn partnerlinks; het advies van de keuzehulp verandert daar nooit door\./);
   }
   for (const p of ESSENT_PADEN) {

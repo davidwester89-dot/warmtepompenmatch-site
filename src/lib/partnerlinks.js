@@ -21,22 +21,20 @@ export function groenpandRemehaKnop(pos, cls = 'btn') {
 
 // Standalone Daisycon-partners (media 445224, goedgekeurd). URLs exact: niet inkorten, geen subID.
 // Niet in PARTNERLINKS (dat vult merkenknoppen) en niet in de keuzehulp of de checklist.
-// Energiecontracten: alfabetisch op naam.
+// Energiecontracten: alfabetisch op naam. NextEnergy (17689) weg 3-12-2026: campagne gestopt, link stuurde door naar manymorestores.com.
 export const ESSENT_ISOLATIE_URL = 'https://glp8.net/c/?si=19832&li=1847641&wi=445224&ws=';
 export const ESSENT_ISOLATIE_TEKST = 'Vraag een isolatie-offerte aan bij Essent Isolatie';
 export const ENERGIEDIRECT_URL = 'https://lt45.net/c/?si=924&li=1782260&wi=445224&ws=';
 export const FRANK_ENERGIE_URL = 'https://jf79.net/c/?si=16978&li=1838994&wi=445224&ws=';
-export const NEXTENERGY_URL = 'https://partners.nextenergy.nl/c/?si=17689&li=1769268&wi=445224&ws=';
 export const ENERGIE_CONTRACTEN = [
   { id: 'energiedirect', naam: 'energiedirect', url: ENERGIEDIRECT_URL, tekst: 'Bekijk energiecontracten bij energiedirect' },
   { id: 'frankenergie', naam: 'Frank Energie', url: FRANK_ENERGIE_URL, tekst: 'Bekijk energiecontracten bij Frank Energie' },
-  { id: 'nextenergy', naam: 'NextEnergy', url: NEXTENERGY_URL, tekst: 'Bekijk energiecontracten bij NextEnergy' },
 ];
 function partnerKnop(url, tekst, vendor, pos, cls) {
   return `<span class="partner-cta"><a class="${cls}" href="${escAttr(url)}" rel="${ECTA_REL}" target="_blank" data-vendor="${escAttr(vendor)}" data-pos="${escAttr(pos)}" data-cta="outbound">${escAttr(tekst)}</a> <span class="ecta-label">${ECTA_LABEL}</span></span>`;
 }
 /** Compacte partnerkaarten (blog energiecontract, Dave 3-12 'strakker'): naam + tag, één regel, kleine knop. Volgorde = ENERGIE_CONTRACTEN (alfabetisch). */
-export const ENERGIE_USP = { energiedirect: 'Dynamisch, vast of variabel stroomcontract', frankenergie: 'App met actuele prijzen en slim laden voor je auto', nextenergy: 'Ook laadpalen en thuisbatterijen' };
+export const ENERGIE_USP = { energiedirect: 'Dynamisch, vast of variabel stroomcontract', frankenergie: 'App met actuele prijzen en slim laden voor je auto' };
 export function energieKaarten(pos, ptag = '') {
   return `<div class="out ekaarten">${ENERGIE_CONTRACTEN.map((p) => `<div class="ekaart"><p class="ekaart-naam"><strong>${escAttr(p.naam)}</strong>${ptag}</p><p class="ekaart-usp">${escAttr(ENERGIE_USP[p.id])}</p>${partnerKnop(p.url, `Bekijk ${p.naam}`, p.id, pos, 'btn sm')}</div>`).join('')}</div>`;
 }
@@ -44,7 +42,7 @@ export function energieKaarten(pos, ptag = '') {
 export function essentIsolatieKnop(pos, cls = 'btn') {
   return partnerKnop(ESSENT_ISOLATIE_URL, ESSENT_ISOLATIE_TEKST, 'essent-isolatie', pos, cls);
 }
-/** energiedirect, Frank Energie en NextEnergy, in ENERGIE_CONTRACTEN-volgorde. */
+/** energiedirect en Frank Energie, in ENERGIE_CONTRACTEN-volgorde. */
 export function energieContractKnoppen(pos, cls = 'btn') {
   return ENERGIE_CONTRACTEN.map((p) => partnerKnop(p.url, p.tekst, p.id, pos, cls)).join('');
 }

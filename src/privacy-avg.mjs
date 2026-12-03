@@ -6,7 +6,7 @@ export const PRIVACY_UPDATED = '2026-12-03';
 const NETWERKEN = [
   { re: /(^|\.)pxf\.io$|impact\.com$/, naam: 'Impact', privacy: 'https://impact.com/privacy-policy/' },
   // Daisycon-tracking, media 445224: glp8.net (Huisassist 22344, Essent Isolatie 19832),
-  // jf79.net (Frank Energie 16978), partners.nextenergy.nl (NextEnergy 17689), lt45.net (energiedirect 924), plus oudere hosts.
+  // jf79.net (Frank Energie 16978), lt45.net (energiedirect 924), plus oudere hosts.
   { re: /(^|\.)glp8\.net$|(^|\.)jf79\.net$|(^|\.)lt45\.net$|(^|\.)partners\.nextenergy\.nl$|ds1\.nl$|daisycon\./, naam: 'Daisycon', privacy: 'https://daisycon.com/en/legal-information/privacy-policy/' },
   // Groenpand-trackinglink (analytics.groenpand.nl, TT-campagne 40779) en standaard TradeTracker-hosts.
   { re: /(^|\.)analytics\.groenpand\.nl$|(^|\.)tradetracker\.net$|(^|\.)tradetracker\.com$/, naam: 'TradeTracker', privacy: 'https://tradetracker.com/nl/privacy-policy/' },
@@ -54,7 +54,6 @@ export function partnerNetwerk(siteNaam, partnerlinks) {
   if (urls.some((u) => /glp8\.net/i.test(u) && /(?:^|[?&])si=19832(?:&|$)/.test(u))) daisy.push('Essent Isolatie (glp8.net)');
   if (urls.some((u) => /lt45\.net/i.test(u))) daisy.push('energiedirect (lt45.net)');
   if (urls.some((u) => /jf79\.net/i.test(u))) daisy.push('Frank Energie (jf79.net)');
-  if (urls.some((u) => /partners\.nextenergy\.nl/i.test(u))) daisy.push('NextEnergy (partners.nextenergy.nl)');
   if (daisy.length) {
     const wie = daisy.length === 1 ? daisy[0] : `${daisy.slice(0, -1).join(', ')} en ${daisy[daisy.length - 1]}`;
     html += `<p>Een deel van die partnerlinks gaat via Daisycon: ${wie}. ${siteNaam} zet zelf geen cookies bij die klik. Over cookies van Daisycon of die adverteerders zijn ons geen looptijden bekend.</p>`;
