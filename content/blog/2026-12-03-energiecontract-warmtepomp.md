@@ -53,13 +53,9 @@ Let ook op de opslag per kWh en de vaste leveringskosten per maand. Die staan op
 
 ## Leveranciers met een dynamisch contract
 
-Deze drie leveranciers bieden een dynamisch stroomcontract. De volgorde is alfabetisch op naam:
+Deze drie leveranciers bieden een dynamisch stroomcontract, alfabetisch op naam:
 
-- **energiedirect** {{ptag}}
-- **Frank Energie** {{ptag}}: app met actuele prijzen en slim laden voor elektrische auto's.
-- **NextEnergy** {{ptag}}: biedt naast energie ook laadpalen en thuisbatterijen.
-
-{{energiecontracten}}
+{{energiekaarten}}
 
 Heb je ook een thuisbatterij of denk je daarover? Op ThuisaccuMatch lees je [welke thuisbatterij werkt met een dynamisch contract](https://thuisaccumatch.nl/blog/thuisbatterij-dynamisch-contract/).
 
