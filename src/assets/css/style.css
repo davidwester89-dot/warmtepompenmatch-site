@@ -781,3 +781,5 @@ footer.site li a,.crumbs a,table a{display:inline-block;min-width:44px}
 .ekaart .partner-cta{margin-top:4px}.ekaart .btn{width:100%;justify-content:center;min-height:44px}
 /* ISDE-rekentool: deelcode (3-12) */
 .embed{margin:22px 0}.embed textarea{width:100%;font:.9rem/1.4 ui-monospace,monospace;padding:10px;border:1px solid var(--line);border-radius:8px;resize:vertical;background:#fff}
+/* 3-12-2026: logo + Official Partner-tag in Direct vergelijken */
+.ecta-naam{display:inline-flex;align-items:center;gap:6px}.ecta-logo{display:block;width:120px;height:auto;max-height:26px;object-fit:contain;object-position:left center}.ecta-naam .ptag{margin-left:2px}
