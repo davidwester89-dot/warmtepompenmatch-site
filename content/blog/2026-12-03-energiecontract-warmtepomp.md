@@ -53,7 +53,7 @@ Let ook op de opslag per kWh en de vaste leveringskosten per maand. Die staan op
 
 ## Leveranciers met een dynamisch contract
 
-Deze drie leveranciers bieden een dynamisch stroomcontract, alfabetisch op naam:
+Deze twee leveranciers bieden een dynamisch stroomcontract, alfabetisch op naam:
 
 {{energiekaarten}}
 

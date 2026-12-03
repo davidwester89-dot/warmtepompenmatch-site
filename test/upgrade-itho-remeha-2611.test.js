@@ -12,7 +12,7 @@ import { ranglijst } from '../src/lib/checklist.js';
 import { PARTNERLINKS, GROENPAND_TT_URL, groenpandRemehaKnop } from '../src/lib/partnerlinks.js';
 import { UPGRADE_UPD, UPGRADE_PADEN } from '../src/pages.mjs';
 import { UPGRADE_PADEN as HELPER_PADEN, revisieDatum } from './nuchter-datums-helper.mjs';
-const ISDE27 = ['/blog/beste-hybride-warmtepomp/', '/blog/warmtepomp-huren-of-kopen/', '/blog/warmtepomp-offerte-vergelijken/', '/hybride-warmtepomp-kosten/', '/isde-subsidie-warmtepomp-2026/', '/warmtepomp-kosten/', '/warmtepomp-terugverdientijd/']; // prijzencheck 3-12: ISDE 2027 definitief
+const ISDE27 = ['/blog/beste-hybride-warmtepomp/', '/blog/warmtepomp-huren-of-kopen/', '/blog/warmtepomp-offerte-vergelijken/', '/hybride-warmtepomp-kosten/', '/isde-subsidie-warmtepomp-2026/', '/warmtepomp-kosten/', '/warmtepomp-terugverdientijd/', '/terugverdientijd-berekenen/' /* NextEnergy weg 3-12 */]; // prijzencheck 3-12: ISDE 2027 definitief
 
 execSync('node build.mjs', { env: { ...process.env, BASE: '', PREVIEW: '' }, stdio: 'ignore' });
 const lees = (p) => readFileSync(`dist${p}index.html`, 'utf8');

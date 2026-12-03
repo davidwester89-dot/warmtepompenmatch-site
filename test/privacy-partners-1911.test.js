@@ -5,7 +5,7 @@ import assert from 'node:assert/strict';
 import { readFileSync } from 'node:fs';
 import { execSync } from 'node:child_process';
 import { PRIVACY_UPDATED, netwerkenVan } from '../src/privacy-avg.mjs';
-import { GROENPAND_TT_URL, HUISASSIST_URL, ESSENT_ISOLATIE_URL, ENERGIEDIRECT_URL, FRANK_ENERGIE_URL, NEXTENERGY_URL, PARTNERLINKS } from '../src/lib/partnerlinks.js';
+import { GROENPAND_TT_URL, HUISASSIST_URL, ESSENT_ISOLATIE_URL, ENERGIEDIRECT_URL, FRANK_ENERGIE_URL, PARTNERLINKS } from '../src/lib/partnerlinks.js';
 import { revisieDatum } from './nuchter-datums-helper.mjs';
 
 execSync('node build.mjs', { env: { ...process.env, BASE: '', PREVIEW: '' }, stdio: 'ignore' });
@@ -15,7 +15,7 @@ const homeD = revisieDatum('/', '2026-11-30');
 test('privacy-partners: lastmod 2026-11-30, TradeTracker en Daisycon, geen verzonnen cookies', () => {
   assert.equal(PRIVACY_UPDATED, '2026-12-03');
   assert.equal(Object.keys(PARTNERLINKS).length, 0);
-  const nw = netwerkenVan({ groenpand: GROENPAND_TT_URL, huisassist: HUISASSIST_URL, essentisolatie: ESSENT_ISOLATIE_URL, energiedirect: ENERGIEDIRECT_URL, frankenergie: FRANK_ENERGIE_URL, nextenergy: NEXTENERGY_URL });
+  const nw = netwerkenVan({ groenpand: GROENPAND_TT_URL, huisassist: HUISASSIST_URL, essentisolatie: ESSENT_ISOLATIE_URL, energiedirect: ENERGIEDIRECT_URL, frankenergie: FRANK_ENERGIE_URL });
   assert.deepEqual(nw.map((n) => n.naam), ['TradeTracker', 'Daisycon']);
   const h = lees('/privacy/');
   assert.match(h, /Laatst bijgewerkt <time datetime="2026-12-03">/);
@@ -34,10 +34,9 @@ test('privacy-partners: lastmod 2026-11-30, TradeTracker en Daisycon, geen verzo
   assert.match(h, /glp8\.net/);
   assert.match(h, /jf79\.net/);
   assert.match(h, /lt45\.net/);
-  assert.match(h, /partners\.nextenergy\.nl/);
+  assert.doesNotMatch(h, /partners\.nextenergy\.nl/);
   assert.match(h, /Essent Isolatie/);
   assert.match(h, /Frank Energie/);
-  assert.match(h, /NextEnergy/);
   assert.match(h, /energiedirect/);
   assert.match(h, /zet zelf geen cookies bij die klik/);
   assert.doesNotMatch(h, /__tdat40779/); // geen onbevestigde cookienaam
