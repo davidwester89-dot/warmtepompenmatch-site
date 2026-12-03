@@ -65,12 +65,13 @@ export function partnerNetwerk(siteNaam, partnerlinks) {
 export function grondslag() {
   return `<h2>Op welke grond?</h2><ul>
 <li><strong>Statistieken (Google Analytics):</strong> alleen met je toestemming (artikel 6 lid 1 sub a AVG). Ook voor het plaatsen van de cookies vragen we toestemming (artikel 11.7a Telecommunicatiewet).</li>
+<li><strong>Klikteller:</strong> klik je op een link naar een aanbieder, dan tellen we die klik anoniem: alleen de datum, de pagina en de aanbieder. Zonder cookies en zonder IP-adres of ander kenmerk van jou, dus ook zonder toestemming. Grond: gerechtvaardigd belang (artikel 6 lid 1 sub f AVG), namelijk weten welke vergelijkingen bezoekers echt verder helpen. De telling loopt via Cloudflare. Cloudflare ziet technisch je IP-adres om het verzoek af te handelen, maar wij ontvangen en bewaren het niet.</li>
 <li><strong>E-mail aan ons:</strong> we gebruiken je bericht en e-mailadres om je vraag te beantwoorden. Dat is ons gerechtvaardigd belang (artikel 6 lid 1 sub f AVG).</li>
 <li><strong>Hosting:</strong> technische gegevens zoals je IP-adres zijn nodig om de site veilig te leveren. Ook dat is gerechtvaardigd belang (artikel 6 lid 1 sub f AVG).</li></ul>`;
 }
 
 export function doorgifte() {
-  return `<h2>Gegevens buiten de EU</h2><p>Google (Google Analytics) en GitHub (hosting) kunnen gegevens verwerken in de Verenigde Staten. Google LLC en GitHub, Inc. doen mee aan het EU-US Data Privacy Framework. De Europese Commissie heeft besloten dat gegevens bij deelnemende bedrijven voldoende beschermd zijn (<a href="https://eur-lex.europa.eu/eli/dec_impl/2023/1795/oj" rel="noopener">besluit (EU) 2023/1795</a>). Je kunt de deelnemers opzoeken in de <a href="https://www.dataprivacyframework.gov/list" rel="noopener">DPF-lijst</a>.</p>`;
+  return `<h2>Gegevens buiten de EU</h2><p>Google (Google Analytics), GitHub (hosting) en Cloudflare (klikteller) kunnen gegevens verwerken in de Verenigde Staten. Google LLC, GitHub, Inc. en Cloudflare, Inc. doen mee aan het EU-US Data Privacy Framework. De Europese Commissie heeft besloten dat gegevens bij deelnemende bedrijven voldoende beschermd zijn (<a href="https://eur-lex.europa.eu/eli/dec_impl/2023/1795/oj" rel="noopener">besluit (EU) 2023/1795</a>). Je kunt de deelnemers opzoeken in de <a href="https://www.dataprivacyframework.gov/list" rel="noopener">DPF-lijst</a>.</p>`;
 }
 
 /** eventMaanden: GA4-instelling "Bewaring van gebeurtenisgegevens" van deze property. */
