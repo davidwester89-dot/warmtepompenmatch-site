@@ -15,7 +15,7 @@ export function leadCta(type, pos = 'gids') {
   const p = cat && partnerVan(cat);
   if (!p) return '';
   const c = CATEGORIEEN[cat];
-  return `<aside class="leadcta" aria-label="Offertes aanvragen"><div><p class="fh">Offertes vergelijken voor een ${esc(c.naam.toLowerCase())}</p><p>Gratis en vrijblijvend, van maximaal ${p.max} vakbedrijven bij jou in de buurt. Vijf korte vragen.</p></div><a class="btn" href="/offerte/?m=${cat}" data-lead="${cat}" data-pos="${pos}">Offertes aanvragen</a><p class="src">Via ${esc(p.type === 'voorbeeld' ? 'onze offertepartner' : p.naam)}. ${LABEL}</p></aside>`;
+  return `<aside class="leadcta" aria-label="Offertes aanvragen"><div><p class="fh">Offertes vergelijken voor een ${esc(c.naam.toLowerCase())}</p><p>Gratis en vrijblijvend, van maximaal ${p.max} installateurs bij jou in de buurt. Vijf korte vragen.</p></div><a class="btn" href="/offerte/?m=${cat}" data-lead="${cat}" data-pos="${pos}">Offertes aanvragen</a><p class="src">Via ${esc(p.type === 'voorbeeld' ? 'onze offertepartner' : p.naam)}. ${LABEL}</p></aside>`;
 }
 
 const radios = (name, opts, req = true) => `<div class="opts">${Object.entries(opts).map(([k, v]) => `<label><input type="radio" name="${name}" value="${k}"${req ? ' required' : ''}><span>${name === 'woning' ? woningIcoon(k) : ''}${v}</span></label>`).join('')}</div>`;
@@ -26,15 +26,15 @@ const pages = [];
 if (LEADS_AAN) {
   pages.push({
     path: '/offerte/', title: `Offertes voor een warmtepomp | ${SITE.name}`, h1: 'Offertes aanvragen', crumb: 'Offertes aanvragen', og: 'home', noindex: true, noCta: true,
-    description: 'Vergelijk gratis offertes voor een hybride of all-electric warmtepomp van vakbedrijven bij jou in de buurt.',
+    description: 'Vergelijk gratis offertes voor een hybride of all-electric warmtepomp van installateurs bij jou in de buurt.',
     scripts: ['/js/offerte.js'],
     body: `${LEADS_PREVIEW ? '<p class="alert"><strong>Preview, niet live.</strong> Het formulier van de offertepartner is hier een voorbeeld dat niets verstuurt of bewaart.</p>' : ''}<h1>Offertes aanvragen</h1>
-<p class="lead">Vergelijk vrijblijvend offertes van vakbedrijven bij jou in de buurt. Vijf korte vragen, daarna vul je je gegevens in bij onze offertepartner.</p>
+<p class="lead">Vergelijk vrijblijvend offertes van installateurs bij jou in de buurt. Vijf korte vragen, daarna vul je je gegevens in bij onze offertepartner.</p>
 <p class="src leadlabel">${LABEL}</p>
 <form class="quiz card stap lead" id="lead" novalidate>
 <div class="qprog"><p id="l-prog">Vraag 1 van 5</p><div class="qbar" role="progressbar" aria-label="Voortgang" aria-valuemin="0" aria-valuemax="5" aria-valuenow="0"><span id="l-bar"></span></div></div>
 <fieldset data-q="maatregel" class="nu"><legend>Welke warmtepomp wil je?</legend>${radios('maatregel', maatOpts)}</fieldset>
-<fieldset data-q="postcode"><legend>Wat is je postcode?</legend><div class="field"><label for="l-postcode">Postcode <span class="hint">zodat vakbedrijven uit je regio reageren</span></label><input type="text" name="postcode" id="l-postcode" inputmode="text" autocomplete="postal-code" maxlength="7" placeholder="1234 AB" required aria-describedby="l-postcode-fout"></div><p class="fout" id="l-postcode-fout" role="alert" hidden></p><button type="button" class="btn" data-volgende>Volgende vraag</button></fieldset>
+<fieldset data-q="postcode"><legend>Wat is je postcode?</legend><div class="field"><label for="l-postcode">Postcode <span class="hint">zodat installateurs uit je regio reageren</span></label><input type="text" name="postcode" id="l-postcode" inputmode="text" autocomplete="postal-code" maxlength="7" placeholder="1234 AB" required aria-describedby="l-postcode-fout"></div><p class="fout" id="l-postcode-fout" role="alert" hidden></p><button type="button" class="btn" data-volgende>Volgende vraag</button></fieldset>
 <fieldset data-q="woning"><legend>${esc(VRAAG.woning.vraag)}</legend>${radios('woning', opts('woning'))}</fieldset>
 <fieldset data-q="bouwjaar"><legend>${esc(VRAAG.bouwjaar.vraag)}</legend>${radios('bouwjaar', opts('bouwjaar'))}</fieldset>
 <fieldset data-q="wanneer"><legend>Wanneer wil je beginnen?</legend>${radios('wanneer', WANNEER)}</fieldset>
@@ -43,8 +43,13 @@ if (LEADS_AAN) {
 <section class="leadstap card" id="l-gegevens" hidden aria-labelledby="l-gegevens-h">
 <h2 id="l-gegevens-h">Je gegevens</h2>
 <p id="l-samenvatting" class="src"></p>
-<p>Je naam en contactgegevens vul je in bij <strong data-pnaam></strong>. Die partner stuurt je aanvraag naar maximaal <span data-pmax></span> vakbedrijven bij jou in de buurt. ${SITE.name} ontvangt en bewaart je gegevens niet.</p>
-<label class="check toestemming"><input type="checkbox" id="l-ok"><span>Ik geef <strong data-pnaam></strong> toestemming om mijn aanvraag te ontvangen en te delen met maximaal <span data-pmax></span> vakbedrijven. Zij mogen mij over deze offerte bellen en mailen. Ik kan deze toestemming altijd intrekken bij <span data-pnaam></span>.</span></label>
+<p>Je naam en contactgegevens vul je in bij <strong data-pnaam></strong>. Die partner stuurt je aanvraag naar maximaal <span data-pmax></span> installateurs bij jou in de buurt. ${SITE.name} ontvangt en bewaart je gegevens niet.</p>
+<ul class="gegevenslijst">
+<li><strong>Blijft alleen in je browser:</strong> je antwoorden op de vijf vragen hierboven. ${SITE.name} slaat ze niet op.</li>
+<li><strong>Gaat naar <span data-pnaam></span>:</strong> wat je in hun formulier invult of meestuurt, zoals je naam, adres, telefoonnummer, e-mailadres en je wensen voor de warmtepomp.</li>
+<li><strong>Wie neemt contact op:</strong> <span data-pnaam></span> en maximaal <span data-pmax></span> installateurs bij jou in de buurt, alleen over deze aanvraag.</li>
+</ul>
+<label class="check toestemming"><input type="checkbox" id="l-ok"><span>Ik geef <strong data-pnaam></strong> toestemming om mijn aanvraag te ontvangen en te delen met maximaal <span data-pmax></span> installateurs. <span data-pnaam></span> en deze installateurs mogen mij over deze offerte bellen en mailen. Ik kan deze toestemming altijd intrekken bij <span data-pnaam></span>.</span></label>
 <p class="fout" id="l-ok-fout" role="alert" hidden>Zet een vinkje als je verder wilt. Zonder toestemming sturen we niets door.</p>
 <div class="actions"><button type="button" class="btn" id="l-door">Verder naar het offerteformulier</button><button type="button" class="btn ghost" id="l-wijzig">Antwoorden wijzigen</button></div>
 <p class="src">Meer over je gegevens: <a href="/privacy/#offertes">privacy bij offertes</a> en de <a data-pprivacy href="/privacy/#offertes" rel="noopener">privacyverklaring van de partner</a>.</p>
@@ -52,7 +57,7 @@ if (LEADS_AAN) {
 </section>
 <noscript><p class="alert">Zet JavaScript aan om offertes aan te vragen.</p></noscript>
 <h2>Zo werkt het</h2>
-<ol class="steps"><li>Beantwoord vijf vragen over je woning en je plannen.</li><li>Vul je gegevens in bij onze offertepartner.</li><li>Maximaal ${Math.max(...Object.values(LEADS).map((p) => p.max))} vakbedrijven nemen contact op. Vergelijk prijs, aanpak en garantie.</li></ol>
+<ol class="steps"><li>Beantwoord vijf vragen over je woning en je plannen.</li><li>Vul je gegevens in bij onze offertepartner.</li><li>Maximaal ${Math.max(...Object.values(LEADS).map((p) => p.max))} installateurs nemen contact op. Vergelijk prijs, aanpak en garantie.</li></ol>
 <h2>Waar let je op bij offertes?</h2>
 <ul><li>Vraag of de meldcode van de warmtepomp op de offerte staat (nodig voor de <a href="/isde-subsidie-warmtepomp-2026/">ISDE-subsidie</a>).</li><li>Vergelijk het vermogen in kW en de garantie, niet alleen de prijs.</li><li>Twijfel je over het type? <a href="/warmtepomp-keuzehulp/">Doe de keuzehulp</a>.</li></ul>`,
   });
