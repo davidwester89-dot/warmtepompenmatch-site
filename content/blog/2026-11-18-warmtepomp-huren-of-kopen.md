@@ -54,7 +54,7 @@ De ISDE is er voor eigenaar-bewoners: je bent eigenaar van de woning en woont er
 - Je vraagt aan ná de installatie, binnen 24 maanden.
 - Je stuurt een factuur en betaalbewijs mee, met de datum van aanschaf en het bedrag.
 
-Huur je, dan koop je de warmtepomp niet zelf. Vraag de aanbieder daarom vóór je tekent wie de ISDE aanvraagt en of die in het maandbedrag is verrekend. In 2027 wil RVO de ISDE voor lucht-waterwarmtepompen verlagen; wat dat betekent, lees je in [ISDE-subsidie warmtepomp 2026](/isde-subsidie-warmtepomp-2026/).
+Huur je, dan koop je de warmtepomp niet zelf. Vraag de aanbieder daarom vóór je tekent wie de ISDE aanvraagt en of die in het maandbedrag is verrekend. In 2027 verlaagt RVO de ISDE voor lucht-waterwarmtepompen; wat dat betekent, lees je in [ISDE-subsidie warmtepomp 2026](/isde-subsidie-warmtepomp-2026/).
 
 Geen spaargeld? Ook dan kun je kopen. Met de Energiebespaarlening van het Warmtefonds leen je als eigenaar-bewoner € 1.000 tot € 29.000. Is je verzamelinkomen lager dan € 60.000, dan betaal je 0% rente.
 
