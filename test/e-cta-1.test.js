@@ -41,7 +41,7 @@ test('E-CTA-1: config = PM-partnerkaart; alle gids- en blogpagina\'s erin; refli
   for (const p of paden) assert.ok(statSync(SITE.file(p)).isFile(), `${p}: pagina bestaat`);
   assert.deepEqual(paden.length, SITE.aantal, 'aantal pagina\'s volgens kaart + nieuwe posts');
   const betaald = new Set(SITE.betaald());
-  for (const [id, x] of Object.entries(ECTA.partners)) if (x.reflink) assert.ok(betaald.has(x.reflink), `${id}: reflink niet in de goedgekeurde partnerlinks van de site`);
+  for (const [id, x] of Object.entries(ECTA.partners)) if (x.reflink && !x.intern) assert.ok(betaald.has(x.reflink), `${id}: reflink niet in de goedgekeurde partnerlinks van de site`);
   for (const [id, x] of Object.entries(ECTA.partners)) if (x.reflink && x.subid) assert.equal(x.subid.param, 'ws', `${id}: alleen Daisycon ws= als subID`);
   assert.throws(() => resolve({ ...ECTA, pages: { '/x/': { partners: ['bestaat-niet'] } } }, '/x/'), /onbekende partner/);
   const leeg = Object.keys(ECTA.partners).find((id) => !ECTA.partners[id].reflink) || SITE.onbetaald;
@@ -163,16 +163,19 @@ test('E-CTA-1 WPM (2-12): Huisassist op de offertepagina\'s, de rest alleen keuz
   assert.deepEqual(Object.keys(PARTNERLINKS), [], 'PARTNERLINKS (merkenknoppen) blijft leeg');
   assert.equal(ECTA.minBetaald, 1);
   assert.equal(ECTA.partners.huisassist.reflink, HUISASSIST_URL);
-  for (const [id, x] of Object.entries(ECTA.partners)) if (id !== 'huisassist') assert.equal(x.reflink, '', `${id}: geen reflink zonder acceptatie`);
+  for (const [id, x] of Object.entries(ECTA.partners)) if (id !== 'huisassist' && !x.intern) assert.equal(x.reflink, '', `${id}: geen reflink zonder acceptatie`);
   const alleenKeuzehulp = ['/gidsen/', '/blog/', '/warmtepomp-geluid/', '/blog/warmtepompboiler-kosten/', '/blog/lucht-lucht-warmtepomp-kosten/', '/blog/energiecontract-warmtepomp/', '/merken/itho-daalderop/', '/merken/remeha/'];
   for (const p of paden) {
     const r = resolve(ECTA, p);
     if (alleenKeuzehulp.includes(p)) assert.equal(r.fallback, true, p);
-    else { assert.equal(r.fallback, false, p); assert.deepEqual(r.partners.map((x) => x.id), ['huisassist'], p); }
+    else { assert.equal(r.fallback, false, p); assert.deepEqual(r.partners.map((x) => x.id), ['slimster', 'huisassist'], p); }
   }
   const s = lees('/vergelijken/vaillant-vs-nefit-bosch/');
   const [a, c] = blokken(s);
-  for (const b of [a, c]) {
+  // 3-12 (Dave): Slimster (eigen offertestap, interne link zonder sponsored/label) eerst in A en als knop in C.
+  for (const b of [a, c]) assert.match(b.html, /<a class="btn[^"]*" href="\/offerte\/" data-vendor="slimster" data-cta="lead"[^>]*>Vergelijk offertes via Slimster<\/a>/);
+  assert.ok(a.html.indexOf('slimster') < a.html.indexOf('Huisassist'), 'Slimster vóór Huisassist');
+  for (const b of [a]) {
     assert.match(b.html, /href="https:\/\/glp8\.net\/c\/\?si=22344&amp;li=1962824&amp;wi=445224&amp;ws=wpm-vaillant-vs-nefit-bosch-(top|eind)&amp;dl=warmtepomp%2Fvergelijk%2F"/);
     assert.match(b.html, />Vergelijk offertes via Huisassist<\/a> <span class="ecta-label">Partnerlink<\/span>/);
     assert.match(b.html, /rel="sponsored nofollow noopener"/);

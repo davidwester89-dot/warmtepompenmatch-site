@@ -25,7 +25,7 @@ export function resolve(cfg, path) {
     const p = cfg.partners[id];
     if (!p) throw new Error(`E-CTA-1 ${path}: onbekende partner ${id}`);
     if (!p.reflink) continue; // geen (goedgekeurde) reflink = geen CTA
-    partners.push({ id, naam: p.naam, href: p.reflink, subid: p.subid, vendor: p.vendor || id, zelfdeTab: !!p.zelfdeTab, tekst: p.tekst || '' });
+    partners.push({ id, naam: p.naam, href: p.reflink, subid: p.subid, vendor: p.vendor || id, zelfdeTab: !!p.zelfdeTab, tekst: p.tekst || '', intern: !!p.intern });
   }
   // Minimum aantal betaalde partners voor een partnerblok: standaard 2; een site kan dit in de config verlagen (cfg.minBetaald).
   return { path, partners, fallback: partners.length < (cfg.minBetaald || 2) };
@@ -45,6 +45,8 @@ export function metSubid(cfg, partner, path, blok) {
 }
 
 function knop(cfg, partner, path, blok, n, cls) {
+  // intern: betaalde offertepartner via onze eigen offertestap (/offerte/): gewone interne link, geen sponsored/label/nieuw tabblad.
+  if (partner.intern) return `<a class="${cls}" href="${esc(partner.href)}" data-vendor="${partner.vendor}" data-cta="lead" data-lead="ecta" data-ecta-pos="${blok}${n}">${esc(partner.tekst || `Offertes via ${partner.naam}`)}</a>`;
   const { href, placeholder } = metSubid(cfg, partner, path, blok);
   const target = partner.zelfdeTab ? '' : ' target="_blank"';
   const ph = placeholder ? ' data-ecta-placeholder="subid"' : '';

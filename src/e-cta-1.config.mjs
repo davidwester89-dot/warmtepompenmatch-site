@@ -11,7 +11,8 @@ const KEUZEHULP = { partners: [] };
 // 2-12-2026 (analyse affiliate-kliks, Dave 2-12): Huisassist (Daisycon 22344, goedgekeurd, al live in de keuzehulp sinds 19-11)
 // ook in blok A/C op de pagina's met offerte-intentie: merken, vergelijkingen, kosten en keuzevragen. Eén betaalde partner is
 // genoeg (minBetaald: 1): Huisassist is zelf een offertevergelijker, dus er wordt geen merk voorgetrokken.
-const OFFERTE = { partners: ['huisassist'] };
+// 3-12-2026 (Dave): Slimster (betaalde offertepartner, €20 per netto aanvraag) eerst; knop gaat naar onze eigen offertestap /offerte/.
+const OFFERTE = { partners: ['slimster', 'huisassist'] };
 
 export const ECTA = {
   site: 'wpm',
@@ -24,6 +25,7 @@ export const ECTA = {
   vergelijker: { href: VERGELIJKER_HREF, tekst: VERGELIJKER_KNOP },
   partners: {
     // Wacht (kaart): geen enkele WPM-link geaccepteerd.
+    slimster: { naam: 'Slimster', reflink: '/offerte/', tekst: 'Vergelijk offertes via Slimster', subid: false, intern: true }, // eigen offertestap met Slimster-formulier (contract 3-12)
     huisassist: { naam: 'Huisassist', reflink: HUISASSIST_URL, tekst: HUISASSIST_TEKST, subid: { param: 'ws', waarde: '{site}-{slug}-{pos}' } }, // Daisycon 22344, goedgekeurd (MM-OK 19-11)
     adlar: { naam: 'Adlår', reflink: '', subid: null }, // TradeTracker 39211, onder beoordeling
     groenpand: { naam: 'Groenpand', reflink: '', subid: null }, // TradeTracker 40779, onder beoordeling

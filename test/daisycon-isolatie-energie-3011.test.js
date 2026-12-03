@@ -31,7 +31,7 @@ test('Daisycon: exacte tracking-URL\'s, media 445224, PARTNERLINKS en E-CTA-1 le
     assert.equal(netwerkenVan({ x: url }).map((n) => n.naam).join(), 'Daisycon', u.hostname);
   }
   assert.deepEqual(Object.keys(PARTNERLINKS), []);
-  for (const [id, x] of Object.entries(ECTA.partners)) if (id !== 'huisassist') assert.equal(x.reflink, ''); // Huisassist in E-CTA sinds 2-12
+  for (const [id, x] of Object.entries(ECTA.partners)) if (id !== 'huisassist' && !x.intern) assert.equal(x.reflink, ''); // Slimster (intern, /offerte/) sinds 3-12 // Huisassist in E-CTA sinds 2-12
   assert.deepEqual(ENERGIE_CONTRACTEN.map((p) => p.naam), [...ENERGIE_CONTRACTEN.map((p) => p.naam)].sort((a, b) => a.localeCompare(b, 'nl', { sensitivity: 'base' })));
   for (const id of ['essent-isolatie', ...ENERGIE_CONTRACTEN.map((p) => p.id)]) {
     assert.ok(!(id in MERKEN), id);
