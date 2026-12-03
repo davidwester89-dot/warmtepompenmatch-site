@@ -46,3 +46,34 @@ export function bereken({ type = 'hybride', gas = 1360, kosten, subsidie, gaspri
 }
 export const eur = (n) => '€ ' + Math.round(n).toLocaleString('nl-NL');
 export const jaarTekst = (j) => (j == null ? 'niet terug te verdienen met deze cijfers' : `${j.toFixed(1).replace('.', ',')} jaar`);
+
+/**
+ * ISDE voor een lucht-waterwarmtepomp (ook hybride), 2026 en 2027. RVO 'ISDE: wat wijzigt er vanaf 2027' (Staatscourant 27-11-2026).
+ * 2026: € 1.025 + € 225 per kW + € 200 bij A+++. 2027: € 1.025 + € 120 per kW + € 250 bij A+++ + € 200 slimme sturing (EEBus, S2, Matter).
+ * Gekocht uiterlijk 31-12-2026 (opdracht of getekende offerte) en in 2027 geïnstalleerd: regels van 2026, zonder de bonussen van 2027.
+ * Tweede of volgende lucht-waterwarmtepomp: alleen het bedrag per kW. Minimaal € 500. Vermogen = thermisch vermogen bij de bivalente temperatuur (meldcodelijst), 1 t/m 70 kW.
+ */
+export const ISDE_LW = {
+  2026: { start: 1025, perKw: 225, aPlus3: 200, slim: 0 },
+  2027: { start: 1025, perKw: 120, aPlus3: 250, slim: 200 },
+};
+export const ISDE_MIN = 500;
+export const ISDE_MAX_KW = 70;
+export function isdeLw({ jaar = 2027, kw = 4, aPlus3 = true, slim = false, eerste = true } = {}) {
+  const r = ISDE_LW[jaar];
+  const k = Math.min(ISDE_MAX_KW, Math.max(0, Number(kw) || 0));
+  const delen = {
+    start: eerste ? r.start : 0,
+    vermogen: Math.round(r.perKw * k),
+    label: eerste && aPlus3 ? r.aPlus3 : 0,
+    slim: eerste && slim ? r.slim : 0,
+  };
+  const som = delen.start + delen.vermogen + delen.label + delen.slim;
+  return { jaar, kw: k, delen, totaal: Math.max(ISDE_MIN, som), minimum: som < ISDE_MIN };
+}
+/** Verschil kopen uiterlijk 31-12-2026 tegenover kopen in 2027 (positief = 2026 levert meer op). */
+export function isdeVerschil(opts = {}) {
+  const a = isdeLw({ ...opts, jaar: 2026 });
+  const b = isdeLw({ ...opts, jaar: 2027 });
+  return { k2026: a, k2027: b, verschil: a.totaal - b.totaal };
+}

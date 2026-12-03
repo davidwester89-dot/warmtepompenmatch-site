@@ -9,7 +9,7 @@ import { HERO_ART } from './hero-art.mjs';
 import { IDS, CHECKED, FEATURES, STERK_IN } from './lib/merken.js';
 import { knop } from './lib/partnerlinks.js';
 import { VRAGEN } from './lib/match.js';
-import { TYPES, bereken, isde2026, GASPRIJS, STROOMPRIJS, VASTRECHT_GAS } from './lib/kosten.js';
+import { TYPES, bereken, isde2026, isdeVerschil, GASPRIJS, STROOMPRIJS, VASTRECHT_GAS } from './lib/kosten.js';
 import { GROEPEN, PUNTEN, IDS_PUNTEN, ranglijst, metType } from './lib/checklist.js';
 import { peerst, ptag, isPartner, M, by, bron, B, featureBronnen, matchCta, article, faqHtml, pcard, matrix, methodBox, fv, checklistTable, aanbodTekst, logoImg, eur } from './parts.mjs';
 import { leadCta, privacyOffertes } from './offerte.mjs';
@@ -589,7 +589,7 @@ export const isde = {
 <h2>Wat verandert er in 2027?</h2><p>De wijzigingen zijn definitief: ze staan sinds 27 november 2026 in de Staatscourant. Dit verandert er:</p><ul><li>Lucht-water: <strong>€ 120 per kW</strong> in plaats van € 225.</li><li>Een nieuwe bonus van <strong>€ 200 voor slimme sturing</strong> (EEBus, S2 of Matter).</li><li>De bonus voor A+++ gaat naar <strong>€ 250</strong>. Rekenvoorbeeld van RVO: € 1.955.</li><li>Koop je <strong>uiterlijk 31 december 2026</strong> en kun je dat aantonen, dan houd je € 225 per kW. De bonus voor slimme sturing en de hogere labelbonus krijg je dan niet.</li><li>Aanvragen voor 2027 kan vanaf 5 januari 2027, 12:00 uur.</li></ul>
 
 <p>Omdat vooral het bedrag per kW daalt, scheelt kopen in 2026 meer naarmate het vermogen groter is.</p>
-<div class="actions"><a class="btn" href="/terugverdientijd-berekenen/" data-tool="terugverdientijd">Bereken subsidie en terugverdientijd</a></div>
+<div class="actions"><a class="btn" href="/isde-subsidie-berekenen/" data-tool="isde">Bereken: kopen in 2026 of 2027</a><a class="btn ghost" href="/terugverdientijd-berekenen/" data-tool="terugverdientijd">Bereken je terugverdientijd</a></div>
 ${leadCta('hybride', 'gids_isde')}${faqHtml(isdeFaq)}${matchCta()}${bron(B('rvo2026', 'rvoWp', 'rvo2027'))}</article>`,
 };
 
@@ -767,6 +767,55 @@ ${partnerBlok('De stroomprijs hierboven is het gemiddelde van Milieu Centraal. V
 <p>Meer uitleg: <a href="/warmtepomp-terugverdientijd/">terugverdientijd van een warmtepomp</a> · <a href="/isde-subsidie-warmtepomp-2026/">ISDE-subsidie 2026</a> · <a href="/warmtepomp-keuzehulp/">welke warmtepomp past?</a></p>`,
 };
 
+// ---- ISDE-rekentool: kopen in 2026 of 2027 (3-12-2026, linkwaardige tool) ----
+export const ISDETOOL_UPD = '2026-12-03';
+// Hub /gidsen/ krijgt een kaart naar de rekentool: bodywijziging, lift naar de pushdatum (L7).
+export const ISDETOOL_PADEN = new Set(['/gidsen/']);
+const isdeToolFaq = [
+  ['Hoeveel ISDE krijg ik in 2027 voor een warmtepomp?', 'Voor je eerste lucht-waterwarmtepomp € 1.025 plus € 120 per kW, € 250 bij energielabel A+++ en € 200 als de warmtepomp slim kan communiceren (EEBus, S2 of Matter). Een slimme warmtepomp van 4 kW met A+++ geeft € 1.955.'],
+  ['Krijg ik het bedrag van 2026 als ik in 2026 koop en in 2027 laat installeren?', 'Ja. Je hebt dan een opdracht of opdrachtbevestiging uit 2026 nodig, een getekende offerte of een schriftelijke bevestiging van het installatiebedrijf. Je krijgt € 225 per kW, maar niet de bonus voor slimme sturing en niet de hogere labelbonus van 2027.'],
+  ['Welk vermogen vul ik in?', 'Het thermisch vermogen bij de bivalente temperatuur. Dat staat bij de meldcode van je warmtepomp op de meldcodelijst van RVO en is vaak lager dan het vermogen in de folder. Je installateur kan het opzoeken.'],
+  ['Wanneer levert 2027 meer op?', 'Alleen bij een kleine warmtepomp met slimme sturing: onder ongeveer 2,4 kW is het bedrag in 2027 hoger. Bij de meeste hybride en all-electric warmtepompen levert kopen in 2026 meer op, en hoe groter het vermogen, hoe meer.'],
+  ['Geldt dit ook voor een bodemwarmtepomp of warmtepompboiler?', 'Nee. Alleen het bedrag per kW voor lucht-waterwarmtepompen daalt. Voor de andere soorten warmtepompen blijven de bedragen per kW gelijk. Deze rekentool rekent met lucht-water, ook hybride.'],
+];
+const ISDE_RIJEN = [3, 4, 5, 6, 8, 10, 12, 14, 16];
+const isdeTabel = () => `<div class="table-wrap"><table class="data stack" id="tabel-per-kw"><caption class="sr-only">ISDE per vermogen, eerste lucht-waterwarmtepomp met energielabel A+++</caption><thead><tr><th scope="col">Vermogen</th><th scope="col">Gekocht in 2026</th><th scope="col">2027, slimme sturing</th><th scope="col">2027, niet slim</th><th scope="col">Verschil</th></tr></thead><tbody>${ISDE_RIJEN.map((kw) => { const s = isdeVerschil({ kw, slim: true }); const n = isdeVerschil({ kw, slim: false }); return `<tr><th scope="row">${kw} kW</th><td class="n" data-l="Gekocht in 2026">${eur(s.k2026.totaal)}</td><td class="n" data-l="2027, slimme sturing">${eur(s.k2027.totaal)}</td><td class="n" data-l="2027, niet slim">${eur(n.k2027.totaal)}</td><td class="n" data-l="Verschil"><strong>${eur(s.verschil)}</strong></td></tr>`; }).join('')}</tbody></table></div>`;
+const isdeDagen = () => Math.max(0, Math.ceil((Date.parse('2027-01-01T00:00:00+01:00') - Date.now()) / 86400000));
+const D0 = isdeVerschil({ kw: 4, slim: false });
+const rijIsde = (pre, r, jaar) => `<table class="kv"><caption class="sr-only">Opbouw ${jaar}</caption><tbody><tr><td>Startbedrag</td><td id="${pre}-start">${eur(r.delen.start)}</td></tr><tr><td>Vermogen</td><td id="${pre}-kw">${eur(r.delen.vermogen)}</td></tr><tr><td>Energielabel A+++</td><td id="${pre}-label">${eur(r.delen.label)}</td></tr><tr><td>Slimme sturing</td><td id="${pre}-slim">${eur(r.delen.slim)}</td></tr><tr class="total"><td>Totaal ${jaar}</td><td id="${pre}-tot">${eur(r.totaal)}</td></tr></tbody></table>`;
+const EMBED = `<p>Warmtepomp kopen in 2026 of 2027? Reken je ISDE-subsidie uit met de <a href="https://warmtepompenmatch.nl/isde-subsidie-berekenen/">ISDE-rekentool van WarmtepompenMatch</a>.</p>`;
+export const isdeTool = {
+  path: '/isde-subsidie-berekenen/', title: 'ISDE-subsidie warmtepomp berekenen: 2026 of 2027?', lastmod: ISDETOOL_UPD, h1: 'ISDE-subsidie voor je warmtepomp berekenen', crumb: 'ISDE-rekentool', og: 'isde-subsidie-warmtepomp-2026', noCta: false,
+  description: 'Bereken je ISDE-subsidie voor een hybride of all-electric warmtepomp en zie wat je krijgt als je uiterlijk 31 december 2026 koopt of pas in 2027.',
+  stamp: { updated: ISDETOOL_UPD },
+  scripts: ['/js/isde-rekentool.js'],
+  schema: [
+    { '@context': 'https://schema.org', '@type': 'WebApplication', name: 'ISDE-subsidie warmtepomp berekenen', applicationCategory: 'UtilitiesApplication', operatingSystem: 'Web', url: SITE.domain + '/isde-subsidie-berekenen/', description: 'Bereken je ISDE-subsidie voor een warmtepomp bij aankoop in 2026 en in 2027.', inLanguage: 'nl-NL', offers: { '@type': 'Offer', price: '0', priceCurrency: 'EUR' }, publisher: ORG, datePublished: ISDETOOL_UPD, dateModified: ISDETOOL_UPD },
+    faqSchema(isdeToolFaq),
+  ],
+  body: `<h1>ISDE-subsidie voor je warmtepomp berekenen</h1><p class="lead">Vanaf 1 januari 2027 daalt de ISDE voor een lucht-waterwarmtepomp van € 225 naar € 120 per kW. Vul je warmtepomp in en zie wat je krijgt als je uiterlijk 31 december 2026 koopt, en wat als je wacht tot 2027.</p>
+<div class="grid calc">
+<form class="calc-form card" id="isde-form" novalidate>
+<div class="field"><label for="kw">Vermogen van je warmtepomp</label><div class="inline"><input type="text" inputmode="decimal" id="kw" name="kw" value="4"><span class="unit">kW</span></div><span class="hint">Het vermogen bij je meldcode op de lijst van RVO. Een hybride is meestal 3 tot 5 kW, een all-electric 6 tot 12 kW.</span></div>
+<label class="check"><input type="checkbox" id="aplus" name="aplus" checked><span>Energielabel A+++</span></label>
+<label class="check"><input type="checkbox" id="slim" name="slim"><span>Slimme sturing (EEBus, S2 of Matter)</span></label>
+<fieldset class="q"><legend>Je eerste lucht-waterwarmtepomp op dit adres?</legend><div class="opts"><label><input type="radio" name="eerste" value="ja" checked><span>Ja</span></label><label><input type="radio" name="eerste" value="nee"><span>Nee, een tweede</span></label></div></fieldset>
+</form>
+<aside class="card result" id="result" aria-live="polite"><h2>Jouw uitkomst</h2><p class="big pos" id="r-big">${eur(D0.verschil)} meer</p><p class="sub" id="r-sub">als je uiterlijk 31 december 2026 koopt</p>
+<table class="kv"><tbody><tr><td>Gekocht uiterlijk 31-12-2026</td><td id="r-2026">${eur(D0.k2026.totaal)}</td></tr><tr><td>Gekocht in 2027</td><td id="r-2027">${eur(D0.k2027.totaal)}</td></tr></tbody></table>
+<p class="sub" id="r-dagen">Nog ${isdeDagen()} dagen om te kopen tegen de regels van 2026.</p>
+<details><summary>Opbouw per jaar</summary>${rijIsde('a', D0.k2026, 2026)}${rijIsde('b', D0.k2027, 2027)}</details></aside>
+</div>
+${leadCta('hybride', 'isde_tool')}
+<section class="prose"><h2>ISDE per vermogen: 2026 en 2027</h2><p>Voor je eerste lucht-waterwarmtepomp met energielabel A+++. Het verschil is wat je meer krijgt als je in 2026 koopt dan in 2027 met slimme sturing.</p>${isdeTabel()}
+<p>Hoe groter de warmtepomp, hoe meer kopen in 2026 scheelt. Bij een hybride van 4 kW is dat € 170, bij een all-electric van 10 kW € 800.</p>
+<h2>Wat telt als kopen in 2026?</h2><ul><li>Een <strong>opdracht of opdrachtbevestiging</strong> uit 2026.</li><li>Een <strong>getekende offerte</strong>, ook digitaal getekend.</li><li>Een <strong>schriftelijke bevestiging</strong> van het installatiebedrijf, ook digitaal.</li></ul><p>De installatie mag in 2027 zijn. Je vraagt de subsidie aan na de installatie, binnen 24 maanden. Aanvragen voor 2027 kan vanaf 5 januari 2027, 12:00 uur.</p>
+<h2>Nog geen offerte?</h2><p>Vergelijk offertes van installateurs bij jou in de buurt, of kijk eerst <a href="/warmtepomp-keuzehulp/">welke warmtepomp bij je huis past</a>. Wat je met de subsidie terugverdient, reken je uit met de <a href="/terugverdientijd-berekenen/">rekenhulp terugverdientijd</a>. Alle voorwaarden staan bij <a href="/isde-subsidie-warmtepomp-2026/">ISDE-subsidie voor een warmtepomp</a>.</p>
+${faqHtml(isdeToolFaq)}
+<details class="embed"><summary>Deel de rekentool op je site of forum</summary><label for="embed-code" class="sr-only">Code om te delen</label><textarea id="embed-code" rows="3" readonly>${esc(EMBED)}</textarea><div class="actions"><button type="button" class="btn ghost sm" id="embed-kopie">Kopieer de code</button></div></details>
+${bron(B('rvo2027', 'rvoWp', 'rvo2026'))}</section>`,
+};
+
 export const gidsHub = {
   path: '/gidsen/', title: 'Gidsen over warmtepompen | WarmtepompenMatch', h1: 'Warmtepomp kiezen: alle gidsen', crumb: 'Gidsen', og: 'gidsen',
   // L7-hubregel D gold zolang de hub zelf niet wijzigde. CTA-copy 3-12 is een eigen bodywijziging: lastmod + dateModified mee.
@@ -775,7 +824,7 @@ export const gidsHub = {
   schema: [
     { '@context': 'https://schema.org', '@type': 'CollectionPage', name: 'Warmtepomp kiezen: alle gidsen', url: SITE.domain + '/gidsen/', description: 'Gidsen over de kosten van een warmtepomp, de terugverdientijd, de ISDE-subsidie van 2026, hybride of all-electric, geluid en of je huis geschikt is.', inLanguage: 'nl-NL', dateModified: GIDSEN_UPD },
   ],
-  body: `<h1>Warmtepomp kiezen: alle gidsen</h1><div class="grid cards two">${guides.map((g) => `<a class="card" href="${g.path}"><h2 class="h3">${esc(g.h1)}</h2><p>${esc(g.description)}</p><span class="more">Lees de gids →</span></a>`).join('')}<a class="card" href="/terugverdientijd-berekenen/"><h2 class="h3">Rekenhulp: terugverdientijd berekenen</h2><p>${esc(calc.description)}</p><span class="more">Naar de rekenhulp →</span></a></div>${matchCta()}`,
+  body: `<h1>Warmtepomp kiezen: alle gidsen</h1><div class="grid cards two">${guides.map((g) => `<a class="card" href="${g.path}"><h2 class="h3">${esc(g.h1)}</h2><p>${esc(g.description)}</p><span class="more">Lees de gids →</span></a>`).join('')}<a class="card" href="/isde-subsidie-berekenen/"><h2 class="h3">ISDE-rekentool: kopen in 2026 of 2027?</h2><p>${esc(isdeTool.description)}</p><span class="more">Naar de rekentool →</span></a><a class="card" href="/terugverdientijd-berekenen/"><h2 class="h3">Rekenhulp: terugverdientijd berekenen</h2><p>${esc(calc.description)}</p><span class="more">Naar de rekenhulp →</span></a></div>${matchCta()}`,
 };
 
 // ---- Statisch ----
