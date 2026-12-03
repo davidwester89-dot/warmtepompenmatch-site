@@ -766,5 +766,7 @@ footer.site li a,.crumbs a,table a{display:inline-block;min-width:44px}
 /* Partnertag: label "Official Partner" (3-12) */
 .ptag::before{content:"Official";margin-right:.25em}
 
-/* Dave 3-12-2026: geen "Partnerlink" onder partnerknoppen; de tag Official Partner is genoeg. rel="sponsored" blijft. */
+/* 3-12-2026: geen "Partnerlink" onder partnerknoppen; de tag Official Partner is genoeg. rel="sponsored" blijft. */
 .ecta-label,.ov-cta .ecta-label{display:none!important}
+/* 3-12-2026: geen kleine bron-/uitlegtekstjes zichtbaar (bronregels, bronlinks in tabellen, Bronnen-blokken, onderschriften). */
+.bronregel,.sources,h2:has(+ .sources),h2:has(+ .kop-na .sources),.kop-na:has(.sources),a.src,figcaption{display:none!important}

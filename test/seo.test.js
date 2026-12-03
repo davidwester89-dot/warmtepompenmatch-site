@@ -36,7 +36,7 @@ test('on-page SEO: unieke titels, meta 70-155, één H1, canonical = eigen URL, 
       assert.match(main, /href="\/(warmtepomp-keuzehulp|vergelijken|terugverdientijd-berekenen)\//, `${f}: link naar keuzehulp, vergelijking of rekenhulp`);
     }
     // Bron = naam + link, altijd https.
-    for (const m of s.matchAll(/<p class="src">Bronnen: (.*?)<\/p>/g)) for (const h of m[1].matchAll(/href="([^"]+)"/g)) assert.match(h[1], /^https:\/\//);
+    for (const m of s.matchAll(/<p class="src bronregel">Bronnen: (.*?)<\/p>/g)) for (const h of m[1].matchAll(/href="([^"]+)"/g)) assert.match(h[1], /^https:\/\//);
   }
   const home = read('dist/index.html');
   assert.match(home, /"@type":"Organization"/); assert.match(home, /"@type":"WebSite"/);
