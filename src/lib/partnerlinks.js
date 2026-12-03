@@ -11,7 +11,7 @@ export { HUISASSIST_URL, HUISASSIST_TEKST, huisassistKnop } from './huisassist-c
 // de E-CTA-1-reflink blijft leeg (geen extra plekken). Itho en overige merken blijven bronlink.
 // Privacy krijgt de URL via een expliciete aanroep in pages.mjs.
 import { LABEL as ECTA_LABEL, REL as ECTA_REL } from '../e-cta.mjs';
-export const GROENPAND_TT_URL = 'https://analytics.groenpand.nl/c?c=40779&m=12&a=519643&r=&u=%2F';
+export const GROENPAND_TT_URL = 'https://analytics.groenpand.nl/c?c=40779&m=12&a=519643&r=&u=%2Fmerken%2Fremeha';
 export const GROENPAND_REMEHA_TEKST = 'Vraag een Remeha-offerte aan bij Groenpand';
 const escAttr = (s) => String(s).replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;').replace(/"/g, '&quot;');
 /** Partnerknop Remeha → Groenpand. Label "Partnerlink" volgens WPM E-CTA-1 (src/e-cta.mjs), niet "(partnerlink)". */
@@ -24,8 +24,8 @@ export function groenpandRemehaKnop(pos, cls = 'btn') {
 // Energiecontracten: alfabetisch op naam. NextEnergy (17689) weg 3-12-2026: campagne gestopt, link stuurde door naar manymorestores.com.
 export const ESSENT_ISOLATIE_URL = 'https://glp8.net/c/?si=19832&li=1847641&wi=445224&ws=';
 export const ESSENT_ISOLATIE_TEKST = 'Vraag een isolatie-offerte aan bij Essent Isolatie';
-export const ENERGIEDIRECT_URL = 'https://lt45.net/c/?si=924&li=1782260&wi=445224&ws=';
-export const FRANK_ENERGIE_URL = 'https://jf79.net/c/?si=16978&li=1838994&wi=445224&ws=';
+export const ENERGIEDIRECT_URL = 'https://lt45.net/c/?si=924&li=55221&wi=445224&ws=&dl=energie%2Fenergiecontract';
+export const FRANK_ENERGIE_URL = 'https://jf79.net/c/?si=16978&li=1731992&wi=445224&ws=&dl=nl%2Fdynamisch-energiecontract';
 export const ENERGIE_CONTRACTEN = [
   { id: 'energiedirect', naam: 'energiedirect', url: ENERGIEDIRECT_URL, tekst: 'Bekijk energiecontracten bij energiedirect' },
   { id: 'frankenergie', naam: 'Frank Energie', url: FRANK_ENERGIE_URL, tekst: 'Bekijk energiecontracten bij Frank Energie' },

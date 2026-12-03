@@ -217,6 +217,9 @@ export const SPELL_UPD = '2026-12-03';
 export const SPELL_PADEN = new Set(['/warmtepomp-geluid/']);
 // Prijzencheck (3-12-2026): ISDE 2027 is definitief (RVO, Staatscourant 27-11-2026); tekst 'voorgenomen' aangepast (L7).
 // Partnerblog energiecontract (inhaalslag partnerblogs 3-12): nieuwe post + /blog/ (nieuwste post). Laatste in de keten in build.mjs.
+// Partnerlinks naar de productpagina (3-12-2026): Groenpand -> /merken/remeha, Huisassist -> /warmtepomp/vergelijk/ (ook keuzehulp-client). Bodywijziging.
+export const DEEPLINK_UPD = '2026-12-03';
+export const DEEPLINK_PADEN = new Set(['/merken/', '/merken/remeha/', '/vergelijken/quatt-vs-remeha/', '/vergelijken/remeha-vs-nefit-bosch/', '/vergelijken/remeha-vs-vaillant/', '/warmtepomp-keuzehulp/']);
 export const PB_UPD = '2026-12-03';
 export const PB_PADEN = new Set(['/blog/energiecontract-warmtepomp/', '/blog/']);
 export const ISDE27_UPD = '2026-12-03';

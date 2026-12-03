@@ -173,7 +173,7 @@ test('E-CTA-1 WPM (2-12): Huisassist op de offertepagina\'s, de rest alleen keuz
   const s = lees('/vergelijken/vaillant-vs-nefit-bosch/');
   const [a, c] = blokken(s);
   for (const b of [a, c]) {
-    assert.match(b.html, /href="https:\/\/glp8\.net\/c\/\?si=22344&amp;li=1962824&amp;wi=445224&amp;ws=wpm-vaillant-vs-nefit-bosch-(top|eind)&amp;dl="/);
+    assert.match(b.html, /href="https:\/\/glp8\.net\/c\/\?si=22344&amp;li=1962824&amp;wi=445224&amp;ws=wpm-vaillant-vs-nefit-bosch-(top|eind)&amp;dl=warmtepomp%2Fvergelijk%2F"/);
     assert.match(b.html, />Vergelijk offertes via Huisassist<\/a> <span class="ecta-label">Partnerlink<\/span>/);
     assert.match(b.html, /rel="sponsored nofollow noopener"/);
   }

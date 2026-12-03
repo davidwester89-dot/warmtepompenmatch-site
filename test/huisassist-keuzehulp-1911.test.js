@@ -19,7 +19,7 @@ const padVan = (f) => '/' + f.replace(/^dist\/?/, '').replace(/index\.html$/, ''
 const zonderEcta = (h) => h.replace(/<aside class="ecta[^"]*"[^>]*data-ecta="[AC]"[^>]*>[\s\S]*?<\/aside>/g, ''); // Huisassist in E-CTA A/C sinds 2-12
 
 test('Huisassist: exacte Daisycon-link, label Partnerlink, keuzehulp-uitslag + E-CTA-blokken (2-12)', () => {
-  assert.equal(HUISASSIST_URL, 'https://glp8.net/c/?si=22344&li=1962824&wi=445224&ws=&dl=');
+  assert.equal(HUISASSIST_URL, 'https://glp8.net/c/?si=22344&li=1962824&wi=445224&ws=&dl=warmtepomp%2Fvergelijk%2F');
   assert.equal(HUISASSIST_TEKST, 'Vergelijk offertes via Huisassist');
   assert.deepEqual(LEADPARTNERS, {});
   assert.ok(!existsSync('dist/offerte/index.html'), 'geen /offerte/-pagina');
@@ -30,7 +30,7 @@ test('Huisassist: exacte Daisycon-link, label Partnerlink, keuzehulp-uitslag + E
   assert.match(knop, /data-pos="keuzehulp"/);
   assert.match(knop, /data-cta="outbound"/);
   assert.match(knop, /<span class="ecta-label">Partnerlink<\/span>/);
-  assert.match(knop, /href="https:\/\/glp8\.net\/c\/\?si=22344&amp;li=1962824&amp;wi=445224&amp;ws=&amp;dl="/);
+  assert.match(knop, /href="https:\/\/glp8\.net\/c\/\?si=22344&amp;li=1962824&amp;wi=445224&amp;ws=&amp;dl=warmtepomp%2Fvergelijk%2F"/);
 
   const js = readFileSync('dist/js/keuzehulp.js', 'utf8');
   assert.match(js, /huisassistKnop\('keuzehulp'\)/);
