@@ -58,7 +58,7 @@ test('build (productie): pagina’s, sitemap, robots, IndexNow, CNAME, huisregel
       assert.equal(href, MERKEN[m[1]].url, `${f}: ${m[1]}`); assert.match(m[0], /rel="noopener"/);
     }
     assert.ok(!/class="partner"/.test(s), `${f}: partnerlabel zonder goedgekeurde partner`);
-    const sponsoredOk = new Set([GROENPAND_TT_URL, ESSENT_ISOLATIE_URL, ENERGIEDIRECT_URL, FRANK_ENERGIE_URL].map((u) => u.replace(/&/g, '&amp;')));
+    const sponsoredOk = new Set([GROENPAND_TT_URL, ESSENT_ISOLATIE_URL, ENERGIEDIRECT_URL, FRANK_ENERGIE_URL, 'https://www.dewarmte.nl/producten/' /* gesponsord artikel 4-12 */].map((u) => u.replace(/&/g, '&amp;')));
     for (const [tag] of s.matchAll(/<a\b[^>]*>/g)) {
       if (!/rel="[^"]*sponsored/.test(tag)) continue;
       const href = (tag.match(/href="([^"]*)"/) || [])[1] || '';

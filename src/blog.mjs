@@ -38,9 +38,16 @@ function howtoSteps(md, kop) {
   return steps;
 }
 
-function tokens(html, slug) {
+// Gesponsord artikel (frontmatter sponsor/sponsor_url/sponsor_tot, 4-12-2026): {{sponsorlink:tekst}} in een zin en
+// {{sponsorknop:tekst}} op een eigen regel linken naar sponsor_url met rel="sponsored nofollow noopener". Label 'Gesponsord' onder de kop.
+const VENDOR = (s) => s.naam.toLowerCase().replace(/[^a-z0-9]+/g, '');
+const SPONSOR_REL = 'sponsored nofollow noopener'; // huisregel: zelfde rel als partnerlinks
+function tokens(html, slug, sponsor = null) {
   let n = 0;
+  const sp = (t) => { if (!sponsor?.url) throw new Error(`${slug}: sponsortoken zonder sponsor_url`); return sponsor.url; };
   return html
+    .replace(/<p>\{\{sponsorknop:([^}]+)\}\}<\/p>/g, (_, t) => `<div class="out"><a class="btn" href="${sp(t)}" rel="${SPONSOR_REL}" target="_blank" data-vendor="${VENDOR(sponsor)}" data-pos="sponsor_knop" data-cta="outbound">${t} →</a></div>`)
+    .replace(/\{\{sponsorlink:([^}]+)\}\}/g, (_, t) => `<a href="${sp(t)}" rel="${SPONSOR_REL}" target="_blank" data-vendor="${VENDOR(sponsor)}" data-pos="sponsor_tekst" data-cta="outbound">${t}</a>`)
     .replace(/<p>\{\{knop:([a-z]+)\}\}<\/p>/g, (_, id) => { if (!PLATFORMS[id]) throw new Error(`${slug}: onbekend merk ${id}`); return `<div class="out">${knop(id, `blog_${++n}`)}</div>`; })
     .replace(/<p>\{\{energiecontracten\}\}<\/p>/g, () => `<div class="out">${energieContractKnoppen(`blog_${++n}`)}</div>`)
     .replace(/<p>\{\{energiekaarten\}\}<\/p>/g, () => energieKaarten(`blog_${++n}`, PTAG))
@@ -64,7 +71,7 @@ export function loadPosts(dir = 'content/blog', today = process.env.BUILD_DATE |
     .map((f) => {
       const p = parsePost(f, readFileSync(join(dir, f), 'utf8'));
       const { md, faq } = splitFaq(p.md);
-      return { ...p, faq, html: tokens(markdown(md), p.slug) };
+      return { ...p, faq, html: tokens(markdown(md), p.slug, p.sponsor) };
     })
     .filter((p) => p.date <= today);
 }
@@ -77,6 +84,7 @@ export function postPage(post, all) {
   const body = `
 <article class="article">
 <h1>${esc(post.title)}</h1><p class="src">Door ${SITE.owner} · <time datetime="${post.date}">${fmtDate(post.date)}</time> · ${readMin(post.words)} min lezen</p>
+${post.sponsor ? `<p class="sponsor-label">Gesponsord artikel in samenwerking met ${esc(post.sponsor.naam)}</p>` : ''}
 ${post.image ? heroHtml(post.image) : ''}
 ${post.html}
 ${faqBlock(post)}

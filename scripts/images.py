@@ -42,6 +42,7 @@ cards={
  'blog-warmtepomp-huren-of-kopen':('Warmtepomp huren of kopen','Koopprijs, ISDE en zo reken je huur na'),
  'blog-lucht-water-warmtepomp-kosten':('Lucht-water warmtepomp prijs 2026','Kosten, monoblock of split en ISDE'),
  'blog-energiecontract-warmtepomp':('Energiecontract met een warmtepomp','Vast, variabel of dynamisch?'),
+ 'blog-dewarmte-warmtepomp-geluid':('Hoe stil is de warmtepomp van DeWarmte?','Pomp MP en Pomp RM in dB(A)'),
 }
 # blogkaarten met kopfoto: kaart -> WebP in src/assets/img/blog
 photo={'blog-warmtepomp-offerte-vergelijken':'warmtepomp-offerte-vergelijken-1200.webp','blog-beste-hybride-warmtepomp':'beste-hybride-warmtepomp-1200.webp','blog-warmtepompboiler-kosten':'warmtepompboiler-kosten-1200.webp','blog-lucht-water-warmtepomp-kosten':'lucht-water-warmtepomp-kosten-1200.webp','blog-energiecontract-warmtepomp':'energiecontract-warmtepomp-1200.webp'}
