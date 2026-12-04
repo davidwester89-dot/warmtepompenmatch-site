@@ -3,7 +3,7 @@ title: Warmtepompboiler kosten: prijs per inhoud en installatie
 seo_title: Warmtepompboiler kosten: prijs per inhoud en installatie
 description: Wat kost een warmtepompboiler? Prijzen van 80 tot 251 liter uit de prijslijsten van fabrikanten, de installatie, ISDE-subsidie en het stroomverbruik.
 date: 2026-11-03
-updated: 2026-11-17
+updated: 2026-12-04
 checked: 2026-11-03
 image: warmtepompboiler-kosten
 image_alt: Bovenkant van een warmtepompboiler zonder merkopdruk in een nis, met display en ventilatierooster
@@ -60,6 +60,8 @@ Nefit Bosch en Remeha publiceren prijslijsten voor installateurs. Dit zijn de pr
 | Remeha Azorra Ace 250 | 251 liter | € 2.663 |
 
 Remeha zet erbij dat de prijzen exclusief btw zijn. De Hybride-uitvoering heeft de mogelijkheid tot hydraulische bijverwarming. Vaillant (aroSTOR plus, 200 of 260 liter), Daikin (Altherma M HW) en Panasonic (Aquarea DHW-warmtepomp) maken ook een warmtepompboiler; hun prijzen staan niet in deze tabel.
+
+Zoek je de prijs van een complete warmtepomp, niet alleen de boiler? Die lijstprijzen staan per merk in de [Nefit Bosch prijslijst 2026](/merken/nefit-bosch/) en de [Remeha prijslijst 2026](/merken/remeha/).
 
 Welke maat heb je nodig? Nefit Bosch noemt 80 tot 100 liter voor 2 tot 3 personen en 150 tot 200 liter voor 4 tot 5 personen. Remeha noemt de Azorra Ace 250 genoeg voor gezinnen tot circa 6 personen, en Vaillant noemt de aroSTOR plus geschikt voor drie tot zes personen.
 

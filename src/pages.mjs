@@ -230,6 +230,9 @@ export const ISDE27_PADEN = new Set(['/blog/beste-hybride-warmtepomp/', '/blog/w
 // Offertemodule aan met Slimster (3-12-2026): offerteblok (leadCta) zichtbaar op gidsen en merkpagina's; /over/ wijzigt mee. Bodywijziging (L7).
 export const OFFERTE_UPD = '2026-12-03';
 export const OFFERTE_PADEN = new Set(['/hybride-of-all-electric/', '/merken/daikin/', '/merken/itho-daalderop/', '/merken/mitsubishi-electric/', '/merken/nefit-bosch/', '/merken/panasonic/', '/merken/quatt/', '/merken/vaillant/', '/over/']);
+// Nachtrun 4-12-2026 (striking distance): interne links 'Nefit Bosch/Remeha prijslijst 2026' op de boilerblog tegen kannibalisatie op 'nefit prijslijst 2026' (L7).
+export const NACHT_WPM_UPD = '2026-12-04';
+export const NACHT_WPM_PADEN = new Set(['/blog/warmtepompboiler-kosten/']);
 export const CTA_UPD = '2026-12-01';
 export const CTA_PADEN = new Set([
   '/', '/blog/',

@@ -36,7 +36,7 @@ const DEEPLINK = new Set(['/merken/', '/merken/remeha/', '/vergelijken/quatt-vs-
 test('Golf A: alleen Golf A + lucht-water + vier vs-pagina\'s met inlinks (2-12) op 2-12; niets later; keuzehulp niet getild', () => {
   const op = [...sm().matchAll(/<loc>https:\/\/warmtepompenmatch\.nl([^<]*)<\/loc><lastmod>2026-12-02<\/lastmod>/g)].map((m) => m[1]).sort();
   assert.deepEqual(op, [...new Set([...GOLFA_PADEN, ...LW_PADEN, ...VS2_PADEN, ...VS2_NIEUW, ...DR_PADEN_TEST, ...NOOT_PADEN_TEST])].filter((x) => x !== '/' && x !== '/blog/' && !ISDE27.has(x) && !DEEPLINK.has(x) && !OFFERTE_PADEN.has(x)).sort()); // '/' en '/privacy/': 3-12 (Partnerlink-label weg)
-  assert.deepEqual([...sm().matchAll(/<loc>https:\/\/warmtepompenmatch\.nl([^<]*)<\/loc><lastmod>2026-12-(?:0[3-9]|[12]\d|3[01])<\/lastmod>/g)].map((m) => m[1]).sort(), ['/', '/blog/', '/blog/beste-hybride-warmtepomp/', '/blog/energiecontract-warmtepomp/', '/blog/warmtepomp-huren-of-kopen/', '/blog/warmtepomp-offerte-vergelijken/', '/gidsen/', '/hybride-warmtepomp-kosten/', '/isde-subsidie-berekenen/', '/isde-subsidie-warmtepomp-2026/', '/privacy/', '/terugverdientijd-berekenen/', '/warmtepomp-geluid/', '/warmtepomp-kosten/', '/warmtepomp-terugverdientijd/', ...DEEPLINK, ...OFFERTE_PADEN].filter((x, i, a) => a.indexOf(x) === i).sort()); // + offertemodule aan (Slimster) 3-12 // deeplinks 3-12; geluid: spellingcheck 3-12; overige: ISDE 2027 definitief (prijzencheck 3-12)
+  assert.deepEqual([...sm().matchAll(/<loc>https:\/\/warmtepompenmatch\.nl([^<]*)<\/loc><lastmod>2026-12-(?:0[3-9]|[12]\d|3[01])<\/lastmod>/g)].map((m) => m[1]).sort(), ['/', '/blog/', '/blog/beste-hybride-warmtepomp/', '/blog/energiecontract-warmtepomp/', '/blog/warmtepomp-huren-of-kopen/', '/blog/warmtepompboiler-kosten/' /* nachtrun 4-12 */, '/blog/warmtepomp-offerte-vergelijken/', '/gidsen/', '/hybride-warmtepomp-kosten/', '/isde-subsidie-berekenen/', '/isde-subsidie-warmtepomp-2026/', '/privacy/', '/terugverdientijd-berekenen/', '/warmtepomp-geluid/', '/warmtepomp-kosten/', '/warmtepomp-terugverdientijd/', ...DEEPLINK, ...OFFERTE_PADEN].filter((x, i, a) => a.indexOf(x) === i).sort()); // + offertemodule aan (Slimster) 3-12 // deeplinks 3-12; geluid: spellingcheck 3-12; overige: ISDE 2027 definitief (prijzencheck 3-12)
   assert.equal(lastmod('/warmtepomp-keuzehulp/'), '2026-12-03'); // Huisassist-deeplink in de client (3-12)
   assert.equal(lastmod('/'), '2026-12-03');
 });
@@ -44,7 +44,7 @@ test('Golf A: alleen Golf A + lucht-water + vier vs-pagina\'s met inlinks (2-12)
 test('PICTO_UPD-lift weg: vaste vloer 30-11 houdt vier pagina\'s op hun live datum', () => {
   assert.doesNotMatch(readFileSync('build.mjs', 'utf8'), /PICTO_UPD/);
   assert.equal(VAST_1130, '2026-11-30');
-  for (const p of VAST_1130_PADEN) assert.equal(lastmod(p), ISDE27.has(p) || OFFERTE_PADEN.has(p) ? '2026-12-03' : DR_PADEN_TEST.has(p) ? '2026-12-02' : '2026-11-30', p); // /over/: design 2-12
+  for (const p of VAST_1130_PADEN) assert.equal(lastmod(p), p === '/blog/warmtepompboiler-kosten/' ? '2026-12-04' /* nachtrun 4-12 */ : ISDE27.has(p) || OFFERTE_PADEN.has(p) ? '2026-12-03' : DR_PADEN_TEST.has(p) ? '2026-12-02' : '2026-11-30', p); // /over/: design 2-12
 });
 
 test('Golf A title/meta/H1: lengtes en exacte teksten', () => {
