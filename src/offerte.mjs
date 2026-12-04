@@ -6,7 +6,7 @@ import { CATEGORIEEN, WANNEER, categorieVan } from './lib/leads.js';
 import { VRAAG } from './lib/match.js';
 import { LEADS, ROUTING, LEADS_AAN, LEADS_PREVIEW } from './leads.config.mjs';
 
-const LABEL = `We krijgen een vergoeding per aanvraag van de offertepartner. Dat staat los van ons advies en verandert niets aan de volgorde in de ${SITE.name}.`;
+const LABEL = 'Gratis voor jou. Wij krijgen een vergoeding per aanvraag.';
 const partnerVan = (cat) => (ROUTING[cat] ? LEADS[ROUTING[cat]] : null);
 
 /** Offerteblok voor gidsen en merkpagina's (type: hybride | allelectric | bodem). Leeg zonder partner. */
@@ -30,7 +30,6 @@ if (LEADS_AAN) {
     scripts: ['/js/offerte.js'],
     body: `${LEADS_PREVIEW ? '<p class="alert"><strong>Preview, niet live.</strong> Het formulier van de offertepartner is hier een voorbeeld dat niets verstuurt of bewaart.</p>' : ''}<h1>Offertes aanvragen</h1>
 <p class="lead">Vergelijk vrijblijvend offertes van installateurs bij jou in de buurt. Vijf korte vragen, daarna vul je je gegevens in bij onze offertepartner.</p>
-<p class="src leadlabel">${LABEL}</p>
 <form class="quiz card stap lead" id="lead" novalidate>
 <div class="qprog"><p id="l-prog">Vraag 1 van 5</p><div class="qbar" role="progressbar" aria-label="Voortgang" aria-valuemin="0" aria-valuemax="5" aria-valuenow="0"><span id="l-bar"></span></div></div>
 <fieldset data-q="maatregel" class="nu"><legend>Welke warmtepomp wil je?</legend>${radios('maatregel', maatOpts)}</fieldset>
@@ -43,16 +42,11 @@ if (LEADS_AAN) {
 <section class="leadstap card" id="l-gegevens" hidden aria-labelledby="l-gegevens-h">
 <h2 id="l-gegevens-h">Je gegevens</h2>
 <p id="l-samenvatting" class="src"></p>
-<p>Je naam en contactgegevens vul je in bij <strong data-pnaam></strong>. Die partner stuurt je aanvraag naar maximaal <span data-pmax></span> installateurs bij jou in de buurt. ${SITE.name} ontvangt en bewaart je gegevens niet.</p>
-<ul class="gegevenslijst">
-<li><strong>Blijft alleen in je browser:</strong> je antwoorden op de vijf vragen hierboven. ${SITE.name} slaat ze niet op.</li>
-<li><strong>Gaat naar <span data-pnaam></span>:</strong> wat je in hun formulier invult of meestuurt, zoals je naam, adres, telefoonnummer, e-mailadres en je wensen voor de warmtepomp.</li>
-<li><strong>Wie neemt contact op:</strong> <span data-pnaam></span> en maximaal <span data-pmax></span> installateurs bij jou in de buurt, alleen over deze aanvraag.</li>
-</ul>
-<label class="check toestemming"><input type="checkbox" id="l-ok"><span>Ik geef <strong data-pnaam></strong> toestemming om mijn aanvraag te ontvangen en te delen met maximaal <span data-pmax></span> installateurs. <span data-pnaam></span> en deze installateurs mogen mij over deze offerte bellen en mailen. Ik kan deze toestemming altijd intrekken bij <span data-pnaam></span>.</span></label>
+<p>Je vult je gegevens in bij <strong data-pnaam></strong>. Die stuurt je aanvraag naar maximaal <span data-pmax></span> installateurs bij jou in de buurt.</p>
+<label class="check toestemming"><input type="checkbox" id="l-ok"><span><span data-pnaam></span> en maximaal <span data-pmax></span> installateurs mogen mij over deze aanvraag bellen en mailen. Intrekken kan altijd.</span></label>
 <p class="fout" id="l-ok-fout" role="alert" hidden>Zet een vinkje als je verder wilt. Zonder toestemming sturen we niets door.</p>
 <div class="actions"><button type="button" class="btn" id="l-door">Verder naar het offerteformulier</button><button type="button" class="btn ghost" id="l-wijzig">Antwoorden wijzigen</button></div>
-<p class="src">Meer over je gegevens: <a href="/privacy/#offertes">privacy bij offertes</a> en de <a data-pprivacy href="/privacy/#offertes" rel="noopener">privacyverklaring van de partner</a>.</p>
+<p class="src leadlabel">${LABEL} <a href="/privacy/#offertes">Privacy</a> · <a data-pprivacy href="/privacy/#offertes" rel="noopener">privacy <span data-pnaam></span></a></p>
 <div id="l-partner" aria-live="polite"></div>
 </section>
 <noscript><p class="alert">Zet JavaScript aan om offertes aan te vragen.</p></noscript>
