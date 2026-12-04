@@ -6,7 +6,7 @@ import { CATEGORIEEN, WANNEER, categorieVan } from './lib/leads.js';
 import { VRAAG } from './lib/match.js';
 import { LEADS, ROUTING, LEADS_AAN, LEADS_PREVIEW } from './leads.config.mjs';
 
-const LABEL = 'Gratis voor jou. Wij krijgen een vergoeding per aanvraag.';
+const LABEL = 'Wij kunnen mogelijk een vergoeding krijgen.';
 const partnerVan = (cat) => (ROUTING[cat] ? LEADS[ROUTING[cat]] : null);
 
 /** Offerteblok voor gidsen en merkpagina's (type: hybride | allelectric | bodem). Leeg zonder partner. */
