@@ -36,10 +36,10 @@ function antwoorden() {
 }
 // Offerteknop in de uitslag: bestaande plek. Huisassist (MM-OK 19-11) als partnerlink.
 // Interne offertemodule blijft uit (LEADPARTNERS leeg, geen /offerte/-pagina's). Verandert niets aan advies of volgorde.
-function offerte(type) {
+function offerte(type, naam) {
   const c = categorieVan(type);
   if (!c) return '';
-  if (ROUTING[c]) return `<p class="leadlink"><a class="btn" href="${BASE}/offerte/?m=${c}" data-lead="${c}" data-pos="keuzehulp">Offertes aanvragen</a></p>`;
+  if (ROUTING[c]) return `<p class="leadlink"><a class="btn" href="${BASE}/offerte/?m=${c}" data-lead="${c}" data-pos="keuzehulp">Offertes aanvragen${naam ? ` voor een ${esc(naam.toLowerCase())}` : ''}</a></p>`;
   return `<p class="leadlink">${huisassistKnop('keuzehulp')}</p>`;
 }
 function alt(k, gas) {
@@ -53,9 +53,9 @@ function toon(a, scroll) {
   let off;
   out.innerHTML = `<h2>Jouw advies</h2><p class="big">${esc(r.naam)}</p><p class="pc-price">${esc(TYPES[r.type].kort)}</p>`
     + `<table class="kv"><tbody><tr><td>Gemiddelde kosten</td><td>${eur(c.kosten)}</td></tr><tr><td>ISDE-subsidie 2026</td><td>${c.subsidie ? eur(c.subsidie) : 'Geen (huis van 2019 of later)'}</td></tr><tr><td>Besparing per jaar</td><td>${eur(c.besparing)}</td></tr><tr class="total"><td>Terugverdientijd</td><td>${jaarTekst(c.jaren)}</td></tr></tbody></table>`
+    + (off = offerte(r.type, r.naam))
     + `<p class="src">Met jouw gasverbruik (${esc(label('gas', a.gas))}) en de gemiddelden van Milieu Centraal. <a href="${BASE}/terugverdientijd-berekenen/">Reken na met je offerte</a></p>`
     + `<ul class="why">${r.notes.map((n) => `<li>${esc(n)}</li>`).join('')}</ul>`
-    + (off = offerte(r.type))
     + (r.alternatieven.length ? `<h3>Ook het overwegen waard</h3><ul class="why">${r.alternatieven.map((k) => alt(k, Number(a.gas))).join('')}</ul>` : '')
     + `<h3>Merken met een ${esc(r.naam.toLowerCase())}</h3><ol class="mtop">${merken.map((id, i) => {
       const p = MERKEN[id];
