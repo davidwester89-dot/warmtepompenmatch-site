@@ -167,7 +167,7 @@ ${VRAGEN.map((v, i) => `<fieldset class="q"><legend>${i + 1}. ${esc(v.vraag)}</l
 const RELATED = {
   quatt: [['/vergelijken/quatt-vs-remeha/', 'Quatt of Remeha'], ['/vergelijken/quatt-vs-nefit-bosch/', 'Quatt of Nefit Bosch'], ['/hybride-warmtepomp-kosten/', 'Wat kost een hybride warmtepomp?']], remeha: [['/vergelijken/quatt-vs-remeha/', 'Quatt of Remeha'], ['/vergelijken/remeha-vs-vaillant/', 'Remeha of Vaillant'], ['/hybride-warmtepomp-kosten/', 'Wat kost een hybride warmtepomp?']],
   daikin: [['/vergelijken/daikin-vs-mitsubishi-electric/', 'Daikin of Mitsubishi Electric'], ['/vergelijken/vaillant-vs-daikin/', 'Vaillant of Daikin'], ['/vergelijken/daikin-vs-panasonic/', 'Daikin of Panasonic']], mitsubishi: [['/vergelijken/daikin-vs-mitsubishi-electric/', 'Daikin of Mitsubishi Electric']],
-  vaillant: [['/vergelijken/vaillant-vs-nefit-bosch/', 'Vaillant of Nefit Bosch'], ['/vergelijken/vaillant-vs-daikin/', 'Vaillant of Daikin'], ['/vergelijken/remeha-vs-vaillant/', 'Remeha of Vaillant']], nefitbosch: [['/vergelijken/vaillant-vs-nefit-bosch/', 'Vaillant of Nefit Bosch'], ['/vergelijken/quatt-vs-nefit-bosch/', 'Quatt of Nefit Bosch']],
+  vaillant: [['/blog/vaillant-hybride-warmtepomp/', 'Vaillant hybride warmtepomp: prijs en ISDE'], ['/vergelijken/vaillant-vs-nefit-bosch/', 'Vaillant of Nefit Bosch'], ['/vergelijken/vaillant-vs-daikin/', 'Vaillant of Daikin'], ['/vergelijken/remeha-vs-vaillant/', 'Remeha of Vaillant']], nefitbosch: [['/vergelijken/vaillant-vs-nefit-bosch/', 'Vaillant of Nefit Bosch'], ['/vergelijken/quatt-vs-nefit-bosch/', 'Quatt of Nefit Bosch']],
   itho: [['/warmtepomp-kosten/', 'Wat kost een warmtepomp?'], ['/hybride-warmtepomp-kosten/', 'Wat kost een hybride warmtepomp?'], ['/vergelijken/quatt-vs-remeha/', 'Quatt of Remeha']], panasonic: [['/vergelijken/daikin-vs-panasonic/', 'Daikin of Panasonic'], ['/hybride-of-all-electric/', 'Hybride of all-electric']],
 };
 // Contextlink naar de vergelijking die dicht bij pagina 1 staat (GSC wk 43: quatt-vs-remeha pos. 5, vaillant-vs-nefit-bosch pos. 10).
@@ -236,6 +236,9 @@ export const NACHT_WPM_PADEN = new Set(['/blog/warmtepompboiler-kosten/']);
 // Gesponsord artikel DeWarmte (4-12-2026): nieuwe post + /blog/ en home (nieuwste post). Laatste in de keten in build.mjs.
 export const SPONSOR_UPD = '2026-12-04';
 export const SPONSOR_PADEN = new Set(['/blog/dewarmte-warmtepomp-geluid/', '/blog/', '/']);
+// Hybride-pagina's (4-12-2026): twee nieuwe posts + /blog/ en home + contextlink op /merken/vaillant/. Laatste in de keten in build.mjs.
+export const HYBRIDE_UPD = '2026-12-04';
+export const HYBRIDE_PADEN = new Set(['/blog/vaillant-hybride-warmtepomp/', '/blog/hybride-cv-ketel-kosten/', '/blog/', '/', '/merken/vaillant/']);
 export const CTA_UPD = '2026-12-01';
 export const CTA_PADEN = new Set([
   '/', '/blog/',
