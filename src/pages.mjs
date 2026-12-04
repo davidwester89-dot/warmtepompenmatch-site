@@ -233,6 +233,9 @@ export const OFFERTE_PADEN = new Set(['/hybride-of-all-electric/', '/merken/daik
 // Nachtrun 4-12-2026 (striking distance): interne links 'Nefit Bosch/Remeha prijslijst 2026' op de boilerblog tegen kannibalisatie op 'nefit prijslijst 2026' (L7).
 export const NACHT_WPM_UPD = '2026-12-04';
 export const NACHT_WPM_PADEN = new Set(['/blog/warmtepompboiler-kosten/']);
+// Gesponsord artikel DeWarmte (4-12-2026): nieuwe post + /blog/ en home (nieuwste post). Laatste in de keten in build.mjs.
+export const SPONSOR_UPD = '2026-12-04';
+export const SPONSOR_PADEN = new Set(['/blog/dewarmte-warmtepomp-geluid/', '/blog/', '/']);
 export const CTA_UPD = '2026-12-01';
 export const CTA_PADEN = new Set([
   '/', '/blog/',

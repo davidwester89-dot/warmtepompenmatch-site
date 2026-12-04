@@ -67,6 +67,7 @@ export const ECTA = {
     '/blog/warmtepomp-offerte-vergelijken/': OFFERTE,
     '/blog/warmtepomp-huren-of-kopen/': OFFERTE, // niet op de kaart (post 18-11); Huisassist sinds 2-12
     '/blog/lucht-water-warmtepomp-kosten/': OFFERTE,
+    '/blog/dewarmte-warmtepomp-geluid/': KEUZEHULP, // gesponsord artikel DeWarmte 4-12: alleen keuzehulp, geen partnerknoppen
     '/blog/energiecontract-warmtepomp/': KEUZEHULP, // partnerblog 3-12 (energiecontract-partners in de tekst) // post 2-12, niet op de kaart; Huisassist sinds 2-12
   },
 };
