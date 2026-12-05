@@ -18,11 +18,11 @@ const lees = (p) => readFileSync(`dist${p}index.html`, 'utf8');
 const files = (d) => readdirSync(d).flatMap((f) => { const p = join(d, f); return statSync(p).isDirectory() ? files(p) : p.endsWith('.html') ? [p] : []; });
 const padVan = (f) => '/' + f.replace(/^dist\/?/, '').replace(/index\.html$/, '');
 const gpHref = GROENPAND_TT_URL.replace(/&/g, '&amp;');
-const gpRe = /<a class="[^"]*" href="https:\/\/analytics\.groenpand\.nl\/c\?c=40779&amp;m=12&amp;a=519643&amp;r=&amp;u=%2Fmerken%2Fremeha" rel="sponsored nofollow noopener" target="_blank" data-vendor="groenpand" data-pos="([^"]*)" data-cta="outbound">Vraag een Remeha-offerte aan bij Groenpand<\/a> <span class="ecta-label">Partnerlink<\/span>/g;
+const gpRe = /<a class="[^"]*" href="https:\/\/analytics\.groenpand\.nl\/c\?c=40779&amp;m=12&amp;a=519643&amp;r=&amp;u=%2Fmerken%2Fremeha" rel="sponsored nofollow noopener" target="_blank" data-vendor="groenpand" data-pos="([^"]*)" data-cta="outbound">Remeha-offerte via Groenpand<\/a> <span class="ecta-label">Partnerlink<\/span>/g;
 
 test('Groenpand-Remeha: exact 6 CTA’s op 5 pagina’s (vs-pagina’s Remeha/Vaillant en Remeha/Nefit Bosch sinds 2-12); Itho neutraal; bronregels blijven; PARTNERLINKS/E-CTA-1-reflink leeg', () => {
   assert.equal(LABEL, 'Partnerlink');
-  assert.equal(GROENPAND_REMEHA_TEKST, 'Vraag een Remeha-offerte aan bij Groenpand');
+  assert.equal(GROENPAND_REMEHA_TEKST, 'Remeha-offerte via Groenpand');
   assert.equal(GROENPAND_TT_URL, 'https://analytics.groenpand.nl/c?c=40779&m=12&a=519643&r=&u=%2Fmerken%2Fremeha');
   assert.equal(Object.keys(PARTNERLINKS).length, 0);
   assert.equal(ECTA.partners.groenpand.reflink, '');

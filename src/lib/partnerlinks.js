@@ -12,7 +12,7 @@ export { HUISASSIST_URL, HUISASSIST_TEKST, huisassistKnop } from './huisassist-c
 // Privacy krijgt de URL via een expliciete aanroep in pages.mjs.
 import { LABEL as ECTA_LABEL, REL as ECTA_REL } from '../e-cta.mjs';
 export const GROENPAND_TT_URL = 'https://analytics.groenpand.nl/c?c=40779&m=12&a=519643&r=&u=%2Fmerken%2Fremeha';
-export const GROENPAND_REMEHA_TEKST = 'Vraag een Remeha-offerte aan bij Groenpand';
+export const GROENPAND_REMEHA_TEKST = 'Remeha-offerte via Groenpand';
 const escAttr = (s) => String(s).replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;').replace(/"/g, '&quot;');
 /** Partnerknop Remeha → Groenpand. Label "Partnerlink" volgens WPM E-CTA-1 (src/e-cta.mjs), niet "(partnerlink)". */
 export function groenpandRemehaKnop(pos, cls = 'btn') {
