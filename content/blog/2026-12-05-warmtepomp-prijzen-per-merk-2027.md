@@ -20,7 +20,7 @@ sources:
 ---
 Een warmtepomp kost in de lijstprijzen van de fabrikanten **€ 3.154 tot € 13.833** exclusief btw, zonder installatie. Dat blijkt uit onze vergelijking van 16 modellen van Remeha, Intergas, Itho Daalderop en Nefit Bosch. In 2027 krijg je op diezelfde modellen gemiddeld **€ 576 minder ISDE-subsidie**. De subsidie dekt dan nog 29 procent van de apparaatprijs, tegen 37 procent in 2026.
 
-> **Wat kost het bij jou?** Lijstprijzen zeggen weinig over je eindbedrag. Vraag gratis offertes aan bij installateurs in je regio, of reken eerst je subsidie uit met de [ISDE-rekentool](/isde-subsidie-berekenen/).
+> **Wat kost het bij jou?** Lijstprijzen zeggen weinig over je eindbedrag. Heb je al een offerte, check die dan met de gratis [offertecheck](/warmtepomp-offerte-check/). Vraag anders offertes aan bij installateurs in je regio, of reken eerst je subsidie uit met de [ISDE-rekentool](/isde-subsidie-berekenen/).
 
 ## De belangrijkste uitkomsten
 
