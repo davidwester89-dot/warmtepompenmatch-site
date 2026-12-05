@@ -5,7 +5,7 @@ import assert from 'node:assert/strict';
 import { readFileSync } from 'node:fs';
 import { execSync } from 'node:child_process';
 import { PRIVACY_UPDATED, netwerkenVan } from '../src/privacy-avg.mjs';
-import { GROENPAND_TT_URL, HUISASSIST_URL, ESSENT_ISOLATIE_URL, ENERGIEDIRECT_URL, FRANK_ENERGIE_URL, PARTNERLINKS } from '../src/lib/partnerlinks.js';
+import { GROENPAND_TT_URL, HUISASSIST_URL, ESSENT_ISOLATIE_URL, ENERGIEDIRECT_URL, FRANK_ENERGIE_URL, DELTA_ENERGIE_URL, ESSENT_URL, PARTNERLINKS } from '../src/lib/partnerlinks.js';
 import { revisieDatum } from './nuchter-datums-helper.mjs';
 
 execSync('node build.mjs', { env: { ...process.env, BASE: '', PREVIEW: '' }, stdio: 'ignore' });
@@ -15,7 +15,7 @@ const homeD = revisieDatum('/', '2026-11-30');
 test('privacy-partners: lastmod 2026-11-30, TradeTracker en Daisycon, geen verzonnen cookies', () => {
   assert.equal(PRIVACY_UPDATED, '2026-12-03');
   assert.equal(Object.keys(PARTNERLINKS).length, 0);
-  const nw = netwerkenVan({ groenpand: GROENPAND_TT_URL, huisassist: HUISASSIST_URL, essentisolatie: ESSENT_ISOLATIE_URL, energiedirect: ENERGIEDIRECT_URL, frankenergie: FRANK_ENERGIE_URL });
+  const nw = netwerkenVan({ groenpand: GROENPAND_TT_URL, huisassist: HUISASSIST_URL, essentisolatie: ESSENT_ISOLATIE_URL, energiedirect: ENERGIEDIRECT_URL, frankenergie: FRANK_ENERGIE_URL, delta: DELTA_ENERGIE_URL, essent: ESSENT_URL });
   assert.deepEqual(nw.map((n) => n.naam), ['TradeTracker', 'Daisycon']);
   const h = lees('/privacy/');
   assert.match(h, /Laatst bijgewerkt <time datetime="2026-12-03">/);
