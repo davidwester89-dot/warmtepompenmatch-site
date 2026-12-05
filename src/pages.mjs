@@ -68,6 +68,9 @@ const VS = [['/vergelijken/quatt-vs-remeha/', 'Quatt of Remeha', 'Twee hybrides 
 // Bodywijziging (L7): /vergelijken/ en home krijgen VSLOGO_UPD.
 export const VSLOGO_UPD = '2026-12-05';
 export const VSLOGO_PADEN = new Set(['/vergelijken/']);
+// Groenpand-knop korter ("Remeha-offerte via Groenpand") en uitlegzin boven de merkentabel weg (Dave 5-12). Bodywijziging (L7).
+export const GPKNOP_UPD = '2026-12-05';
+export const GPKNOP_PADEN = new Set(['/merken/', '/merken/remeha/', '/vergelijken/quatt-vs-remeha/', '/vergelijken/remeha-vs-nefit-bosch/', '/vergelijken/remeha-vs-vaillant/']);
 // Merkvergelijking: logo × logo in plaats van een pijltjes-icoon (Dave 5-12). Merk-ids uit de slug (quatt-vs-remeha).
 const VS_ID = { 'mitsubishi-electric': 'mitsubishi', 'nefit-bosch': 'nefitbosch' };
 const vsLogos = (h) => `<span class="vsl" aria-hidden="true">${h.split('/').filter(Boolean).pop().split('-vs-').map((s) => `<span class="vsl-t">${logoImg(VS_ID[s] || s, { maat: 'sm' }).replace(/alt="[^"]*"/, 'alt=""')}</span>`).join('<span class="vsl-x">×</span>')}</span>`;
@@ -120,8 +123,7 @@ export const home = {
 ${PICKS_HTML}
 <section class="logobar" aria-labelledby="h-pl"><div class="wrap"><h2 id="h-pl">Deze 8 merken vergelijken we</h2><div class="logos eight">${[...IDS].sort((a, b) => M[a].naam.localeCompare(M[b].naam, 'nl')).map((id) => `<a class="logo-tile" href="/merken/${M[id].slug}/">${logo(id, 'lg')}</a>`).join('')}</div></div></section>
 <section class="sec"><div class="wrap">
-${kopkolom('<h2>De merken op een rij</h2>', `<p class="sub">Partners eerst, daarna op het aantal checklistpunten dat het merk zelf op de eigen site noemt.</p>
-<div class="table-wrap out"><table class="data stack"><thead><tr><th scope="col">Merk</th><th scope="col">Hybride</th><th scope="col">All-electric</th><th scope="col">Bodem</th><th scope="col">Propaan</th><th scope="col">Prijs openbaar</th></tr></thead><tbody>${miniRows}</tbody></table></div>
+${kopkolom('<h2>De merken op een rij</h2>', `<div class="table-wrap out"><table class="data stack"><thead><tr><th scope="col">Merk</th><th scope="col">Hybride</th><th scope="col">All-electric</th><th scope="col">Bodem</th><th scope="col">Propaan</th><th scope="col">Prijs openbaar</th></tr></thead><tbody>${miniRows}</tbody></table></div>
 <p><a class="vlink" href="/vergelijken/">Alle 10 checklistpunten, met filters →</a></p>`)}
 </div></section>
 <section class="sec warm method-band"><div class="wrap">
@@ -362,7 +364,7 @@ export const merkHub = {
     { '@context': 'https://schema.org', '@type': 'CollectionPage', name: 'Alle warmtepompmerken op een rij', url: SITE.domain + '/merken/', description: 'Quatt, Daikin, Mitsubishi Electric, Vaillant, Nefit Bosch, Itho Daalderop, Remeha en Panasonic: per merk het aanbod, de checklist en voor wie het past.', inLanguage: 'nl-NL', dateModified: SCORE_WEG },
     { '@context': 'https://schema.org', '@type': 'ItemList', itemListElement: PRANG.map((id, i) => ({ '@type': 'ListItem', position: i + 1, url: `${SITE.domain}/merken/${M[id].slug}/`, name: M[id].naam })) },
   ],
-  body: `<h1>Alle warmtepompmerken op een rij</h1><p class="lead">Acht merken die in Nederland warmtepompen leveren. Partners eerst, daarna op het aantal checklistpunten.</p>
+  body: `<h1>Alle warmtepompmerken op een rij</h1><p class="lead">Acht merken die in Nederland warmtepompen leveren.</p>
 <div class="actions"><a class="btn" href="${KEUZEHULP_HREF}">${KEUZEHULP_KNOP}</a><a class="btn ghost" href="/vergelijken/">Filter en vergelijk</a></div>
 <ol class="plist">${PRANG.map((id, i) => pcard(id, { rank: i + 1, pos: 'lijst' })).join('')}</ol>
 ${methodBox()}`,
