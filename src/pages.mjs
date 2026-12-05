@@ -14,6 +14,7 @@ import { GROEPEN, PUNTEN, IDS_PUNTEN, ranglijst, metType } from './lib/checklist
 import { peerst, ptag, isPartner, M, by, bron, B, featureBronnen, matchCta, article, faqHtml, pcard, matrix, methodBox, fv, checklistTable, aanbodTekst, logoImg, eur } from './parts.mjs';
 import { leadCta, privacyOffertes } from './offerte.mjs';
 import { LEADS_AAN } from './leads.config.mjs';
+import { MODELLEN, QUATT, POSTEN as OC_POSTEN } from './lib/offertecheck.js';
 // Checklistscores weggehaald (29-10-2026): bijgewerkt-datum, lastmod en dateModified van alle pagina's die een score toonden.
 // (Daarvoor: quatt, remeha, vaillant en nefitbosch 2026-10-26, de rest 2026-10-17.)
 export const SCORE_WEG = '2026-10-29';
@@ -831,6 +832,68 @@ ${faqHtml(isdeToolFaq)}
 ${bron(B('rvo2027', 'rvoWp', 'rvo2026'))}</section>`,
 };
 
+// ---- Offertecheck warmtepomp met AI (5-12-2026, gratis tool; Workers AI, geen opslag) ----
+export const OFFERTECHECK_UPD = '2026-12-05';
+const ocFaq = [
+  ['Hoe weet ik of mijn warmtepompofferte te duur is?', 'Vergelijk de totaalprijs inclusief btw met het gemiddelde voor jouw type: een hybride warmtepomp kost gemiddeld € 6.200 inclusief installatie, een all-electric lucht-waterwarmtepomp € 12.000 (Milieu Centraal). Ligt je offerte er meer dan 40% boven, vraag dan zeker een tweede offerte. Kijk ook of alle posten erin staan: een lage prijs zonder elektra of inregelen valt later vaak duurder uit.'],
+  ['Wat moet er in een offerte voor een warmtepomp staan?', 'Merk, type en vermogen, de installatie en de plaatsing van de buitenunit, leidingwerk, elektra in de meterkast, inregelen en opstarten, garantie op apparaat en installatie, en de meldcode voor de ISDE-subsidie. Bij all-electric ook de boiler en eventueel een buffervat; bij een hybride hoe de warmtepomp samenwerkt met je cv-ketel.'],
+  ['Bewaren jullie mijn offerte?', 'Nee. Het prijsoordeel en de subsidie rekent je eigen browser uit. Alleen als je op de knop drukt, gaat de tekst naar ons AI-model om hem uit te lezen. Vooraf halen we e-mailadressen, telefoonnummers, IBAN, postcode en straat met huisnummer eruit. De tekst wordt daarna niet opgeslagen. Haal je naam er zelf uit voor de zekerheid.'],
+  ['Hoe betrouwbaar is de AI?', 'De AI leest alleen je offerte uit: merk, vermogen, prijs en welke posten erin staan. Dat kan misgaan, daarom zie je alle velden en kun je ze aanpassen. Het oordeel over de prijs en de ISDE komt niet van de AI, maar uit vaste cijfers: de gemiddelden van Milieu Centraal, de lijstprijzen uit onze prijsstudie en de ISDE-bedragen van RVO.'],
+  ['Hoeveel ISDE-subsidie krijg ik op mijn offerte?', 'Voor een eerste lucht-waterwarmtepomp in 2026 € 1.025 plus € 225 per kW, plus € 200 bij energielabel A+++. Vanaf 2027 wordt het € 1.025 plus € 120 per kW, plus € 250 bij A+++ en € 200 voor slimme sturing. Teken je de offerte uiterlijk 31 december 2026, dan gelden de bedragen van 2026, ook als de installatie in 2027 is.'],
+  ['Kost de offertecheck iets?', 'Nee. De check is gratis en je hoeft geen account te maken. WarmtepompenMatch kan een vergoeding krijgen als je via ons offertes aanvraagt bij een partner.'],
+];
+const ocModelOpts = () => [...MODELLEN.map((m, i) => [i, `${m.merk} ${m.model}`]), ...QUATT.map((m, i) => [MODELLEN.length + i, `${m.merk} ${m.model}`])].sort((a, b) => a[1].localeCompare(b[1], 'nl')).map(([i, n]) => `<option value="${i}">${esc(n)}</option>`).join('');
+const ocPosten = () => OC_POSTEN.map((p) => `<label class="check"><input type="checkbox" name="post" value="${p.id}"><span>${esc(p.naam)}${p.alleen ? ` <small>(${p.alleen === 'hybride' ? 'hybride' : 'all-electric'})</small>` : ''}</span></label>`).join('');
+const OC_EMBED = `<p>Offerte voor een warmtepomp gekregen? Check de prijs en de subsidie met de <a href="https://warmtepompenmatch.nl/warmtepomp-offerte-check/">gratis offertecheck van WarmtepompenMatch</a>.</p>`;
+const ocVb = MODELLEN.find((m) => m.model === 'Elga Ace 4 kW');
+export const offertecheck = {
+  path: '/warmtepomp-offerte-check/', title: 'Warmtepomp offerte checken: is je prijs te hoog? (gratis)', lastmod: OFFERTECHECK_UPD, h1: 'Offerte voor je warmtepomp checken', crumb: 'Offertecheck', og: 'home', noCta: false,
+  description: 'Plak je warmtepompofferte en zie direct of de prijs past bij het gemiddelde en de lijstprijs per merk, hoeveel ISDE je krijgt en welke posten ontbreken. Gratis.',
+  stamp: { updated: OFFERTECHECK_UPD },
+  scripts: ['/js/offertecheck.js'],
+  connect: 'https://offertecheck.matchteller.workers.dev', // AI-worker (Workers AI), alleen op deze pagina in de CSP
+  schema: [
+    { '@context': 'https://schema.org', '@type': 'WebApplication', name: 'Offertecheck warmtepomp', applicationCategory: 'UtilitiesApplication', operatingSystem: 'Web', url: SITE.domain + '/warmtepomp-offerte-check/', description: 'Check de prijs, de ISDE-subsidie en de posten van je offerte voor een warmtepomp.', inLanguage: 'nl-NL', offers: { '@type': 'Offer', price: '0', priceCurrency: 'EUR' }, publisher: ORG, datePublished: OFFERTECHECK_UPD, dateModified: OFFERTECHECK_UPD },
+    faqSchema(ocFaq),
+  ],
+  body: `<h1>Offerte voor je warmtepomp checken</h1><p class="lead">Plak de tekst van je offerte en zie in een minuut of de prijs klopt met het gemiddelde en de lijstprijs van het merk, hoeveel ISDE-subsidie je krijgt en welke posten ontbreken. Met vijf vragen om aan je installateur te stellen.</p>
+<form class="card oc-form" id="oc-form" novalidate>
+<div class="field"><label for="oc-tekst">Plak hier je offerte</label><textarea id="oc-tekst" name="tekst" rows="8" maxlength="12000" placeholder="Bijvoorbeeld: Levering en installatie Remeha Elga Ace 4 kW hybride warmtepomp, montage buitenunit op muursteun, elektra, inregelen. Totaal € 6.950 incl. btw"></textarea><span class="hint">Haal je naam eruit. E-mail, telefoon, IBAN en adres halen we zelf weg.</span></div>
+<input type="text" id="oc-web" name="website" tabindex="-1" autocomplete="off" class="sr-only" aria-hidden="true">
+<p class="oc-ai-melding">Deze check gebruikt AI om je offerte uit te lezen. We bewaren niets.</p>
+<div class="actions"><button type="submit" class="btn">Check mijn offerte</button></div>
+<p class="sub" id="oc-status" aria-live="polite"></p>
+<details class="oc-velden" open><summary>Gegevens uit je offerte</summary>
+<div class="oc-grid">
+<div class="field"><label for="oc-type">Soort warmtepomp</label><select id="oc-type" name="type"><option value="hybride">Hybride</option><option value="allelectric">All-electric lucht-water</option><option value="bodem">Bodemwarmtepomp</option><option value="luchtlucht">Lucht-lucht (airco)</option></select></div>
+<div class="field"><label for="oc-model">Model <span class="hint">als het in de lijst staat</span></label><select id="oc-model" name="model"><option value="">Ander merk of model</option>${ocModelOpts()}</select></div>
+<div class="field"><label for="oc-kw">Vermogen</label><div class="inline"><input type="text" inputmode="decimal" id="oc-kw" name="kw" placeholder="4"><span class="unit">kW</span></div></div>
+<div class="field"><label for="oc-prijs">Totaalprijs</label><div class="inline"><span class="unit">€</span><input type="text" inputmode="decimal" id="oc-prijs" name="prijs" placeholder="6.950"><select id="oc-btw" name="btw" aria-label="Btw"><option value="incl">incl. btw</option><option value="excl">excl. btw</option></select></div></div>
+</div>
+<label class="check"><input type="checkbox" id="oc-eerste" checked><span>Mijn eerste lucht-waterwarmtepomp op dit adres</span></label>
+<fieldset class="oc-posten"><legend>Wat staat er in de offerte?</legend>${ocPosten()}</fieldset>
+</details>
+</form>
+<section class="card result oc-uitkomst" id="oc-uitkomst" aria-live="polite" hidden><h2>Jouw uitkomst</h2>
+<p class="big" id="oc-oordeel"></p><p id="oc-vergelijk"></p><p class="sub" id="oc-uitleg"></p><p class="sub" id="oc-lijst" hidden></p>
+<div id="oc-isde-blok" hidden><h3>Subsidie</h3><table class="kv"><tbody id="oc-isde"></tbody></table><p class="sub" id="oc-isde-noot"></p></div>
+<div class="oc-ai" id="oc-ai" hidden><h3>Wat de AI in je offerte ziet</h3><p class="oc-ai-label">Door AI geschreven</p><div id="oc-ai-tekst" data-ai-generated="true"></div></div>
+<div class="oc-kolommen"><div><h3>Ontbreekt of niet genoemd</h3><ul id="oc-ontbreekt"></ul></div><div><h3>Staat erin</h3><ul id="oc-aanwezig"></ul></div></div>
+<h3>Vijf vragen voor je installateur</h3><ol id="oc-vragen"></ol>
+</section>
+${leadCta('hybride', 'offertecheck')}
+<section class="prose"><h2>Wat checkt de offertecheck?</h2><ul><li><strong>Prijs:</strong> je totaalprijs tegenover het gemiddelde van Milieu Centraal voor jouw soort warmtepomp, of de vaste prijs van Quatt.</li><li><strong>Lijstprijs per merk:</strong> staat je model in onze <a href="/blog/warmtepomp-prijzen-per-merk-2027/">prijsstudie per merk</a>, dan zie je de lijstprijs van het apparaat en wat er overblijft voor installatie en materiaal.</li><li><strong>ISDE-subsidie:</strong> het bedrag bij tekenen in 2026 en in 2027, en wat je na subsidie betaalt.</li><li><strong>Posten:</strong> welke vaste onderdelen van een complete offerte ontbreken.</li><li><strong>Vragen:</strong> vijf vragen om je installateur te stellen voordat je tekent.</li></ul>
+<h2>Wat kost een warmtepomp gemiddeld?</h2><div class="table-wrap"><table class="data stack"><caption class="sr-only">Gemiddelde prijs per soort warmtepomp inclusief installatie</caption><thead><tr><th scope="col">Soort</th><th scope="col">Gemiddeld incl. installatie</th><th scope="col">Zo oordeelt de check</th></tr></thead><tbody>${['hybride', 'allelectric', 'bodem'].map((k) => `<tr><th scope="row">${esc(TYPES[k].naam)}</th><td class="n" data-l="Gemiddeld incl. installatie">${eur(TYPES[k].kosten)}</td><td data-l="Zo oordeelt de check">tot ${eur(TYPES[k].kosten * 1.15)} rond het gemiddelde, boven ${eur(TYPES[k].kosten * 1.4)} ruim erboven</td></tr>`).join('')}</tbody></table></div>
+<p>Een voorbeeld: een offerte van € 6.950 voor een Remeha Elga Ace 4 kW ligt 12% boven het gemiddelde voor een hybride. De lijstprijs van het apparaat is ${eur(ocVb.incl)} inclusief btw, dus de installateur rekent ${eur(6950 - ocVb.incl)} voor installatie en materiaal. Je krijgt ${eur(ocVb.isde26)} ISDE als je in 2026 tekent en ${eur(ocVb.isde27)} in 2027.</p>
+<h2>Wat hoort er in een complete offerte?</h2><p>Een offerte zegt pas iets als je weet wat erin zit. Let op deze posten:</p><ul>${OC_POSTEN.map((p) => `<li><strong>${esc(p.naam)}</strong>${p.alleen ? ` (${p.alleen === 'hybride' ? 'bij een hybride' : 'bij all-electric'})` : ''}</li>`).join('')}</ul><p>Ontbreekt een post, dan is dat niet altijd fout. Soms is iets niet nodig, of staat het onder een andere naam. Vraag het na, en laat het op de offerte zetten.</p>
+<h2>Zo herken je een te dure of te vage offerte</h2><ul><li>Er staat één totaalbedrag zonder uitsplitsing.</li><li>Meerwerk of leidingwerk op nacalculatie, zonder prijs per meter.</li><li>Geen vermogen of geen warmteverliesberekening: dan weet je niet of de warmtepomp past.</li><li>Een hoge aanbetaling voordat er iets geleverd is.</li><li>Een korte geldigheid met druk om snel te tekenen.</li></ul><p>Twijfel je, vraag dan twee of drie offertes aan. Dan zie je vanzelf waar de verschillen zitten. Lees ook <a href="/blog/warmtepomp-offerte-vergelijken/">warmtepomp-offertes vergelijken</a>.</p>
+<h2>Nog in 2026 tekenen?</h2><p>Vanaf 1 januari 2027 daalt de ISDE voor een lucht-waterwarmtepomp van € 225 naar € 120 per kW. Teken je de offerte uiterlijk 31 december 2026, dan krijg je nog het bedrag van 2026, ook als de installateur pas in 2027 komt. Reken het per vermogen uit met de <a href="/isde-subsidie-berekenen/">ISDE-rekentool</a>.</p>
+<h2>Zo werkt de AI, en dit doen we met je gegevens</h2><p>Druk je op de knop, dan halen we eerst e-mailadressen, telefoonnummers, IBAN, postcode en straat met huisnummer uit de tekst. Daarna leest een AI-taalmodel op de servers van Cloudflare je offerte uit: merk, model, vermogen, prijs en welke posten erin staan, plus wat opvalt. We slaan de tekst niet op en gebruiken hem niet om het model te trainen. Het oordeel over de prijs en de subsidie rekent je eigen browser uit met vaste cijfers. Meer in onze <a href="/privacy/#offertecheck">privacyverklaring</a>.</p>
+${faqHtml(ocFaq)}
+<details class="embed"><summary>Deel de offertecheck op je site of forum</summary><label for="embed-code" class="sr-only">Code om te delen</label><textarea id="embed-code" rows="3" readonly>${esc(OC_EMBED)}</textarea></details>
+${bron(B('mcHybride', 'mcVolledig', 'rvoWp', 'rvo2027'))}</section>`,
+};
+
 export const gidsHub = {
   path: '/gidsen/', title: 'Gidsen over warmtepompen | WarmtepompenMatch', h1: 'Warmtepomp kiezen: alle gidsen', crumb: 'Gidsen', og: 'gidsen',
   // L7-hubregel D gold zolang de hub zelf niet wijzigde. CTA-copy 3-12 is een eigen bodywijziging: lastmod + dateModified mee.
@@ -873,6 +936,7 @@ ${privacyOffertes()}
 ${grondslag()}
 ${doorgifte()}
 ${bewaartermijnen(14)}
+<h2 id="offertecheck">Offertecheck met AI</h2><p>In de <a href="/warmtepomp-offerte-check/">offertecheck</a> kun je de tekst van een offerte plakken. Het prijsoordeel en de subsidie rekent je browser uit. Druk je op de knop, dan halen we eerst e-mailadressen, telefoonnummers, IBAN, postcode en straat met huisnummer uit de tekst, en sturen we de rest naar een AI-taalmodel van Cloudflare (Workers AI) om hem uit te lezen. We slaan de tekst en de uitkomst niet op. Cloudflare bewaart de tekst niet en gebruikt hem niet voor training. Tegen misbruik tellen we per dag hoe vaak een versleuteld IP-adres de check gebruikt; die teller verloopt na 24 uur.</p>
 <h2>Hosting</h2><p>De site draait op GitHub Pages. GitHub verwerkt technische gegevens zoals je IP-adres om de site te leveren (zie het <a href="https://docs.github.com/en/site-policy/privacy-policies/github-general-privacy-statement" rel="noopener">privacybeleid van GitHub</a>).</p>
 ${rechten(SITE.email)}</article>`,
 };
