@@ -87,7 +87,7 @@ export function blokC(cfg, r) {
   if (r.fallback) {
     return `<aside class="ecta ecta-c ecta-fallback" data-ecta="C"${pmAttr(cfg)} aria-label="Verder kiezen"><p class="ecta-kop"><strong>Nog niet zeker?</strong></p><p class="ecta-knoppen">${intern(cfg, 'keuzehulp', 'C', 'btn')}</p><p class="ecta-alt">${intern(cfg, 'vergelijker', 'C')}</p></aside>`;
   }
-  return `<aside class="ecta ecta-c" data-ecta="C"${pmAttr(cfg)} aria-label="Verder kiezen"><p class="ecta-kop"><strong>Nog niet zeker?</strong></p>${kh}<p class="ecta-top">${esc((cfg.knop && cfg.knop.cIntro) || 'Of ga direct naar')} ${knop(cfg, r.partners[0], r.path, 'C', 1, 'btn ghost ecta-knop')}</p>${noot(cfg)}</aside>`;
+  return `<aside class="ecta ecta-c" data-ecta="C"${pmAttr(cfg)} aria-label="Verder kiezen"><p class="ecta-kop"><strong>Nog niet zeker?</strong></p>${kh}<p class="ecta-top">${knop(cfg, r.partners[0], r.path, 'C', 1, 'btn ecta-knop')}</p>${noot(cfg)}</aside>`;
 }
 
 /** Index waar A komt. cfg.ankerA = 'lead' (na <p class="lead"> en een direct volgende <div class="actions">) of 'h2'. */
