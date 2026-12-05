@@ -42,6 +42,7 @@ cards={
  'blog-warmtepomp-huren-of-kopen':('Warmtepomp huren of kopen','Koopprijs, ISDE en zo reken je huur na'),
  'blog-lucht-water-warmtepomp-kosten':('Lucht-water warmtepomp prijs 2026','Kosten, monoblock of split en ISDE'),
  'blog-energiecontract-warmtepomp':('Energiecontract met een warmtepomp','Vast, variabel of dynamisch?'),
+ 'blog-warmtepomp-prijzen-per-merk-2027':('Warmtepompprijzen per merk 2027','16 modellen: lijstprijs en ISDE'),
  'blog-vaillant-hybride-warmtepomp':('Vaillant hybride warmtepomp','Prijs, modellen en ISDE 2026'),
  'blog-hybride-cv-ketel-kosten':('Hybride cv-ketel kosten 2026','Ketel plus warmtepomp, met en zonder nieuwe ketel'),
  'blog-dewarmte-warmtepomp-geluid':('Hoe stil is de warmtepomp van DeWarmte?','Pomp MP en Pomp RM in dB(A)'),

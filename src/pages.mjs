@@ -242,6 +242,9 @@ export const HYBRIDE_PADEN = new Set(['/blog/vaillant-hybride-warmtepomp/', '/bl
 // Energiecontracten (5-12-2026): DELTA Energie en Essent erbij naast energiedirect en Frank Energie; body van de stroompagina's verandert (L7).
 export const ENERGIE5_UPD = '2026-12-05';
 export const ENERGIE5_PADEN = new Set(['/blog/energiecontract-warmtepomp/', '/hybride-warmtepomp-kosten/', '/terugverdientijd-berekenen/', '/warmtepomp-terugverdientijd/']);
+// Prijsstudie warmtepompen per merk 2027 (5-12-2026, routekaart §6.6 verdiende links): nieuwe post + /blog/ en home. Laatste in de keten in build.mjs.
+export const STUDIE_UPD = '2026-12-05';
+export const STUDIE_PADEN = new Set(['/blog/warmtepomp-prijzen-per-merk-2027/', '/blog/', '/']);
 export const CTA_UPD = '2026-12-01';
 export const CTA_PADEN = new Set([
   '/', '/blog/',
