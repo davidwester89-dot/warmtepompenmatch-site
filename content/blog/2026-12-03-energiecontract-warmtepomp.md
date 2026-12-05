@@ -3,8 +3,8 @@ title: Energiecontract met een warmtepomp: vast, variabel of dynamisch?
 seo_title: Energiecontract warmtepomp: vast, variabel of dynamisch?
 description: Welk energiecontract past bij een warmtepomp? Wat je extra aan stroom verbruikt, wanneer vast, variabel of dynamisch past en waar je op let.
 date: 2026-12-03
-updated: 2026-12-03
-checked: 2026-12-03
+updated: 2026-12-05
+checked: 2026-12-05
 image: energiecontract-warmtepomp
 image_alt: Hoogspanningsmasten met stroomkabels tussen herfstbomen
 tools: /warmtepomp-keuzehulp/, /terugverdientijd-berekenen/
@@ -20,6 +20,12 @@ Met een warmtepomp verbruik je minder gas en meer stroom. Daardoor telt de stroo
 > **Kort gezegd:** een hybride warmtepomp gebruikt in het rekenvoorbeeld van Milieu Centraal ongeveer **1.600 kWh** stroom per jaar extra, een all-electric komt uit op **3.400 kWh** voor verwarming en warm water. Wil je zekerheid in de winter, kies dan een vast contract. Een dynamisch contract kan goedkoper zijn als je stroomverbruik meebeweegt met de prijs, bijvoorbeeld met een boiler of buffervat die overdag opwarmt.
 
 Weet je nog niet welke warmtepomp je neemt? Doe eerst de [warmtepomp-keuzehulp](/warmtepomp-keuzehulp/).
+
+## Leveranciers met een dynamisch contract
+
+Deze vier leveranciers bieden een dynamisch stroomcontract, alfabetisch op naam. Vergelijk de opslag per kWh en de vaste leveringskosten op hun tarievenblad:
+
+{{energiekaarten}}
 
 ## Hoeveel stroom gebruikt een warmtepomp?
 
@@ -51,11 +57,13 @@ Dat hangt af van hoeveel van je verbruik je kunt verschuiven. Een warmtepomp ver
 
 Let ook op de opslag per kWh en de vaste leveringskosten per maand. Die staan op het tarievenblad van de leverancier en verschillen per aanbieder. Vergelijk ze altijd voor je overstapt.
 
-## Leveranciers met een dynamisch contract
+## Wat kost een dynamisch contract per jaar?
 
-Deze twee leveranciers bieden een dynamisch stroomcontract, alfabetisch op naam:
+Een rekenvoorbeeld met de hybride warmtepomp van hierboven: 1.925 kWh voor verwarming en warm water, plus zo'n 2.500 kWh voor de rest van het huis. Dat is ruim 4.400 kWh per jaar.
 
-{{energiekaarten}}
+- Betaal je gemiddeld 2 cent per kWh minder door je boiler of buffervat op goedkope uren te laten draaien, dan scheelt dat ongeveer € 90 per jaar.
+- Draait je warmtepomp vooral in dure avonduren, dan kan het net zo goed € 50 tot € 100 duurder uitvallen dan een vast contract.
+- De vaste leveringskosten (vaak € 5 tot € 7 per maand) en de opslag per kWh verschillen per leverancier. Op 4.400 kWh scheelt 1 cent opslag al € 44 per jaar.
 
 Heb je ook een thuisbatterij of denk je daarover? Op ThuisaccuMatch lees je [welke thuisbatterij werkt met een dynamisch contract](https://thuisaccumatch.nl/blog/thuisbatterij-dynamisch-contract/).
 
@@ -76,6 +84,10 @@ In het rekenvoorbeeld van Milieu Centraal ongeveer 1.615 kWh per jaar. Daar staa
 ### Is een dynamisch contract riskant met een warmtepomp?
 
 Je betaalt de beursprijs per kwartier. In koude periodes met hoge prijzen kan dat duurder uitvallen, vooral als je warmtepomp niet op de prijs stuurt.
+
+### Welke leveranciers hebben een dynamisch contract?
+
+Onder andere DELTA Energie, energiedirect, Essent en Frank Energie. Ze rekenen allemaal de beursprijs per kwartier, maar de opslag en de vaste kosten per maand verschillen.
 
 ### Moet ik overstappen als ik een warmtepomp neem?
 

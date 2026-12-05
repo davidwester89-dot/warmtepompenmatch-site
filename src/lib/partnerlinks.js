@@ -26,15 +26,20 @@ export const ESSENT_ISOLATIE_URL = 'https://glp8.net/c/?si=19832&li=1847641&wi=4
 export const ESSENT_ISOLATIE_TEKST = 'Vraag een isolatie-offerte aan bij Essent Isolatie';
 export const ENERGIEDIRECT_URL = 'https://lt45.net/c/?si=924&li=55221&wi=445224&ws=&dl=energie%2Fenergiecontract';
 export const FRANK_ENERGIE_URL = 'https://jf79.net/c/?si=16978&li=1731992&wi=445224&ws=&dl=nl%2Fdynamisch-energiecontract';
+// DELTA Energie (Daisycon 12110) en Essent (9787) goedgekeurd op media 445224; deeplink naar dynamisch contract (5-12-2026).
+export const DELTA_ENERGIE_URL = 'https://lt45.net/c/?si=12110&li=1910982&wi=445224&ws=&dl=stroom-gas%2Fdynamisch-energiecontract%2F';
+export const ESSENT_URL = 'https://lt45.net/c/?si=9787&li=1437653&wi=445224&ws=&dl=energie%2Fenergiecontract%2Fdynamisch';
 export const ENERGIE_CONTRACTEN = [
+  { id: 'delta', naam: 'DELTA Energie', url: DELTA_ENERGIE_URL, tekst: 'Bekijk energiecontracten bij DELTA Energie' },
   { id: 'energiedirect', naam: 'energiedirect', url: ENERGIEDIRECT_URL, tekst: 'Bekijk energiecontracten bij energiedirect' },
+  { id: 'essent', naam: 'Essent', url: ESSENT_URL, tekst: 'Bekijk energiecontracten bij Essent' },
   { id: 'frankenergie', naam: 'Frank Energie', url: FRANK_ENERGIE_URL, tekst: 'Bekijk energiecontracten bij Frank Energie' },
 ];
 function partnerKnop(url, tekst, vendor, pos, cls) {
   return `<span class="partner-cta"><a class="${cls}" href="${escAttr(url)}" rel="${ECTA_REL}" target="_blank" data-vendor="${escAttr(vendor)}" data-pos="${escAttr(pos)}" data-cta="outbound">${escAttr(tekst)}</a> <span class="ecta-label">${ECTA_LABEL}</span></span>`;
 }
 /** Compacte partnerkaarten (blog energiecontract, eigenaar 3-12 'strakker'): naam + tag, één regel, kleine knop. Volgorde = ENERGIE_CONTRACTEN (alfabetisch). */
-export const ENERGIE_USP = { energiedirect: 'Dynamisch, vast of variabel stroomcontract', frankenergie: 'App met actuele prijzen en slim laden voor je auto' };
+export const ENERGIE_USP = { delta: 'Dynamisch contract met groene stroom uit Nederland', essent: 'Dynamisch contract met app en prijzen per kwartier', energiedirect: 'Dynamisch, vast of variabel stroomcontract', frankenergie: 'App met actuele prijzen en slim laden voor je auto' };
 export function energieKaarten(pos, ptag = '') {
   return `<div class="out ekaarten">${ENERGIE_CONTRACTEN.map((p) => `<div class="ekaart"><p class="ekaart-naam"><strong>${escAttr(p.naam)}</strong>${ptag}</p><p class="ekaart-usp">${escAttr(ENERGIE_USP[p.id])}</p>${partnerKnop(p.url, `Bekijk ${p.naam}`, p.id, pos, 'btn sm')}</div>`).join('')}</div>`;
 }
@@ -42,7 +47,7 @@ export function energieKaarten(pos, ptag = '') {
 export function essentIsolatieKnop(pos, cls = 'btn') {
   return partnerKnop(ESSENT_ISOLATIE_URL, ESSENT_ISOLATIE_TEKST, 'essent-isolatie', pos, cls);
 }
-/** energiedirect en Frank Energie, in ENERGIE_CONTRACTEN-volgorde. */
+/** DELTA Energie, energiedirect, Essent en Frank Energie, in ENERGIE_CONTRACTEN-volgorde. */
 export function energieContractKnoppen(pos, cls = 'btn') {
   return ENERGIE_CONTRACTEN.map((p) => partnerKnop(p.url, p.tekst, p.id, pos, cls)).join('');
 }
