@@ -41,7 +41,7 @@ function partnerKnop(url, tekst, vendor, pos, cls) {
 /** Compacte partnerkaarten (blog energiecontract, eigenaar 3-12 'strakker'): naam + tag, één regel, kleine knop. Volgorde = ENERGIE_CONTRACTEN (alfabetisch). */
 export const ENERGIE_USP = { delta: 'Dynamisch contract met groene stroom uit Nederland', essent: 'Dynamisch contract met app en prijzen per kwartier', energiedirect: 'Dynamisch, vast of variabel stroomcontract', frankenergie: 'App met actuele prijzen en slim laden voor je auto' };
 export function energieKaarten(pos, ptag = '') {
-  return `<div class="out ekaarten">${ENERGIE_CONTRACTEN.map((p) => `<div class="ekaart"><p class="ekaart-naam"><strong>${escAttr(p.naam)}</strong>${ptag}</p><p class="ekaart-usp">${escAttr(ENERGIE_USP[p.id])}</p>${partnerKnop(p.url, `Bekijk ${p.naam}`, p.id, pos, 'btn sm')}</div>`).join('')}</div>`;
+  return `<div class="out ekaarten">${ENERGIE_CONTRACTEN.map((p) => `<div class="ekaart">${partnerKnop(p.url, `Bekijk ${p.naam}`, p.id, pos, 'btn sm')}<p class="ekaart-usp">${escAttr(ENERGIE_USP[p.id])}${ptag}</p></div>`).join('')}</div>`;
 }
 /** Essent Isolatie op isolatiepagina's. Geen merkenplek. */
 export function essentIsolatieKnop(pos, cls = 'btn') {
