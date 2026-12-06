@@ -1,4 +1,5 @@
 import { SITE, esc, ORG, AUTHOR, fmtDate } from './layout.mjs';
+import { AUTEUR } from './auteurs.mjs';
 import { KEUZEHULP_HREF, KEUZEHULP_KNOP } from './cta-copy.mjs';
 import { MERKEN, CHECKED, FEATURES, STERK_IN } from './lib/merken.js';
 import { GROEPEN, PUNTEN, IDS_PUNTEN, score, waardeTekst } from './lib/checklist.js';
@@ -14,7 +15,7 @@ export const isPartner = (id) => id === 'remeha' || !!PARTNERLINKS[id];
 export const peerst = (ids) => [...ids.filter(isPartner), ...ids.filter((id) => !isPartner(id))];
 export const PTAG = '<span class="ptag">Partner<svg viewBox="0 0 20 20" aria-hidden="true" focusable="false"><path d="M5 10.5l3 3 7-7" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"/></svg></span>';
 export const ptag = (id) => (isPartner(id) ? PTAG : '');
-export const by = (d = DATE) => `<p class="src">Door ${SITE.owner} · ${fmtDate(d)}</p>`;
+export const by = (d = DATE) => `<p class="src">Door ${AUTEUR} · ${fmtDate(d)}</p>`;
 export const bron = (...lists) => {
   const all = lists.flat();
   const seen = new Set();
@@ -93,4 +94,4 @@ export function matrix(ids) {
   return `<p class="scrollhint mx">Veeg opzij voor alle kolommen →</p><div class="table-wrap"><table class="data matrix stack" id="matrix"><caption class="sr-only">Alle merken naast elkaar: checklist</caption><thead>${head}</thead><tbody>${rows}</tbody></table></div>`;
 }
 
-export const methodBox = (h = 'h2') => `<section class="method" id="methode"><${h}>Zo vergelijken we</${h}><ol><li><strong>Alleen wat het merk zelf zegt.</strong> Elk checklistpunt komt van de eigen site van het merk, met link naar de bron. Kosten en subsidie komen van Milieu Centraal en RVO.</li><li><strong>Vaste checklist van 10 punten.</strong> We kijken per punt of het merk het zelf noemt: ja, deels, nee of niet vermeld. Geen oordeel over kwaliteit en geen review.</li><li><strong>De keuzehulp is eerlijk.</strong> In overzichten staan partners bovenaan, met de tag Official Partner. Daarna meeste checklistpunten die het merk noemt, dan naam (A-Z). In het advies van de keuzehulp tellen partnerlinks en offertepartners nooit mee.</li></ol><p class="src">Door ${SITE.owner} · Gegevens gecontroleerd op ${fmtDate(CHECKED)}</p></section>`;
+export const methodBox = (h = 'h2') => `<section class="method" id="methode"><${h}>Zo vergelijken we</${h}><ol><li><strong>Alleen wat het merk zelf zegt.</strong> Elk checklistpunt komt van de eigen site van het merk, met link naar de bron. Kosten en subsidie komen van Milieu Centraal en RVO.</li><li><strong>Vaste checklist van 10 punten.</strong> We kijken per punt of het merk het zelf noemt: ja, deels, nee of niet vermeld. Geen oordeel over kwaliteit en geen review.</li><li><strong>De keuzehulp is eerlijk.</strong> In overzichten staan partners bovenaan, met de tag Official Partner. Daarna meeste checklistpunten die het merk noemt, dan naam (A-Z). In het advies van de keuzehulp tellen partnerlinks en offertepartners nooit mee.</li></ol><p class="src">Door ${AUTEUR} · Gegevens gecontroleerd op ${fmtDate(CHECKED)}</p></section>`;

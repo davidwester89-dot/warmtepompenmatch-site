@@ -3,6 +3,7 @@ import assert from 'node:assert/strict';
 import { existsSync } from 'node:fs';
 import { join } from 'node:path';
 import { buildLive, htmlFiles, read, DOMAIN } from './helpers.js';
+import { AUTEURS } from '../src/auteurs.mjs';
 const unesc = (s) => s.replace(/&amp;/g, '&').replace(/&quot;/g, '"').replace(/&lt;/g, '<').replace(/&gt;/g, '>');
 
 test('on-page SEO: unieke titels, meta 70-155, één H1, canonical = eigen URL, og, schema', () => {
@@ -28,7 +29,7 @@ test('on-page SEO: unieke titels, meta 70-155, één H1, canonical = eigen URL, 
     const ld = [...s.matchAll(/<script type="application\/ld\+json">(.*?)<\/script>/g)].map((m) => JSON.parse(m[1]));
     const types = ld.map((x) => x['@type'] || 'graph');
     if (url !== DOMAIN + '/') assert.ok(types.includes('BreadcrumbList'), `${f}: BreadcrumbList`);
-    for (const a of ld.filter((x) => x['@type'] === 'Article')) { assert.equal(a.author.name, 'Redactie WarmtepompenMatch', `${f}: auteur`); assert.equal(a.author['@type'], 'Organization'); }
+    for (const a of ld.filter((x) => x['@type'] === 'Article')) { assert.ok(AUTEURS.includes(a.author.name), `${f}: auteur`); assert.equal(a.author['@type'], 'Person'); }
     const faq = ld.find((x) => x['@type'] === 'FAQPage');
     if (faq) assert.ok((s.match(/<details>/g) || []).length >= faq.mainEntity.length, `${f}: FAQPage zonder zichtbare FAQ`);
     if (/\/(vergelijken|merken)\/.+|kosten|terugverdientijd\/|isde|hybride|geluid|geschikt/.test(url)) {

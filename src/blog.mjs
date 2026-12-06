@@ -3,6 +3,7 @@
 // via partnerlinks.js; heeft nooit invloed op de volgorde). {{energiecontracten}} op een eigen regel = de drie energiecontract-
 // partnerknoppen (alfabetisch); {{ptag}} = tag Official Partner achter een naam (3-12-2026). Scores tonen we niet meer (29-10-2026); een {{score:...}}-token geeft een buildfout.
 import { readdirSync, readFileSync } from 'node:fs';
+import { AUTEUR } from './auteurs.mjs';
 import { join } from 'node:path';
 import { SITE, esc, fmtDate, ORG, AUTHOR } from './layout.mjs';
 import { parsePost, markdown, inline } from './markdown.mjs';
@@ -83,7 +84,7 @@ export function postPage(post, all) {
   const og = `blog-${post.slug}`;
   const body = `
 <article class="article">
-<h1>${esc(post.title)}</h1><p class="src">Door ${SITE.owner} · <time datetime="${post.date}">${fmtDate(post.date)}</time> · ${readMin(post.words)} min lezen</p>
+<h1>${esc(post.title)}</h1><p class="src">Door ${AUTEUR} · <time datetime="${post.date}">${fmtDate(post.date)}</time> · ${readMin(post.words)} min lezen</p>
 ${post.sponsor ? `<p class="sponsor-label">Gesponsord artikel in samenwerking met ${esc(post.sponsor.naam)}</p>` : ''}
 ${post.image ? heroHtml(post.image) : ''}
 ${post.html}
