@@ -1,9 +1,9 @@
 ---
-title: Warmtepompboiler kosten: prijs per inhoud en installatie
-seo_title: Warmtepompboiler kosten: prijs per inhoud en installatie
-description: Wat kost een warmtepompboiler? Prijzen van 80 tot 251 liter uit de prijslijsten van fabrikanten, de installatie, ISDE-subsidie en het stroomverbruik.
+title: Warmtepompboiler kosten: wat kost een boiler voor warm water?
+seo_title: Warmtepompboiler kosten 2026: prijs per inhoud
+description: Wat kost een warmtepompboiler voor warm water? Prijzen van 80 tot 251 liter uit de prijslijsten van fabrikanten, de plaatsing en de ISDE-subsidie.
 date: 2026-11-03
-updated: 2026-12-04
+updated: 2026-12-06
 checked: 2026-11-03
 image: warmtepompboiler-kosten
 image_alt: Bovenkant van een warmtepompboiler zonder merkopdruk in een nis, met display en ventilatierooster
@@ -20,7 +20,7 @@ sources:
 - Daikin: Daikin Altherma M HW | https://www.daikin.nl/nl_nl/consument/products-and-advice/product-categories/heat-pumps/domestic-hot-water-heat-pumps/daikin-altherma-m-hw.html
 - Panasonic: Aquarea DHW | https://www.aircon.panasonic.eu/NL_nl/ranges/dhw-heat-pump/dhw/
 ---
-Een warmtepompboiler maakt warm water met warmte uit de lucht. Hij neemt minder ruimte in dan een warmtepomp voor je verwarming en is de installatie minder complex. Maar wat kost hij? Hier lees je de prijzen van de fabrikanten per inhoud, wat de installatie kost, hoeveel ISDE-subsidie je krijgt en wanneer hij slim is.
+Een warmtepompboiler maakt alleen warm kraanwater, met warmte uit de lucht. Hij verwarmt je huis niet. Hier lees je wat een warmtepompboiler kost per inhoud, wat de plaatsing kost, hoeveel ISDE-subsidie je krijgt en wanneer hij slim is. Zoek je de prijs van een warmtepomp voor je verwarming? Die staat bij [wat kost een warmtepomp in 2026](/warmtepomp-kosten/).
 
 > **Kort gezegd:** in de prijslijsten van Nefit Bosch en Remeha kost een warmtepompboiler van 80 liter **€ 1.700** en een van 251 liter **€ 2.663**. Dat is de prijs van het toestel zelf. Nefit Bosch noemt **gemiddeld € 2.000** voor het plaatsen. Voor een Remeha Azorra Ace 250H geeft RVO **€ 725** ISDE. Milieu Centraal noemt hem alleen slim als je verwarming zelf geen warm water maakt.
 

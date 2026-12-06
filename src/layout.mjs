@@ -125,11 +125,11 @@ ${foutGezien(url)}
 <footer class="site"><div class="wrap">
 <div class="cols">
 <div><a class="logo" href="/">${LOGO}<span>${BRAND}</span></a><p>Onafhankelijke hulp bij het kiezen van een warmtepomp: hybride of all-electric, welk merk en wat het kost.</p></div>
-<div class="fcol"><div><p class="fh">Kiezen</p><ul><li><a href="/warmtepomp-keuzehulp/">Warmtepomp keuzehulp</a></li><li><a href="/vergelijken/">Alle merken vergelijken</a></li><li><a href="/merken/">Merken</a></li><li><a href="/terugverdientijd-berekenen/">Terugverdientijd berekenen</a></li></ul></div><div><p class="fh">Over ons</p><ul><li><a href="/over/">Over WarmtepompenMatch</a></li><li><a href="/over/#methode">Zo vergelijken we</a></li><li><a href="/privacy/">Privacy en cookies</a></li>${GA_ID ? '<li><a href="/privacy/#cookies" data-consent-open>Cookie-instellingen</a></li>' : ''}<li><a href="mailto:${SITE.email}">Contact</a></li></ul></div></div>
+<div class="fcol"><div><p class="fh">Kiezen</p><ul><li><a href="/warmtepomp-keuzehulp/">Warmtepomp keuzehulp</a></li><li><a href="/vergelijken/">Alle merken vergelijken</a></li><li><a href="/merken/">Merken</a></li><li><a href="/terugverdientijd-berekenen/">Terugverdientijd berekenen</a></li></ul></div><div><p class="fh">Over ons</p><ul><li><a href="/over/">Over WarmtepompenMatch</a></li><li><a href="/over/#methode">Zo vergelijken we</a></li><li><a href="/privacy/">Privacy en cookies</a></li>${GA_ID ? '<li><a href="/privacy/#cookies" data-consent-open>Cookie-instellingen</a></li>' : ''}<li><a href="/contact/">Contact</a></li></ul></div></div>
 <div><p class="fh">Gidsen</p><ul><li><a href="/warmtepomp-kosten/">Wat kost een warmtepomp?</a></li><li><a href="/isde-subsidie-warmtepomp-2026/">ISDE-subsidie 2026</a></li><li><a href="/hybride-of-all-electric/">Hybride of all-electric</a></li><li><a href="/is-mijn-huis-geschikt-voor-een-warmtepomp/">Is mijn huis geschikt?</a></li><li><a href="/warmtepomp-terugverdientijd/">Terugverdientijd</a></li><li><a href="/warmtepomp-geluid/">Geluid en regels</a></li><li><a href="/gidsen/">Alle gidsen</a></li>${NAV_OPT.blog ? '<li><a href="/blog/">Blog</a></li>' : ''}</ul></div>
 </div>
 ${networkFooter()}
-<p class="fine">© 2026 ${SITE.name}. Partners staan bovenaan in overzichten; in de keuzehulp tellen partnerlinks nooit mee.</p>
+<p class="fine">© 2026 ${SITE.name}, onderdeel van Matchcheck · Uit Nederland · KvK 42213411. Partners staan bovenaan in overzichten; in de keuzehulp tellen partnerlinks nooit mee.</p>
 </div></footer>
 ${hasCta ? `<a class="stickycta" href="${KEUZEHULP_HREF}" data-cta="sticky_match"${p.meetCta ? ' data-vendor="keuzehulp" data-pos="sticky"' : ''}>${ICONS.match}<span>${KEUZEHULP_KNOP}</span></a>` : ''}
 ${GA_ID ? `</div>${consentDialog()}` : ''}
@@ -139,7 +139,7 @@ ${['/js/menu.js', ...(GA_ID ? ['/js/consent.js'] : []), ...(p.scripts || [])].ma
   return withBase(html);
 }
 
-export const ORG = { '@type': 'Organization', '@id': SITE.domain + '/#org', name: SITE.name, url: SITE.domain + '/', email: SITE.email, logo: { '@type': 'ImageObject', url: SITE.domain + '/apple-touch-icon.png' } };
+export const ORG = { '@type': 'Organization', '@id': SITE.domain + '/#org', name: SITE.name, url: SITE.domain + '/', email: SITE.email, parentOrganization: { '@type': 'Organization', name: 'Matchcheck', url: 'https://matchcheck.nl/' }, logo: { '@type': 'ImageObject', url: SITE.domain + '/apple-touch-icon.png' } };
 /** Auteur van artikelen: de redactie (organisatie), nooit een persoonsnaam. */
 export const AUTHOR = { '@type': 'Organization', name: SITE.owner, url: SITE.domain + '/over/', parentOrganization: { '@id': SITE.domain + '/#org' } };
 export function siteGraph() {

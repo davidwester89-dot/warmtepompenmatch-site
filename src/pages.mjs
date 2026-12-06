@@ -11,10 +11,11 @@ import { knop } from './lib/partnerlinks.js';
 import { VRAGEN } from './lib/match.js';
 import { TYPES, bereken, isde2026, isdeVerschil, GASPRIJS, STROOMPRIJS, VASTRECHT_GAS } from './lib/kosten.js';
 import { GROEPEN, PUNTEN, IDS_PUNTEN, ranglijst, metType } from './lib/checklist.js';
-import { peerst, ptag, isPartner, M, by, bron, B, featureBronnen, matchCta, article, faqHtml, pcard, matrix, methodBox, fv, checklistTable, aanbodTekst, logoImg, eur } from './parts.mjs';
+import { PRIJS_LBL, PRIJSLIJST, prijsCel, peerst, ptag, isPartner, M, by, bron, B, featureBronnen, matchCta, article, faqHtml, pcard, matrix, methodBox, fv, checklistTable, aanbodTekst, logoImg, eur } from './parts.mjs';
 import { leadCta, privacyOffertes } from './offerte.mjs';
 import { LEADS_AAN } from './leads.config.mjs';
 import { MODELLEN, QUATT, POSTEN as OC_POSTEN } from './lib/offertecheck.js';
+import { VS3, VS3_UPD, rijen as vs3Rijen, standaardFaq, LBL, NIET_VERGELIJKBAAR } from './vs-reeks.mjs';
 // Checklistscores weggehaald (29-10-2026): bijgewerkt-datum, lastmod en dateModified van alle pagina's die een score toonden.
 // (Daarvoor: quatt, remeha, vaillant en nefitbosch 2026-10-26, de rest 2026-10-17.)
 export const SCORE_WEG = '2026-10-29';
@@ -41,6 +42,11 @@ export const GIDSEN_UPD = '2026-11-09';
 export const EF_PADEN = new Set(['/vergelijken/', '/over/', '/merken/', '/merken/daikin/', '/merken/itho-daalderop/', '/merken/mitsubishi-electric/', '/merken/nefit-bosch/', '/merken/panasonic/', '/merken/quatt/', '/merken/remeha/', '/merken/vaillant/']);
 export const bijgewerkt = (pg, upd) => ({ ...pg, lastmod: upd, stamp: { ...pg.stamp, updated: upd }, ...(pg.article ? { article: { ...pg.article, updated: upd } } : {}), ...(pg.schema ? { schema: pg.schema.map((x, j) => (j === 0 && 'dateModified' in x ? { ...x, dateModified: upd } : x)) } : {}) });
 
+// Controledatum per merk (plan 6-12, taak 5): de datum waarop de gegevens van dat merk het laatst opnieuw zijn nagelopen
+// (prijslijsten Itho Daalderop en Remeha 19-11, materiaallijsten Nefit Bosch 2-12). Overige merken: CHECKED.
+export const CONTROLE = { itho: '2026-11-19', remeha: '2026-11-19', nefitbosch: '2026-12-02' };
+const controle = (...ids) => ids.map((id) => CONTROLE[id] || CHECKED).sort().at(-1);
+const LAATSTE_CONTROLE = Object.values(CONTROLE).sort().at(-1);
 const RANG = ranglijst();
 const PRANG = peerst(RANG); // overzichten: partners eerst (Dave 2-12)
 const logo = (id, maat = 'md') => logoImg(id, { maat });
@@ -55,16 +61,17 @@ const faqSchema = (faq) => ({ '@context': 'https://schema.org', '@type': 'FAQPag
 const homeFaq = [
   ['Hybride of all-electric: wat past bij mijn huis?', 'Is je huis matig of slecht geïsoleerd, dan past een hybride warmtepomp naast je cv-ketel. Een all-electric warmtepomp vraagt minstens redelijke isolatie: Rc 2,5 in dak en vloer, een geïsoleerde spouwmuur en hr++-glas. Zie <a href="/hybride-of-all-electric/">hybride of all-electric</a>.'],
   ['Hoeveel subsidie krijg ik in 2026?', 'Voor je eerste lucht-waterwarmtepomp € 1.025 plus € 225 per kW, en € 200 extra bij energielabel A+++. Een hybride van 4 kW met A+++ geeft € 2.125. Zie <a href="/isde-subsidie-warmtepomp-2026/">ISDE-subsidie 2026</a>.'],
-  ['Hoe komt de volgorde tot stand?', 'Partners staan bovenaan, met de tag Partner. Daarna kijken we naar 10 vaste punten, zoals het aanbod (hybride, all-electric, bodem, lucht-lucht), propaan, garantie en of de prijs openbaar is. Merken die meer van die punten zelf noemen, staan hoger. Het advies van de keuzehulp volgt alleen je huis. Zie <a href="/over/#methode">zo vergelijken we</a>.'],
+  ['Hoe komt de volgorde tot stand?', 'Partners staan bovenaan, met de tag Official Partner. Daarna kijken we naar 10 vaste punten, zoals het aanbod (hybride, all-electric, bodem, lucht-lucht), propaan, garantie en of de prijs openbaar is. Merken die meer van die punten zelf noemen, staan hoger. Het advies van de keuzehulp volgt alleen je huis. Zie <a href="/over/#methode">zo vergelijken we</a>.'],
   ['Verdient WarmtepompenMatch aan de merken?', 'Ja, via partnerlinks. Die herken je aan de tag Official Partner. Sluit je via zo\'n link bijvoorbeeld een offerte af, dan kunnen wij daardoor een vergoeding krijgen. Dat kost jou niets extra. In overzichten staan partners bovenaan; in het advies van de keuzehulp telt het nooit mee.'],
 ];
 const rijKnop = (id) => (isPartner(id) ? knop(id, 'home_tabel', 'btn sm') : `<a class="btn ghost sm" href="/merken/${M[id].slug}/">Bekijk ${esc(M[id].naam)}</a>`);
-const miniRows = PRANG.map((id) => `<tr><th scope="row"><span class="rowlogo">${logo(id, 'sm')}</span><a href="/merken/${M[id].slug}/">${esc(M[id].naam)}</a>${ptag(id)}<span class="ov-cta">${rijKnop(id)}</span></th>${[['hybride', 'Hybride'], ['allelectric', 'All-electric'], ['bodem', 'Bodem'], ['propaan', 'Propaan'], ['prijs', 'Prijs openbaar']].map(([k, l]) => `<td data-l="${l}">${fv(FEATURES[id][k], false)}</td>`).join('')}</tr>`).join('');
+const miniRows = PRANG.map((id) => `<tr><th scope="row"><span class="rowlogo">${logo(id, 'sm')}</span><a href="/merken/${M[id].slug}/">${esc(M[id].naam)}</a>${ptag(id)}<span class="ov-cta">${rijKnop(id)}</span></th>${[['hybride', 'Hybride'], ['allelectric', 'All-electric'], ['bodem', 'Bodem'], ['propaan', 'Propaan'], ['prijs', PRIJS_LBL]].map(([k, l]) => `<td data-l="${l}">${k === 'prijs' ? prijsCel(id) : fv(FEATURES[id][k], false)}</td>`).join('')}</tr>`).join('');
 // Lijn-iconen voor de kaarten (redesign-v1, Lucide-stijl): hybride = vlam, all-electric = bliksem, bodem = lagen.
 const svgI = (d) => `<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">${d}</svg>`;
 const TYPE_ICO = { hybride: svgI('<path d="M12 3c2.5 3 5.5 5.2 5.5 9.5a5.5 5.5 0 0 1-11 0c0-2.2 1-3.6 2.2-4.6.1 2 1 3.2 2.3 3.6-.3-3.3.2-5.8 1-8.5z"/>'), allelectric: svgI('<path d="M13 2 4 14h7l-1 8 9-12h-7z"/>'), bodem: svgI('<path d="m12 3 9 5-9 5-9-5z"/><path d="m3 13 9 5 9-5"/><path d="m3 17.5 9 5 9-5"/>') };
 const typeCards = () => `<div class="grid cards">${[['hybride', '/hybride-of-all-electric/'], ['allelectric', '/hybride-of-all-electric/'], ['bodem', '/warmtepomp-kosten/']].map(([k, h]) => { const t = TYPES[k]; return `<a class="card" href="${h}"><span class="ci" aria-hidden="true">${TYPE_ICO[k]}</span><h3>${esc(t.naam)}</h3><p>${esc(t.kort)}. Gemiddeld ${eur(t.kosten)}, subsidie ${eur(t.subsidie)}.</p><span class="more">Lees meer →</span></a>`; }).join('')}</div>`;
-const VS = [['/vergelijken/quatt-vs-remeha/', 'Quatt of Remeha', 'Twee hybrides met propaan: vaste prijs of via de installateur.'], ['/vergelijken/daikin-vs-mitsubishi-electric/', 'Daikin of Mitsubishi Electric', 'Twee Japanse merken met lucht-water en lucht-lucht.'], ['/vergelijken/vaillant-vs-nefit-bosch/', 'Vaillant of Nefit Bosch', 'Twee grote ketelmerken met propaanwarmtepompen.'], ['/vergelijken/quatt-vs-nefit-bosch/', 'Quatt of Nefit Bosch', 'Twee hybrides met propaan: vaste prijs of 7 jaar onderdelengarantie.'], ['/vergelijken/vaillant-vs-daikin/', 'Vaillant of Daikin', 'Allebei stil en met propaan; het verschil zit in de garantie.'], ['/vergelijken/remeha-vs-vaillant/', 'Remeha of Vaillant', 'Twee ketelmerken: lijstprijzen of een bodemwarmtepomp.'], ['/vergelijken/daikin-vs-panasonic/', 'Daikin of Panasonic', 'Twee Japanse merken: breed aanbod of water tot 75 °C.'], ['/vergelijken/remeha-vs-nefit-bosch/', 'Remeha of Nefit Bosch', 'Twee ketelmerken met een prijslijst: lagere lijstprijs of 7 jaar garantie.']];
+const MERKEN_NAAM = Object.fromEntries(Object.entries(M).map(([id, m]) => [id, m.naam]));
+const VS = [['/vergelijken/quatt-vs-remeha/', 'Quatt of Remeha', 'Twee hybrides met propaan: vaste prijs of via de installateur.'], ['/vergelijken/daikin-vs-mitsubishi-electric/', 'Daikin of Mitsubishi Electric', 'Twee Japanse merken met lucht-water en lucht-lucht.'], ['/vergelijken/vaillant-vs-nefit-bosch/', 'Vaillant of Nefit Bosch', 'Twee grote ketelmerken met propaanwarmtepompen.'], ['/vergelijken/quatt-vs-nefit-bosch/', 'Quatt of Nefit Bosch', 'Twee hybrides met propaan: vaste prijs of 7 jaar onderdelengarantie.'], ['/vergelijken/vaillant-vs-daikin/', 'Vaillant of Daikin', 'Allebei stil en met propaan; het verschil zit in de garantie.'], ['/vergelijken/remeha-vs-vaillant/', 'Remeha of Vaillant', 'Twee ketelmerken: lijstprijzen of een bodemwarmtepomp.'], ['/vergelijken/daikin-vs-panasonic/', 'Daikin of Panasonic', 'Twee Japanse merken: breed aanbod of water tot 75 °C.'], ['/vergelijken/remeha-vs-nefit-bosch/', 'Remeha of Nefit Bosch', 'Twee ketelmerken met een prijslijst: lagere lijstprijs of 7 jaar garantie.'], ...VS3.map((x) => [`/vergelijken/${x.slug}/`, `${MERKEN_NAAM[x.a]} of ${MERKEN_NAAM[x.b]}`, x.kaart])];
 // Bodywijziging (L7): /vergelijken/ en home krijgen VSLOGO_UPD.
 export const VSLOGO_UPD = '2026-12-05';
 export const VSLOGO_PADEN = new Set(['/vergelijken/']);
@@ -72,10 +79,10 @@ export const VSLOGO_PADEN = new Set(['/vergelijken/']);
 export const GPKNOP_UPD = '2026-12-05';
 export const GPKNOP_PADEN = new Set(['/merken/', '/merken/remeha/', '/vergelijken/quatt-vs-remeha/', '/vergelijken/remeha-vs-nefit-bosch/', '/vergelijken/remeha-vs-vaillant/']);
 // Merkvergelijking: logo × logo in plaats van een pijltjes-icoon (Dave 5-12). Merk-ids uit de slug (quatt-vs-remeha).
-const VS_ID = { 'mitsubishi-electric': 'mitsubishi', 'nefit-bosch': 'nefitbosch' };
+const VS_ID = { 'mitsubishi-electric': 'mitsubishi', 'nefit-bosch': 'nefitbosch', 'itho-daalderop': 'itho' };
 const vsLogos = (h) => `<span class="vsl" aria-hidden="true">${h.split('/').filter(Boolean).pop().split('-vs-').map((s) => `<span class="vsl-t">${logoImg(VS_ID[s] || s, { maat: 'sm' }).replace(/alt="[^"]*"/, 'alt=""')}</span>`).join('<span class="vsl-x">×</span>')}</span>`;
 const vsCards = (n = VS.length) => `<div class="grid cards">${VS.slice(0, n).map(([h, t, d]) => `<a class="card" href="${h}">${vsLogos(h)}<h3>${esc(t)}</h3><p>${esc(d)}</p><span class="more">Bekijk de vergelijking →</span></a>`).join('')}</div>`;
-const GIDSLINKS = [['/warmtepomp-kosten/', 'Wat kost een warmtepomp in 2026?'], ['/warmtepomp-terugverdientijd/', 'Terugverdientijd van een warmtepomp'], ['/isde-subsidie-warmtepomp-2026/', 'ISDE-subsidie voor een warmtepomp in 2026'], ['/hybride-of-all-electric/', 'Hybride of all-electric: wat past bij jouw huis?'], ['/warmtepomp-geluid/', 'Warmtepomp en geluid: regels en afstand'], ['/is-mijn-huis-geschikt-voor-een-warmtepomp/', 'Is mijn huis geschikt voor een warmtepomp?']];
+const GIDSLINKS = [['/warmtepomp-kosten/', 'Wat kost een warmtepomp in 2026?'], ['/hybride-warmtepomp-kosten/', 'Wat kost een hybride warmtepomp in 2026?'], ['/blog/beste-hybride-warmtepomp/', 'De beste hybride warmtepomp van 2026'], ['/blog/lucht-lucht-warmtepomp-kosten/', 'Lucht-lucht warmtepomp: prijs en kosten'], ['/merken/itho-daalderop/', 'Itho Daalderop prijslijst 2026'], ['/warmtepomp-terugverdientijd/', 'Terugverdientijd van een warmtepomp'], ['/isde-subsidie-warmtepomp-2026/', 'ISDE-subsidie voor een warmtepomp in 2026'], ['/hybride-of-all-electric/', 'Hybride of all-electric: wat past bij jouw huis?'], ['/warmtepomp-geluid/', 'Warmtepomp en geluid: regels en afstand'], ['/is-mijn-huis-geschikt-voor-een-warmtepomp/', 'Is mijn huis geschikt voor een warmtepomp?']];
 
 // Beste keuze per situatie (2-12-2026): vaste regels op de checklist; winnaar = eerste merk in de ranglijst dat aan de regel voldoet.
 // Partners bepalen de winnaar niet; staat een partner als winnaar, dan komt die kaart vooraan (tag Partner).
@@ -112,7 +119,7 @@ export const home = {
 <p class="lead">Hybride of all-electric, welk merk en wat kost het? Zes vragen over je huis en je krijgt een advies met kosten, subsidie en terugverdientijd. Acht merken naast elkaar op 10 vaste punten.</p>
 <div class="actions"><a class="btn" href="${KEUZEHULP_HREF}" data-cta="home_hero">${KEUZEHULP_KNOP}</a><a class="btn ghost" href="/vergelijken/">Vergelijk alle 8 merken</a></div>
 <ul class="trustbar">
-<li>${ICONS.kalender}<span>Gegevens gecontroleerd op <time datetime="${CHECKED}">${fmtDate(CHECKED)}</time>, bijgewerkt op <time datetime="${SCORE_WEG}">${fmtDate(SCORE_WEG)}</time></span></li>
+<li>${ICONS.kalender}<span>Merkgegevens gecontroleerd tussen <time datetime="${CHECKED}">${fmtDate(CHECKED)}</time> en <time datetime="${LAATSTE_CONTROLE}">${fmtDate(LAATSTE_CONTROLE)}</time>, bijgewerkt op <time datetime="${SCORE_WEG}">${fmtDate(SCORE_WEG)}</time></span></li>
 <li>${ICONS.bron}<span>Bron bij elk bedrag en elk punt</span></li>
 <li>${ICONS.schild}<span>Keuzehulp altijd onafhankelijk</span></li>
 <li>${ICONS.gratis}<span>Gratis, zonder account</span></li>
@@ -123,14 +130,14 @@ export const home = {
 ${PICKS_HTML}
 <section class="logobar" aria-labelledby="h-pl"><div class="wrap"><h2 id="h-pl">Deze 8 merken vergelijken we</h2><div class="logos eight">${[...IDS].sort((a, b) => M[a].naam.localeCompare(M[b].naam, 'nl')).map((id) => `<a class="logo-tile" href="/merken/${M[id].slug}/">${logo(id, 'lg')}</a>`).join('')}</div></div></section>
 <section class="sec"><div class="wrap">
-${kopkolom('<h2>De merken op een rij</h2>', `<div class="table-wrap out"><table class="data stack"><thead><tr><th scope="col">Merk</th><th scope="col">Hybride</th><th scope="col">All-electric</th><th scope="col">Bodem</th><th scope="col">Propaan</th><th scope="col">Prijs openbaar</th></tr></thead><tbody>${miniRows}</tbody></table></div>
+${kopkolom('<h2>De merken op een rij</h2>', `<div class="table-wrap out"><table class="data stack"><thead><tr><th scope="col">Merk</th><th scope="col">Hybride</th><th scope="col">All-electric</th><th scope="col">Bodem</th><th scope="col">Propaan</th><th scope="col">${PRIJS_LBL}</th></tr></thead><tbody>${miniRows}</tbody></table></div>
 <p><a class="vlink" href="/vergelijken/">Alle 10 checklistpunten, met filters →</a></p>`)}
 </div></section>
 <section class="sec warm method-band"><div class="wrap">
 ${kopkolom('<div class="sec-head"><p class="eyebrow">Onze werkwijze</p><h2>Zo vergelijken we</h2></div>', `<ol class="steps how">
 <li><strong>Bron bij alles.</strong> Merkgegevens komen van de site van het merk, kosten van Milieu Centraal en subsidie van RVO.</li>
 <li><strong>Een vaste checklist.</strong> Tien punten, van aanbod en propaan tot garantie. We tellen alleen wat het merk zelf noemt.</li>
-<li><strong>De keuzehulp is eerlijk.</strong> Eerst wat past bij je huis. In overzichten staan partners bovenaan, met de tag Partner.</li>
+<li><strong>De keuzehulp is eerlijk.</strong> Eerst wat past bij je huis. In overzichten staan partners bovenaan, met de tag Official Partner.</li>
 </ol>
 <p class="author">Door <a href="/over/">${SITE.owner}</a> · <a href="/over/#methode">Hoe we vergelijken</a></p>`)}
 </div></section>
@@ -167,7 +174,7 @@ ${VRAGEN.map((v, i) => `<fieldset class="q"><legend>${i + 1}. ${esc(v.vraag)}</l
 </form>
 <aside class="card mpanel" id="result" aria-live="polite"><h2>Jouw advies</h2><p class="mwait">Beantwoord de vragen. Je advies verschijnt hier, met kosten, subsidie en de merken die het leveren.</p><p class="sub">Of bekijk <a href="/vergelijken/">alle 8 merken naast elkaar</a>.</p></aside>
 </div>
-<noscript><p class="alert">De keuzehulp werkt met JavaScript. Zonder JavaScript lees je de regels in <a href="/hybride-of-all-electric/">hybride of all-electric</a>.</p></noscript>
+<noscript><p class="alert">De keuzehulp werkt met JavaScript. Hoe het advies tot stand komt, lees je hieronder bij <a href="#methode">zo werkt de keuzehulp</a>, en de regels in <a href="/hybride-of-all-electric/">hybride of all-electric</a>.</p></noscript>
 <section class="method" id="methode"><h2>Zo werkt de keuzehulp</h2><ol><li><strong>Eerst je isolatie.</strong> Milieu Centraal: all-electric vraagt minstens redelijke isolatie (Rc 2,5 in dak en vloer, geïsoleerde spouw, hr++-glas). Weet je het niet, dan schatten we het uit het bouwjaar: vanaf 1992 meestal redelijk, vanaf 2009 goed.</li><li><strong>Dan je voorkeur en budget.</strong> Bij redelijke of goede isolatie volgt het advies je voorkeur. Weet je het niet, dan all-electric vanaf een budget van € 20.000, anders een hybride die later volledig elektrisch kan.</li><li><strong>Dan de cijfers.</strong> Kosten en subsidie zijn de gemiddelden van Milieu Centraal; de besparing rekenen we met jouw gasverbruik, gas à € ${komma(GASPRIJS)} per m³ en stroom à € ${komma(STROOMPRIJS)} per kWh (afgeleid uit de rekenvoorbeelden van Milieu Centraal).</li><li><strong>Merken:</strong> alleen merken die het type aanbieden, op het aantal checklistpunten. Partnerlinks tellen nooit mee.</li></ol><p class="src bronregel">Bronnen: <a href="https://www.milieucentraal.nl/energie-besparen/duurzaam-verwarmen-en-koelen/volledig-elektrische-warmtepomp/" rel="noopener">Milieu Centraal: volledige warmtepomp</a> · <a href="https://www.milieucentraal.nl/energie-besparen/duurzaam-verwarmen-en-koelen/hybride-warmtepomp/" rel="noopener">Milieu Centraal: hybride warmtepomp</a> · <a href="https://www.rvo.nl/subsidies-financiering/isde/isde-wat-wijzigt-er-2026" rel="noopener">RVO: ISDE 2026</a></p></section>`,
 };
 
@@ -281,8 +288,12 @@ const UPGRADE = {
     ],
   },
   itho: {
-    description: 'Itho Daalderop warmtepomp prijs 2026: Amber 65, 95 en 120 volgens de prijslijst per 1-1-2026 (bruto, excl. btw), plus checklist van 10 punten met bron.',
-    prijsH2: 'Itho Daalderop warmtepomp prijs 2026',
+    // Plan 6-12 (taak 2+3): "prijslijst" in title en H2 zoals Remeha en Nefit Bosch; antwoord met de prijs direct onder de H1.
+    title: 'Itho Daalderop warmtepomp 2026: prijslijst en checklist',
+    description: 'Itho Daalderop prijslijst 2026: de Amber-warmtepomp kost € 4.750 tot € 6.450 (bruto, excl. btw). Plus de checklist van 10 punten met bron.',
+    h1: 'Itho Daalderop warmtepomp: prijslijst, aanbod en checklist',
+    prijsH2: 'Itho Daalderop prijslijst 2026',
+    lead: 'Een Itho Daalderop warmtepomp (Amber, met propaan) kost volgens de prijslijst 2026 € 4.750 (6,5 kW), € 5.450 (9,5 kW) of € 6.450 (12 kW): bruto lijstprijs, exclusief btw en installatie. Itho Daalderop is een Nederlands merk met de Amber-monoblock voor hybride of all-electric en bodemwarmtepompen, gemaakt in Tiel.',
     lijnen: [['Amber 120', 'Grootste Amber-monoblock: maximaal 11,9 kW verwarmingsvermogen (bij A7/W35), modulerend 4,2 tot 11,6 kW, geluidsvermogen 56 dB, buitendeel 949 × 1255 × 460 mm en 138 kg']],
     prijsNoot: 'Bedragen gecontroleerd op 19 november 2026 in de prijslijst per 1-1-2026. Itho Daalderop schrijft dat prijzen in de loop van het jaar kunnen veranderen.',
     faq: [
@@ -326,21 +337,22 @@ const merkPagesRaw = IDS.map((id) => {
   const u = UPGRADE[id] || {};
   const faqAll = (p.faq || u.faq) ? [...(p.faq || []), ...(u.faq || [])] : null;
   const path = `/merken/${p.slug}/`;
-  const h1 = `${p.naam} warmtepomp: aanbod, checklist en voor wie`;
+  const h1 = u.h1 || `${p.naam} warmtepomp: aanbod, checklist en voor wie`;
   const pos = RANG.indexOf(id) + 1;
   const alt = RANG.filter((x) => x !== id).slice(0, 3);
   const t = u.title || [`${p.naam} warmtepomp 2026: aanbod en checklist`, `${p.naam} warmtepomp 2026`].find((x) => x.length <= 60);
   const d = u.description || [`${p.naam} warmtepomp: ${aanbodTekst(id).toLowerCase()}. De checklist van 10 punten met bron, sterke punten, aandachtspunten en voor wie het past.`, `${p.naam} warmtepomp: ${aanbodTekst(id).toLowerCase()}. Checklist van 10 punten met bron, sterke punten en voor wie het past.`, `${p.naam} warmtepomp: ${aanbodTekst(id).toLowerCase()}. Checklist van 10 punten met bron en voor wie het past.`, `${p.naam} warmtepomp: aanbod, checklist van 10 punten met bron en voor wie het past.`].find((x) => x.length <= 155);
   const prijsBlok = p.prijzen
     ? `<h2>Prijzen</h2><p class="sub">Zoals ${esc(p.naam)} ze op de eigen site toont.</p><div class="table-wrap"><table class="data stack"><thead><tr><th scope="col">Model</th><th scope="col">Prijs</th><th scope="col">Toelichting</th></tr></thead><tbody>${p.prijzen.map(([n, pr, w]) => `<tr><th scope="row">${esc(n)}</th><td data-l="Prijs"><strong>${esc(pr)}</strong></td><td data-l="Toelichting">${esc(w)}</td></tr>`).join('')}</tbody></table></div>`
-    : `<h2>${esc(u.prijsH2 || 'Prijzen (indicatief)')}</h2><p>${esc(p.naam)} noemt geen consumentenprijzen op de eigen site; je koopt via een installateur en de prijs staat in je offerte.</p>${p.indicatief ? `<p class="sub">${esc(p.indicatief.intro)}</p><div class="table-wrap"><table class="data stack"><caption class="sr-only">Indicatieve prijzen ${esc(p.naam)}</caption><thead><tr><th scope="col">Model</th><th scope="col">Indicatieve prijs</th></tr></thead><tbody>${[...p.indicatief.rijen, ...(u.rijen || [])].map(([n, pr]) => `<tr><th scope="row">${esc(n)}</th><td data-l="Indicatieve prijs"><strong>${esc(pr)}</strong></td></tr>`).join('')}</tbody></table></div><p class="src bronregel">Indicatief. Bron: <a href="${p.indicatief.bron[1]}" rel="noopener">${esc(p.indicatief.bron[0])}</a>${u.prijsNoot ? `. ${esc(u.prijsNoot)}` : ''}</p>` : ''}<p>Indicatief voor alle merken: een hybride warmtepomp kost gemiddeld ${eur(TYPES.hybride.kosten)} en een all-electric ${eur(TYPES.allelectric.kosten)}, inclusief installatie en btw, vóór subsidie (Milieu Centraal). De ISDE-subsidie van 2026 is daarvan nog niet afgetrokken. Zie <a href="/warmtepomp-kosten/">wat een warmtepomp kost</a> en <a href="/isde-subsidie-warmtepomp-2026/">de ISDE-subsidie</a>.</p>`;
+    : `<h2${PRIJSLIJST.has(id) ? ' id="prijslijst"' : ''}>${esc(u.prijsH2 || 'Prijzen (indicatief)')}</h2><p>${esc(p.naam)} noemt geen consumentenprijzen op de eigen site; je koopt via een installateur en de prijs staat in je offerte.</p>${p.indicatief ? `<p class="sub">${esc(p.indicatief.intro)}</p><div class="table-wrap"><table class="data stack"><caption class="sr-only">Indicatieve prijzen ${esc(p.naam)}</caption><thead><tr><th scope="col">Model</th><th scope="col">Indicatieve prijs</th></tr></thead><tbody>${[...p.indicatief.rijen, ...(u.rijen || [])].map(([n, pr]) => `<tr><th scope="row">${esc(n)}</th><td data-l="Indicatieve prijs"><strong>${esc(pr)}</strong> <span class="plbl">${esc(PRIJSLIJST.has(id) ? LBL.lijst : LBL.richt)}</span></td></tr>`).join('')}</tbody></table></div><p class="src bronregel">Indicatief. Bron: <a href="${p.indicatief.bron[1]}" rel="noopener">${esc(p.indicatief.bron[0])}</a>${u.prijsNoot ? `. ${esc(u.prijsNoot)}` : ''}</p>` : ''}<p>Indicatief voor alle merken: een hybride warmtepomp kost gemiddeld ${eur(TYPES.hybride.kosten)} en een all-electric ${eur(TYPES.allelectric.kosten)} (${LBL.mc}, Milieu Centraal).${p.indicatief ? ` ${NIET_VERGELIJKBAAR}` : ''} Zie <a href="/warmtepomp-kosten/">wat een warmtepomp kost</a> en <a href="/isde-subsidie-warmtepomp-2026/">de ISDE-subsidie</a>.</p>`;
   return {
     ...article({ path, title: t, h1, description: d, og: `merk-${id}`, parents: [['/merken/', 'Merken']], faq: faqAll }),
     ...(p.extraChecked ? { stamp: { checked: p.extraChecked }, lastmod: p.extraChecked } : {}),
+    ...(CONTROLE[id] ? { stamp: { checked: CONTROLE[id] } } : {}),
     navPath: '/merken/',
-    body: `<article><div class="phead"><span class="phead-logo">${logoImg(id, { maat: 'lg', eager: true })}</span><span class="tag best">${esc(STERK_IN[id])}</span></div><h1>${esc(h1)}</h1>${by()}<p class="lead">${esc(p.kort)}</p>${VS_CONTEXT[id] || ''}
+    body: `<article><div class="phead"><span class="phead-logo">${logoImg(id, { maat: 'lg', eager: true })}</span><span class="tag best">${esc(STERK_IN[id])}</span></div><h1>${esc(h1)}</h1>${by()}<p class="lead">${esc(u.lead || p.kort)}</p>${VS_CONTEXT[id] || ''}
 <div class="pcard first"><div class="pc-head"><span class="sc-lbl">Aanbod</span><p class="pc-price"><strong>${esc(aanbodTekst(id))}</strong></p></div>
-<ul class="pc-facts"><li><span>Propaan (R290)</span><span>${fv(FEATURES[id].propaan, false)}</span></li><li><span>Prijs openbaar</span><span>${fv(FEATURES[id].prijs, false)}</span></li><li><span>Garantie 5 jaar</span><span>${fv(FEATURES[id].garantie, false)}</span></li><li><span>Plek in de vergelijking</span><span>${pos} van ${IDS.length}</span></li></ul>
+<ul class="pc-facts"><li><span>Propaan (R290)</span><span>${fv(FEATURES[id].propaan, false)}</span></li><li><span>${PRIJS_LBL}</span><span>${prijsCel(id)}</span></li><li><span>Garantie 5 jaar</span><span>${fv(FEATURES[id].garantie, false)}</span></li><li><span>Plek in de vergelijking</span><span>${pos} van ${IDS.length}</span></li></ul>
 <div class="pc-cta">${knop(id, 'merk_top')}<a href="${KEUZEHULP_HREF}">Past het bij mijn huis? ${KEUZEHULP_KNOP} →</a></div></div>
 <h2>Modellen</h2><div class="table-wrap"><table class="data stack"><thead><tr><th scope="col">Model of lijn</th><th scope="col">Wat</th></tr></thead><tbody>${[...p.lijnen, ...(u.lijnen || [])].map(([n, w]) => `<tr><th scope="row">${esc(n)}</th><td data-l="Wat">${esc(w)}</td></tr>`).join('')}</tbody></table></div>
 ${LL_CONTEXT[id] || ''}${p.extra || ''}${prijsBlok}${u.extra || ''}
@@ -351,7 +363,7 @@ ${faqAll ? faqHtml(faqAll) : ''}${leadCta(typeVan(id), 'merk')}
 <div class="out">${knop(id, 'merk_bottom')}</div>
 <h2>Alternatieven</h2><ul class="gidslijst">${alt.map((x) => `<li class="withlogo">${logo(x, 'sm')}<a href="/merken/${M[x].slug}/">${esc(M[x].naam)}</a> · ${esc(STERK_IN[x])}</li>`).join('')}${(RELATED[id] || []).map(([h, tt]) => `<li><a href="${h}">${esc(tt)}</a></li>`).join('')}<li><a href="/vergelijken/">Alle merken naast elkaar</a></li></ul>
 <p class="sub">Alle merken: ${IDS.filter((x) => x !== id).map((x) => `<a href="/merken/${M[x].slug}/">${esc(M[x].naam)}</a>`).join(' · ')}</p>
-<p class="sub">Vergelijkingen: ${VS.map(([h, tt]) => `<a href="${h}">${esc(tt)}</a>`).join(' · ')}</p>
+<h2>Vergelijk ${esc(p.naam)} met een ander merk</h2><ul class="gidslijst">${VS.filter(([h]) => h.split('/')[2].split('-vs-').some((sl) => (VS_ID[sl] || sl) === id)).map(([h, tt, dd]) => `<li><a href="${h}">${esc(tt)}</a> · ${esc(dd)}</li>`).join('')}</ul>
 <h2>Voor je tekent</h2><ul class="gidslijst"><li><a href="/blog/warmtepomp-offerte-vergelijken/">Warmtepompoffertes vergelijken in 6 stappen</a></li><li><a href="/isde-subsidie-warmtepomp-2026/">ISDE-subsidie 2026: bedragen en voorwaarden</a></li><li><a href="/warmtepomp-kosten/">Wat kost een warmtepomp in 2026?</a></li></ul>
 ${matchCta(`Past ${esc(p.naam)} bij jouw huis?`)}${bron(p.bronnen, featureBronnen(id))}</article>`,
   };
@@ -541,7 +553,23 @@ const vsPagesNieuw = [
     ],
   }),
 ].map((pg) => bijgewerkt(pg, VS2_UPD));
-export const vsPages = [...vsPagesOud, ...vsPagesNieuw];
+// Merk-vs-merk-reeks compleet (plan 6-12-2026, taak 1): de 20 ontbrekende paren uit src/vs-reeks.mjs, zelfde template als hierboven.
+const vsTitel = (A, B) => [`${A} vs ${B} warmtepomp 2026: verschillen`, `${A} vs ${B} warmtepomp 2026`, `${A} vs ${B} warmtepomp`].find((x) => x.length <= 60);
+const vsMeta = (A, B) => [`${A} of ${B}? De verschillen in aanbod, propaan, bodem, prijs en garantie naast elkaar, met bron, en voor wie welk merk past.`, `${A} of ${B}? Verschillen in aanbod, propaan, bodem, prijs en garantie naast elkaar, met bron, en voor wie welk merk past.`, `${A} of ${B}? Verschillen in aanbod, prijs en garantie naast elkaar, met bron, en voor wie welk merk past.`].find((x) => x.length <= 155);
+const vsPagesReeks = VS3.map((x) => {
+  const A = M[x.a].naam; const B = M[x.b].naam;
+  const geenHybride = FEATURES[x.a].hybride.v !== 'ja' || FEATURES[x.b].hybride.v !== 'ja';
+  return cmp({
+    slug: x.slug, a: x.a, b: x.b, h1: `${A} of ${B}: welke warmtepomp kies je?`, date: VS3_UPD, landing: true, ...(geenHybride ? { kosten: LW_KOSTEN_LINK } : {}),
+    title: vsTitel(A, B), description: vsMeta(A, B), intro: x.intro, rows: vs3Rijen(x.a, x.b), kiesA: x.kiesA, kiesB: x.kiesB,
+    faq: standaardFaq(x.a, x.b, M, x.verschil),
+  });
+}).map((pg, i) => ({ ...pg, stamp: { ...pg.stamp, checked: controle(VS3[i].a, VS3[i].b) } })).map((pg) => bijgewerkt(pg, VS3_UPD));
+export const vsPages = [...vsPagesOud, ...vsPagesNieuw, ...vsPagesReeks];
+// Verbeterplan 6-12-2026 (taken 1-5, 7): zichtbare bodywijzigingen op deze pagina's (L7: pushdatum overal). Laatste in de keten in build.mjs.
+// Merkpagina's: blok "Vergelijk met", prijskolomnaam/prijslabels; hubs: nieuwe kaarten en kolomnaam; blogs: title/H1/intro en kruislinks; /over/: partners en wie.
+export const VERBETER_UPD = '2026-12-06';
+export const VERBETER_PADEN = new Set(['/', '/merken/', '/vergelijken/', '/over/', '/blog/', '/hybride-warmtepomp-kosten/', '/blog/beste-hybride-warmtepomp/', '/blog/lucht-lucht-warmtepomp-kosten/', '/blog/warmtepompboiler-kosten/', ...IDS.map((id) => `/merken/${M[id].slug}/`)]);
 // Inlinks naar de nieuwe vergelijkingen: hub /vergelijken/ (kaarten) en alle 8 merkpagina's (regel "Vergelijkingen:", plus Alternatieven bij de 6 merken in een nieuw paar). Eigen bodywijziging: VS2_UPD (L7).
 export const VS2_PADEN = new Set(['/vergelijken/', '/merken/daikin/', '/merken/itho-daalderop/', '/merken/mitsubishi-electric/', '/merken/nefit-bosch/', '/merken/panasonic/', '/merken/quatt/', '/merken/remeha/', '/merken/vaillant/']);
 
@@ -670,6 +698,7 @@ export const hybrideKosten = {
 <tr><th scope="row">Hybride, 4 kW, bij je bestaande cv-ketel</th><td class="n" data-l="Prijs">${eur(TYPES.hybride.kosten)}</td><td class="n" data-l="ISDE 2026">${eur(TYPES.hybride.subsidie)}</td><td class="n" data-l="Netto">${eur(hkNetto)}</td></tr>
 <tr><th scope="row">Hybride, 4 kW, met nieuwe cv-ketel erbij</th><td class="n" data-l="Prijs">€ 8.300</td><td class="n" data-l="ISDE 2026">${eur(TYPES.hybride.subsidie)}</td><td class="n" data-l="Netto">${eur(8300 - TYPES.hybride.subsidie)}</td></tr>
 </tbody></table></div>${hkPeil}
+<p>Moet je cv-ketel ook vervangen? Wat een hybride cv-ketel kost, met en zonder nieuwe ketel, lees je in <a href="/blog/hybride-cv-ketel-kosten/">hybride cv-ketel kosten 2026</a>. Welk merk past, staat in <a href="/blog/beste-hybride-warmtepomp/">de beste hybride warmtepomp van 2026</a>.</p>
 <p>Dit zijn de gemiddelden van Milieu Centraal. De subsidie in de tabel geldt voor een warmtepomp met energielabel A+++. Wat jij precies betaalt, staat in je offerte.</p>
 <p>Vraag daarom altijd om een totaalprijs inclusief plaatsen. Dan vergelijk je offertes eerlijk. Hoe je dat aanpakt, lees je in <a href="/blog/warmtepomp-offerte-vergelijken/">warmtepompoffertes vergelijken</a>. Wil je de prijzen van alle typen naast elkaar zien? Kijk dan bij <a href="/warmtepomp-kosten/">wat een warmtepomp kost</a>.</p>
 <h2>Wat wordt er geplaatst?</h2><ul><li><strong>Buiten:</strong> een buitenunit, iets groter dan een airco. Die komt in de tuin of op het dak van je huis of aanbouw. Let op de geluidsregels: zie <a href="/warmtepomp-geluid/">warmtepomp en geluid</a>.</li><li><strong>Binnen:</strong> een binnenunit naast de cv-ketel, ongeveer half zo groot als de ketel.</li><li><strong>De cv-ketel blijft.</strong> Die springt bij op hele koude dagen en levert het warme water.</li><li><strong>Nieuwe ketel tegelijk?</strong> Is je ketel aan vervanging toe, dan laat je hem meteen samen met de warmtepomp plaatsen. Dat is het verschil tussen ${eur(TYPES.hybride.kosten)} en € 8.300.</li></ul>
@@ -921,9 +950,24 @@ export const over = {
   schema: [{ '@context': 'https://schema.org', '@type': 'AboutPage', name: 'Over WarmtepompenMatch', about: ORG }],
   body: `<article class="prose"><h1>Over ons</h1><p class="lead">WarmtepompenMatch komt van het team achter BoekhoudMatch, VerduurzaamMatch en ShopMatch. We horen steeds dezelfde vragen: hybride of all-electric, welk merk, en wat kost het nu echt?</p>
 <p>Veel informatie over warmtepompen komt van installateurs en merken die je hun eigen product willen verkopen. Wij zetten de merken naast elkaar met wat ze zelf op hun site zetten, en rekenen met de onafhankelijke cijfers van Milieu Centraal en RVO.</p>
-<h2>Hoe we werken</h2><ul><li><strong>Alleen de bron.</strong> Elk checklistpunt komt van de site van het merk, elk bedrag van Milieu Centraal, RVO of het merk zelf, met link.</li><li><strong>Niets verzonnen.</strong> Staat iets niet op de site van het merk, dan staat er "niet vermeld". We plaatsen geen reviews of beoordelingen.</li><li><strong>Onafhankelijk.</strong> We installeren geen warmtepompen en verkopen niets.</li><li><strong>Partners staan bovenaan</strong> in overzichten, met de tag Partner. In het advies van de keuzehulp tellen ze nooit mee. Partnerlinks worden bij de knoppen vermeld.</li></ul>
+<h2>Hoe we werken</h2><ul><li><strong>Alleen de bron.</strong> Elk checklistpunt komt van de site van het merk, elk bedrag van Milieu Centraal, RVO of het merk zelf, met link.</li><li><strong>Niets verzonnen.</strong> Staat iets niet op de site van het merk, dan staat er "niet vermeld". We plaatsen geen reviews of beoordelingen.</li><li><strong>Onafhankelijk.</strong> We installeren geen warmtepompen en verkopen niets.</li><li><strong>Partners staan bovenaan</strong> in overzichten, met de tag Official Partner. In het advies van de keuzehulp tellen ze nooit mee. Partnerlinks worden bij de knoppen vermeld.</li></ul>
+<h2 id="partners">Welke partijen zijn partner?</h2><p>We verdienen aan partnerlinks. Een partner herken je aan de tag Official Partner of aan een knop met de naam van de partner. Er zijn drie soorten:</p><ul><li><strong>Merkpartner.</strong> Een partij die één merk levert of laat installeren. Bij ons is dat Groenpand voor Remeha. Daarom heeft Remeha in de vergelijkingstabel de tag Official Partner en staat Remeha in overzichten bovenaan.</li><li><strong>Offertepartners.</strong> Slimster en Huisassist brengen je in contact met installateurs voor een offerte, voor elk merk. Ze horen bij geen enkel merk. Daarom staan ze in een eigen blok en niet in de merkentabel.</li><li><strong>Energie en isolatie.</strong> Voor een energiecontract of isolatie linken we naar DELTA Energie, energiedirect, Essent, Frank Energie en Essent Isolatie.</li></ul><p>In de keuzehulp en in de checklist tellen partners nooit mee.</p>
+<h2 id="wie">Wie zit erachter?</h2><p>WarmtepompenMatch is onderdeel van <a href="https://matchcheck.nl/" rel="noopener">Matchcheck</a>, uit Nederland (KvK 42213411). De teksten schrijft de redactie van WarmtepompenMatch, met een bron bij elk bedrag. We installeren geen warmtepompen en verkopen niets. Een vraag of een fout gezien? Kijk op de <a href="/contact/">contactpagina</a>.</p>
 </article>${methodBox()}<article class="prose"><h2>Wat telt de checklist?</h2><ul>${GROEPEN.map((g) => `<li><strong>${esc(g.naam)}:</strong> ${g.punten.map((k) => esc(PUNTEN[k].lang[0].toLowerCase() + PUNTEN[k].lang.slice(1))).join(', ')}.</li>`).join('')}</ul><p>"Standaard minstens 5 jaar garantie" is ja als het merk dat zonder voorwaarden geeft, deels als het alleen met een voorwaarde kan (zoals registratie of inbedrijfname door het merk) en nee als de standaardgarantie korter is. Noemt een merk een punt niet op de eigen site, dan staat er "niet vermeld". Dat levert geen punt op, net als nee. Zo kan een merk in de volgorde lager uitkomen omdat het minder openbaar maakt. In de keuzehulp tonen we alleen merken die het geadviseerde type zelf noemen (ja of deels), in dezelfde volgorde. Mist er iets? Mail ons, dan passen we het aan met bron.</p>
 <p>Fout gezien? Mail naar <a href="mailto:${SITE.email}">${SITE.email}</a>.</p>${LEADS_AAN ? `<p>Offertes vraag je aan via een offertepartner. ${SITE.name} is geen partij bij de offerte of de opdracht en ontvangt een vergoeding per aanvraag.</p>` : ''}</article>`,
+};
+
+// Contactpagina (plan 6-12, taak 5): naast de mailto een echte pagina; het formulier is dat van matchcheck.nl (zelfde postvak).
+export const contact = {
+  path: '/contact/', title: 'Contact | WarmtepompenMatch', h1: 'Contact', crumb: 'Contact', og: 'home', stamp: { updated: '2026-12-06' }, lastmod: '2026-12-06',
+  description: 'Een vraag, een fout in een bedrag of een samenwerking? Mail WarmtepompenMatch of gebruik het contactformulier. Je krijgt binnen twee werkdagen antwoord.',
+  schema: [{ '@context': 'https://schema.org', '@type': 'ContactPage', name: 'Contact WarmtepompenMatch', url: SITE.domain + '/contact/', inLanguage: 'nl-NL', dateModified: '2026-12-06', about: ORG }],
+  body: `<article class="prose"><h1>Contact</h1><p class="lead">Een vraag over een merk, een fout in een bedrag of een idee voor de site? Mail ons of gebruik het contactformulier. Je krijgt binnen twee werkdagen antwoord.</p>
+<h2>Mail of formulier</h2><ul><li><strong>E-mail:</strong> <a href="mailto:${SITE.email}" data-cta="contact_mail">${SITE.email}</a></li><li><strong>Contactformulier:</strong> <a href="https://matchcheck.nl/contact/" rel="noopener">contactformulier van Matchcheck</a>. Kies bij "Waar gaat het over?" voor WarmtepompenMatch.</li></ul>
+<h2>Fout gezien?</h2><p>Klopt een bedrag of een checklistpunt niet meer? Stuur de link van de pagina en, als je die hebt, de bron mee. Dan passen we het aan, met bron en controledatum.</p>
+<h2>Advies of een offerte</h2><p>We geven geen persoonlijk installatieadvies en maken zelf geen offertes. Welk type bij je huis past, zie je in de <a href="${KEUZEHULP_HREF}">keuzehulp</a>. Hoe we vergelijken, staat op <a href="/over/">over ons</a>.</p>
+<h2>Adverteren of samenwerken</h2><p>Voor partners en merken: zie <a href="https://matchcheck.nl/adverteren-en-samenwerken/" rel="noopener">adverteren en samenwerken bij Matchcheck</a>. Partners tellen nooit mee in de keuzehulp of de checklist.</p>
+<p class="sub">WarmtepompenMatch is onderdeel van Matchcheck · Uit Nederland · KvK 42213411</p></article>`,
 };
 
 export const privacy = {
