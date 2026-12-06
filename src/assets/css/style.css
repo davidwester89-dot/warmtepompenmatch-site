@@ -651,8 +651,8 @@ footer.site .fine{color:var(--foot-c);border-top:1px solid rgba(255,255,255,.14)
 .ecta{margin:24px 0;padding:16px 20px;border:1px solid var(--line,#dcdce6);border-radius:16px;background:#fff}
 .ecta-kop{margin:0 0 10px}
 .ecta-lijst{list-style:none;margin:0;padding:0;display:grid;gap:10px}
-.ecta-kaart{display:flex;flex-wrap:wrap;align-items:center;gap:8px 12px;margin:0;padding:0;border:0}
-.ecta-naam{font-weight:700;min-width:7em}
+.ecta-kaart{display:flex;flex-wrap:wrap;align-items:center;gap:6px 10px;margin:0;padding:0;border:0}
+.ecta-kaart .ecta-knop{flex:0 1 21rem;max-width:100%;justify-content:flex-start;text-align:left}
 .ecta-label{font-size:.875rem;color:var(--muted,#555)}
 .ecta-knoppen,.ecta-top{margin:0 0 8px}
 .ecta-alt{margin:8px 0 0}
@@ -776,13 +776,12 @@ footer.site li a,.crumbs a,table a{display:inline-block;min-width:44px}
 @media(min-width:640px){.ekaarten{grid-template-columns:repeat(2,1fr)}}
 .ekaart{display:flex;flex-direction:column;gap:6px;padding:14px;border:1px solid var(--line);border-radius:var(--r);background:var(--card)}
 .ekaart p{margin:0}
-.ekaart-naam{display:flex;flex-wrap:wrap;align-items:center;gap:6px}
-.ekaart-usp{font-size:.9rem;color:var(--muted,#555);flex:1}
+.ekaart-usp{font-size:.9rem;color:var(--muted,#555);flex:1}.ekaart-usp .ptag{margin-left:6px;vertical-align:middle}
 .ekaart .partner-cta{margin-top:4px}.ekaart .btn{width:100%;justify-content:center;min-height:44px}
 /* ISDE-rekentool: deelcode (3-12) */
 .embed{margin:22px 0}.embed textarea{width:100%;font:.9rem/1.4 ui-monospace,monospace;padding:10px;border:1px solid var(--line);border-radius:8px;resize:vertical;background:#fff}
 /* 3-12-2026: logo + Official Partner-tag in Direct vergelijken */
-.ecta-naam{display:inline-flex;align-items:center;gap:6px}.ecta-logo{display:block;width:120px;height:auto;max-height:26px;object-fit:contain;object-position:left center}.ecta-naam .ptag{margin-left:2px}
+
 /* Gesponsord artikel (4-12-2026): label onder de kop */
 .sponsor-label{display:inline-block;margin:0 0 var(--s4);padding:4px 12px;border-radius:99px;background:var(--sand);color:var(--green);font-size:.9rem;font-weight:600}
 
