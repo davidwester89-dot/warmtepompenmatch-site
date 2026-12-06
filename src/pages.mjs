@@ -569,7 +569,7 @@ export const vsPages = [...vsPagesOud, ...vsPagesNieuw, ...vsPagesReeks];
 // Verbeterplan 6-12-2026 (taken 1-5, 7): zichtbare bodywijzigingen op deze pagina's (L7: pushdatum overal). Laatste in de keten in build.mjs.
 // Merkpagina's: blok "Vergelijk met", prijskolomnaam/prijslabels; hubs: nieuwe kaarten en kolomnaam; blogs: title/H1/intro en kruislinks; /over/: partners en wie.
 export const VERBETER_UPD = '2026-12-06';
-export const VERBETER_PADEN = new Set(['/', '/privacy/', '/merken/', '/vergelijken/', '/over/', '/blog/', '/hybride-warmtepomp-kosten/', '/blog/beste-hybride-warmtepomp/', '/blog/lucht-lucht-warmtepomp-kosten/', '/blog/warmtepompboiler-kosten/', ...IDS.map((id) => `/merken/${M[id].slug}/`)]);
+export const VERBETER_PADEN = new Set(['/hybride-of-all-electric/', '/isde-subsidie-berekenen/', '/isde-subsidie-warmtepomp-2026/', '/warmtepomp-kosten/', '/warmtepomp-offerte-check/', '/', '/privacy/', '/merken/', '/vergelijken/', '/over/', '/blog/', '/hybride-warmtepomp-kosten/', '/blog/beste-hybride-warmtepomp/', '/blog/lucht-lucht-warmtepomp-kosten/', '/blog/warmtepompboiler-kosten/', ...IDS.map((id) => `/merken/${M[id].slug}/`)]);
 // Inlinks naar de nieuwe vergelijkingen: hub /vergelijken/ (kaarten) en alle 8 merkpagina's (regel "Vergelijkingen:", plus Alternatieven bij de 6 merken in een nieuw paar). Eigen bodywijziging: VS2_UPD (L7).
 export const VS2_PADEN = new Set(['/vergelijken/', '/merken/daikin/', '/merken/itho-daalderop/', '/merken/mitsubishi-electric/', '/merken/nefit-bosch/', '/merken/panasonic/', '/merken/quatt/', '/merken/remeha/', '/merken/vaillant/']);
 

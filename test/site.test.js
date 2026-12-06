@@ -103,7 +103,7 @@ test('build: componenten, vergelijking in vaste volgorde, keuzehulp en rekenhulp
   for (const f of htmlFiles()) {
     const n = (read(f).match(/class="wico"/g) || []).length;
     const pad = '/' + f.replace(/^dist\/?/, '').replace(/index\.html$/, '');
-    assert.equal(n, pad === '/' || pad === '/warmtepomp-keuzehulp/' || pad === '/offerte/' ? 5 : 0, pad);
+    assert.equal(n, pad === '/' || pad === '/warmtepomp-keuzehulp/' ? 5 : 0, pad);
   }
   assert.match(read('src/offerte.mjs'), /name === 'woning' \? woningIcoon\(k\)/);
   const c = read('dist/terugverdientijd-berekenen/index.html');

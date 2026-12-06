@@ -19,7 +19,10 @@ test('leads: Slimster actief (3-12); offertepagina noindex en niet in sitemap, e
   assert.deepEqual(embedOrigins(LEADPARTNERS), ['https://slimster.nl', 'https://*.slimster.nl']);
   buildLive();
   const o = readFileSync('dist/offerte/index.html', 'utf8');
-  assert.match(o, /noindex/); assert.match(o, /maximaal <span data-pmax><\/span> installateurs/);
+  assert.match(o, /noindex/); assert.match(o, /maximaal <span data-pmax>4<\/span> installateurs/);
+  // korte route 6-12: geen eigen vragenlijst meer, vinkje + knop direct in beeld; hybride en all-electric gaan naar hetzelfde Slimster-product, dus geen keuze
+  assert.match(o, /<input type="hidden" name="maatregel" value="hybride">/); assert.doesNotMatch(o, /data-q="(postcode|woning|bouwjaar|wanneer)"/);
+  assert.ok(o.indexOf('id="l-ok"') < o.indexOf('<h2>Zo werkt het</h2>'));
   assert.match(o, /script-src[^;]*https:\/\/slimster\.nl/);
   assert.doesNotMatch(o, /<script[^>]+slimster\.nl/, 'script van Slimster pas na toestemming en klik, niet in de HTML');
   for (const f of htmlFiles()) if (!f.includes('offerte')) assert.doesNotMatch(readFileSync(f, 'utf8'), /script-src[^;]*slimster/, f);
@@ -53,14 +56,15 @@ test('leads preview (LEADS_PREVIEW=1): offertepagina met toestemming, zonder lab
     assert.match(o, /name="robots" content="noindex"/);
     assert.match(o, /<input type="checkbox" id="l-ok">/);
     assert.doesNotMatch(o, /<span class="partner">\s*partner ?link/i);
-    for (const k of ['maatregel', 'postcode', 'woning', 'bouwjaar', 'wanneer']) assert.match(o, new RegExp(`data-q="${k}"`));
+    for (const k of ['postcode', 'woning', 'bouwjaar', 'wanneer']) assert.doesNotMatch(o, new RegExp(`data-q="${k}"`));
     assert.doesNotMatch(o, /type="email"|type="tel"/);
-    for (const c of Object.keys(CATEGORIEEN)) assert.match(o, new RegExp(`value="${c}"`));
+    assert.match(o, /<input type="hidden" name="maatregel" value="hybride">/, 'één partner zonder productverschil: geen keuzevraag');
     assert.match(readFileSync('dist/isde-subsidie-warmtepomp-2026/index.html', 'utf8'), /class="leadcta"[\s\S]*data-lead="hybride"/);
     assert.match(readFileSync('dist/privacy/index.html', 'utf8'), /id="offertes"/);
     assert.equal(readFileSync('dist/robots.txt', 'utf8'), 'User-agent: *\nDisallow: /\n');
     const js = readFileSync('src/assets/js/offerte.js', 'utf8').replace(/^\s*\/\/.*$/gm, '');
     assert.doesNotMatch(js, /fetch\(|sendBeacon|XMLHttpRequest|localStorage/);
     assert.match(js, /if \(!ok\.checked\)/);
+    assert.match(js, /ktOfferte\('formulier'/, 'D1-funnelteller via consent.js, niet zelf fetchen');
   } finally { buildLive(); }
 });

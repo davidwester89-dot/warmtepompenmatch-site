@@ -15,6 +15,20 @@ const consent = createConsent({
 /** Stuur een event naar Analytics, alleen als de bezoeker toestemming gaf. Geen persoonsgegevens of invoer meegeven. */
 export const track = (name, params) => consent.track(name, params);
 
+/** Cookieloze funnelteller offertepagina (zelfde D1-teller als partnerkliks, telt ook zonder toestemming).
+ *  Alleen stap en type (bijv. slimster_formulier / offerte_hybride), nooit invoer, geen cookies, geen IP of ID. */
+export function ktOfferte(stap, maatregel) {
+  try {
+    if (isInternal(store) || navigator.webdriver) return;
+    let bron = 'onbekend';
+    try { bron = sessionStorage.getItem('kt_bron') || (document.referrer ? 'onbekend' : 'direct'); } catch {}
+    const w = window.innerWidth || 1200, grof = window.matchMedia && matchMedia('(pointer: coarse)').matches;
+    const app = w < 768 ? 'mobiel' : (grof && w < 1280 ? 'tablet' : 'desktop');
+    const body = JSON.stringify({ s: 'wpm', p: location.pathname, l: 'slimster_' + stap, t: 'offerte', b: bron, d: app, k: 'offerte_' + (maatregel || 'onbekend') });
+    fetch('https://klikteller.matchteller.workers.dev/', { method: 'POST', body, keepalive: true, credentials: 'omit', mode: 'no-cors', headers: { 'Content-Type': 'text/plain' } }).catch(() => {});
+  } catch {}
+}
+
 const BASE = body.dataset.base || '';
 const TOOLS = { [BASE + '/warmtepomp-keuzehulp/']: 'warmtepomp_keuzehulp', [BASE + '/terugverdientijd-berekenen/']: 'terugverdientijd' };
 
@@ -150,6 +164,8 @@ if (consent.enabled) {
     if (t.matches('[data-consent-open]')) { e.preventDefault(); open(true); return; }
     if (t.dataset.vendor) track('vendor_click', { vendor: t.dataset.vendor, page: location.pathname, position: t.dataset.pos, cta_type: t.dataset.cta });
     if (t.dataset.vendor) ktKlik('wpm', t, t.dataset.vendor);
+    // Offerteknoppen (data-lead) zonder data-vendor gaan naar onze offertestap van de leadpartner (Slimster): ook tellen in D1.
+    if (t.dataset.lead && !t.dataset.vendor) ktKlik('wpm', t, 'slimster');
     if (t.dataset.tool) track('calculator_use', { tool_name: t.dataset.tool });
     if (t.dataset.lead) track('lead_cta_click', { maatregel: t.dataset.lead, page: location.pathname, position: t.dataset.pos });
   });
