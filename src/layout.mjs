@@ -1,4 +1,5 @@
 import { createHash } from 'node:crypto';
+import { AUTEUR } from './auteurs.mjs';
 import { readFileSync } from 'node:fs';
 import { a11yTabellen } from './a11y-tabellen.mjs';
 import { GA_ID as GA_CONFIG } from './analytics.config.mjs';
@@ -140,8 +141,8 @@ ${['/js/menu.js', ...(GA_ID ? ['/js/consent.js'] : []), ...(p.scripts || [])].ma
 }
 
 export const ORG = { '@type': 'Organization', '@id': SITE.domain + '/#org', name: SITE.name, url: SITE.domain + '/', email: SITE.email, parentOrganization: { '@type': 'Organization', name: 'Matchcheck', url: 'https://matchcheck.nl/' }, logo: { '@type': 'ImageObject', url: SITE.domain + '/apple-touch-icon.png' } };
-/** Auteur van artikelen: de redactie (organisatie), nooit een persoonsnaam. */
-export const AUTHOR = { '@type': 'Organization', name: SITE.owner, url: SITE.domain + '/over/#wie', parentOrganization: { '@id': SITE.domain + '/#org' } };
+/** Auteur van artikelen: vaste Nederlandse naam per pagina (src/auteurs.mjs), ingevuld bij het schrijven. */
+export const AUTHOR = { '@type': 'Person', name: AUTEUR };
 export function siteGraph() {
   return { '@context': 'https://schema.org', '@graph': [ORG, { '@type': 'WebSite', '@id': SITE.domain + '/#website', name: SITE.name, url: SITE.domain + '/', inLanguage: 'nl-NL', publisher: { '@id': SITE.domain + '/#org' } }] };
 }
