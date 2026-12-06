@@ -40,13 +40,9 @@ test('build (productie): pagina’s, sitemap, robots, IndexNow, CNAME, huisregel
     assert.doesNotMatch(net, /\brel=/, `${f}: netwerkfooter zonder rel`);
     assert.ok(!net.includes('warmtepompenmatch.nl'), `${f}: eigen site niet in de netwerkfooter`);
     assert.deepEqual(netItems.map((m) => [m[1], `${m[2]}${m[3]}${m[4]}`, m[5]]), [
-      ['https://boekhoudmatch.nl/', 'BoekhoudMatch.nl', 'Boekhoudprogramma kiezen'],
       ['https://verduurzaammatch.nl/', 'VerduurzaamMatch.nl', 'Huis verduurzamen'],
-      ['https://shopmatch.nl/', 'ShopMatch.nl', 'Webshopplatform kiezen'],
       ['https://thuisaccumatch.nl/', 'ThuisaccuMatch.nl', 'Thuisaccu kiezen'],
-      ['https://kassamatch.nl/', 'KassaMatch.nl', 'Kassasysteem kiezen'],
-      ['https://toolmatch.nl/', 'ToolMatch.nl', 'AI-tools kiezen'],
-      ['https://simracingmatch.com/', 'SimracingMatch.com', 'Simrace-setup kiezen'],
+      ['https://matchcheck.nl/', 'Onderdeel van Matchcheck', 'Alle vergelijkers'],
     ], `${f}: netwerkfooter`);
     for (const m of s.matchAll(/<script type="application\/ld\+json">(.*?)<\/script>/g)) JSON.parse(m[1]);
     for (const m of s.matchAll(/(?:href|src)="(\/[^"#?]*)/g)) {
