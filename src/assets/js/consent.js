@@ -1,6 +1,6 @@
 // Cookiebanner en Google Analytics 4. Doet niets als er geen Metings-ID is (data-ga op <body> ontbreekt).
 // gtag.js wordt pas geladen na "Accepteren". "Alleen essentieel" = choice denied. Logica: ./lib/consent.js (getest).
-import { createConsent } from './lib/consent.js';
+import { createConsent, isInternal } from './lib/consent.js';
 
 const body = document.body;
 const gaId = body.dataset.ga || '';
@@ -133,6 +133,17 @@ if (consent.enabled) {
       fetch("https://klikteller.matchteller.workers.dev/", { method: "POST", body: body, keepalive: true, credentials: "omit", mode: "no-cors", headers: { "Content-Type": "text/plain" } }).catch(function () {});
     } catch (err) {}
   }
+  // Cookieloze bezoekteller: één telling per paginaweergave (site, pagina, bron, apparaattype). Geen cookies, geen IP, geen ID.
+  // Intern verkeer (?intern=1) en geautomatiseerde browsers tellen niet mee.
+  (function ktBezoek() {
+    try {
+      if (isInternal(store) || navigator.webdriver) return;
+      var w = window.innerWidth || 1200, grof = window.matchMedia && matchMedia("(pointer: coarse)").matches;
+      var app = w < 768 ? "mobiel" : (grof && w < 1280 ? "tablet" : "desktop");
+      var body = JSON.stringify({ s: "wpm", p: location.pathname, b: ktBron, d: app });
+      fetch("https://klikteller.matchteller.workers.dev/bezoek", { method: "POST", body: body, keepalive: true, credentials: "omit", mode: "no-cors", headers: { "Content-Type": "text/plain" } }).catch(function () {});
+    } catch (err) {}
+  })();
   document.addEventListener('click', (e) => {
     const t = e.target.closest('[data-consent-open], a[data-vendor], a[data-tool], a[data-lead]');
     if (!t) return;
