@@ -1,4 +1,7 @@
 import { peerst } from '../src/parts.mjs';
+import { VERBETER_TEST } from './nuchter-datums-helper.mjs';
+import { VS3 } from '../src/vs-reeks.mjs';
+const VERBETER_NIEUW = new Set([...VS3.map((x) => `/vergelijken/${x.slug}/`), '/contact/']);
 // Upgrade positie 8–20, batch 1 (upgradelijst E-CTA-1 17-11; bouw 19-11, push 26-11): /merken/itho-daalderop/ en /merken/remeha/.
 // Controleert: title/meta (Itho-title ongewijzigd), prijs-H2's met alleen bronbedragen uit de eigen prijslijst van het merk,
 // Amber 120 in het modelblok, propaanblok Remeha, FAQ (+ FAQPage), interne links, geen merkknop (WPM heeft geen betaalde partner),
@@ -23,30 +26,31 @@ const IT = '/merken/itho-daalderop/'; const RM = '/merken/remeha/';
 
 test('upgrade: title en meta', () => {
   const it = lees(IT); const rm = lees(RM);
-  assert.equal(title(it), 'Itho Daalderop warmtepomp 2026: aanbod en checklist', 'Itho-title ongewijzigd');
+  assert.equal(title(it), 'Itho Daalderop warmtepomp 2026: prijslijst en checklist', 'Itho-title met prijslijst (verbeterplan 6-12)');
+  assert.ok(title(it).length <= 60);
   assert.equal(title(rm), 'Remeha warmtepomp 2026: prijslijst en checklist');
   assert.ok(title(rm).length <= 60);
   for (const h of [it, rm]) assert.ok(meta(h, 'description').length <= 155, meta(h, 'description'));
-  assert.match(meta(it, 'description'), /prijs 2026: Amber 65, 95 en 120 .*prijslijst per 1-1-2026/);
+  assert.match(meta(it, 'description'), /^Itho Daalderop prijslijst 2026: .*€ 4\.750 tot € 6\.450/);
   assert.match(meta(rm, 'description'), /^Remeha prijslijst 2026: /);
 });
 
 test('upgrade: prijs-H2 met alleen bronbedragen en bron', () => {
   const it = lees(IT); const rm = lees(RM);
-  assert.match(it, /<h2>Itho Daalderop warmtepomp prijs 2026<\/h2>[\s\S]*€ 4\.750[\s\S]*€ 5\.450[\s\S]*€ 6\.450[\s\S]*Prijslijst%20IDNL_WEB\.pdf/);
-  assert.match(rm, /<h2>Remeha prijslijst 2026<\/h2>[\s\S]*€ 3\.154[\s\S]*€ 4\.038[\s\S]*€ 4\.364[\s\S]*€ 5\.424[\s\S]*Confida 10 met buitendeel Confida MB 400-4 \(propaan\), 4 kW[\s\S]*€ 4\.010[\s\S]*product-prijslijst/);
+  assert.match(it, /<h2 id="prijslijst">Itho Daalderop prijslijst 2026<\/h2>[\s\S]*€ 4\.750[\s\S]*€ 5\.450[\s\S]*€ 6\.450[\s\S]*Prijslijst%20IDNL_WEB\.pdf/);
+  assert.match(rm, /<h2 id="prijslijst">Remeha prijslijst 2026<\/h2>[\s\S]*€ 3\.154[\s\S]*€ 4\.038[\s\S]*€ 4\.364[\s\S]*€ 5\.424[\s\S]*Confida 10 met buitendeel Confida MB 400-4 \(propaan\), 4 kW[\s\S]*€ 4\.010[\s\S]*product-prijslijst/);
   // Geen andere eurobedragen in de prijsblokken dan die uit de prijslijsten plus de bestaande Milieu Centraal-gemiddelden.
   const blok = (h, kop) => h.slice(h.indexOf(kop), h.indexOf('<h2>Checklist'));
   const bedr = (s) => [...new Set([...s.matchAll(/€ [\d.]+/g)].map((m) => m[0]))].sort();
-  assert.deepEqual(bedr(blok(it, '<h2>Itho Daalderop warmtepomp prijs 2026')), ['€ 12.000', '€ 4.750', '€ 5.450', '€ 6.200', '€ 6.450'].sort());
-  assert.deepEqual(bedr(blok(rm, '<h2>Remeha prijslijst 2026')), ['€ 12.000', '€ 3.154', '€ 4.010', '€ 4.038', '€ 4.364', '€ 5.424', '€ 6.200'].sort());
+  assert.deepEqual(bedr(blok(it, '<h2 id="prijslijst">Itho Daalderop prijslijst 2026')), ['€ 12.000', '€ 4.750', '€ 5.450', '€ 6.200', '€ 6.450'].sort());
+  assert.deepEqual(bedr(blok(rm, '<h2 id="prijslijst">Remeha prijslijst 2026')), ['€ 12.000', '€ 3.154', '€ 4.010', '€ 4.038', '€ 4.364', '€ 5.424', '€ 6.200'].sort());
   assert.match(it, /Bedragen gecontroleerd op 19 november 2026/);
   assert.match(rm, /Bedragen gecontroleerd op 19 november 2026/);
 });
 
 test('upgrade: Amber 120 in het modelblok, propaanblok Remeha, FAQ + FAQPage', () => {
   const it = lees(IT); const rm = lees(RM);
-  assert.match(it, /<h2>Modellen<\/h2>[\s\S]*<th scope="row">Amber 120<\/th>[\s\S]*11,9 kW[\s\S]*<h2>Itho Daalderop warmtepomp prijs 2026/);
+  assert.match(it, /<h2>Modellen<\/h2>[\s\S]*<th scope="row">Amber 120<\/th>[\s\S]*11,9 kW[\s\S]*<h2 id="prijslijst">Itho Daalderop prijslijst 2026/);
   assert.match(rm, /<h2>Remeha warmtepomp met propaan<\/h2>[\s\S]*Confida 10 en de Confida 40[\s\S]*R32, niet met propaan/);
   for (const [h, n] of [[it, 3], [rm, 3]]) {
     assert.match(h, /"@type":"FAQPage"/);
@@ -96,12 +100,12 @@ test('upgrade L7: hub /merken/ blijft 2026-11-26; itho en remeha later op 30-11 
   const lm = [...sm.matchAll(/<loc>https:\/\/warmtepompenmatch\.nl([^<]*)<\/loc><lastmod>([^<]*)<\/lastmod>/g)];
   const op26 = lm.filter((m) => m[2] === '2026-11-26').map((m) => m[1]).sort();
   // CTA-copy 3-12 tilt /merken/ en de merkpagina's voorbij 26-11.
-  assert.equal(revisieDatum('/merken/', '2026-11-26'), '2026-12-05'); // Groenpand-knop 5-12 (eerder partnerlinks 3-12, design 2-12)
+  assert.equal(revisieDatum('/merken/', '2026-11-26'), '2026-12-06'); // verbeterplan 6-12 (daarvoor Groenpand-knop 5-12) (eerder partnerlinks 3-12, design 2-12)
   assert.ok(!op26.includes('/merken/'), 'hub /merken/ later getild');
   assert.ok(!op26.includes(IT) && !op26.includes(RM), 'merkpagina\'s later getild');
   assert.ok(!op26.includes('/vergelijken/quatt-vs-remeha/'), 'latere laag tilt quatt-vs-remeha voorbij 26-11');
   assert.ok(sm.includes(`<loc>https://warmtepompenmatch.nl/vergelijken/quatt-vs-remeha/</loc><lastmod>${revisieDatum('/vergelijken/quatt-vs-remeha/', '2026-11-30')}</lastmod>`));
-  assert.ok(lm.every((m) => m[2] <= '2026-12-02' || (m[2] === '2026-12-06' && m[1] === '/blog/energiecontract-warmtepomp/') /* energiekaarten één knop 6-12 */ || (m[2] === '2026-12-05' && ['/warmtepomp-offerte-check/', '/vergelijken/' /* logo × logo 5-12 */, '/merken/', '/merken/remeha/', '/vergelijken/quatt-vs-remeha/', '/vergelijken/remeha-vs-nefit-bosch/', '/vergelijken/remeha-vs-vaillant/' /* Groenpand-knop 5-12 */, '/privacy/', '/blog/warmtepomp-prijzen-per-merk-2027/', '/blog/', '/', '/blog/energiecontract-warmtepomp/', '/hybride-warmtepomp-kosten/', '/terugverdientijd-berekenen/', '/warmtepomp-terugverdientijd/'].includes(m[1])) /* energiecontracten 5-12 */ || (m[2] === '2026-12-04' && ['/blog/warmtepompboiler-kosten/', '/blog/dewarmte-warmtepomp-geluid/', '/blog/vaillant-hybride-warmtepomp/', '/blog/hybride-cv-ketel-kosten/', '/merken/vaillant/', '/blog/', '/'].includes(m[1])) /* nachtrun 4-12 */ || (m[2] === '2026-12-03' && [...OFFERTE_PADEN, '/', '/privacy/', '/warmtepomp-geluid/', '/blog/', '/blog/energiecontract-warmtepomp/', '/merken/', '/merken/remeha/', '/vergelijken/quatt-vs-remeha/', '/vergelijken/remeha-vs-nefit-bosch/', '/vergelijken/remeha-vs-vaillant/', '/warmtepomp-keuzehulp/', '/isde-subsidie-berekenen/', '/gidsen/', ...ISDE27].includes(m[1])))); // 3-12: Partnerlink-label weg // 2-12: blog lucht-water (LW_PADEN) en Golf A (GOLFA_PADEN)
+  assert.ok(lm.every((m) => m[2] <= '2026-12-02' || (m[2] === '2026-12-06' && (VERBETER_TEST.has(m[1]) || VERBETER_NIEUW.has(m[1]))) /* verbeterplan 6-12 */ || (m[2] === '2026-12-06' && m[1] === '/blog/energiecontract-warmtepomp/') /* energiekaarten één knop 6-12 */ || (m[2] === '2026-12-05' && ['/warmtepomp-offerte-check/', '/vergelijken/' /* logo × logo 5-12 */, '/merken/', '/merken/remeha/', '/vergelijken/quatt-vs-remeha/', '/vergelijken/remeha-vs-nefit-bosch/', '/vergelijken/remeha-vs-vaillant/' /* Groenpand-knop 5-12 */, '/privacy/', '/blog/warmtepomp-prijzen-per-merk-2027/', '/blog/', '/', '/blog/energiecontract-warmtepomp/', '/hybride-warmtepomp-kosten/', '/terugverdientijd-berekenen/', '/warmtepomp-terugverdientijd/'].includes(m[1])) /* energiecontracten 5-12 */ || (m[2] === '2026-12-04' && ['/blog/warmtepompboiler-kosten/', '/blog/dewarmte-warmtepomp-geluid/', '/blog/vaillant-hybride-warmtepomp/', '/blog/hybride-cv-ketel-kosten/', '/merken/vaillant/', '/blog/', '/'].includes(m[1])) /* nachtrun 4-12 */ || (m[2] === '2026-12-03' && [...OFFERTE_PADEN, '/', '/privacy/', '/warmtepomp-geluid/', '/blog/', '/blog/energiecontract-warmtepomp/', '/merken/', '/merken/remeha/', '/vergelijken/quatt-vs-remeha/', '/vergelijken/remeha-vs-nefit-bosch/', '/vergelijken/remeha-vs-vaillant/', '/warmtepomp-keuzehulp/', '/isde-subsidie-berekenen/', '/gidsen/', ...ISDE27].includes(m[1])))); // 3-12: Partnerlink-label weg // 2-12: blog lucht-water (LW_PADEN) en Golf A (GOLFA_PADEN)
   assert.ok(!op26.includes('/vergelijken/'), 'hub /vergelijken/ niet op 26-11');
   for (const p of [IT, RM]) {
     const h = lees(p);

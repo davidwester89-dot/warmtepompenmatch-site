@@ -1,9 +1,9 @@
 ---
-title: Lucht-lucht warmtepomp kosten en prijzen in 2026
-seo_title: Lucht-lucht warmtepomp kosten 2026: prijzen per type
-description: Lucht-luchtwarmtepomp 2026: single-split vanaf € 1.500, multi-split tot € 6.000 per bron, met uitleg over installatie en lopende kosten.
+title: Lucht-lucht warmtepomp: prijs en kosten in 2026
+seo_title: Lucht-lucht warmtepomp prijs en kosten 2026
+description: Lucht-lucht warmtepomp prijs 2026: single-split € 1.500 tot € 3.500, multi-split € 3.000 tot € 6.000. Met installatie, stroomkosten en subsidie.
 date: 2026-10-27
-updated: 2026-12-02
+updated: 2026-12-06
 checked: 2026-12-02
 tools: /warmtepomp-keuzehulp/, /vergelijken/
 sources:
@@ -20,7 +20,9 @@ sources:
 - Panasonic: airconditioners | https://www.aircon.panasonic.eu/NL_nl/
 - Vaillant: airconditioning | https://www.vaillant.nl/producten/airconditioning/
 ---
-Een lucht-luchtwarmtepomp kost volgens Vereniging Eigen Huis **€ 1.500 tot € 3.500** met één binnenunit (single-split) en **€ 3.000 tot € 6.000** als multi-split. Milieu Centraal noemt gemiddeld **€ 2.500** voor een single-split. Of installatie en btw erbij zitten, zeggen de meeste bronnen niet. ISDE-subsidie krijg je er in 2026 **niet** voor (RVO).
+De prijs van een lucht-lucht warmtepomp (ook wel luchtwarmtepomp of airco met warmtepomp) is volgens Vereniging Eigen Huis **€ 1.500 tot € 3.500** met één binnenunit (single-split) en **€ 3.000 tot € 6.000** als multi-split. Milieu Centraal noemt gemiddeld **€ 2.500** voor een single-split. Of installatie en btw erbij zitten, zeggen de meeste bronnen niet. ISDE-subsidie krijg je er in 2026 **niet** voor (RVO).
+
+Zoek je de prijs van een warmtepomp die je cv-water verwarmt? Die staat bij [lucht-water warmtepomp prijs 2026](/blog/lucht-water-warmtepomp-kosten/).
 
 > **Twijfel je tussen lucht-lucht of lucht-water?** [Doe de warmtepomp-keuzehulp](/warmtepomp-keuzehulp/) of [vergelijk alle warmtepompmerken naast elkaar](/vergelijken/).
 

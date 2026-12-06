@@ -17,7 +17,7 @@ const HUISASSIST_ECTA = /^https:\/\/glp8\.net\/c\/\?si=22344&amp;li=1962824&amp;
 test('build (productie): pagina’s, sitemap, robots, IndexNow, CNAME, huisregels', () => {
   buildLive();
   const html = htmlFiles();
-  assert.equal(html.length, 37 + loadPosts().length); // + /warmtepomp-offerte-check/ (5-12) + /isde-subsidie-berekenen/ (3-12) + /offerte/ en /offerte/bedankt/ (noindex, Slimster 3-12) // 27 (incl. /hybride-warmtepomp-kosten/) + 5 vs-pagina's (2-12) + blogindex + gepubliceerde blogposts (datum <= vandaag)
+  assert.equal(html.length, 58 + loadPosts().length); // + 20 vs-pagina's en /contact/ (6-12) + /warmtepomp-offerte-check/ (5-12) + /isde-subsidie-berekenen/ (3-12) + /offerte/ en /offerte/bedankt/ (noindex, Slimster 3-12) // 27 (incl. /hybride-warmtepomp-kosten/) + 5 vs-pagina's (2-12) + blogindex + gepubliceerde blogposts (datum <= vandaag)
   const sm = read('dist/sitemap.xml');
   assert.equal((sm.match(/<loc>/g) || []).length, html.length - 3); // zonder 404 en de twee noindex-offertepagina's
   assert.match(read('dist/robots.txt'), /Sitemap: https:\/\/warmtepompenmatch.nl\/sitemap.xml/);
@@ -143,7 +143,7 @@ test('build: componenten, vergelijking in vaste volgorde, keuzehulp en rekenhulp
   assert.match(read('dist/warmtepomp-kosten/index.html'), /<h2>Lees ook<\/h2>[\s\S]*href="\/blog\/warmtepomp-offerte-vergelijken\/"/);
   assert.match(read('dist/merken/remeha/index.html'), /<h2>Voor je tekent<\/h2>/);
   // indicatieve prijzen met bron
-  assert.match(read('dist/merken/remeha/index.html'), /<h2>Remeha prijslijst 2026<\/h2>[\s\S]*€ 3\.154/); // H2 sinds upgrade 26-11
+  assert.match(read('dist/merken/remeha/index.html'), /<h2[^>]*>Remeha prijslijst 2026<\/h2>[\s\S]*€ 3\.154/); // H2 sinds upgrade 26-11
   assert.ok(existsSync('dist/site.webmanifest') && existsSync('dist/icon-512.png'), 'manifest');
   assert.match(h, /<link rel="manifest" href="\/site\.webmanifest">/);
   assert.equal(Object.keys(PARTNERLINKS).length, 0);

@@ -3,7 +3,7 @@ title: De beste hybride warmtepomp van 2026
 seo_title: Beste hybride warmtepomp 2026: vergelijking en keuzehulp
 description: Beste hybride warmtepomp 2026: 7 merken vergeleken op rendement, geluid en vermogen. Met prijs, wat erin zit, ISDE en een keuzehulp.
 date: 2026-10-20
-updated: 2026-12-02
+updated: 2026-12-06
 checked: 2026-12-02
 image: beste-hybride-warmtepomp
 image_alt: Witte paneelradiator met thermostaatknop
@@ -31,7 +31,7 @@ sources:
 - Vaillant: hybride verwarmingssystemen | https://www.vaillant.nl/advies/technologie-begrijpen/hybride-verwarmingssystemen/
 - Vaillant: aroTHERM plus | https://www.vaillant.nl/producten/arothermplus/
 ---
-Er is geen hybride warmtepomp die voor elk huis de beste is: kies eerst het juiste vermogen (meestal 2 tot 6 kW), check of je later all-electric wilt en vergelijk daarna rendement (SCOP) en geluid op gelijke meetmethode. Een hybride van 4 kW kost gemiddeld **€ 6.200** inclusief installatie, met **€ 2.125** ISDE-subsidie in 2026 (Milieu Centraal).
+De beste hybride warmtepomp van 2026 is niet voor elk huis dezelfde: kies eerst het juiste vermogen (meestal 2 tot 6 kW), check of je later all-electric wilt en vergelijk daarna rendement (SCOP) en geluid op gelijke meetmethode. Een hybride van 4 kW kost gemiddeld **€ 6.200** inclusief installatie, met **€ 2.125** ISDE-subsidie in 2026 (Milieu Centraal).
 
 > **Direct kiezen:** [doe de warmtepomp-keuzehulp](/warmtepomp-keuzehulp/) voor het type dat bij jouw woning past en vraag direct offertes aan, of [bereken je terugverdientijd](/terugverdientijd-berekenen/).
 

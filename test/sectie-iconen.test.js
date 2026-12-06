@@ -1,5 +1,6 @@
 // Sectiepictogrammen: elke kop in de tweekoloms-layout heeft een lijnicoon, en reduced-motion zet de animatie uit.
 import { test } from 'node:test';
+import { VS3 } from '../src/vs-reeks.mjs';
 import assert from 'node:assert/strict';
 import { readFileSync } from 'node:fs';
 import { loadPosts, postPage } from '../src/blog.mjs';
@@ -32,7 +33,7 @@ test('trefwoordtabel: onderwerp naar icoon, onbekend naar algemeen', () => {
 test('elke topniveau-kop in een artikel krijgt een icoon', () => {
   const posts = loadPosts();
   const paginas = [...guides, ...merkPages, ...vsPages, over, privacy, ...posts.map((p) => postPage(p, posts))];
-  assert.deepEqual(paginas.map((p) => p.path).sort(), [...PICTO_PADEN, ...VS2_NIEUW].sort()); // vs-pagina's van 2-12 krijgen de iconen vanaf de start
+  assert.deepEqual(paginas.map((p) => p.path).sort(), [...PICTO_PADEN, ...VS2_NIEUW, ...VS3.map((x) => `/vergelijken/${x.slug}/`) /* reeks 6-12 */].sort()); // vs-pagina's van 2-12 krijgen de iconen vanaf de start
   for (const p of paginas) {
     const uit = iconenInHtml(p.body);
     let verwacht = 0;

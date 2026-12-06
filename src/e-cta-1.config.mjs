@@ -52,6 +52,26 @@ export const ECTA = {
     '/vergelijken/vaillant-vs-daikin/': OFFERTE, // nieuw 2-12 (actie 8)
     '/vergelijken/remeha-vs-vaillant/': OFFERTE, // nieuw 2-12 (actie 8)
     '/vergelijken/remeha-vs-nefit-bosch/': OFFERTE, // nieuw 2-12 (plan verkeer)
+    '/vergelijken/daikin-vs-nefit-bosch/': OFFERTE, // reeks compleet 6-12
+    '/vergelijken/daikin-vs-remeha/': OFFERTE, // reeks compleet 6-12
+    '/vergelijken/quatt-vs-vaillant/': OFFERTE, // reeks compleet 6-12
+    '/vergelijken/quatt-vs-daikin/': OFFERTE, // reeks compleet 6-12
+    '/vergelijken/itho-daalderop-vs-remeha/': OFFERTE, // reeks compleet 6-12
+    '/vergelijken/itho-daalderop-vs-nefit-bosch/': OFFERTE, // reeks compleet 6-12
+    '/vergelijken/itho-daalderop-vs-vaillant/': OFFERTE, // reeks compleet 6-12
+    '/vergelijken/mitsubishi-electric-vs-panasonic/': OFFERTE, // reeks compleet 6-12
+    '/vergelijken/mitsubishi-electric-vs-vaillant/': OFFERTE, // reeks compleet 6-12
+    '/vergelijken/mitsubishi-electric-vs-nefit-bosch/': OFFERTE, // reeks compleet 6-12
+    '/vergelijken/panasonic-vs-vaillant/': OFFERTE, // reeks compleet 6-12
+    '/vergelijken/quatt-vs-itho-daalderop/': OFFERTE, // reeks compleet 6-12
+    '/vergelijken/daikin-vs-itho-daalderop/': OFFERTE, // reeks compleet 6-12
+    '/vergelijken/mitsubishi-electric-vs-remeha/': OFFERTE, // reeks compleet 6-12
+    '/vergelijken/panasonic-vs-remeha/': OFFERTE, // reeks compleet 6-12
+    '/vergelijken/panasonic-vs-nefit-bosch/': OFFERTE, // reeks compleet 6-12
+    '/vergelijken/quatt-vs-mitsubishi-electric/': OFFERTE, // reeks compleet 6-12
+    '/vergelijken/quatt-vs-panasonic/': OFFERTE, // reeks compleet 6-12
+    '/vergelijken/itho-daalderop-vs-mitsubishi-electric/': OFFERTE, // reeks compleet 6-12
+    '/vergelijken/itho-daalderop-vs-panasonic/': OFFERTE, // reeks compleet 6-12
     '/gidsen/': KEUZEHULP,
     '/warmtepomp-kosten/': OFFERTE,
     '/hybride-warmtepomp-kosten/': OFFERTE,

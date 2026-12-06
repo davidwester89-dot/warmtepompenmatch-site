@@ -32,8 +32,8 @@ test('lucht-lucht: title/meta Golf A (2-12), H2\'s van 12-11 en contextlink', ()
   const t = h.match(/<title>([^<]+)<\/title>/)[1].replace(/&amp;/g, '&');
   const d = h.match(/<meta name="description" content="([^"]+)"/)[1];
   // Golf A (2-12) vervangt de title van 41d6eaa (7-11) en PR #17 ('… Prijs per bron 2026'): één versie.
-  assert.equal(t, 'Lucht-lucht warmtepomp kosten 2026: prijzen per type');
-  assert.equal(d, 'Lucht-luchtwarmtepomp 2026: single-split vanaf € 1.500, multi-split tot € 6.000 per bron, met uitleg over installatie en lopende kosten.');
+  assert.equal(t, 'Lucht-lucht warmtepomp prijs en kosten 2026'); // verbeterplan 6-12: 'prijs' vooraan
+  assert.equal(d, 'Lucht-lucht warmtepomp prijs 2026: single-split € 1.500 tot € 3.500, multi-split € 3.000 tot € 6.000. Met installatie, stroomkosten en subsidie.');
   assert.ok(d.length >= 120 && d.length <= 155, String(d.length));
   assert.match(h, /<h2[^>]*>Als hoofdverwarming: wat kost dat\?<\/h2>/);
   assert.match(h, /<h2[^>]*>Onderhoud: wat kost het\?<\/h2>/);
