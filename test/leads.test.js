@@ -19,17 +19,18 @@ test('leads: Slimster actief (3-12); offertepagina noindex en niet in sitemap, e
   assert.deepEqual(embedOrigins(LEADPARTNERS), ['https://slimster.nl', 'https://*.slimster.nl']);
   buildLive();
   const o = readFileSync('dist/offerte/index.html', 'utf8');
-  assert.match(o, /noindex/); assert.match(o, /maximaal <span data-pmax>4<\/span> installateurs/);
+  assert.match(o, /noindex/); assert.match(o, /maximaal 4 installateurs/);
   // korte route 6-12: geen eigen vragenlijst meer, vinkje + knop direct in beeld; hybride en all-electric gaan naar hetzelfde Slimster-product, dus geen keuze
   assert.match(o, /<input type="hidden" name="maatregel" value="hybride">/); assert.doesNotMatch(o, /data-q="(postcode|woning|bouwjaar|wanneer)"/);
-  assert.ok(o.indexOf('id="l-ok"') < o.indexOf('<h2>Zo werkt het</h2>'));
+  assert.ok(o.indexOf('class="toestemming"') < o.indexOf('<h2>Zo werkt het</h2>'));
+  assert.doesNotMatch(o, /type="checkbox"/, "geen vinkje meer (7-12): aanvraag en privacy regelt Slimster in het eigen formulier");
   assert.match(o, /script-src[^;]*https:\/\/slimster\.nl/);
   assert.doesNotMatch(o, /<script[^>]+slimster\.nl/, 'script van Slimster pas na toestemming en klik, niet in de HTML');
   for (const f of htmlFiles()) if (!f.includes('offerte')) assert.doesNotMatch(readFileSync(f, 'utf8'), /script-src[^;]*slimster/, f);
   assert.match(readFileSync('dist/js/lib/leads.config.js', 'utf8'), /"slimster":\{"naam":"Slimster","type":"embed"/);
   assert.ok(!readFileSync('dist/sitemap.xml', 'utf8').includes('/offerte/'));
   assert.match(readFileSync('dist/hybride-warmtepomp-kosten/index.html', 'utf8'), /class="leadcta"/);
-  assert.match(readFileSync('dist/js/offerte.js', 'utf8'), /if \(!ok\.checked\)[\s\S]*p\.type === 'embed'/);
+  assert.match(readFileSync('dist/js/offerte.js', 'utf8'), /track\('lead_consent'[\s\S]*p\.type === 'embed'/);
 });
 test('leads: één partner per categorie, eerste wint; validatie partners', () => {
   assert.deepEqual(routing(actievePartners({ partners: { x: IF, y: RD } })), { hybride: 'x', allelectric: 'y' });
@@ -54,7 +55,7 @@ test('leads preview (LEADS_PREVIEW=1): offertepagina met toestemming, zonder lab
   try {
     const o = readFileSync('dist/offerte/index.html', 'utf8');
     assert.match(o, /name="robots" content="noindex"/);
-    assert.match(o, /<input type="checkbox" id="l-ok">/);
+    assert.match(o, /<p class="toestemming">Je vult je gegevens in bij/);
     assert.doesNotMatch(o, /<span class="partner">\s*partner ?link/i);
     for (const k of ['postcode', 'woning', 'bouwjaar', 'wanneer']) assert.doesNotMatch(o, new RegExp(`data-q="${k}"`));
     assert.doesNotMatch(o, /type="email"|type="tel"/);
@@ -64,7 +65,7 @@ test('leads preview (LEADS_PREVIEW=1): offertepagina met toestemming, zonder lab
     assert.equal(readFileSync('dist/robots.txt', 'utf8'), 'User-agent: *\nDisallow: /\n');
     const js = readFileSync('src/assets/js/offerte.js', 'utf8').replace(/^\s*\/\/.*$/gm, '');
     assert.doesNotMatch(js, /fetch\(|sendBeacon|XMLHttpRequest|localStorage/);
-    assert.match(js, /if \(!ok\.checked\)/);
+    assert.doesNotMatch(js, /ok\.checked/);
     assert.match(js, /ktOfferte\('formulier'/, 'D1-funnelteller via consent.js, niet zelf fetchen');
   } finally { buildLive(); }
 });
