@@ -88,11 +88,17 @@ form.addEventListener('submit', (e) => {
   const c = keuze();
   if (!c) { meld('Maak eerst een keuze.', form.querySelector('input[name="maatregel"]')); return; }
   fout.hidden = true;
+  open(c, true);
+});
+// 7-12: wie op "Offertes aanvragen" klikte, ziet meteen het formulier van de partner (geen tussenklik).
+// Alleen als er niets te kiezen is (één product, of ?m=… uit de match/gids); anders eerst de keuze.
+function open(c, scroll) {
   if (verder) return; verder = true;
   const a = { maatregel: c }, id = ROUTING[c], p = LEADS[id];
   track('lead_consent', analytics(a, id));
   form.hidden = true;
   document.getElementById('l-label').hidden = false;
   if (p.type === 'iframe') iframe(a, id, p); else if (p.type === 'embed') embed(a, id, p); else if (p.type === 'redirect') redirect(a, id, p); else voorbeeld(a, id);
-  vak.scrollIntoView({ block: 'start', behavior: reduce ? 'auto' : 'smooth' });
-});
+  if (scroll) vak.scrollIntoView({ block: 'start', behavior: reduce ? 'auto' : 'smooth' });
+}
+if (keuze()) open(keuze(), false);
