@@ -23,7 +23,7 @@ test('leads: Slimster actief (3-12); offertepagina noindex en niet in sitemap, e
   // korte route 6-12: geen eigen vragenlijst meer, vinkje + knop direct in beeld; hybride en all-electric gaan naar hetzelfde Slimster-product, dus geen keuze
   assert.match(o, /<input type="hidden" name="maatregel" value="hybride">/); assert.doesNotMatch(o, /data-q="(postcode|woning|bouwjaar|wanneer)"/);
   assert.ok(o.indexOf('class="toestemming"') < o.indexOf('<h2>Zo werkt het</h2>'));
-  assert.doesNotMatch(o, /type="checkbox"/, "geen vinkje meer (7-12): Slimster vraagt zelf om akkoord");
+  assert.doesNotMatch(o, /type="checkbox"/, "geen vinkje meer (7-12): aanvraag en privacy regelt Slimster in het eigen formulier");
   assert.match(o, /script-src[^;]*https:\/\/slimster\.nl/);
   assert.doesNotMatch(o, /<script[^>]+slimster\.nl/, 'script van Slimster pas na toestemming en klik, niet in de HTML');
   for (const f of htmlFiles()) if (!f.includes('offerte')) assert.doesNotMatch(readFileSync(f, 'utf8'), /script-src[^;]*slimster/, f);

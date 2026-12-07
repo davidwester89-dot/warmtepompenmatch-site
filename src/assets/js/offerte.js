@@ -1,4 +1,4 @@
-// Offertemodule, korte route (6-12-2026): hoogstens één keuze (alleen als die partner of product bepaalt), knop (geen vinkje meer sinds 7-12, Slimster vraagt zelf om akkoord), dan meteen het formulier van de partner.
+// Offertemodule, korte route (6-12-2026): hoogstens één keuze (alleen als die partner of product bepaalt), knop (geen vinkje meer sinds 7-12, aanvraag en privacy regelt Slimster in het eigen formulier), dan meteen het formulier van de partner.
 // Contactgegevens vult de bezoeker in bij de partner (iframe, embed of doorverwijzing). Niets naar onze server, niets in localStorage.
 import { LEADS, ROUTING } from './lib/leads.config.js';
 import { CATEGORIEEN, iframeUrl, analytics } from './lib/leads.js';
