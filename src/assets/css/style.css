@@ -809,3 +809,7 @@ a.card:hover .vsl-t{border-color:var(--brand)}
 /* offerte korte route (6-12): vinkje + knop direct in beeld, knop op mobiel over de volle breedte */
 .lead.kort{max-width:740px;margin:12px 0 24px}.lead.kort .toestemming{display:flex;gap:10px;align-items:flex-start;padding:10px 0}.lead.kort fieldset{margin-bottom:8px}
 @media(max-width:600px){.lead.kort .actions .btn{width:100%}}
+/* Offerteknop bovenaan top-10 pagina's (7-12) */
+.topofferte{margin:.9rem 0 1.25rem}
+.topofferte .btn{min-height:48px;font-size:1.05rem}
+@media(max-width:600px){.topofferte .btn{width:100%}}
