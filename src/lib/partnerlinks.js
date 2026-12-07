@@ -19,7 +19,7 @@ export function groenpandRemehaKnop(pos, cls = 'btn') {
   return `<a class="${cls}" href="${escAttr(GROENPAND_TT_URL)}" rel="${ECTA_REL}" target="_blank" data-vendor="groenpand" data-pos="${escAttr(pos)}" data-cta="outbound">${escAttr(GROENPAND_REMEHA_TEKST)}</a> <span class="ecta-label">${ECTA_LABEL}</span>`;
 }
 
-// Standalone Daisycon-partners (media 445224, goedgekeurd). URLs exact: niet inkorten, geen subID.
+// Standalone Daisycon-partners (media 445224, goedgekeurd). URLs exact: niet inkorten; ws= blijft hier leeg, de build vult per pagina de subID (src/subid-per-pagina.mjs, 7-12).
 // Niet in PARTNERLINKS (dat vult merkenknoppen) en niet in de keuzehulp of de checklist.
 // Energiecontracten: alfabetisch op naam. NextEnergy (17689) weg 3-12-2026: campagne gestopt, link stuurde door naar manymorestores.com.
 export const ESSENT_ISOLATIE_URL = 'https://glp8.net/c/?si=19832&li=1847641&wi=445224&ws=';

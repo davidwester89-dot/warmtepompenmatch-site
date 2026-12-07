@@ -3,6 +3,7 @@ import { peerst } from '../src/parts.mjs';
 // meer, maar een neutrale bronlink <a href="officiële site" rel="noopener">Bron: Merk</a> (geen class, target, data-cta,
 // data-vendor of sponsored). Info, checklist en ranglijst blijven gelijk. L7: alleen de 12 pagina's met een zichtbare
 // bodywijziging naar de pushdatum 2026-11-25; hub /vergelijken/ (geen eigen bodywijziging) niet gelift.
+import { zonderSubid } from '../src/subid-per-pagina.mjs';
 import { test } from 'node:test';
 import assert from 'node:assert/strict';
 import { readFileSync, readdirSync, statSync } from 'node:fs';
@@ -15,7 +16,7 @@ import { NEUTRAAL_PADEN as HELPER_PADEN, revisieDatum } from './nuchter-datums-h
 import { NEUTRAAL_PADEN, NEUTRAAL_UPD } from '../src/pages.mjs';
 
 execSync('node build.mjs', { env: { ...process.env, BASE: '', PREVIEW: '' }, stdio: 'ignore' });
-const lees = (p) => readFileSync(`dist${p}index.html`, 'utf8');
+const lees = (p) => zonderSubid(readFileSync(`dist${p}index.html`, 'utf8'));
 const files = (d) => readdirSync(d).flatMap((f) => { const p = join(d, f); return statSync(p).isDirectory() ? files(p) : p.endsWith('.html') ? [p] : []; });
 const bron = (id) => `<a href="${MERKEN[id].url}" rel="noopener">Bron: ${MERKEN[id].naam}</a>`;
 const CTA = /class="[^"]*\bbtn\b|data-cta=|data-vendor=|rel="[^"]*\bsponsored\b/;
@@ -28,7 +29,7 @@ test('statisch: geen enkele knop/data-cta/data-vendor/sponsored-link naar een me
   const fout = [];
   for (const f of files('dist')) for (const [tag] of readFileSync(f, 'utf8').matchAll(/<a\b[^>]*>/g)) {
     const href = (tag.match(/href="([^"]*)"/) || [])[1] || '';
-    if (/^https?:/.test(href) && CTA.test(tag) && !betaald.has(href) && !HUISASSIST_ECTA.test(href)) fout.push(`${f}: ${tag}`);
+    if (/^https?:/.test(href) && CTA.test(tag) && !betaald.has(zonderSubid(href)) && !HUISASSIST_ECTA.test(href)) fout.push(`${f}: ${tag}`);
   }
   assert.equal(fout.join('\n'), '');
   assert.equal(readFileSync('dist/merken/daikin/index.html', 'utf8').includes('data-partner-slot'), false);

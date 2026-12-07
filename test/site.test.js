@@ -1,5 +1,6 @@
 import { peerst } from '../src/parts.mjs';
 import { AUTEURS, auteurVoor } from '../src/auteurs.mjs';
+import { zonderSubid } from '../src/subid-per-pagina.mjs';
 import { test } from 'node:test';
 import assert from 'node:assert/strict';
 import { readFileSync, existsSync, readdirSync } from 'node:fs';
@@ -59,7 +60,7 @@ test('build (productie): pagina’s, sitemap, robots, IndexNow, CNAME, huisregel
     for (const [tag] of s.matchAll(/<a\b[^>]*>/g)) {
       if (!/rel="[^"]*sponsored/.test(tag)) continue;
       const href = (tag.match(/href="([^"]*)"/) || [])[1] || '';
-      assert.ok(sponsoredOk.has(href) || HUISASSIST_ECTA.test(href), `${f}: onverwachte sponsored link ${tag}`);
+      assert.ok(sponsoredOk.has(zonderSubid(href)) || HUISASSIST_ECTA.test(href), `${f}: onverwachte sponsored link ${tag}`);
       assert.match(tag, /rel="sponsored nofollow noopener"/);
       assert.match(tag, /data-vendor="[^"]+"/);
       assert.match(tag, /data-cta="outbound"/);

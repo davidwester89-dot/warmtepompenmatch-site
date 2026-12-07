@@ -3,6 +3,7 @@ import { revisieDatum } from './nuchter-datums-helper.mjs';
 // bronregels ongewijzigd, ranglijst ongewijzigd. Label "Partnerlink" (WPM E-CTA-1).
 // Datumlift 26-11 op /merken/ en /merken/remeha/ (SEO-review 484cf28; geen stripCta).
 // /vergelijken/quatt-vs-remeha/ had 26-11 en is op 30-11 opnieuw gelift (kostengidslink + keuzehulp).
+import { zonderSubid } from '../src/subid-per-pagina.mjs';
 import { test } from 'node:test';
 import assert from 'node:assert/strict';
 import { readFileSync, readdirSync, statSync } from 'node:fs';
@@ -14,7 +15,7 @@ import { GROENPAND_TT_URL, GROENPAND_REMEHA_TEKST, groenpandRemehaKnop, PARTNERL
 import { ECTA } from '../src/e-cta-1.config.mjs';
 
 execSync('node build.mjs', { env: { ...process.env, BASE: '', PREVIEW: '' }, stdio: 'ignore' });
-const lees = (p) => readFileSync(`dist${p}index.html`, 'utf8');
+const lees = (p) => zonderSubid(readFileSync(`dist${p}index.html`, 'utf8'));
 const files = (d) => readdirSync(d).flatMap((f) => { const p = join(d, f); return statSync(p).isDirectory() ? files(p) : p.endsWith('.html') ? [p] : []; });
 const padVan = (f) => '/' + f.replace(/^dist\/?/, '').replace(/index\.html$/, '');
 const gpHref = GROENPAND_TT_URL.replace(/&/g, '&amp;');
@@ -30,7 +31,7 @@ test('Groenpand-Remeha: exact 6 CTA’s op 5 pagina’s (vs-pagina’s Remeha/Va
   const hits = [];
   for (const f of files('dist')) {
     const h = readFileSync(f, 'utf8');
-    for (const m of h.matchAll(gpRe)) hits.push([padVan(f), m[1]]);
+    for (const m of zonderSubid(h).matchAll(gpRe)) hits.push([padVan(f), m[1]]);
   }
   const key = (x) => x.join('\0');
   assert.deepEqual(hits.slice().sort((a, b) => key(a).localeCompare(key(b))), [

@@ -1,5 +1,6 @@
 // Daisycon media 445224 (30-11): Essent Isolatie, NextEnergy, Frank Energie, energiedirect.
 // Standalone, niet in PARTNERLINKS en niet in de keuzehulp of checklist. Volgorde op naam.
+import { zonderSubid } from '../src/subid-per-pagina.mjs';
 import { test } from 'node:test';
 import assert from 'node:assert/strict';
 import { readFileSync, readdirSync, statSync, existsSync } from 'node:fs';
@@ -16,7 +17,7 @@ import { STIJLFIX_PADEN, TRAFFIC_PADEN, WONING_PADEN, PICTO_PADEN, revisieDatum 
 execSync('node build.mjs', { env: { ...process.env, BASE: '', PREVIEW: '' }, stdio: 'ignore' });
 const files = (d) => readdirSync(d).flatMap((f) => { const p = join(d, f); return statSync(p).isDirectory() ? files(p) : p.endsWith('.html') ? [p] : []; });
 const padVan = (f) => '/' + f.replace(/^dist\/?/, '').replace(/index\.html$/, '');
-const lees = (p) => readFileSync(`dist${p}index.html`, 'utf8');
+const lees = (p) => zonderSubid(readFileSync(`dist${p}index.html`, 'utf8'));
 const esc = (u) => u.replace(/&/g, '&amp;');
 
 test('Daisycon: exacte tracking-URL\'s, media 445224, PARTNERLINKS en E-CTA-1 leeg', () => {

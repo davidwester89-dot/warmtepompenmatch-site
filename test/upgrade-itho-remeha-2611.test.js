@@ -6,6 +6,7 @@ const VERBETER_NIEUW = new Set([...VS3.map((x) => `/vergelijken/${x.slug}/`), '/
 // Controleert: title/meta (Itho-title ongewijzigd), prijs-H2's met alleen bronbedragen uit de eigen prijslijst van het merk,
 // Amber 120 in het modelblok, propaanblok Remeha, FAQ (+ FAQPage), interne links, geen merkknop (WPM heeft geen betaalde partner),
 // L7 alleen op deze twee pagina's (2026-11-26, hub /merken/ niet gelift), ranglijst en clientmodule merken.js ongewijzigd.
+import { zonderSubid } from '../src/subid-per-pagina.mjs';
 import { test } from 'node:test';
 import { OFFERTE_PADEN } from '../src/pages.mjs';
 import assert from 'node:assert/strict';
@@ -19,7 +20,7 @@ import { UPGRADE_PADEN as HELPER_PADEN, revisieDatum } from './nuchter-datums-he
 const ISDE27 = ['/blog/beste-hybride-warmtepomp/', '/blog/warmtepomp-huren-of-kopen/', '/blog/warmtepomp-offerte-vergelijken/', '/hybride-warmtepomp-kosten/', '/isde-subsidie-warmtepomp-2026/', '/warmtepomp-kosten/', '/warmtepomp-terugverdientijd/', '/terugverdientijd-berekenen/' /* NextEnergy weg 3-12 */]; // prijzencheck 3-12: ISDE 2027 definitief
 
 execSync('node build.mjs', { env: { ...process.env, BASE: '', PREVIEW: '' }, stdio: 'ignore' });
-const lees = (p) => readFileSync(`dist${p}index.html`, 'utf8');
+const lees = (p) => zonderSubid(readFileSync(`dist${p}index.html`, 'utf8'));
 const meta = (h, n) => (h.match(new RegExp(`<meta name="${n}" content="([^"]*)"`)) || [])[1];
 const title = (h) => (h.match(/<title>([^<]*)<\/title>/) || [])[1];
 const IT = '/merken/itho-daalderop/'; const RM = '/merken/remeha/';
@@ -84,7 +85,7 @@ test('upgrade: Itho geen merkknop; Remeha-CTA alleen Groenpand; partnerkaart lee
   }
   assert.equal(extern.length, 2, 'twee Groenpand-CTA\'s (merk_top + merk_bottom)');
   for (const x of extern) {
-    assert.equal(x.href, gpHref);
+    assert.equal(zonderSubid(x.href), gpHref);
     assert.match(x.tag, /data-vendor="groenpand"/);
     assert.match(x.tag, /rel="sponsored nofollow noopener"/);
   }

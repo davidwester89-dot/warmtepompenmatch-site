@@ -137,7 +137,7 @@ export function bodyFingerprint(html, cfg = {}) {
     .replace(/<time\b[^>]*>[\s\S]*?<\/time>/gi, ' ‹datum› ')
     .replace(/<(span|div|figure)\b[^>]*class="[^"]*(?:wordmark|logo)[^"]*"[^>]*>[^<]*<\/\1>/gi, ' ') // logo-of-woordmerkvervanger
     .replace(/<(img|source)\b[^>]*>/gi, (t) => isLogoImg(t) ? ' ' : ` [img ${(t.match(/\ssrc="([^"]*)"/i) || [, ''])[1]} ${(t.match(/\salt="([^"]*)"/i) || [, ''])[1]}] `)
-    .replace(/<a\b[^>]*?\shref="([^"]*)"[^>]*>/gi, ' [→$1] ')
+    .replace(/<a\b[^>]*?\shref="([^"]*)"[^>]*>/gi, (_, h) => ` [→${h.replace(/([?&](?:amp;)?(?:ws|r))=wpm-[a-z0-9-]*/g, '$1=')}] `) // subID (ws=/r=) is tracking, geen inhoud (nachtrun 7-12)
     .replace(/<[^>]+>/g, ' ');
   return stripPageDates(decode(b).replace(/\s+/g, ' ')).replace(/\s+/g, ' ').trim();
 }
