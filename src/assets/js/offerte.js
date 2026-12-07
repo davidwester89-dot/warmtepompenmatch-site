@@ -1,4 +1,4 @@
-// Offertemodule, korte route (6-12-2026): hoogstens één keuze (alleen als die partner of product bepaalt), toestemmingsvinkje, dan meteen het formulier van de partner.
+// Offertemodule, korte route (6-12-2026): hoogstens één keuze (alleen als die partner of product bepaalt), knop (geen vinkje meer sinds 7-12, Slimster vraagt zelf om akkoord), dan meteen het formulier van de partner.
 // Contactgegevens vult de bezoeker in bij de partner (iframe, embed of doorverwijzing). Niets naar onze server, niets in localStorage.
 import { LEADS, ROUTING } from './lib/leads.config.js';
 import { CATEGORIEEN, iframeUrl, analytics } from './lib/leads.js';
@@ -7,7 +7,7 @@ import { track, ktOfferte } from './consent.js';
 const metNoot = (html) => html + '<p class="pnoot">Sommige links zijn partnerlinks; het advies van de keuzehulp verandert daar nooit door.</p>';
 
 const form = document.getElementById('lead');
-const ok = document.getElementById('l-ok'), fout = document.getElementById('l-fout');
+const fout = document.getElementById('l-fout');
 const vak = document.getElementById('l-partner');
 const reduce = matchMedia('(prefers-reduced-motion: reduce)').matches;
 const keuze = () => { const v = new FormData(form).get('maatregel'); return v && v in CATEGORIEEN && ROUTING[v] ? v : null; };
@@ -32,7 +32,7 @@ function toonPartner() {
 function start() { if (gestart) return; gestart = true; track('lead_form_start', analytics({ maatregel: keuze() }, ROUTING[keuze()])); }
 function meld(tekst, el) { fout.textContent = tekst; fout.hidden = false; el?.focus(); }
 
-form.addEventListener('change', (e) => { if (!e.isTrusted) return; start(); if (e.target.name === 'maatregel') { toonPartner(); fout.hidden = true; } if (e.target === ok && ok.checked) fout.hidden = true; });
+form.addEventListener('change', (e) => { if (!e.isTrusted) return; start(); if (e.target.name === 'maatregel') { toonPartner(); fout.hidden = true; } });
 
 const BASE = document.body.dataset.base || '';
 const bedankt = (a, id) => `${BASE}/offerte/bedankt/?m=${encodeURIComponent(a.maatregel)}&p=${encodeURIComponent(id)}`;
@@ -64,7 +64,7 @@ function iframe(a, id, p) {
     });
   }
 }
-// Embed (Slimster): pas na toestemming + klik het script van de partner laden; dat zet het formulier in de container.
+// Embed (Slimster): pas na klik het script van de partner laden; dat zet het formulier in de container.
 function embed(a, id, p) {
   const box = document.createElement('div');
   box.id = 'slimster-form-container'; box.className = 'pembed'; box.style.width = '100%'; box.style.minHeight = '400px';
@@ -87,7 +87,6 @@ form.addEventListener('submit', (e) => {
   e.preventDefault(); start();
   const c = keuze();
   if (!c) { meld('Maak eerst een keuze.', form.querySelector('input[name="maatregel"]')); return; }
-  if (!ok.checked) { meld('Zet een vinkje als je verder wilt. Zonder toestemming sturen we niets door.', ok); return; }
   fout.hidden = true;
   if (verder) return; verder = true;
   const a = { maatregel: c }, id = ROUTING[c], p = LEADS[id];
