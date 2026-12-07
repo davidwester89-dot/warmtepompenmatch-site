@@ -25,9 +25,9 @@ ktOfferte('offertepagina', keuze());
 function toonPartner() {
   const p = LEADS[ROUTING[keuze()]];
   if (!p) return;
-  form.querySelectorAll('[data-pnaam]').forEach((el) => { el.textContent = p.naam; });
-  form.querySelectorAll('[data-pmax]').forEach((el) => { el.textContent = String(p.max); });
-  form.querySelector('[data-pprivacy]').href = p.privacy;
+  document.querySelectorAll('[data-pnaam]').forEach((el) => { el.textContent = p.naam; });
+  document.querySelectorAll('[data-pmax]').forEach((el) => { el.textContent = String(p.max); });
+  document.querySelector('[data-pprivacy]').href = p.privacy;
 }
 function start() { if (gestart) return; gestart = true; track('lead_form_start', analytics({ maatregel: keuze() }, ROUTING[keuze()])); }
 function meld(tekst, el) { fout.textContent = tekst; fout.hidden = false; el?.focus(); }
@@ -92,6 +92,7 @@ form.addEventListener('submit', (e) => {
   const a = { maatregel: c }, id = ROUTING[c], p = LEADS[id];
   track('lead_consent', analytics(a, id));
   form.hidden = true;
+  document.getElementById('l-label').hidden = false;
   if (p.type === 'iframe') iframe(a, id, p); else if (p.type === 'embed') embed(a, id, p); else if (p.type === 'redirect') redirect(a, id, p); else voorbeeld(a, id);
   vak.scrollIntoView({ block: 'start', behavior: reduce ? 'auto' : 'smooth' });
 });

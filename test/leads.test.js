@@ -22,7 +22,8 @@ test('leads: Slimster actief (3-12); offertepagina noindex en niet in sitemap, e
   assert.match(o, /noindex/); assert.match(o, /maximaal 4 installateurs/);
   // korte route 6-12: geen eigen vragenlijst meer, vinkje + knop direct in beeld; hybride en all-electric gaan naar hetzelfde Slimster-product, dus geen keuze
   assert.match(o, /<input type="hidden" name="maatregel" value="hybride">/); assert.doesNotMatch(o, /data-q="(postcode|woning|bouwjaar|wanneer)"/);
-  assert.ok(o.indexOf('class="toestemming"') < o.indexOf('<h2>Zo werkt het</h2>'));
+  assert.ok(o.indexOf('id="l-door"') > 0 && o.indexOf('id="l-door"') < o.indexOf('<h2>Zo werkt het</h2>'));
+  assert.ok(o.indexOf('id="l-label" hidden>Aanvraag via') > o.indexOf('id="l-partner"'), 'Slimster pas onder het formulier genoemd (Dave 7-12)');
   assert.doesNotMatch(o, /type="checkbox"/, "geen vinkje meer (7-12): aanvraag en privacy regelt Slimster in het eigen formulier");
   assert.match(o, /script-src[^;]*https:\/\/slimster\.nl/);
   assert.doesNotMatch(o, /<script[^>]+slimster\.nl/, 'script van Slimster pas na toestemming en klik, niet in de HTML');
@@ -55,7 +56,7 @@ test('leads preview (LEADS_PREVIEW=1): offertepagina met toestemming, zonder lab
   try {
     const o = readFileSync('dist/offerte/index.html', 'utf8');
     assert.match(o, /name="robots" content="noindex"/);
-    assert.match(o, /<p class="toestemming">Je vult je gegevens in bij/);
+    assert.doesNotMatch(o, /class="toestemming"/);
     assert.doesNotMatch(o, /<span class="partner">\s*partner ?link/i);
     for (const k of ['postcode', 'woning', 'bouwjaar', 'wanneer']) assert.doesNotMatch(o, new RegExp(`data-q="${k}"`));
     assert.doesNotMatch(o, /type="email"|type="tel"/);
