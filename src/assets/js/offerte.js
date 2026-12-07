@@ -97,7 +97,9 @@ function open(c, scroll) {
   const a = { maatregel: c }, id = ROUTING[c], p = LEADS[id];
   track('lead_consent', analytics(a, id));
   form.hidden = true;
-  document.getElementById('l-label').hidden = false;
+  const lab = document.getElementById('l-label'), rep = document.querySelector('.report');
+  if (rep) rep.after(lab); // 7-12: partnervermelding helemaal onderaan, onder 'Fout gezien?'
+  lab.hidden = false;
   if (p.type === 'iframe') iframe(a, id, p); else if (p.type === 'embed') embed(a, id, p); else if (p.type === 'redirect') redirect(a, id, p); else voorbeeld(a, id);
   if (scroll) vak.scrollIntoView({ block: 'start', behavior: reduce ? 'auto' : 'smooth' });
 }
