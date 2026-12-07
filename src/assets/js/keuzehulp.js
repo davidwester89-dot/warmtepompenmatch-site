@@ -39,7 +39,7 @@ function antwoorden() {
 function offerte(type, naam) {
   const c = categorieVan(type);
   if (!c) return '';
-  if (ROUTING[c]) return `<p class="leadlink"><a class="btn" href="${BASE}/offerte/?m=${c}" data-lead="${c}" data-pos="keuzehulp">Offertes aanvragen${naam ? ` voor een ${esc(naam.toLowerCase())}` : ''}</a></p>`;
+  if (ROUTING[c]) return `<p class="leadlink"><a class="btn" href="${BASE}/offerte/?m=${c}" data-lead="${c}" data-pos="keuzehulp">Ontvang een gratis offerte op maat</a></p>`;
   return `<p class="leadlink">${huisassistKnop('keuzehulp')}</p>`;
 }
 function alt(k, gas) {
