@@ -264,6 +264,9 @@ export const EKAART6_PADEN = new Set(['/blog/energiecontract-warmtepomp/']);
 // Prijsstudie warmtepompen per merk 2027 (5-12-2026, routekaart §6.6 verdiende links): nieuwe post + /blog/ en home. Laatste in de keten in build.mjs.
 export const STUDIE_UPD = '2026-12-05';
 export const STUDIE_PADEN = new Set(['/blog/warmtepomp-prijzen-per-merk-2027/', '/blog/', '/']);
+// Partnerblog Remeha Elga Ace via Groenpand (8-12-2026): nieuwe post + inlink op beste-hybride + /blog/ en home. Laatste in de keten in build.mjs.
+export const PB8_UPD = '2026-12-08';
+export const PB8_PADEN = new Set(['/blog/remeha-elga-ace/', '/blog/beste-hybride-warmtepomp/', '/blog/', '/']);
 export const CTA_UPD = '2026-12-01';
 export const CTA_PADEN = new Set([
   '/', '/blog/',
