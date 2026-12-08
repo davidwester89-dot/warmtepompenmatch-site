@@ -50,6 +50,7 @@ function tokens(html, slug, sponsor = null) {
     .replace(/<p>\{\{sponsorknop:([^}]+)\}\}<\/p>/g, (_, t) => `<div class="out"><a class="btn" href="${sp(t)}" rel="${SPONSOR_REL}" target="_blank" data-vendor="${VENDOR(sponsor)}" data-pos="sponsor_knop" data-cta="outbound">${t} →</a></div>`)
     .replace(/\{\{sponsorlink:([^}]+)\}\}/g, (_, t) => `<a href="${sp(t)}" rel="${SPONSOR_REL}" target="_blank" data-vendor="${VENDOR(sponsor)}" data-pos="sponsor_tekst" data-cta="outbound">${t}</a>`)
     .replace(/<p>\{\{knop:([a-z]+)\}\}<\/p>/g, (_, id) => { if (!PLATFORMS[id]) throw new Error(`${slug}: onbekend merk ${id}`); return `<div class="out">${knop(id, `blog_${++n}`)}</div>`; })
+    .replace(/<p>\{\{kaart:([a-z]+)\|([^|}]+)\|([^}]+)\}\}<\/p>/g, (_, id, naam, tekst) => { if (!PLATFORMS[id]) throw new Error(`${slug}: onbekend merk ${id}`); return `<div class="out ekaarten"><div class="ekaart"><p><strong>${naam}</strong>${PTAG}</p><p class="ekaart-usp">${tekst}</p>${knop(id, `blog_${++n}`)}</div></div>`; })
     .replace(/<p>\{\{energiecontracten\}\}<\/p>/g, () => `<div class="out">${energieContractKnoppen(`blog_${++n}`)}</div>`)
     .replace(/<p>\{\{energiekaarten\}\}<\/p>/g, () => energieKaarten(`blog_${++n}`, PTAG))
     .replace(/\{\{ptag\}\}/g, PTAG)
@@ -90,8 +91,8 @@ ${post.image ? heroHtml(post.image) : ''}
 ${post.html}
 ${faqBlock(post)}
 ${post.tools.length ? `<aside class="cta"><h2>Vergelijk het zelf</h2><ul>${post.tools.map((t) => `<li><a href="${t}">${esc(TOOLNAMES[t] || t)} →</a></li>`).join('')}</ul></aside>` : ''}
-<h2>Bronnen</h2>
-<ul class="sources">${post.sources.map((s) => `<li><a href="${esc(s.url)}" rel="noopener">${esc(s.title)}</a></li>`).join('')}</ul>
+${post.sources.length ? `<h2>Bronnen</h2>
+<ul class="sources">${post.sources.map((s) => `<li><a href="${esc(s.url)}" rel="noopener">${esc(s.title)}</a></li>`).join('')}</ul>` : ''}
 </article>
 ${others.length ? `<h2>Meer op de blog</h2><div class="grid cards two">${others.map((x) => `<a class="card" href="${x.path}"><h3>${esc(x.title)}</h3><p>${esc(x.description)}</p></a>`).join('')}</div>` : ''}`;
   return {

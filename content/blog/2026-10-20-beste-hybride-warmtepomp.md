@@ -3,7 +3,7 @@ title: De beste hybride warmtepomp van 2026
 seo_title: Beste hybride warmtepomp 2026: vergelijking en keuzehulp
 description: Beste hybride warmtepomp 2026: 7 merken vergeleken op rendement, geluid en vermogen. Met prijs, wat erin zit, ISDE en een keuzehulp.
 date: 2026-10-20
-updated: 2026-12-06
+updated: 2026-12-08
 checked: 2026-12-02
 image: beste-hybride-warmtepomp
 image_alt: Witte paneelradiator met thermostaatknop
@@ -101,7 +101,7 @@ Een winnaar is er niet. Wel past het ene type beter bij jouw situatie dan het an
 - **Je wilt een natuurlijk koudemiddel.** Itho Daalderop, Nefit Bosch, Quatt en Vaillant gebruiken propaan (R290). Daikin, Mitsubishi Electric en de Remeha Elga Ace gebruiken R32.
 - **Er komt binnen 5 jaar een warmtenet.** Milieu Centraal noemt een hybride warmtepomp dan niet logisch.
 
-Twijfel je tussen twee merken? Bekijk dan bijvoorbeeld [Quatt vs Remeha](/vergelijken/quatt-vs-remeha/) of de andere [vergelijkingen](/vergelijken/).
+Twijfel je tussen twee merken? Bekijk dan bijvoorbeeld [Quatt vs Remeha](/vergelijken/quatt-vs-remeha/) of de andere [vergelijkingen](/vergelijken/). Neig je naar Remeha? Lees wat [de Remeha Elga Ace kost en voor wie hij past](/blog/remeha-elga-ace/).
 
 ## Kosten en ISDE
 
