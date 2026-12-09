@@ -38,12 +38,13 @@ test('Huisassist: exacte Daisycon-link, label Partnerlink, keuzehulp-uitslag + E
   assert.match(cta, /si=22344/);
   assert.match(cta, /wi=445224/);
 
-  // Statische HTML: Huisassist alleen in de E-CTA-blokken A/C van de offertepagina's (sinds 2-12), verder niet.
+  // Statische HTML: Huisassist alleen in de E-CTA-blokken A/C van de offertepagina's (sinds 2-12) en in het eigen partnerblog (9-12), verder niet.
   // glp8.net mag op /privacy/ en op de Essent Isolatie-pagina's (zelfde Daisycon-host, andere campagne).
   const essentPaden = new Set(['/is-mijn-huis-geschikt-voor-een-warmtepomp/', '/hybride-of-all-electric/', '/hybride-warmtepomp-kosten/']);
   for (const f of files('dist')) {
     const url = padVan(f);
     const h = zonderEcta(readFileSync(f, 'utf8'));
+    if (url === '/blog/huisassist-warmtepomp-offertes/') continue; // partnerblog Huisassist 9-12: eigen knoppen in de tekst (deeplink /warmtepomp/vergelijk/)
     assert.doesNotMatch(h, /data-vendor="huisassist"/, url);
     assert.doesNotMatch(h, /si=22344|li=1962824/, url);
     if (url !== '/privacy/' && !essentPaden.has(url)) assert.doesNotMatch(h, /glp8\.net/, url);

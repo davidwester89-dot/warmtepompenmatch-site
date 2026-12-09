@@ -21,7 +21,7 @@ const files = (d) => readdirSync(d).flatMap((f) => { const p = join(d, f); retur
 const bron = (id) => `<a href="${MERKEN[id].url}" rel="noopener">Bron: ${MERKEN[id].naam}</a>`;
 const CTA = /class="[^"]*\bbtn\b|data-cta=|data-vendor=|rel="[^"]*\bsponsored\b/;
 
-const HUISASSIST_ECTA = /^https:\/\/glp8\.net\/c\/\?si=22344&amp;li=1962824&amp;wi=445224&amp;ws=wpm-[a-z0-9-]+-(top|eind)&amp;dl=warmtepomp%2Fvergelijk%2F$/; // Huisassist in E-CTA A/C sinds 2-12
+const HUISASSIST_ECTA = /^https:\/\/glp8\.net\/c\/\?si=22344&amp;li=1962824&amp;wi=445224&amp;ws=wpm-(?:[a-z0-9-]+-(?:top|eind)|huisassist-warmtepomp-offertes-blog-\d+)&amp;dl=warmtepomp%2Fvergelijk%2F$/; // Huisassist in E-CTA A/C sinds 2-12 + eigen partnerblog 9-12
 
 test('statisch: geen enkele knop/data-cta/data-vendor/sponsored-link naar een merk zonder goedgekeurde partnerlink', () => {
   const extra = [ESSENT_ISOLATIE_URL, ENERGIEDIRECT_URL, FRANK_ENERGIE_URL, DELTA_ENERGIE_URL, ESSENT_URL].flatMap((u) => [u, u.replace(/&/g, '&amp;')]);
