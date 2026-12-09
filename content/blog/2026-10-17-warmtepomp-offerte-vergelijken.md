@@ -3,7 +3,7 @@ title: Warmtepompoffertes vergelijken: waar let je op in 2026?
 seo_title: Warmtepompoffertes vergelijken: checklist 2026
 description: Twee offertes voor een warmtepomp? Vergelijk vermogen, meldcode, wat er in de prijs zit, garantie en certificaten. En teken op tijd voor de ISDE van 2026.
 date: 2026-10-17
-updated: 2026-10-30
+updated: 2026-12-09
 checked: 2026-10-17
 image: warmtepomp-offerte-vergelijken
 image_alt: Buitenunit van een warmtepomp zonder merkopdruk op het balkon van een woning, naast de achterdeur
@@ -41,7 +41,7 @@ Ligt een offerte er duidelijk onder? Vraag dan waarom. Milieu Centraal waarschuw
 
 ## Zo vergelijk je warmtepompoffertes in 6 stappen
 
-1. **Vraag meerdere offertes aan.** Dat raadt Milieu Centraal aan, zodat je kunt vergelijken. Het energieloket van je gemeente kan je in contact brengen met bedrijven en helpen met vragen over een offerte.
+1. **Vraag meerdere offertes aan.** Dat raadt Milieu Centraal aan, zodat je kunt vergelijken. Het energieloket van je gemeente kan je in contact brengen met bedrijven en helpen met vragen over een offerte. Meerdere offertes in één keer aanvragen kan ook via [Huisassist](/blog/huisassist-warmtepomp-offertes/).
 2. **Vergelijk hetzelfde type en een vergelijkbaar vermogen.** Een hybride en een all-electric warmtepomp kun je niet naast elkaar leggen. Volgens Milieu Centraal heeft een hybride meestal 2 tot 6 kW en een all-electric 6 tot 12 kW. Laat het bedrijf zien hoe het vermogen is geschat of berekend? Dan is dat een goed teken.
 3. **Check merk, type en meldcode.** RVO raadt aan om vóór de aankoop te kijken of de warmtepomp op de meldcodelijst staat. Staat hij er niet op, dan kan RVO je subsidieaanvraag afwijzen. Split lucht-waterwarmtepompen met minder dan 3 kilo koudemiddel en een GWP boven 750 krijgen geen subsidie.
 4. **Kijk wat er in de prijs zit.** Staan de binnen- en buitenunit erin, en waar komen ze? Zijn er andere radiatoren nodig, of een zwaardere aansluiting en groepenkast in de meterkast? Bij all-electric komt er een voorraadvat voor warm water bij. Wat niet in de offerte staat, betaal je later apart.

@@ -16,7 +16,7 @@ import { loadPosts } from '../src/blog.mjs';
 // Site-adapter WarmtepompenMatch: 26 kaartpagina's + nieuwe posts 18-11 en 2-12 = 28, + 4 nieuwe vs-pagina's 2-12 = 32, + remeha-vs-nefit-bosch 2-12 = 33.
 const SITE = {
   root: 'dist',
-  aantal: 60, // + partnerblog Remeha 8-12, + 20 vs-pagina's 6-12 (reeks compleet), + offertecheck 5-12, + partnerblog energiecontract 3-12, + gesponsord DeWarmte 4-12, + 2 hybride-posts 4-12, + prijsstudie 5-12
+  aantal: 61, // + partnerblog Huisassist 9-12, + partnerblog Remeha 8-12, + 20 vs-pagina's 6-12 (reeks compleet), + offertecheck 5-12, + partnerblog energiecontract 3-12, + gesponsord DeWarmte 4-12, + 2 hybride-posts 4-12, + prijsstudie 5-12
   build: () => execSync('node build.mjs', { stdio: 'ignore', env: { ...process.env, BASE: '', PREVIEW: '' } }),
   file: (p) => join('dist', p, 'index.html'),
   gidsBlog: () => [...P.guides.map((g) => g.path), ...loadPosts().map((x) => x.path), '/gidsen/', '/blog/'],
@@ -164,7 +164,7 @@ test('E-CTA-1 WPM (2-12): Huisassist op de offertepagina\'s, de rest alleen keuz
   assert.equal(ECTA.minBetaald, 1);
   assert.equal(ECTA.partners.huisassist.reflink, HUISASSIST_URL);
   for (const [id, x] of Object.entries(ECTA.partners)) if (id !== 'huisassist' && !x.intern) assert.equal(x.reflink, '', `${id}: geen reflink zonder acceptatie`);
-  const alleenKeuzehulp = ['/gidsen/', '/blog/', '/warmtepomp-geluid/', '/blog/warmtepompboiler-kosten/', '/blog/lucht-lucht-warmtepomp-kosten/', '/blog/energiecontract-warmtepomp/', '/blog/remeha-elga-ace/', '/blog/dewarmte-warmtepomp-geluid/', '/merken/itho-daalderop/', '/merken/remeha/'];
+  const alleenKeuzehulp = ['/gidsen/', '/blog/', '/warmtepomp-geluid/', '/blog/warmtepompboiler-kosten/', '/blog/lucht-lucht-warmtepomp-kosten/', '/blog/energiecontract-warmtepomp/', '/blog/remeha-elga-ace/', '/blog/huisassist-warmtepomp-offertes/', '/blog/dewarmte-warmtepomp-geluid/', '/merken/itho-daalderop/', '/merken/remeha/'];
   for (const p of paden) {
     const r = resolve(ECTA, p);
     if (alleenKeuzehulp.includes(p)) assert.equal(r.fallback, true, p);

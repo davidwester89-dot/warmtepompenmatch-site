@@ -7,7 +7,7 @@ import { AUTEUR } from './auteurs.mjs';
 import { join } from 'node:path';
 import { SITE, esc, fmtDate, ORG, AUTHOR } from './layout.mjs';
 import { parsePost, markdown, inline } from './markdown.mjs';
-import { knop, energieContractKnoppen, energieKaarten } from './lib/partnerlinks.js';
+import { knop, energieContractKnoppen, energieKaarten, HUISASSIST_URL } from './lib/partnerlinks.js';
 import { MERKEN as PLATFORMS } from './lib/merken.js';
 import { faqHtml, matchCta, PTAG } from './parts.mjs';
 import { kopRij } from './sectie-iconen.mjs';
@@ -43,6 +43,7 @@ function howtoSteps(md, kop) {
 // {{sponsorknop:tekst}} op een eigen regel linken naar sponsor_url met rel="sponsored nofollow noopener". Label 'Gesponsord' onder de kop.
 const VENDOR = (s) => s.naam.toLowerCase().replace(/[^a-z0-9]+/g, '');
 const SPONSOR_REL = 'sponsored nofollow noopener'; // huisregel: zelfde rel als partnerlinks
+const haKnop = (t, pos) => `<a class="btn" href="${esc(HUISASSIST_URL)}" rel="sponsored nofollow noopener" target="_blank" data-vendor="huisassist" data-pos="${pos}" data-cta="outbound">${t} →</a>`;
 function tokens(html, slug, sponsor = null) {
   let n = 0;
   const sp = (t) => { if (!sponsor?.url) throw new Error(`${slug}: sponsortoken zonder sponsor_url`); return sponsor.url; };
@@ -51,6 +52,9 @@ function tokens(html, slug, sponsor = null) {
     .replace(/\{\{sponsorlink:([^}]+)\}\}/g, (_, t) => `<a href="${sp(t)}" rel="${SPONSOR_REL}" target="_blank" data-vendor="${VENDOR(sponsor)}" data-pos="sponsor_tekst" data-cta="outbound">${t}</a>`)
     .replace(/<p>\{\{knop:([a-z]+)\}\}<\/p>/g, (_, id) => { if (!PLATFORMS[id]) throw new Error(`${slug}: onbekend merk ${id}`); return `<div class="out">${knop(id, `blog_${++n}`)}</div>`; })
     .replace(/<p>\{\{kaart:([a-z]+)\|([^|}]+)\|([^}]+)\}\}<\/p>/g, (_, id, naam, tekst) => { if (!PLATFORMS[id]) throw new Error(`${slug}: onbekend merk ${id}`); return `<div class="out ekaarten"><div class="ekaart"><p><strong>${naam}</strong>${PTAG}</p><p class="ekaart-usp">${tekst}</p>${knop(id, `blog_${++n}`)}</div></div>`; })
+    // Huisassist (offertevergelijker, Daisycon-deeplink /warmtepomp/vergelijk/), partnerblog 9-12: knop zonder label, kaart met Official Partner.
+    .replace(/<p>\{\{huisassist:([^}]+)\}\}<\/p>/g, (_, t) => `<div class="out">${haKnop(t, `blog_${++n}`)}</div>`)
+    .replace(/<p>\{\{huisassistkaart:([^|}]+)\|([^|}]+)\|([^}]+)\}\}<\/p>/g, (_, naam, tekst, kt) => `<div class="out ekaarten"><div class="ekaart"><p><strong>${naam}</strong>${PTAG}</p><p class="ekaart-usp">${tekst}</p>${haKnop(kt, `blog_${++n}`)}</div></div>`)
     .replace(/<p>\{\{energiecontracten\}\}<\/p>/g, () => `<div class="out">${energieContractKnoppen(`blog_${++n}`)}</div>`)
     .replace(/<p>\{\{energiekaarten\}\}<\/p>/g, () => energieKaarten(`blog_${++n}`, PTAG))
     .replace(/\{\{ptag\}\}/g, PTAG)
