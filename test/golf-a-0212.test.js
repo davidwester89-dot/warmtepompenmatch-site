@@ -5,7 +5,7 @@ import test from 'node:test';
 import assert from 'node:assert/strict';
 import { readFileSync } from 'node:fs';
 import { GOLFA_UPD, GOLFA_PADEN, LW_PADEN, VAST_1130, VAST_1130_PADEN, OFFERTE_PADEN } from '../src/pages.mjs';
-import { PB9_TEST, PB8_TEST, OFFERTEKNOP_TEST, GOLFA_PADEN as HELPER_PADEN, VS2_PADEN, VS2_NIEUW, DR_PADEN_TEST, NOOT_PADEN_TEST, VERBETER_TEST, AUTEUR_TEST } from './nuchter-datums-helper.mjs';
+import { PB9_TEST, PB8_TEST, OFFERTEKNOP_TEST, GOLFA_PADEN as HELPER_PADEN, VS2_PADEN, VS2_NIEUW, DR_PADEN_TEST, NOOT_PADEN_TEST, VERBETER_TEST, AUTEUR_TEST , ZUSLINK_TEST } from './nuchter-datums-helper.mjs';
 import { VS3 } from '../src/vs-reeks.mjs';
 const VERBETER_NIEUW = [...VS3.map((x) => `/vergelijken/${x.slug}/`), '/contact/']; // verbeterplan 6-12
 import { buildLive } from './helpers.js';
@@ -27,7 +27,7 @@ test('Golf A L7: twee posts en /blog/ dragen 2026-12-02 overal; set gelijk aan h
   assert.deepEqual([...GOLFA_PADEN].sort(), [...HELPER_PADEN].sort());
   for (const p of GOLFA_PADEN) {
     const h = lees(p);
-    const d = PB9_TEST.has(p) ? '2026-12-09' /* partnerblog Huisassist 9-12 */ : PB8_TEST.has(p) ? '2026-12-08' /* partnerblog Remeha 8-12 */ : OFFERTEKNOP_TEST.has(p) ? '2026-12-07' /* offerteknop 7-12 */ : VERBETER_TEST.has(p) ? '2026-12-06' /* verbeterplan 6-12 */ : p === '/blog/' || p === '/' ? '2026-12-05' /* prijsstudie 5-12 */ : ISDE27.has(p) ? '2026-12-03' : GOLFA_UPD; // /blog/: partnerblog 3-12
+    const d = ZUSLINK_TEST.has(p) ? '2026-12-10' /* kruislinks 10-12 */ : PB9_TEST.has(p) ? '2026-12-09' /* partnerblog Huisassist 9-12 */ : PB8_TEST.has(p) ? '2026-12-08' /* partnerblog Remeha 8-12 */ : OFFERTEKNOP_TEST.has(p) ? '2026-12-07' /* offerteknop 7-12 */ : VERBETER_TEST.has(p) ? '2026-12-06' /* verbeterplan 6-12 */ : p === '/blog/' || p === '/' ? '2026-12-05' /* prijsstudie 5-12 */ : ISDE27.has(p) ? '2026-12-03' : GOLFA_UPD; // /blog/: partnerblog 3-12
     assert.equal(lastmod(p), d, p);
     assert.match(h, new RegExp(`"dateModified": ?"${d}"`), p);
     assert.match(h, new RegExp(`bijgewerkt (op )?<time datetime="${d}">`, 'i'), p);
@@ -46,7 +46,7 @@ test('Golf A: alleen Golf A + lucht-water + vier vs-pagina\'s met inlinks (2-12)
 test('PICTO_UPD-lift weg: vaste vloer 30-11 houdt vier pagina\'s op hun live datum', () => {
   assert.doesNotMatch(readFileSync('build.mjs', 'utf8'), /PICTO_UPD/);
   assert.equal(VAST_1130, '2026-11-30');
-  for (const p of VAST_1130_PADEN) assert.equal(lastmod(p), PB9_TEST.has(p) ? '2026-12-09' /* partnerblog Huisassist 9-12 */ : OFFERTEKNOP_TEST.has(p) ? '2026-12-07' /* offerteknop 7-12 */ : (VERBETER_TEST.has(p) || AUTEUR_TEST.has(p)) ? '2026-12-06' /* verbeterplan / auteursnamen 6-12 */ : p === '/blog/warmtepompboiler-kosten/' ? '2026-12-04' /* nachtrun 4-12 */ : ISDE27.has(p) || OFFERTE_PADEN.has(p) ? '2026-12-03' : DR_PADEN_TEST.has(p) ? '2026-12-02' : '2026-11-30', p); // /over/: design 2-12
+  for (const p of VAST_1130_PADEN) assert.equal(lastmod(p), ZUSLINK_TEST.has(p) ? '2026-12-10' /* kruislinks 10-12 */ : PB9_TEST.has(p) ? '2026-12-09' /* partnerblog Huisassist 9-12 */ : OFFERTEKNOP_TEST.has(p) ? '2026-12-07' /* offerteknop 7-12 */ : (VERBETER_TEST.has(p) || AUTEUR_TEST.has(p)) ? '2026-12-06' /* verbeterplan / auteursnamen 6-12 */ : p === '/blog/warmtepompboiler-kosten/' ? '2026-12-04' /* nachtrun 4-12 */ : ISDE27.has(p) || OFFERTE_PADEN.has(p) ? '2026-12-03' : DR_PADEN_TEST.has(p) ? '2026-12-02' : '2026-11-30', p); // /over/: design 2-12
 });
 
 test('Golf A title/meta/H1: lengtes en exacte teksten', () => {
