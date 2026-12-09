@@ -1,6 +1,7 @@
 import { SITE, esc, ORG, GA_ID, ICONS, fmtDate } from './layout.mjs';
 import { AUTEUR } from './auteurs.mjs';
 import { KEUZEHULP_HREF, KEUZEHULP_KNOP } from './cta-copy.mjs';
+import { SOCIAL_POSTS } from './social-posts.mjs';
 import { woningIcoon } from './woning-iconen.mjs';
 import { kopkolom, kopRij } from './sectie-iconen.mjs';
 import { PRIVACY_UPDATED, cookieTabel, partnerNetwerk, grondslag, doorgifte, bewaartermijnen, rechten } from './privacy-avg.mjs';
@@ -999,6 +1000,14 @@ ${bewaartermijnen(14)}
 <h2 id="offertecheck">Offertecheck met AI</h2><p>In de <a href="/warmtepomp-offerte-check/">offertecheck</a> kun je de tekst van een offerte plakken. Het prijsoordeel en de subsidie rekent je browser uit. Druk je op de knop, dan halen we eerst e-mailadressen, telefoonnummers, IBAN, postcode en straat met huisnummer uit de tekst, en sturen we de rest naar een AI-taalmodel van Cloudflare (Workers AI) om hem uit te lezen. We slaan de tekst en de uitkomst niet op. Cloudflare bewaart de tekst niet en gebruikt hem niet voor training. Tegen misbruik tellen we per dag hoe vaak een versleuteld IP-adres de check gebruikt; die teller verloopt na 24 uur.</p>
 <h2>Hosting</h2><p>De site draait op GitHub Pages. GitHub verwerkt technische gegevens zoals je IP-adres om de site te leveren (zie het <a href="https://docs.github.com/en/site-policy/privacy-policies/github-general-privacy-statement" rel="noopener">privacybeleid van GitHub</a>).</p>
 ${rechten(SITE.email)}</article>`,
+};
+
+// Link-in-bio voor Instagram/Facebook (proef social 9-12): noindex, niet in sitemap.
+export const links = {
+  path: '/links/', title: 'Links | WarmtepompenMatch', h1: 'Uit onze posts', crumb: 'Links', og: 'home', noindex: true, scripts: ['/js/links.js'],
+  description: 'Alle artikelen en rekentools uit onze posts op Facebook en Instagram, nieuwste bovenaan.',
+  body: `<article class="prose"><h1>Uit onze posts</h1><p class="lead">Hier vind je alles waar we het over hebben op Facebook en Instagram. De nieuwste staat bovenaan.</p><p><a class="btn" href="${KEUZEHULP_HREF}" data-cta="links_keuzehulp">${KEUZEHULP_KNOP}</a></p></article>
+<div class="grid cards two">${SOCIAL_POSTS.map((x) => `<a class="card" data-d="${x.d}" href="${x.h}"><h2 class="h3">${esc(x.k)}</h2><p>${esc(x.s)}</p><span class="more">Lees verder →</span></a>`).join('')}</div>`,
 };
 
 export const notfound = {
