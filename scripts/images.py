@@ -64,6 +64,7 @@ cards={
  'blog-energiecontract-warmtepomp':('Energiecontract met een warmtepomp','Vast, variabel of dynamisch?'),
  'blog-remeha-elga-ace':('Remeha Elga Ace','Prijs, besparing en voor wie'),
  'blog-huisassist-warmtepomp-offertes':('Huisassist warmtepompoffertes','Gratis offertes aanvragen en vergelijken'),
+ 'blog-cv-ketel-huren-of-kopen':('Cv-ketel huren of kopen','Kosten over 12 jaar en de hybride optie'),
  'blog-warmtepomp-prijzen-per-merk-2027':('Warmtepompprijzen per merk 2027','16 modellen: lijstprijs en ISDE'),
  'blog-vaillant-hybride-warmtepomp':('Vaillant hybride warmtepomp','Prijs, modellen en ISDE 2026'),
  'blog-hybride-cv-ketel-kosten':('Hybride cv-ketel kosten 2026','Ketel plus warmtepomp, met en zonder nieuwe ketel'),

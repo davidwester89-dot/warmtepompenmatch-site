@@ -271,6 +271,9 @@ export const PB8_PADEN = new Set(['/blog/remeha-elga-ace/', '/blog/beste-hybride
 // Partnerblog Huisassist warmtepompoffertes (9-12-2026): nieuwe post + inlinks offerte-vergelijken en warmtepomp-kosten + /blog/ en home. Laatste in de keten in build.mjs.
 export const PB9_UPD = '2026-12-09';
 export const PB9_PADEN = new Set(['/blog/huisassist-warmtepomp-offertes/', '/blog/warmtepomp-offerte-vergelijken/', '/warmtepomp-kosten/', '/blog/', '/']);
+// Nachtrun 10-12-2026: nieuwe post cv-ketel huren of kopen + inlink vanaf warmtepomp-huren-of-kopen + /blog/ en home. Laatste in de keten in build.mjs.
+export const NACHT10_UPD = '2026-12-10';
+export const NACHT10_PADEN = new Set(['/blog/cv-ketel-huren-of-kopen/', '/blog/warmtepomp-huren-of-kopen/', '/blog/', '/']);
 export const CTA_UPD = '2026-12-01';
 export const CTA_PADEN = new Set([
   '/', '/blog/',

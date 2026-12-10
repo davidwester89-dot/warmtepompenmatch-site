@@ -92,6 +92,7 @@ export const ECTA = {
     '/blog/warmtepomp-prijzen-per-merk-2027/': OFFERTE, // prijsstudie per merk 5-12 (linkasset, Slimster bovenaan)
     '/blog/vaillant-hybride-warmtepomp/': OFFERTE, // hybride-pagina's 4-12 (GSC: 'vaillant hybride warmtepomp')
     '/blog/hybride-cv-ketel-kosten/': OFFERTE, // hybride-pagina's 4-12 (GSC: 'hybride cv ketel kosten')
+    '/blog/cv-ketel-huren-of-kopen/': OFFERTE, // nachtrun 10-12 (GSC: 'cv ketel huren of kopen' ~300 vert./90d zonder eigen pagina)
     '/blog/huisassist-warmtepomp-offertes/': KEUZEHULP, // partnerblog Huisassist 9-12 (Huisassist-knoppen in de tekst)
     '/blog/remeha-elga-ace/': KEUZEHULP, // partnerblog Groenpand 8-12 (Remeha-knoppen in de tekst)
     '/blog/energiecontract-warmtepomp/': KEUZEHULP, // partnerblog 3-12 (energiecontract-partners in de tekst) // post 2-12, niet op de kaart; Huisassist sinds 2-12
