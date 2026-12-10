@@ -35,6 +35,8 @@ Een neutrale bron met gemiddelde huurbedragen is er niet. Daarom noemen we hier 
 
 Woon je zelf in een huurwoning? Dan heb je altijd toestemming van je verhuurder nodig om een warmtepomp te laten plaatsen.
 
+Gaat het om je cv-ketel en niet om een warmtepomp? Lees dan [cv-ketel huren of kopen](/blog/cv-ketel-huren-of-kopen/): daar staan de kosten van huren, leasen en kopen over 12 jaar naast elkaar.
+
 ## Kopen: kosten en ISDE
 
 Koop je de warmtepomp, dan betaal je apparaat en installatie in één keer. Dit zijn de gemiddelde prijzen, inclusief installatie en btw:
