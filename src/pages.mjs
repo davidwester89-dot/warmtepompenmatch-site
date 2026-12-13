@@ -274,6 +274,9 @@ export const PB9_PADEN = new Set(['/blog/huisassist-warmtepomp-offertes/', '/blo
 // Nachtrun 10-12-2026: nieuwe post cv-ketel huren of kopen + inlink vanaf warmtepomp-huren-of-kopen + /blog/ en home. Laatste in de keten in build.mjs.
 export const NACHT10_UPD = '2026-12-10';
 export const NACHT10_PADEN = new Set(['/blog/cv-ketel-huren-of-kopen/', '/blog/warmtepomp-huren-of-kopen/', '/blog/', '/']);
+// Gedragsmeting (13-12-2026): privacy noemt nu klik-, scroll- en leestijdmeting (bodywijziging).
+export const GEDRAG_UPD = '2026-12-13';
+export const GEDRAG_PADEN = new Set(['/privacy/']);
 export const CTA_UPD = '2026-12-01';
 export const CTA_PADEN = new Set([
   '/', '/blog/',
