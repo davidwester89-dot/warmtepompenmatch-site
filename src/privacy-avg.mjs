@@ -1,7 +1,7 @@
 // Aanvullende AVG-blokken voor /privacy/ (audit beveiliging & juridisch 20-10-2026, punt A.6 / F1).
 // Alleen vaststaande feiten: cookielooptijd uit consent.js (cookie_expires), GA4-bewaartermijn uit de property-instelling.
 // "Wie is verantwoordelijk?" staat hier bewust NIET in: dat volgt na het KvK-besluit.
-export const PRIVACY_UPDATED = '2026-12-06';
+export const PRIVACY_UPDATED = '2026-12-13';
 
 const NETWERKEN = [
   { re: /(^|\.)pxf\.io$|impact\.com$/, naam: 'Impact', privacy: 'https://impact.com/privacy-policy/' },
@@ -64,7 +64,7 @@ export function partnerNetwerk(siteNaam, partnerlinks) {
 export function grondslag() {
   return `<h2>Op welke grond?</h2><ul>
 <li><strong>Statistieken (Google Analytics):</strong> alleen met je toestemming (artikel 6 lid 1 sub a AVG). Ook voor het plaatsen van de cookies vragen we toestemming (artikel 11.7a Telecommunicatiewet).</li>
-<li><strong>Klik- en bezoekteller:</strong> we tellen anoniem hoe vaak een pagina bekeken wordt en hoe vaak iemand doorklikt naar een aanbieder: alleen de datum, de pagina, de aanbieder, de soort bron (bijvoorbeeld Google) en het soort apparaat. Zonder cookies en zonder IP-adres of ander kenmerk van jou, dus ook zonder toestemming. Grond: gerechtvaardigd belang (artikel 6 lid 1 sub f AVG), namelijk weten welke vergelijkingen bezoekers echt verder helpen. De telling loopt via Cloudflare. Cloudflare ziet technisch je IP-adres om het verzoek af te handelen, maar wij ontvangen en bewaren het niet.</li>
+<li><strong>Klik- en bezoekteller:</strong> we meten anoniem hoe vaak een pagina bekeken wordt, op welke links en knoppen geklikt wordt, hoe ver er gescrold wordt en hoeveel seconden er actief gelezen wordt: alleen de datum, de pagina, de tekst en het doel van de link of knop, de soort bron (bijvoorbeeld Google), het soort apparaat en een willekeurige code die alleen in dit tabblad bestaat (sessionStorage) en verdwijnt zodra je het sluit. Zonder cookies, zonder naam en zonder IP-adres, dus ook zonder toestemming. We bewaren dit maximaal 13 maanden. Grond: gerechtvaardigd belang (artikel 6 lid 1 sub f AVG), namelijk weten welke vergelijkingen bezoekers echt verder helpen. De telling loopt via Cloudflare. Cloudflare ziet technisch je IP-adres om het verzoek af te handelen, maar wij ontvangen en bewaren het niet.</li>
 <li><strong>E-mail aan ons:</strong> we gebruiken je bericht en e-mailadres om je vraag te beantwoorden. Dat is ons gerechtvaardigd belang (artikel 6 lid 1 sub f AVG).</li>
 <li><strong>Hosting:</strong> technische gegevens zoals je IP-adres zijn nodig om de site veilig te leveren. Ook dat is gerechtvaardigd belang (artikel 6 lid 1 sub f AVG).</li></ul>`;
 }
