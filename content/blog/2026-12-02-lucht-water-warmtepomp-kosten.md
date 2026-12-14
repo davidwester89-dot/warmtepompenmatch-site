@@ -16,15 +16,15 @@ sources:
 - RVO: ISDE, wat wijzigt er in 2026 | https://www.rvo.nl/subsidies-financiering/isde/isde-wat-wijzigt-er-2026
 - Nefit Bosch: hybride warmtepompen (split en monoblock) | https://www.nefit-bosch.nl/producten/warmtepompen/hybride-warmtepompen/
 ---
-Een lucht-water warmtepomp haalt warmte uit de buitenlucht en verwarmt daarmee het water in je radiatoren of vloerverwarming. Wat kost dat in 2026, en hoeveel subsidie krijg je terug? Hier staan de bedragen op een rij.
+Een lucht-waterwarmtepomp haalt warmte uit de buitenlucht en verwarmt daarmee het water in je radiatoren of vloerverwarming. Wat kost dat in 2026, en hoeveel subsidie krijg je terug? Hier staan de bedragen op een rij.
 
-> **Kort gezegd:** een hybride lucht-water warmtepomp kost gemiddeld **€ 6.200**, een all-electric **€ 12.000**, steeds inclusief installatie. Met ISDE-subsidie krijg je daarvan voor je eerste lucht-water warmtepomp **€ 2.125** (hybride, 4 kW) of **€ 3.025** (all-electric, 8 kW) terug, steeds bij energielabel A+++. Moet je verwarming worden aangepast, dan komen daar nog kosten bij.
+> **Kort gezegd:** een hybride lucht-waterwarmtepomp kost gemiddeld **€ 6.200**, een all-electric **€ 12.000**, steeds inclusief installatie. Met ISDE-subsidie krijg je daarvan voor je eerste lucht-waterwarmtepomp **€ 2.125** (hybride, 4 kW) of **€ 3.025** (all-electric, 8 kW) terug, steeds bij energielabel A+++. Moet je verwarming worden aangepast, dan komen daar nog kosten bij.
 
 Wil je eerst weten welke warmtepomp bij jouw huis past? Doe de [warmtepomp-keuzehulp](/warmtepomp-keuzehulp/).
 
 ## Wat kost een lucht-water warmtepomp?
 
-Er zijn twee soorten lucht-water warmtepompen. Een hybride werkt samen met je cv-ketel, een all-electric vervangt de ketel helemaal. Dit zijn landelijke gemiddelden, inclusief installatie:
+Er zijn twee soorten lucht-waterwarmtepompen. Een hybride werkt samen met je cv-ketel, een all-electric vervangt de ketel helemaal. Dit zijn landelijke gemiddelden, inclusief installatie:
 
 | Soort | Gemiddelde prijs | ISDE (voorbeeld, label A+++) | Na subsidie (onze rekensom) |
 | --- | --- | --- | --- |
@@ -41,7 +41,7 @@ Meer prijzen per type, ook voor een bodemwarmtepomp, vind je bij [wat een warmte
 
 ## Monoblock of split?
 
-Een lucht-water warmtepomp heeft bijna altijd een buitenunit. Hoe de warmte naar binnen gaat, verschilt:
+Een lucht-waterwarmtepomp heeft bijna altijd een buitenunit. Hoe de warmte naar binnen gaat, verschilt:
 
 - **Split:** de eigenlijke warmtepomp zit in de buitenunit. Tussen buiten- en binnenunit loopt koudemiddel, dus je installateur moet daarvoor gecertificeerd zijn. De buitenunit is vaak compact en kan ook op een plat dak of aan de gevel. Een split-systeem is meestal lager geprijsd dan een monoblock.
 - **Monoblock:** er loopt geen koudemiddel naar binnen, alleen water. Een speciale certificering is dan niet nodig. De buitenunit is vaak groter, met minder plekken waar hij kan staan. Er zijn ook monoblocks zonder binnenunit, en monoblocks die je binnen zet.
@@ -52,11 +52,11 @@ Welke past, hangt vooral af van de ruimte bij je huis. Je installateur kijkt waa
 
 Een lucht-lucht warmtepomp is een airco die ook verwarmt. Hij blaast warme lucht in de kamer waar de binnenunit hangt, maar verwarmt geen water voor je radiatoren of douche. Een single-split kost gemiddeld € 2.500, en je krijgt er geen ISDE-subsidie voor.
 
-Wil je je hele huis verwarmen en minder gas gebruiken, dan is een lucht-water warmtepomp de gangbare keuze. Zoek je vooral bijverwarming voor één ruimte, lees dan [wat een lucht-lucht warmtepomp kost](/blog/lucht-lucht-warmtepomp-kosten/).
+Wil je je hele huis verwarmen en minder gas gebruiken, dan is een lucht-waterwarmtepomp de gangbare keuze. Zoek je vooral bijverwarming voor één ruimte, lees dan [wat een lucht-lucht warmtepomp kost](/blog/lucht-lucht-warmtepomp-kosten/).
 
 ## ISDE-subsidie in 2026
 
-Voor een lucht-water warmtepomp kun je in 2026 ISDE-subsidie aanvragen bij RVO. Voor je eerste warmtepomp is dat:
+Voor een lucht-waterwarmtepomp kun je in 2026 ISDE-subsidie aanvragen bij RVO. Voor je eerste warmtepomp is dat:
 
 - € 1.025 als basis,
 - plus € 225 per kW vermogen,
@@ -70,7 +70,7 @@ Benieuwd hoe snel je de warmtepomp terugverdient? Reken het uit met de [terugver
 
 ### Wat kost een lucht-water warmtepomp inclusief installatie?
 
-Een hybride lucht-water warmtepomp kost gemiddeld € 6.200 en een all-electric € 12.000, inclusief installatie. Dat zijn landelijke gemiddelden. Je eigen prijs hangt af van het vermogen en van je huis.
+Een hybride lucht-waterwarmtepomp kost gemiddeld € 6.200 en een all-electric € 12.000, inclusief installatie. Dat zijn landelijke gemiddelden. Je eigen prijs hangt af van het vermogen en van je huis.
 
 ### Hoeveel subsidie krijg je op een lucht-water warmtepomp?
 
@@ -82,4 +82,4 @@ Meestal wel: een split-systeem is doorgaans lager geprijsd. Bij een monoblock is
 
 ### Wat is het verschil tussen lucht-water en lucht-lucht?
 
-Een lucht-water warmtepomp verwarmt het water van je cv-systeem en kan je hele huis verwarmen. Een lucht-lucht warmtepomp blaast warme lucht in één ruimte en komt niet in aanmerking voor ISDE.
+Een lucht-waterwarmtepomp verwarmt het water van je cv-systeem en kan je hele huis verwarmen. Een lucht-lucht warmtepomp blaast warme lucht in één ruimte en komt niet in aanmerking voor ISDE.
