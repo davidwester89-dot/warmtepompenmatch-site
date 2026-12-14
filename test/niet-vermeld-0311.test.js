@@ -19,8 +19,9 @@ test('Niet vermeld: één uitleg die klopt met de code', () => {
   assert.equal(punt(null), 0, 'checklist: niet vermeld = 0 punten (anders klopt de uitleg niet meer)');
   for (const f of files('dist')) assert.doesNotMatch(zichtbaar(read(f)), /[Nn]iet vermeld telt (als 0|niet mee)|telt het als 0/, f);
   for (const p of ['/over/']) assert.match(zichtbaar(read(`dist${p}index.html`)), /levert (het )?geen punt op, net als nee/, p);
-  // SC-review 2cfdc56: onder de filters gaat het om meetellen, niet om punten (vergelijk.js: alleen ja of deels komt door een filter).
-  assert.ok(read('dist/vergelijken/index.html').includes('<p class="sub">"Deels" telt mee. Niet vermeld telt, net als nee, niet mee.</p>'));
+  // Dave 14-12: geen uitlegregel en geen tellerregel onder de merkenfilter; bij 0 merken staat #f-empty.
+  const vg = read('dist/vergelijken/index.html');
+  assert.ok(!vg.includes('telt mee') && !vg.includes('id="f-count"') && vg.includes('id="f-empty"'));
 });
 
 test('L7 3-11: lastmod, zichtbare bijgewerkt-regel en dateModified', () => {

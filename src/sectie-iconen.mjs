@@ -35,6 +35,14 @@ export const SLEUTEL = [
 
 const norm = (s) => String(s).replace(/<[^>]+>/g, ' ').replace(/&[a-z#0-9]+;/gi, ' ').toLowerCase().normalize('NFD').replace(/\p{M}/gu, '');
 
+/** Alle passende slugs bij een koptekst, in volgorde van de tabel (zonder dubbelen). */
+export function iconenVoor(tekst) {
+  const t = norm(tekst);
+  const uit = [];
+  for (const [re, slug] of SLEUTEL) if (new RegExp(re, 'i').test(t) && !uit.includes(slug)) uit.push(slug);
+  return uit;
+}
+
 /** Slug bij een koptekst. Onbekend → algemeen. */
 export function icoonVoor(tekst) {
   const t = norm(tekst);
@@ -172,8 +180,26 @@ export function metKopkolommen(inner) {
   return uit;
 }
 
-/** Zet pictogrammen in elk <article> met koppen. */
+/** Dave 14-12: nooit twee keer hetzelfde pictogram op een pagina, en geen algemeen huisje als opvulling.
+ *  Per kop: de eerste passende slug die nog niet gebruikt is; past er geen, dan geen pictogram. */
+export function uniekeIconen(html) {
+  const s = String(html);
+  const gebruikt = new Set();
+  return s.replace(/<div class="kop-ico" data-ico="[^"]+" aria-hidden="true"><svg\b[\s\S]*?<\/svg><\/div>/g, (m, i) => {
+    const h = s.lastIndexOf('<h2', i);
+    const kop = h < 0 ? '' : s.slice(h, s.indexOf('</h2>', h) + 5);
+    const slug = iconenVoor(kop).find((x) => !gebruikt.has(x));
+    if (!slug) return '';
+    gebruikt.add(slug);
+    return pictogram(slug);
+  });
+}
+
+/** Zet pictogrammen in elk <article> met koppen; daarna elk pictogram hooguit één keer per pagina. */
 export function iconenInHtml(html) {
+  return uniekeIconen(iconenInHtml1(html));
+}
+function iconenInHtml1(html) {
   return String(html).replace(/<article\b([^>]*)>([\s\S]*?)<\/article>/gi, (full, attrs, inner) => {
     if (inner.includes('class="kop-na"') || !/<h2\b/i.test(inner)) return full;
     const met = /\bclass="/.test(attrs) ? attrs.replace(/\bclass="/, 'class="met-iconen ') : ` class="met-iconen"${attrs}`;
