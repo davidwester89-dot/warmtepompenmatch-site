@@ -3,7 +3,7 @@ title: Remeha Elga Ace: prijs, besparing en voor wie in 2026
 seo_title: Remeha Elga Ace: prijs, besparing en voor wie in 2026
 description: Wat kost de Remeha Elga Ace hybride warmtepomp en voor wie past hij? Lijstprijs, vermogens, GasLos-garantie, subsidie en waar je op let in de offerte.
 date: 2026-12-08
-updated: 2026-12-08
+updated: 2026-12-14
 checked: 2026-12-08
 tools: /warmtepomp-keuzehulp/, /terugverdientijd-berekenen/
 ---
@@ -34,7 +34,7 @@ Wat je echt betaalt, staat in de offerte van je installateur. Daar komen btw, in
 
 ## Hoeveel bespaar je?
 
-Volgens Groenpand bespaar je tot 70% op je gasverbruik. Hoeveel het bij jou is, hangt af van je isolatie, je huis en je stookgedrag. Reken het zelf uit met de [terugverdientijd-rekentool](/terugverdientijd-berekenen/). Met het juiste energiecontract bespaar je extra; lees [energiecontract met een warmtepomp](/blog/energiecontract-warmtepomp/).
+Volgens Groenpand bespaar je tot 70% op je gasverbruik. Hoeveel het bij jou is, hangt af van je isolatie, je huis en je stookgedrag. Reken het zelf uit met de [terugverdientijd-rekenhulp](/terugverdientijd-berekenen/). Met het juiste energiecontract bespaar je extra; lees [energiecontract met een warmtepomp](/blog/energiecontract-warmtepomp/).
 
 ## GasLos-garantie
 
