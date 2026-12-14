@@ -64,7 +64,7 @@ const homeFaq = [
   ['Hybride of all-electric: wat past bij mijn huis?', 'Is je huis matig of slecht geïsoleerd, dan past een hybride warmtepomp naast je cv-ketel. Een all-electric warmtepomp vraagt minstens redelijke isolatie: Rc 2,5 in dak en vloer, een geïsoleerde spouwmuur en hr++-glas. Zie <a href="/hybride-of-all-electric/">hybride of all-electric</a>.'],
   ['Hoeveel subsidie krijg ik in 2026?', 'Voor je eerste lucht-waterwarmtepomp € 1.025 plus € 225 per kW, en € 200 extra bij energielabel A+++. Een hybride van 4 kW met A+++ geeft € 2.125. Zie <a href="/isde-subsidie-warmtepomp-2026/">ISDE-subsidie 2026</a>.'],
   ['Hoe komt de volgorde tot stand?', 'Partners staan bovenaan, met de tag Official Partner. Daarna kijken we naar 10 vaste punten, zoals het aanbod (hybride, all-electric, bodem, lucht-lucht), propaan, garantie en of de prijs openbaar is. Merken die meer van die punten zelf noemen, staan hoger. Het advies van de keuzehulp volgt alleen je huis. Zie <a href="/over/#methode">zo vergelijken we</a>.'],
-  ['Verdient WarmtepompenMatch aan de merken?', 'Ja, via partnerlinks. Die herken je aan de tag Official Partner. Sluit je via zo\'n link bijvoorbeeld een offerte af, dan kunnen wij daardoor een vergoeding krijgen. Dat kost jou niets extra. In overzichten staan partners bovenaan; in het advies van de keuzehulp telt het nooit mee.'],
+  ['Verdient WarmtepompenMatch aan de merken?', 'Ja, via partnerlinks. Die herken je aan de tag Official Partner. Vraag je via zo\'n link bijvoorbeeld een offerte aan, dan kunnen wij daardoor een vergoeding krijgen. Dat kost jou niets extra. In overzichten staan partners bovenaan; in het advies van de keuzehulp telt het nooit mee.'],
 ];
 const rijKnop = (id) => (isPartner(id) ? knop(id, 'home_tabel', 'btn sm') : `<a class="btn ghost sm" href="/merken/${M[id].slug}/">Bekijk ${esc(M[id].naam)}</a>`);
 const miniRows = PRANG.map((id) => `<tr><th scope="row"><span class="rowlogo">${logo(id, 'sm')}</span><a href="/merken/${M[id].slug}/">${esc(M[id].naam)}</a>${ptag(id)}<span class="ov-cta">${rijKnop(id)}</span></th>${[['hybride', 'Hybride'], ['allelectric', 'All-electric'], ['bodem', 'Bodem'], ['propaan', 'Propaan'], ['prijs', PRIJS_LBL]].map(([k, l]) => `<td data-l="${l}">${k === 'prijs' ? prijsCel(id) : fv(FEATURES[id][k], false)}</td>`).join('')}</tr>`).join('');
@@ -277,6 +277,9 @@ export const NACHT10_PADEN = new Set(['/blog/cv-ketel-huren-of-kopen/', '/blog/w
 // Gedragsmeting (13-12-2026): privacy noemt nu klik-, scroll- en leestijdmeting (bodywijziging).
 export const GEDRAG_UPD = '2026-12-13';
 export const GEDRAG_PADEN = new Set(['/privacy/']);
+// Taalronde 14-12-2026: kleine taalfixes (home-FAQ partnerlinks, rekenhulp-link Remeha-blog). Bodywijziging (L7). Laatste in de keten in build.mjs.
+export const TAAL14_UPD = '2026-12-14';
+export const TAAL14_PADEN = new Set(['/', '/blog/remeha-elga-ace/']);
 export const CTA_UPD = '2026-12-01';
 export const CTA_PADEN = new Set([
   '/', '/blog/',
