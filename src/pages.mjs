@@ -279,7 +279,7 @@ export const GEDRAG_UPD = '2026-12-13';
 export const GEDRAG_PADEN = new Set(['/privacy/']);
 // Taalronde 14-12-2026: kleine taalfixes (home-FAQ partnerlinks, rekenhulp-link Remeha-blog). Bodywijziging (L7). Laatste in de keten in build.mjs.
 export const TAAL14_UPD = '2026-12-14';
-export const TAAL14_PADEN = new Set(['/', '/blog/remeha-elga-ace/', '/blog/lucht-water-warmtepomp-kosten/' /* lucht-waterwarmtepomp in lopende tekst (Dave 14-12) */]);
+export const TAAL14_PADEN = new Set(['/', '/blog/remeha-elga-ace/', '/blog/lucht-water-warmtepomp-kosten/' /* lucht-waterwarmtepomp in lopende tekst (Dave 14-12) */, '/vergelijken/' /* uitleg- en tellerregel onder merkenfilter weg (Dave 14-12) */]);
 export const CTA_UPD = '2026-12-01';
 export const CTA_PADEN = new Set([
   '/', '/blog/',
@@ -417,8 +417,6 @@ export const vsHub = {
 <div class="actions"><a class="btn" href="${KEUZEHULP_HREF}">${KEUZEHULP_KNOP}</a></div>
 <form class="filters card" id="filters" aria-labelledby="h-f"><h2 id="h-f">Filter de merken</h2>
 <fieldset class="q"><legend>Moet het merk hebben</legend><div class="fchecks">${FILTERS.map((k) => `<label class="check"><input type="checkbox" name="need" value="${k}"><span>${esc(PUNTEN[k].lang)}</span></label>`).join('')}</div></fieldset>
-<p class="sub">"Deels" telt mee. Niet vermeld telt, net als nee, niet mee.</p>
-<p class="count" id="f-count" aria-live="polite">${IDS.length} van ${IDS.length} merken</p>
 </form>
 <div class="sortbar"><h2 style="margin:0">Alle merken naast elkaar</h2>${sel('f-sort', 'Sorteer op', [['standaard', 'Standaard'], ['score', 'Meeste checklistpunten'], ['naam', 'Naam']])}</div>
 ${matrix(PRANG)}

@@ -30,7 +30,7 @@ test('trefwoordtabel: onderwerp naar icoon, onbekend naar algemeen', () => {
   assert.equal(new Set(SLEUTEL.map(([, s]) => s)).has('algemeen'), false);
 });
 
-test('elke topniveau-kop in een artikel krijgt een icoon', () => {
+test('elke topniveau-kop in een artikel krijgt de kolom, pictogrammen nooit dubbel', () => {
   const posts = loadPosts();
   const paginas = [...guides, ...merkPages, ...vsPages, over, privacy, ...posts.map((p) => postPage(p, posts))];
   assert.deepEqual(paginas.map((p) => p.path).sort(), [...PICTO_PADEN, ...VS2_NIEUW, ...VS3.map((x) => `/vergelijken/${x.slug}/`) /* reeks 6-12 */].sort()); // vs-pagina's van 2-12 krijgen de iconen vanaf de start
@@ -42,9 +42,12 @@ test('elke topniveau-kop in een artikel krijgt een icoon', () => {
     }
     const kolommen = uit.match(/class="kop-na"/g) || [];
     assert.equal(kolommen.length, verwacht, p.path);
-    const icos = [...uit.matchAll(/<div class="kop-na">[\s\S]*?data-ico="([^"]+)"/g)];
-    assert.equal(icos.length, verwacht, p.path + ' icoon per sectie');
-    svgOk(uit);
+    // Dave 14-12: elk pictogram hooguit één keer per pagina en nooit het algemene huisje als opvulling.
+    const icos = [...uit.matchAll(/data-ico="([^"]+)"/g)].map((m) => m[1]);
+    assert.ok(icos.length <= verwacht, p.path);
+    assert.equal(new Set(icos).size, icos.length, p.path + ' geen dubbel pictogram');
+    assert.ok(!icos.includes('algemeen'), p.path + ' geen algemeen pictogram');
+    if (icos.length) svgOk(uit);
   }
 });
 
