@@ -15,7 +15,7 @@ De Remeha Elga Ace is een van de meest verkochte hybride warmtepompen van Nederl
 
 ## Wat is de Elga Ace?
 
-De Elga Ace is een hybride lucht-water-warmtepomp. Een buitendeel haalt warmte uit de lucht, een binnendeel geeft die af aan je cv-water. Is het buiten erg koud of heb je veel warmte nodig, dan springt je cv-ketel bij. Warm water voor de douche komt nog uit de ketel.
+De Elga Ace is een hybride lucht-waterwarmtepomp. Een buitendeel haalt warmte uit de lucht, een binnendeel geeft die af aan je cv-water. Is het buiten erg koud of heb je veel warmte nodig, dan springt je cv-ketel bij. Warm water voor de douche komt nog uit de ketel.
 
 Hij is er in 4 kW en 6 kW. De 4 kW past bij de meeste rijtjeshuizen en hoekwoningen met redelijke isolatie. De 6 kW is voor grotere of minder goed geïsoleerde huizen. Als koudemiddel gebruikt hij R32.
 
