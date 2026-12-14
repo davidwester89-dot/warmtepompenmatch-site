@@ -277,6 +277,9 @@ export const NACHT10_PADEN = new Set(['/blog/cv-ketel-huren-of-kopen/', '/blog/w
 // Gedragsmeting (13-12-2026): privacy noemt nu klik-, scroll- en leestijdmeting (bodywijziging).
 export const GEDRAG_UPD = '2026-12-13';
 export const GEDRAG_PADEN = new Set(['/privacy/']);
+// Taalronde 14-12-2026: kleine taalfixes (home-FAQ partnerlinks, rekenhulp-link Remeha-blog). Bodywijziging (L7). Laatste in de keten in build.mjs.
+export const TAAL14_UPD = '2026-12-14';
+export const TAAL14_PADEN = new Set(['/', '/blog/remeha-elga-ace/']);
 export const CTA_UPD = '2026-12-01';
 export const CTA_PADEN = new Set([
   '/', '/blog/',
