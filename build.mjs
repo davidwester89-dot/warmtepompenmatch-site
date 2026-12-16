@@ -50,7 +50,7 @@ cpSync('src/root', OUT, { recursive: true });
 if (process.env.GO_LIVE === '1' && !PREVIEW) write(join(OUT, 'CNAME'), `${SITE.host}\n`);
 write(join(OUT, '.nojekyll'), '');
 if (posts.length) write(join(OUT, 'blog/feed.xml'), feed(posts));
-write(join(OUT, 'robots.txt'), PREVIEW ? 'User-agent: *\nDisallow: /\n' : `User-agent: *\nAllow: /\n\nSitemap: ${SITE.domain}/sitemap.xml\n`);
+write(join(OUT, 'robots.txt'), PREVIEW ? 'User-agent: *\nDisallow: /\n' : `User-agent: *\nAllow: /\n\n# AI-zoekmachines en antwoordmachines zijn welkom\nUser-agent: GPTBot\nUser-agent: OAI-SearchBot\nUser-agent: ChatGPT-User\nUser-agent: PerplexityBot\nUser-agent: Perplexity-User\nUser-agent: ClaudeBot\nUser-agent: Claude-SearchBot\nUser-agent: Google-Extended\nUser-agent: Applebot-Extended\nAllow: /\n\nSitemap: ${SITE.domain}/sitemap.xml\n`);
 write(join(OUT, 'sitemap.xml'), `<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n${pages.filter((p) => !p.noindex).map((p) => `<url><loc>${SITE.domain}${p.path}</loc><lastmod>${p.lastmod || SITE.updated}</lastmod></url>`).join('\n')}\n</urlset>\n`);
 // URL-lijst voor Search Console en IndexNow (na livegang).
 write(join(OUT, 'urls.txt'), pages.filter((p) => !p.noindex).map((p) => SITE.domain + p.path).join('\n') + '\n');
