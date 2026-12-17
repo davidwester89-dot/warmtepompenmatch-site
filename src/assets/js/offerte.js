@@ -69,7 +69,9 @@ const kopHoogte = () => { const h = document.querySelector('header.site'); retur
 // 18-12: voortgang in het Slimster-formulier tellen (D1, cookieloos). Slimster stuurt postMessages: first-interaction, step (1-3), form-error, submit/redirect.
 // We tellen alleen het stapnummer of het soort event, nooit veldnamen of invoer. Elke stap hoogstens één keer per paginabezoek.
 function volgSlimster(a, p) {
-  const mag = (o) => p.origins.some((x) => (x.includes('*.') ? o.startsWith('https://') && o.endsWith(x.split('*')[1]) : o === x));
+  // origins gaan niet mee naar de client (leads.config.js); daarom het domein van het partnerscript.
+  const host = new URL(p.script).hostname;
+  const mag = (o) => o === 'https://' + host || (o.startsWith('https://') && o.endsWith('.' + host));
   const gehad = new Set();
   const een = (stap) => { if (gehad.has(stap)) return; gehad.add(stap); ktOfferte(stap, a.maatregel); };
   addEventListener('message', (e) => {
