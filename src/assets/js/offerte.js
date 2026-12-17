@@ -64,6 +64,24 @@ function iframe(a, id, p) {
     });
   }
 }
+// 18-12: de vaste kop (sticky header) viel over de stappenbalk van Slimster bij "Volgende". Slimster scrolt nu tot onder de kop.
+const kopHoogte = () => { const h = document.querySelector('header.site'); return h ? Math.ceil(h.getBoundingClientRect().height) + 12 : 12; };
+// 18-12: voortgang in het Slimster-formulier tellen (D1, cookieloos). Slimster stuurt postMessages: first-interaction, step (1-3), form-error, submit/redirect.
+// We tellen alleen het stapnummer of het soort event, nooit veldnamen of invoer. Elke stap hoogstens één keer per paginabezoek.
+function volgSlimster(a, p) {
+  const mag = (o) => p.origins.some((x) => (x.includes('*.') ? o.startsWith('https://') && o.endsWith(x.split('*')[1]) : o === x));
+  const gehad = new Set();
+  const een = (stap) => { if (gehad.has(stap)) return; gehad.add(stap); ktOfferte(stap, a.maatregel); };
+  addEventListener('message', (e) => {
+    if (!mag(e.origin)) return;
+    let ev; try { ev = typeof e.data === 'string' ? JSON.parse(e.data) : e.data; } catch { return; }
+    if (!ev || typeof ev.type !== 'string') return;
+    if (ev.type === 'first-interaction') een('begonnen');
+    else if (ev.type === 'step' && (ev.value === 2 || ev.value === 3)) een('stap' + ev.value);
+    else if (ev.type === 'form-error' && ev.value === true) een('fout_stap' + (gehad.has('stap3') ? 3 : gehad.has('stap2') ? 2 : 1));
+    else if (ev.type === 'submit' || ev.type === 'redirect') een('verstuurd');
+  });
+}
 // Embed (Slimster): pas na klik het script van de partner laden; dat zet het formulier in de container.
 function embed(a, id, p) {
   const box = document.createElement('div');
@@ -74,7 +92,7 @@ function embed(a, id, p) {
   const s = document.createElement('script');
   s.src = p.script; s.async = true; s.referrerPolicy = 'strict-origin-when-cross-origin';
   s.onload = () => {
-    try { const f = new window.SlimsterEmbed(p.product, terug, true, false); f.embed(box.id); geladen(a, id); } catch { mislukt(); }
+    try { const f = new window.SlimsterEmbed(p.product, terug, true, false); f.setOffsetTop(kopHoogte()); f.embed(box.id); geladen(a, id); volgSlimster(a, p); } catch { mislukt(); }
   };
   s.onerror = mislukt;
   document.head.appendChild(s);
