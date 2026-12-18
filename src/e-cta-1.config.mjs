@@ -92,6 +92,7 @@ export const ECTA = {
     '/blog/warmtepomp-prijzen-per-merk-2027/': OFFERTE, // prijsstudie per merk 5-12 (linkasset, Slimster bovenaan)
     '/blog/vaillant-hybride-warmtepomp/': OFFERTE, // hybride-pagina's 4-12 (GSC: 'vaillant hybride warmtepomp')
     '/blog/hybride-cv-ketel-kosten/': OFFERTE, // hybride-pagina's 4-12 (GSC: 'hybride cv ketel kosten')
+    '/blog/daikin-thermostaat-warmtepomp/': OFFERTE, // blogs top 4 18-12 (GSC: 'daikin thermostaat warmtepomp' pos ~10 op /merken/daikin/)
     '/blog/warmtepomp-zonder-buitenunit/': OFFERTE, // blogs top 4 15-12 (GSC: 'warmtepomp zonder buitenunit (kosten)', 'nefit hybride zonder buitenunit' zonder eigen pagina)
     '/blog/cv-ketel-huren-of-kopen/': OFFERTE, // nachtrun 10-12 (GSC: 'cv ketel huren of kopen' ~300 vert./90d zonder eigen pagina)
     '/blog/huisassist-warmtepomp-offertes/': KEUZEHULP, // partnerblog Huisassist 9-12 (Huisassist-knoppen in de tekst)

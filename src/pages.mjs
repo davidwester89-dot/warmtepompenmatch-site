@@ -204,7 +204,7 @@ export const LL_PADEN = new Set(['/merken/', '/merken/daikin/']);
 export const NEUTRAAL_UPD = '2026-11-25';
 export const NEUTRAAL_PADEN = new Set(['/merken/', '/merken/daikin/', '/merken/itho-daalderop/', '/merken/mitsubishi-electric/', '/merken/nefit-bosch/', '/merken/panasonic/', '/merken/quatt/', '/merken/remeha/', '/merken/vaillant/', '/vergelijken/daikin-vs-mitsubishi-electric/', '/vergelijken/quatt-vs-remeha/', '/vergelijken/vaillant-vs-nefit-bosch/']);
 const LL_CONTEXT = {
-  daikin: '<p>Daikin verkoopt ook airconditioners die verwarmen: lucht-luchtwarmtepompen. De bedragen van Milieu Centraal en Vereniging Eigen Huis staan bij <a href="/blog/lucht-lucht-warmtepomp-kosten/">wat een lucht-luchtwarmtepomp kost</a>.</p>',
+  daikin: '<p>Daikin verkoopt ook airconditioners die verwarmen: lucht-luchtwarmtepompen. De bedragen van Milieu Centraal en Vereniging Eigen Huis staan bij <a href="/blog/lucht-lucht-warmtepomp-kosten/">wat een lucht-luchtwarmtepomp kost</a>.</p><p>Welke thermostaat of app bij je Daikin hoort, lees je bij <a href="/blog/daikin-thermostaat-warmtepomp/">Daikin thermostaat voor je warmtepomp</a>.</p>',
 };
 // Upgrade positie 8–20, batch 1 (upgradelijst E-CTA-1 17-11, bouw 19-11, push 26-11): /merken/itho-daalderop/ en /merken/remeha/.
 // Bewust hier en niet in src/lib/merken.js: die module gaat ook naar de client (keuzehulp/vergelijker) en blijft daardoor ongewijzigd.
@@ -283,6 +283,9 @@ export const TAAL14_PADEN = new Set(['/', '/blog/remeha-elga-ace/', '/blog/lucht
 // Blogs top 4 15-12-2026: nieuwe post warmtepomp zonder buitenunit + inlink vanaf warmtepomp-geluid + /blog/ en home. Laatste in de keten in build.mjs.
 export const BU15_UPD = '2026-12-15';
 export const BU15_PADEN = new Set(['/blog/warmtepomp-zonder-buitenunit/', '/warmtepomp-geluid/', '/blog/', '/']);
+// Blogs top 4 18-12-2026: nieuwe post Daikin thermostaat + inlink vanaf /merken/daikin/ + /blog/ en home. Laatste in de keten in build.mjs.
+export const TH18_UPD = '2026-12-18';
+export const TH18_PADEN = new Set(['/blog/daikin-thermostaat-warmtepomp/', '/merken/daikin/', '/blog/', '/']);
 export const CTA_UPD = '2026-12-01';
 export const CTA_PADEN = new Set([
   '/', '/blog/',
