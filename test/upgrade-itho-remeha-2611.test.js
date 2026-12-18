@@ -29,7 +29,7 @@ test('upgrade: title en meta', () => {
   const it = lees(IT); const rm = lees(RM);
   assert.equal(title(it), 'Itho Daalderop warmtepomp 2026: prijslijst en checklist', 'Itho-title met prijslijst (verbeterplan 6-12)');
   assert.ok(title(it).length <= 60);
-  assert.equal(title(rm), 'Remeha warmtepomp 2026: prijslijst en checklist');
+  assert.equal(title(rm), 'Remeha warmtepomp prijslijst 2026: vanaf € 3.154 excl. btw');
   assert.ok(title(rm).length <= 60);
   for (const h of [it, rm]) assert.ok(meta(h, 'description').length <= 155, meta(h, 'description'));
   assert.match(meta(it, 'description'), /^Itho Daalderop prijslijst 2026: .*€ 4\.750 tot € 6\.450/);

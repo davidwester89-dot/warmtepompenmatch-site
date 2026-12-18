@@ -12,7 +12,7 @@ const title = (x) => (x.match(/<title>([^<]*)<\/title>/) || [])[1];
 const meta = (x, n) => (x.match(new RegExp(`<meta name="${n}" content="([^"]*)"`)) || [])[1];
 
 test('nefit prijslijst: title en meta binnen de lengte', () => {
-  assert.equal(title(h), 'Nefit Bosch warmtepomp 2026: prijslijst en checklist');
+  assert.equal(title(h), 'Nefit Bosch prijslijst 2026: hybride vanaf € 7.644 excl. btw');
   assert.ok(title(h).length <= 60);
   assert.ok(meta(h, 'description').length <= 155, meta(h, 'description'));
 });
