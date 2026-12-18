@@ -296,8 +296,9 @@ export const CTA_PADEN = new Set([
 ]);
 const UPGRADE = {
   nefitbosch: {
-    title: 'Nefit Bosch warmtepomp 2026: prijslijst en checklist',
-    description: 'Nefit Bosch prijslijst 2026: bruto prijzen van de Compress 5800i AW hybride Box en Tower uit de materiaallijsten (prijspeil 1-7-2026, excl. btw).',
+    // Nachtrun 18-12-2026: CTR-title (pos 3-9 op 'nefit prijslijst 2026', 0 kliks in 28d): laagste bedrag uit de tabel in title + meta.
+    title: 'Nefit Bosch prijslijst 2026: hybride vanaf € 7.644 excl. btw',
+    description: 'Nefit Bosch prijslijst 2026: de Compress 5800i AW hybride Box kost bruto € 7.644 (4 kW) tot € 8.523 (7 kW), excl. btw, prijspeil 1-7-2026. Met checklist.',
     prijsH2: 'Nefit Bosch prijslijst 2026',
     rijen: [['Compress 5800i AW hybride Box, 4 kW', '€ 7.644'], ['Compress 5800i AW hybride Box, 5 kW', '€ 8.084'], ['Compress 5800i AW hybride Box, 7 kW', '€ 8.523']],
     prijsNoot: 'Hybride Box: standaard materiaallijsten Compress 5800i AW 4, 5 en 7 hybride Box (buitenunit, hybride set box en toebehoren, zonder cv-ketel), gecontroleerd op 2 december 2026, prijspeil 1 juli 2026',
@@ -323,8 +324,9 @@ const UPGRADE = {
     ],
   },
   remeha: {
-    title: 'Remeha warmtepomp 2026: prijslijst en checklist',
-    description: 'Remeha prijslijst 2026: lijstprijzen van Elga Ace, Mercuria Ace en Confida met propaan (excl. btw), plus checklist van 10 punten met bron.',
+    // Nachtrun 18-12-2026: CTR-title (pos 7-10 op 'remeha prijslijst (2026)', 0 kliks in 28d): laagste bedrag uit de FAQ in title + meta.
+    title: 'Remeha warmtepomp prijslijst 2026: vanaf € 3.154 excl. btw',
+    description: 'Remeha prijslijst 2026: Elga Ace hybride vanaf € 3.154, Mercuria Ace all-electric vanaf € 4.364 en Confida 10 (propaan) € 4.010, excl. btw. Met checklist.',
     prijsH2: 'Remeha prijslijst 2026',
     rijen: [['Confida 10 met buitendeel Confida MB 400-4 (propaan), 4 kW', '€ 4.010']],
     prijsNoot: 'Bedragen gecontroleerd op 19 november 2026 in hoofdstuk 5 (Warmtepompen voor de woningbouw) van de product-prijslijst; Remeha meldt op die pagina «laatst geüpdatet: 2 oktober 2026». Remeha noemt de prijzen geldig van 1 januari tot en met 31 december 2026.',
