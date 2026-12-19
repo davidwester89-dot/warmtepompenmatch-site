@@ -284,6 +284,9 @@ export const TAAL14_PADEN = new Set(['/', '/blog/remeha-elga-ace/', '/blog/lucht
 export const BU15_UPD = '2026-12-15';
 export const BU15_PADEN = new Set(['/blog/warmtepomp-zonder-buitenunit/', '/warmtepomp-geluid/', '/blog/', '/']);
 // Blogs top 4 18-12-2026: nieuwe post Daikin thermostaat + inlink vanaf /merken/daikin/ + /blog/ en home. Laatste in de keten in build.mjs.
+// Taalronde 19-12: komma na bijzin vooraan (remeha-elga-ace). Bodywijziging: TAAL19_UPD (L7).
+export const TAAL19_UPD = '2026-12-19';
+export const TAAL19_PADEN = new Set(['/blog/remeha-elga-ace/']);
 export const TH18_UPD = '2026-12-18';
 export const TH18_PADEN = new Set(['/blog/daikin-thermostaat-warmtepomp/', '/merken/daikin/', '/blog/', '/']);
 export const CTA_UPD = '2026-12-01';
