@@ -28,7 +28,7 @@ Remeha noemt in de prijslijst van 2026 deze bruto lijstprijzen voor een complete
 | Elga Ace 4 kW | € 3.154 |
 | Elga Ace 6 kW | € 4.038 |
 
-Wat je echt betaalt, staat in de offerte van je installateur. Daar komen btw, installatie en eventueel werk aan je cv-installatie bij, en gaat de ISDE-subsidie er weer af. Hoe dat uitpakt lees je in [hybride warmtepomp kosten](/hybride-warmtepomp-kosten/) en [ISDE-subsidie voor een warmtepomp](/isde-subsidie-warmtepomp-2026/).
+Wat je echt betaalt, staat in de offerte van je installateur. Daar komen btw, installatie en eventueel werk aan je cv-installatie bij, en gaat de ISDE-subsidie er weer af. Hoe dat uitpakt, lees je in [hybride warmtepomp kosten](/hybride-warmtepomp-kosten/) en [ISDE-subsidie voor een warmtepomp](/isde-subsidie-warmtepomp-2026/).
 
 {{kaart:remeha|Remeha Elga Ace via Groenpand|Hybride warmtepomp die samenwerkt met je cv-ketel. Groenpand is installateur van Remeha.}}
 
