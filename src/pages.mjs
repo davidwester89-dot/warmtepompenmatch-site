@@ -191,7 +191,7 @@ const RELATED = {
 const VS_CONTEXT = {
   quatt: '<p>Twijfel je tussen Quatt en Remeha? Allebei leveren ze een hybride warmtepomp, maar Quatt noemt een vaste prijs en Remeha verkoopt via de installateur. Zie <a href="/vergelijken/quatt-vs-remeha/">Quatt of Remeha: welke hybride warmtepomp kies je?</a></p>',
   remeha: '<p>Twijfel je tussen Remeha en Quatt? Allebei leveren ze een hybride warmtepomp, maar Quatt noemt een vaste prijs en Remeha verkoopt via de installateur. Zie <a href="/vergelijken/quatt-vs-remeha/">Quatt of Remeha: welke hybride warmtepomp kies je?</a></p>',
-  vaillant: '<p>Twijfel je tussen Vaillant en Nefit Bosch? Het zijn twee grote ketelmerken met propaanwarmtepompen. Zie <a href="/vergelijken/vaillant-vs-nefit-bosch/">Vaillant of Nefit Bosch: welke warmtepomp kies je?</a></p>',
+  vaillant: '<p>Zoek je de Vaillant hybride warmtepomp, de aroTHERM plus naast je cv-ketel? Prijs, vermogen en ISDE per model staan in <a href="/blog/vaillant-hybride-warmtepomp/">Vaillant hybride warmtepomp: prijs, modellen en ISDE</a>.</p><p>Twijfel je tussen Vaillant en Nefit Bosch? Het zijn twee grote ketelmerken met propaanwarmtepompen. Zie <a href="/vergelijken/vaillant-vs-nefit-bosch/">Vaillant of Nefit Bosch: welke warmtepomp kies je?</a></p>',
   nefitbosch: '<p>Twijfel je tussen Nefit Bosch en Vaillant? Het zijn twee grote ketelmerken met propaanwarmtepompen. Zie <a href="/vergelijken/vaillant-vs-nefit-bosch/">Vaillant of Nefit Bosch: welke warmtepomp kies je?</a></p>',
 };
 // Contextlink lucht-lucht (SEO wk46, 12-11-2026): "daikin warmtepomp lucht lucht prijs" landt op /merken/daikin/; link naar de prijsblog. Bodywijziging: LL_UPD (L7).
@@ -289,7 +289,7 @@ export const TAAL19_UPD = '2026-12-19';
 export const TAAL19_PADEN = new Set(['/blog/remeha-elga-ace/']);
 // Taalronde 20-12: woordvolgorde (vaillant-hybride), 'kosten verwarming en warm water' (hybride-cv-ketel-kosten), 'Meer over het merk' (daikin-thermostaat). L7.
 export const TAAL20_UPD = '2026-12-20';
-export const TAAL20_PADEN = new Set(['/blog/vaillant-hybride-warmtepomp/', '/blog/hybride-cv-ketel-kosten/', '/blog/daikin-thermostaat-warmtepomp/']);
+export const TAAL20_PADEN = new Set(['/blog/vaillant-hybride-warmtepomp/', '/blog/hybride-cv-ketel-kosten/', '/blog/daikin-thermostaat-warmtepomp/', '/merken/vaillant/' /* GSC 20-12: link naar Vaillant-hybrideblog bovenaan (kannibalisatie 'vaillant hybride') */]);
 export const TH18_UPD = '2026-12-18';
 export const TH18_PADEN = new Set(['/blog/daikin-thermostaat-warmtepomp/', '/merken/daikin/', '/blog/', '/']);
 export const CTA_UPD = '2026-12-01';
