@@ -83,7 +83,7 @@ Vergelijk de merken één op één:
 - [Remeha of Vaillant](/vergelijken/remeha-vs-vaillant/)
 - [Vaillant of Daikin](/vergelijken/vaillant-vs-daikin/)
 
-Alle zeven hybride merken met rendement, geluid en vermogen naast elkaar staan in [de beste hybride warmtepomp van 2026](/blog/beste-hybride-warmtepomp/). Alles over het merk lees je op de pagina [Vaillant](/merken/vaillant/).
+Alle zeven hybride merken met rendement, geluid en vermogen staan naast elkaar in [de beste hybride warmtepomp van 2026](/blog/beste-hybride-warmtepomp/). Alles over het merk lees je op de pagina [Vaillant](/merken/vaillant/).
 
 ## Zo vraag je een goede offerte aan
 

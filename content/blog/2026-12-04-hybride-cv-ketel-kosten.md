@@ -90,7 +90,7 @@ Vervang je je ketel nu, dan ben je dus nergens toe verplicht. Wel loont het om n
 
 ## Wat bespaar je per jaar?
 
-Milieu Centraal rekent met een matig geïsoleerde hoekwoning. Met alleen een hr-ketel kost verwarming en warm water daar € 1.950 per jaar. Met een hybride van 4 kW erbij is dat € 1.350. Dat scheelt zo'n **€ 600 per jaar**.
+Milieu Centraal rekent met een matig geïsoleerde hoekwoning. Met alleen een hr-ketel kosten verwarming en warm water daar € 1.950 per jaar. Met een hybride van 4 kW erbij is dat € 1.350. Dat scheelt zo'n **€ 600 per jaar**.
 
 Hoe snel je dat terugverdient, hangt af van je gasverbruik en je stroomprijs. Reken het na met de [terugverdientijd-rekenhulp](/terugverdientijd-berekenen/).
 

@@ -287,6 +287,9 @@ export const BU15_PADEN = new Set(['/blog/warmtepomp-zonder-buitenunit/', '/warm
 // Taalronde 19-12: komma na bijzin vooraan (remeha-elga-ace). Bodywijziging: TAAL19_UPD (L7).
 export const TAAL19_UPD = '2026-12-19';
 export const TAAL19_PADEN = new Set(['/blog/remeha-elga-ace/']);
+// Taalronde 20-12: woordvolgorde (vaillant-hybride), 'kosten verwarming en warm water' (hybride-cv-ketel-kosten), 'Meer over het merk' (daikin-thermostaat). L7.
+export const TAAL20_UPD = '2026-12-20';
+export const TAAL20_PADEN = new Set(['/blog/vaillant-hybride-warmtepomp/', '/blog/hybride-cv-ketel-kosten/', '/blog/daikin-thermostaat-warmtepomp/']);
 export const TH18_UPD = '2026-12-18';
 export const TH18_PADEN = new Set(['/blog/daikin-thermostaat-warmtepomp/', '/merken/daikin/', '/blog/', '/']);
 export const CTA_UPD = '2026-12-01';
