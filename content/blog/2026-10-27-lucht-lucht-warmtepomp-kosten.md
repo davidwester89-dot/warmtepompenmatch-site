@@ -3,7 +3,7 @@ title: Lucht-lucht warmtepomp: prijs en kosten in 2026
 seo_title: Lucht-lucht warmtepomp prijs en kosten 2026
 description: Lucht-lucht warmtepomp prijs 2026: single-split € 1.500 tot € 3.500, multi-split € 3.000 tot € 6.000. Met installatie, stroomkosten en subsidie.
 date: 2026-10-27
-updated: 2026-12-06
+updated: 2026-12-20
 checked: 2026-12-02
 tools: /warmtepomp-keuzehulp/, /vergelijken/
 sources:
@@ -19,6 +19,7 @@ sources:
 - Nefit Bosch: airconditioning | https://www.nefit-bosch.nl/producten/airconditioning/
 - Panasonic: airconditioners | https://www.aircon.panasonic.eu/NL_nl/
 - Vaillant: airconditioning | https://www.vaillant.nl/producten/airconditioning/
+- Daikin: lucht-luchtwarmtepompen | https://www.daikin.nl/nl_nl/consument/products-and-advice/product-categories/heat-pumps/air-to-air-heat-pumps.html
 ---
 De prijs van een lucht-lucht warmtepomp (ook wel luchtwarmtepomp of airco met warmtepomp) is volgens Vereniging Eigen Huis **€ 1.500 tot € 3.500** met één binnenunit (single-split) en **€ 3.000 tot € 6.000** als multi-split. Milieu Centraal noemt gemiddeld **€ 2.500** voor een single-split. Of installatie en btw erbij zitten, zeggen de meeste bronnen niet. ISDE-subsidie krijg je er in 2026 **niet** voor (RVO).
 
@@ -126,6 +127,8 @@ Van de merken op onze site hebben deze vijf airconditioners in hun aanbod, op al
 
 Daikin en Mitsubishi Electric verkopen via installateurs. Zie [Daikin vs Mitsubishi Electric](/vergelijken/daikin-vs-mitsubishi-electric/).
 
+Zoek je de prijs van een Daikin lucht-lucht warmtepomp? Daikin zet geen airco-prijzen op de pagina zelf. Op de pagina over lucht-luchtwarmtepompen vraag je een prijslijst aan, die Daikin per mail stuurt. Wat je met installatie betaalt, staat in de offerte van je installateur.
+
 ## Veelgestelde vragen
 
 ### Wat kost een lucht-luchtwarmtepomp?
@@ -142,6 +145,9 @@ Nee. Volgens RVO valt een lucht-luchtwarmtepomp onder airconditioning en geldt d
 
 ### Wat kost onderhoud van een lucht-luchtwarmtepomp?
 Een bedrag voor een airco noemen Milieu Centraal en Vereniging Eigen Huis niet. Voor een warmtepomp in het algemeen noemt Vereniging Eigen Huis ongeveer € 120 tot € 200 per jaar voor een basisabonnement. Milieu Centraal raadt aan een split-airco regelmatig te laten schoonmaken en op lekkage te laten controleren.
+
+### Wat kost een Daikin lucht-lucht warmtepomp?
+Daikin noemt geen airco-prijzen op de pagina zelf; je vraagt de prijslijst per mail aan op de site van Daikin. Voor een lucht-luchtwarmtepomp in het algemeen noemt Vereniging Eigen Huis € 1.500 tot € 3.500 met één binnenunit en € 3.000 tot € 6.000 als multi-split. Btw-basis niet vermeld.
 
 ### Kan een lucht-luchtwarmtepomp mijn cv-ketel vervangen?
 In een kleine woning kan hij een groot deel van de verwarming doen. Warm water maakt hij niet. Voor de hele woning raadt Vereniging Eigen Huis een lucht-waterwarmtepomp aan.
