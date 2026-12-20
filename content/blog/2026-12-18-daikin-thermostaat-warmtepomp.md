@@ -55,7 +55,7 @@ Je warmtepomp heeft daarvoor wel een **WLAN-adapter** nodig. Daikin houdt een li
 2. **Je wilt elke kamer apart regelen:** Daikin Home Controls.
 3. **Je wilt vooral via je telefoon bedienen:** de Onecta-app, eventueel naast een Madoka.
 
-Heb je een nieuwere Altherma, zoals de Altherma 4? Op deze bedieningspagina's noemt Daikin vooral de Altherma 3. Vraag je installateur welke bediening bij jouw model hoort. Meer over de merken lees je bij [Daikin](/merken/daikin/), en hoe Daikin het doet tegen Mitsubishi zie je in [Daikin vs Mitsubishi Electric](/vergelijken/daikin-vs-mitsubishi-electric/).
+Heb je een nieuwere Altherma, zoals de Altherma 4? Op deze bedieningspagina's noemt Daikin vooral de Altherma 3. Vraag je installateur welke bediening bij jouw model hoort. Meer over het merk lees je bij [Daikin](/merken/daikin/), en hoe Daikin het doet tegen Mitsubishi zie je in [Daikin vs Mitsubishi Electric](/vergelijken/daikin-vs-mitsubishi-electric/).
 
 ## Veelgestelde vragen
 
