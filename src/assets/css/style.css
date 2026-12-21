@@ -822,7 +822,8 @@ a.card:hover .vsl-t{border-color:var(--brand)}
 /* Betaald warmteverliesrapport 21-12 */
 .wv-koop{display:grid;grid-template-columns:1.3fr 1fr;gap:24px;margin:24px 0;align-items:start}
 .wv-koop h2{margin-top:0}.wv-koop-lijst{padding-left:1.2em}.wv-prijs{font:800 1.8rem/1.1 var(--head);color:var(--green);margin:0 0 8px}.wv-prijs small{font-size:.9rem;font-weight:500;color:var(--muted)}
-.wv-koop-form input{width:100%}
+.wv-koop-form input,.wv-koop-form select{width:100%}
+.wv-zak-check{display:flex;gap:8px;align-items:center;margin:4px 0 12px;font-weight:600}.wv-zak-check input{width:auto}.wv-zak{border:0;padding:0;margin:0}.wv-zak-rij{display:grid;grid-template-columns:1fr 2fr;gap:12px}
 @media (max-width:760px){.wv-koop{grid-template-columns:1fr}}
 .wvr-acties{display:flex;flex-wrap:wrap;gap:12px;align-items:center;margin:8px 0 20px}
 .wvr-doc{background:#fff;border:1px solid var(--line);border-radius:var(--r);padding:32px;margin-bottom:24px}
@@ -834,3 +835,4 @@ a.card:hover .vsl-t{border-color:var(--brand)}
 .wv-ruimtes{margin:24px 0}.wv-r-tabel input,.wv-r-tabel select{width:100%;min-width:64px;font:inherit;font-size:.95rem;padding:6px 8px;border:1.5px solid #c3d0c0;border-radius:var(--r-sm);background:#fff}
 .wv-r-tabel select{min-width:150px}.wv-r-tabel td,.wv-r-tabel th{padding:4px;font-size:.9rem;white-space:nowrap}.wv-r-weg{border:0;background:none;font-size:1.3rem;cursor:pointer;color:var(--bad);min-width:32px;min-height:32px}
 .wv-r-uit{margin-top:12px}
+.wv-link{margin:24px 0;border-left:4px solid var(--green)}.wv-link h2{margin-top:0}

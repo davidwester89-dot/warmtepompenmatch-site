@@ -1,11 +1,13 @@
 // wpm-rapport: betaald warmteverliesrapport (€ 39 incl. btw) voor warmtepompenmatch.nl via Mollie.
 // Geen sleutels in de code: secret MOLLIE_KEY (Mollie-profiel WarmtepompenMatch). D1-binding DB (klikteller), tabel wpm_rapport.
-// POST /bestel          {invoer, naam, email} -> rij in wpm_rapport + Mollie-betaling; antwoord {ok, checkout}
+// POST /bestel          {invoer, naam, email, zakelijk?} -> rij in wpm_rapport + Mollie-betaling; antwoord {ok, checkout}
 // GET  /status/<sleutel> stand voor /warmteverliesberekening/rapport/; na betaling ook invoer, factuurnummer en verkoper
 // POST /mollie/webhook   Mollie meldt een statuswijziging; we halen de betaling zelf op bij Mollie
 // Met een testsleutel (test_…) kunnen alleen testbestellingen (e-mail op @matchcheck.nl of @warmtepompenmatch.nl) betalen.
 const SITE = "https://warmtepompenmatch.nl", ZELF = "https://wpm-rapport.matchteller.workers.dev";
 const PRIJS = 3900; // centen incl. 21% btw
+const EXCL = Math.round(PRIJS / 1.21); // 3223: zakelijk EU-buitenland met geldig btw-nummer (btw verlegd)
+const EU = /^(AT|BE|BG|CY|CZ|DE|DK|EE|EL|ES|FI|FR|HR|HU|IE|IT|LT|LU|LV|MT|NL|PL|PT|RO|SE|SI|SK)$/;
 const kop = { "content-type": "application/json", "cache-control": "no-store", "access-control-allow-origin": SITE, "access-control-allow-methods": "GET, POST, OPTIONS", "access-control-allow-headers": "content-type" };
 const json = (o, s = 200) => new Response(JSON.stringify(o), { status: s, headers: kop });
 const bedrag = (c) => (c / 100).toFixed(2);
@@ -40,6 +42,25 @@ export function invoerSchoon(i) {
     if (!o.ruimtes.length) delete o.ruimtes;
   }
   return o;
+}
+// Zakelijke gegevens voor de factuur. Btw-nummer: landcode + nummer, zonder spaties/punten (GR schrijven we als EL).
+export function zakelijkSchoon(z) {
+  if (!z || typeof z !== "object") return null;
+  const bedrijf = schoon(z.bedrijf, 100);
+  if (bedrijf.length < 2) return null;
+  const o = { bedrijf, adres: schoon(z.adres, 100), postcode: schoon(z.postcode, 12).toUpperCase(), plaats: schoon(z.plaats, 60), land: /^[A-Z]{2}$/.test(String(z.land || "")) ? String(z.land) : "NL" };
+  let b = String(z.btwnr || "").toUpperCase().replace(/[\s.\-]/g, "").replace(/^GR/, "EL");
+  if (/^[A-Z]{2}[0-9A-Z]{2,13}$/.test(b) && EU.test(b.slice(0, 2))) o.btwnr = b;
+  return o;
+}
+// Btw verlegd alleen bij een geldig btw-nummer uit een ander EU-land (VIES). Lukt de controle niet: gewoon 21%.
+async function verlegd(z) {
+  if (!z || !z.btwnr || z.btwnr.startsWith("NL")) return false;
+  try {
+    const r = await fetch(`https://ec.europa.eu/taxation_customs/vies/rest-api/ms/${z.btwnr.slice(0, 2)}/vat/${z.btwnr.slice(2)}`, { headers: { accept: "application/json" } });
+    const j = await r.json();
+    return !!(j && j.isValid === true);
+  } catch (e) { return false; }
 }
 async function mollie(env, pad, body) {
   const r = await fetch("https://api.mollie.com/v2/" + pad, { method: body ? "POST" : "GET", headers: { authorization: "Bearer " + env.MOLLIE_KEY, ...(body ? { "content-type": "application/json" } : {}) }, body: body ? JSON.stringify(body) : undefined });
@@ -85,13 +106,16 @@ export default {
       if (!invoer) return json({ ok: false, fout: "invoer" }, 400);
       if (!/^[^\s@]+@[^\s@]+\.[a-z]{2,}$/i.test(email)) return json({ ok: false, fout: "email" }, 400);
       if (test && !isTest(email)) return json({ ok: false, fout: "nog niet actief" }, 503);
+      const zak = d && d.zakelijk ? zakelijkSchoon(d.zakelijk) : null;
+      if (d && d.zakelijk && !zak) return json({ ok: false, fout: "bedrijf" }, 400);
+      const vl = await verlegd(zak), prijs = vl ? EXCL : PRIJS;
       const sleutel = hex(), nu = new Date().toISOString();
-      await env.DB.prepare(`INSERT INTO wpm_rapport (sleutel, tijd, invoer, naam, email, incl, test) VALUES (?1, ?2, ?3, ?4, ?5, ?6, ?7)`).bind(sleutel, nu, JSON.stringify(invoer), naam || null, email, PRIJS, isTest(email) ? 1 : 0).run();
-      const r = await mollie(env, "payments", { amount: { currency: "EUR", value: bedrag(PRIJS) }, description: "Warmteverliesrapport WarmtepompenMatch", redirectUrl: `${SITE}/warmteverliesberekening/rapport/?k=${sleutel}`, webhookUrl: `${ZELF}/mollie/webhook`, locale: "nl_NL", metadata: { rapport: sleutel } });
+      await env.DB.prepare(`INSERT INTO wpm_rapport (sleutel, tijd, invoer, naam, email, incl, test, zakelijk, verlegd) VALUES (?1, ?2, ?3, ?4, ?5, ?6, ?7, ?8, ?9)`).bind(sleutel, nu, JSON.stringify(invoer), naam || null, email, prijs, isTest(email) ? 1 : 0, zak ? JSON.stringify(zak) : null, vl ? 1 : 0).run();
+      const r = await mollie(env, "payments", { amount: { currency: "EUR", value: bedrag(prijs) }, description: "Warmteverliesrapport WarmtepompenMatch", redirectUrl: `${SITE}/warmteverliesberekening/rapport/?k=${sleutel}`, webhookUrl: `${ZELF}/mollie/webhook`, locale: "nl_NL", metadata: { rapport: sleutel } });
       const link = r.ok && r.j && r.j._links && r.j._links.checkout && r.j._links.checkout.href;
       if (!link || !/^https:\/\/[a-z0-9.-]*mollie\.com\//.test(link)) return json({ ok: false, fout: "betaling", mollie: schoon(r.j && (r.j.detail || r.j.title), 160) || null }, 502);
       await env.DB.prepare(`UPDATE wpm_rapport SET mollie_id = ?2, mollie_status = ?3, pogingen = 1 WHERE sleutel = ?1`).bind(sleutel, r.j.id, schoon(r.j.status || "open", 20)).run();
-      return json({ ok: true, checkout: link });
+      return json({ ok: true, checkout: link, bedrag: prijs, verlegd: vl });
     }
     const m = u.pathname.match(/^\/status\/([0-9a-f]{32})$/);
     if (m && req.method === "GET") {
@@ -102,7 +126,7 @@ export default {
       if (b.status !== "betaald") return json({ ok: true, status: "open", mollie: b.mollie_status || "open" });
       let verkoper = [];
       try { const v = await env.DB.prepare(`SELECT waarde FROM instelling WHERE sleutel = 'factuur_verkoper'`).first(); verkoper = String((v && v.waarde) || "").split("|").slice(1, 5); } catch (e) {}
-      return json({ ok: true, status: "betaald", invoer: JSON.parse(b.invoer), naam: b.naam, email: b.email, factuurnr: b.factuurnr, datum: b.betaald_op, methode: b.mollie_methode, incl: b.incl, verkoper });
+      return json({ ok: true, status: "betaald", invoer: JSON.parse(b.invoer), naam: b.naam, email: b.email, factuurnr: b.factuurnr, datum: b.betaald_op, methode: b.mollie_methode, incl: b.incl, zakelijk: b.zakelijk ? JSON.parse(b.zakelijk) : null, verlegd: !!b.verlegd, verkoper });
     }
     return json({ ok: false, fout: "onbekend" }, 404);
   },

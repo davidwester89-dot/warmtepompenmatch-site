@@ -31,7 +31,8 @@ function rapport(d) {
   const rij = (k, v) => `<tr><td>${k}</td><td>${v}</td></tr>`;
   const iso = ['gevel', 'dak', 'vloer'].filter((x) => inv.iso && inv.iso[x]).map((x) => ({ gevel: 'gevel', dak: 'dak', vloer: 'vloer' })[x]).join(', ') || 'niets na de bouw';
   const deel = [['gevel', 'Gevels (zonder ramen)', r.u.gevel + kb], ['glas', 'Ramen en deuren', r.u.glas], ['dak', 'Dak', r.u.dak + kb], ['vloer', 'Begane grondvloer', r.u.vloer + kb]].filter(([x]) => g[x] > 0);
-  const excl = Math.round(d.incl / 1.21), btw = d.incl - excl;
+  const excl = d.verlegd ? d.incl : Math.round(d.incl / 1.21), btw = d.incl - excl;
+  const z = d.zakelijk;
   const v = d.verkoper || [];
   return `<div class="wvr-acties"><button type="button" class="btn" id="wvr-print">Download als PDF</button><span class="sub">Kies bij printen "Opslaan als PDF". Bewaar ook de link van deze pagina.</span></div>
 <article class="wvr-doc">
@@ -48,9 +49,9 @@ ${rr ? `<h2>Per kamer</h2><p>Elke kamer apart berekend, met de temperatuur per k
 <h2>7. Zo is gerekend</h2><p>Op basis van de rekenmethode van ISSO 51 voor woningen: transmissie via gevels, ramen, dak en vloer (U-waarde × oppervlak × temperatuurverschil, met koudebruggen), naar de buren en naar onverwarmde ruimten, plus ventilatie volgens het Bouwbesluit, infiltratie en eventueel een opwarmtoeslag, bij een ontwerpbuitentemperatuur van -10 °C. ${rr ? 'Het warmteverlies is per kamer berekend en daarna voor de hele woning samengevoegd.' : 'Dit is een berekening voor de hele woning; voor radiatoren of vloerverwarming per kamer reken je per kamer.'} De isolatiewaarden zijn typisch voor het bouwjaar en je na-isolatie.</p>
 </article>
 <article class="wvr-doc wvr-factuur"><header class="wvr-kop"><p class="wvr-merk">WarmtepompenMatch</p><h2>Factuur ${esc(d.factuurnr)}</h2></header>
-<div class="wvr-partijen"><div><p><strong>WarmtepompenMatch</strong><br>handelsnaam van Matchcheck<br>${v.map(esc).join('<br>')}<br>info@warmtepompenmatch.nl</p></div><div><p><strong>Aan</strong><br>${esc(d.naam || '')}${d.naam ? '<br>' : ''}${esc(d.email)}</p><p>Factuurdatum: ${datum(d.datum)}<br>Leverdatum: ${datum(d.datum)}</p></div></div>
-<table class="data"><thead><tr><th>Omschrijving</th><th class="n">Bedrag</th></tr></thead><tbody><tr><td>Warmteverliesrapport woning (digitaal, PDF)</td><td class="n">${eur(excl)}</td></tr><tr><td>Btw 21%</td><td class="n">${eur(btw)}</td></tr><tr class="total"><td><strong>Totaal</strong></td><td class="n"><strong>${eur(d.incl)}</strong></td></tr></tbody></table>
-<p>Betaald op ${datum(d.datum)}${d.methode ? ` via ${d.methode === 'ideal' ? 'iDEAL' : esc(d.methode)}` : ''}. Je hoeft niets meer te betalen.</p></article>`;
+<div class="wvr-partijen"><div><p><strong>WarmtepompenMatch</strong><br>handelsnaam van Matchcheck<br>${v.map(esc).join('<br>')}<br>info@warmtepompenmatch.nl</p></div><div><p><strong>Aan</strong><br>${z ? `${esc(z.bedrijf)}<br>${d.naam ? `t.a.v. ${esc(d.naam)}<br>` : ''}${z.adres ? esc(z.adres) + '<br>' : ''}${z.postcode || z.plaats ? esc(`${z.postcode} ${z.plaats}`.trim()) + '<br>' : ''}${z.land && z.land !== 'NL' ? esc(z.land) + '<br>' : ''}${z.btwnr ? 'Btw-nummer: ' + esc(z.btwnr) + '<br>' : ''}` : `${esc(d.naam || '')}${d.naam ? '<br>' : ''}`}${esc(d.email)}</p><p>Factuurdatum: ${datum(d.datum)}<br>Leverdatum: ${datum(d.datum)}</p></div></div>
+<table class="data"><thead><tr><th>Omschrijving</th><th class="n">Bedrag</th></tr></thead><tbody><tr><td>Warmteverliesrapport woning (digitaal, PDF)</td><td class="n">${eur(excl)}</td></tr><tr><td>${d.verlegd ? 'Btw verlegd naar de afnemer' : 'Btw 21%'}</td><td class="n">${eur(btw)}</td></tr><tr class="total"><td><strong>Totaal</strong></td><td class="n"><strong>${eur(d.incl)}</strong></td></tr></tbody></table>
+<p>Betaald op ${datum(d.datum)}${d.methode ? ` via ${d.methode === 'ideal' ? 'iDEAL' : esc(d.methode)}` : ''}. Je hoeft niets meer te betalen.</p>${d.verlegd ? '<p class="sub">Btw verlegd: de afnemer draagt de btw af (artikel 196 Btw-richtlijn).</p>' : ''}</article>`;
 }
 
 async function laad(poging = 0) {

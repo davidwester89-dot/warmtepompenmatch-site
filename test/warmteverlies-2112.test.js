@@ -55,3 +55,17 @@ test('per ruimte: sjabloon dekt het woonoppervlak, kamers warmer dan hal, woning
   const s = invoerSchoon({ ...inv, ruimtes: [{ functie: 'woonkamer', m2: '30', gevel: '12,5' }, { functie: 'kelder', m2: 5 }] });
   assert.deepEqual(s.ruimtes, [{ functie: 'woonkamer', m2: 30, gevel: 12.5, glas: 0, dak: 0, vloer: 0, buren: 0, onverwarmd: 0 }]);
 });
+
+test('zakelijk afrekenen: bedrijfsgegevens worden opgeschoond, btw-nummer genormaliseerd', async () => {
+  const { zakelijkSchoon } = await import('../worker/rapport/wpm-rapport.js');
+  assert.equal(zakelijkSchoon({ bedrijf: 'x' }), null);
+  const z = zakelijkSchoon({ bedrijf: 'Bouw <b>BV</b>', btwnr: 'nl 1234.56789 b01', postcode: '1234 ab', land: 'BE' });
+  assert.equal(z.bedrijf.includes('<'), false);
+  assert.equal(z.btwnr, 'NL123456789B01');
+  assert.equal(z.postcode, '1234 AB');
+  assert.equal(z.land, 'BE');
+  assert.equal(zakelijkSchoon({ bedrijf: 'Firma', btwnr: 'GR123456789' }).btwnr, 'EL123456789');
+  assert.equal(zakelijkSchoon({ bedrijf: 'Firma', btwnr: 'US12345' }).btwnr, undefined);
+  const html = readFileSync(new URL('../src/assets/js/warmteverlies-rapport.js', import.meta.url), 'utf8');
+  assert.match(html, /Btw verlegd/);
+});
