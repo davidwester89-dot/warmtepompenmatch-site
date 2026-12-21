@@ -1021,6 +1021,9 @@ ${bron(B('mcHybride', 'mcVolledig', 'rvoWp', 'rvo2027'))}</section>`,
 
 // ---- Warmteverliesberekening hele woning (21-12-2026, gratis tool; rekent in de browser, niets opslaan) ----
 export const WARMTEVERLIES_UPD = '2026-12-21';
+// Betaald rapport (Dave 21-12: € 39 incl. btw). Aan zodra worker wpm-rapport een Mollie-sleutel heeft.
+export const RAPPORT_OPEN = false;
+export const RAPPORT_WORKER = 'https://wpm-rapport.matchteller.workers.dev';
 export const WARMTEVERLIES_PADEN = new Set(['/gidsen/', '/warmteverliesberekening/']); // L7: hub krijgt kaart naar de nieuwe rekentool
 const wvFaq = [
   ['Wat is een warmteverliesberekening?', 'Een berekening van hoeveel warmte je huis verliest op een koude dag, uitgedrukt in watt of kilowatt. In Nederland rekent men met een buitentemperatuur van -10 °C (ISSO 51). Het warmteverlies is de basis voor het vermogen van je warmtepomp: te klein en het huis wordt niet warm, te groot en de warmtepomp slaat steeds aan en uit, wat rendement en levensduur kost.'],
@@ -1041,6 +1044,8 @@ const WV_VB = [
   ['Vrijstaand uit 2018, 160 m², balansventilatie', { type: 'vrijstaand', bouwjaar: 'vanaf2015', m2: 160, lagen: 2, glas: 'triple', ventilatie: 'd', kieren: 'dicht' }],
 ];
 const wvVbTabel = () => `<div class="table-wrap"><table class="data stack"><caption class="sr-only">Voorbeelden warmteverlies per woning</caption><thead><tr><th scope="col">Woning</th><th scope="col">Warmteverlies</th><th scope="col">Per m²</th><th scope="col">All-electric</th><th scope="col">Hybride</th></tr></thead><tbody>${WV_VB.map(([n, i]) => { const r = warmteverlies(i); const a = wvAdvies(r); return `<tr><th scope="row">${esc(n)}</th><td class="n" data-l="Warmteverlies">${r.kw.toLocaleString('nl-NL', { maximumFractionDigits: 1, minimumFractionDigits: 1 })} kW</td><td class="n" data-l="Per m²">${Math.round(r.wm2)} W</td><td class="n" data-l="All-electric">${a.allelectric} kW</td><td class="n" data-l="Hybride">${a.hybride} kW</td></tr>`; }).join('')}</tbody></table></div>`;
+const wvKoop = () => (RAPPORT_OPEN ? `<section class="card wv-koop" id="rapport" aria-labelledby="wv-koop-h"><div><h2 id="wv-koop-h">Je warmteverliesrapport als PDF</h2><p>Alles uit deze berekening netjes op papier: je invoer, de oppervlakken en isolatiewaarden, het warmteverlies per post, het vermogen voor hybride en all-electric, wat elke isolatiemaatregel scheelt en vragen voor je installateur. Leg het naast je offerte.</p><ul class="wv-koop-lijst"><li>Direct te downloaden na betaling</li><li>Met factuur op je naam</li><li>Een adviesbureau rekent € 130 tot € 820</li></ul></div>
+<form id="wv-koop-form" class="wv-koop-form" novalidate><p class="wv-prijs">€ 39 <small>incl. btw, eenmalig</small></p><div class="field"><label for="wv-naam">Naam (voor de factuur)</label><input type="text" id="wv-naam" name="naam" autocomplete="name" maxlength="80"></div><div class="field"><label for="wv-email">E-mailadres</label><input type="email" id="wv-email" name="email" autocomplete="email" required maxlength="120"></div><button type="submit" class="btn">Betaal en download je rapport</button><p class="sub" id="wv-koop-status" aria-live="polite"></p><p class="sub">Betalen met iDEAL via Mollie. Het rapport is gebaseerd op je invoer hierboven.</p></form></section>` : '');
 const WV0 = warmteverlies({ type: 'tussen', bouwjaar: '1975-1991', m2: 120, lagen: 2 });
 const WVA0 = wvAdvies(WV0);
 export const warmteverliesTool = {
@@ -1048,6 +1053,7 @@ export const warmteverliesTool = {
   description: 'Bereken gratis het warmteverlies van je huis bij -10 °C en zie welk vermogen warmtepomp je nodig hebt: hybride of all-electric, met opbouw per post.',
   stamp: { updated: WARMTEVERLIES_UPD },
   scripts: ['/js/warmteverlies.js'],
+  ...(RAPPORT_OPEN ? { connect: RAPPORT_WORKER } : {}),
   schema: [
     { '@context': 'https://schema.org', '@type': 'WebApplication', name: 'Warmteverliesberekening woning', applicationCategory: 'UtilitiesApplication', operatingSystem: 'Web', url: SITE.domain + '/warmteverliesberekening/', description: 'Bereken het warmteverlies van je woning en het vermogen van je warmtepomp.', inLanguage: 'nl-NL', offers: { '@type': 'Offer', price: '0', priceCurrency: 'EUR' }, publisher: ORG, datePublished: WARMTEVERLIES_UPD, dateModified: WARMTEVERLIES_UPD },
     faqSchema(wvFaq),
@@ -1076,8 +1082,9 @@ export const warmteverliesTool = {
 <table class="kv"><caption class="sr-only">Vermogen warmtepomp</caption><tbody><tr><td>All-electric warmtepomp, vermogen bij -10 °C</td><td id="wv-ae">${WVA0.allelectric} kW</td></tr><tr><td>Hybride warmtepomp</td><td id="wv-hy">${WVA0.hybride} kW</td></tr></tbody></table>
 <p id="wv-soort"></p>
 <details open><summary>Waar lekt de warmte weg?</summary><table class="kv"><caption class="sr-only">Opbouw warmteverlies</caption><tbody id="wv-posten"></tbody></table><p class="sub" id="wv-tip"></p></details>
-<p class="sub">Een schatting voor de hele woning, geen berekening per ruimte.</p></aside>
+<p class="sub">Een schatting voor de hele woning, geen berekening per ruimte.</p>${RAPPORT_OPEN ? '<p><a class="btn ghost sm" href="#rapport">Download als PDF-rapport</a></p>' : ''}</aside>
 </div>
+${wvKoop()}
 ${leadCta('hybride', 'warmteverlies')}
 <section class="prose"><h2>Waarom een warmteverliesberekening zo belangrijk is</h2><p>Bij een cv-ketel maakte het vermogen weinig uit: een ketel van 24 kW kan bijna elk huis warm stoken. Een warmtepomp werkt anders. Is hij te klein, dan wordt het op koude dagen niet warm en springt het elektrische element bij, en dat is duur. Is hij te groot, dan slaat hij steeds aan en uit. Dat kost rendement en slijt de compressor. Veel huiseigenaren vertrouwen op het vermogen dat de installateur kiest, zonder te weten waar dat op gebaseerd is. Met je eigen warmteverlies kun je de offerte controleren.</p>
 <h2>Zo rekent deze tool</h2><p>We volgen de opbouw van ISSO 51, de Nederlandse methode voor het warmteverlies van woningen:</p><ul><li><strong>Transmissie:</strong> per gevel, raam, dak en vloer de isolatiewaarde (U-waarde) maal het oppervlak maal het temperatuurverschil, met een toeslag voor koudebruggen. De vloer telt minder mee, omdat de kruipruimte warmer is dan de buitenlucht.</li><li><strong>Ventilatie en infiltratie:</strong> de verse lucht die je huis binnenkomt via roosters, ventilatie en kieren moet ook worden opgewarmd. Balansventilatie met warmteterugwinning scheelt hier veel.</li><li><strong>Ontwerpcondities:</strong> -10 °C buiten en 20 °C binnen, tenzij je iets anders kiest.</li></ul><p>De isolatiewaarden per bouwjaar zijn typische waarden voor Nederlandse woningen. De oppervlakken schatten we uit je woonoppervlak, het aantal verdiepingen en het woningtype. Een kwart van de gevel rekenen we als raam of deur.</p>
@@ -1088,6 +1095,15 @@ ${leadCta('hybride', 'warmteverlies')}
 <h2>Warmteverlies verlagen: waar begin je?</h2><p>Kijk in de opbouw welke post het grootst is. Bij oudere huizen zijn dat vaak de gevels en het dak, bij huizen uit de jaren 80 en 90 de ramen en de ventilatie. Spouwmuurisolatie is meestal de goedkoopste stap, HR++ of triple glas helpt vooral bij veel raamoppervlak, en kieren dichten kost bijna niets. Elke kilowatt minder warmteverlies maakt je warmtepomp kleiner en goedkoper.</p>
 ${faqHtml(wvFaq)}
 <details class="embed"><summary>Deel de rekentool op je site of forum</summary><label for="embed-code" class="sr-only">Code om te delen</label><textarea id="embed-code" rows="3" readonly>${esc(WV_EMBED)}</textarea></details></section>`,
+};
+
+
+// Rapportpagina na betaling (noindex): de browser haalt de stand op bij wpm-rapport en maakt het rapport met js/lib/warmteverlies.js.
+export const warmteverliesRapport = {
+  path: '/warmteverliesberekening/rapport/', title: 'Je warmteverliesrapport | WarmtepompenMatch', h1: 'Je warmteverliesrapport', crumb: 'Rapport', og: 'home', noindex: true, noCta: true,
+  description: 'Je warmteverliesrapport van WarmtepompenMatch.',
+  scripts: ['/js/warmteverlies-rapport.js'], connect: RAPPORT_WORKER,
+  body: `<div class="wvr" id="wvr" data-worker="${RAPPORT_WORKER}"><h1>Je warmteverliesrapport</h1><p class="lead" id="wvr-status">Even geduld, we halen je rapport op.</p></div>`,
 };
 
 export const gidsHub = {

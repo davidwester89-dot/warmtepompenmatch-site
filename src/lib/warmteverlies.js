@@ -103,3 +103,18 @@ export function advies(r, { radiatoren = 'gewoon' } = {}) {
 }
 
 export const POST_NAMEN = { gevel: 'Gevels', glas: 'Ramen en deuren', dak: 'Dak', vloer: 'Begane grondvloer', ventilatie: 'Ventilatie', infiltratie: 'Kieren (infiltratie)', opwarmen: 'Opwarmtoeslag' };
+/** Wat scheelt een maatregel? Elke maatregel los, ten opzichte van de huidige woning. Alleen maatregelen die iets veranderen. */
+export function scenarios(inv = {}) {
+  const basis = warmteverlies(inv).totaal;
+  const iso = inv.iso || {};
+  const opties = [
+    ['Spouwmuur of gevel isoleren', !iso.gevel, { iso: { ...iso, gevel: true } }],
+    ['Dak isoleren', !iso.dak, { iso: { ...iso, dak: true } }],
+    ['Vloer isoleren', !iso.vloer, { iso: { ...iso, vloer: true } }],
+    ['HR++ glas', ['enkel', 'dubbel'].includes(inv.glas), { glas: 'hrpp' }],
+    ['Triple glas', inv.glas !== 'triple', { glas: 'triple' }],
+    ['Kieren dichten', inv.kieren !== 'dicht', { kieren: inv.kieren === 'tochtig' ? 'normaal' : 'dicht' }],
+    ['Balansventilatie met wtw', inv.ventilatie !== 'd', { ventilatie: 'd' }],
+  ];
+  return opties.filter(([, ok]) => ok).map(([naam, , w]) => { const r = warmteverlies({ ...inv, ...w }); return { naam, kw: r.kw, minder: (basis - r.totaal) / 1000 }; }).filter((s) => s.minder >= 0.1).sort((a, b) => b.minder - a.minder);
+}

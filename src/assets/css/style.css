@@ -80,7 +80,7 @@ form.calc-form legend{font:700 1.02rem var(--head);margin-bottom:8px;padding:0}
 .field{margin-bottom:14px}
 .field label{display:block;font-weight:650;font-size:1rem;margin-bottom:4px}
 .field .hint{display:block;font-size:1rem;color:var(--muted);margin-top:3px}
-.field input[type=text],.field select{width:100%;font:inherit;min-height:48px;padding:10px 12px;border:1.5px solid #c3d0c0;border-radius:var(--r);background:#fff;color:var(--ink)}
+.field input[type=text],.field input[type=email],.field select{width:100%;font:inherit;min-height:48px;padding:10px 12px;border:1.5px solid #c3d0c0;border-radius:var(--r);background:#fff;color:var(--ink)}
 .field input:focus,.field select:focus{outline:3px solid #b9dcc0;border-color:var(--brand)}
 .inline{display:flex;gap:8px;align-items:center}.inline input{flex:1;min-width:0}
 .unit{font-size:1rem;color:var(--muted);white-space:nowrap}
@@ -819,3 +819,15 @@ a.card:hover .vsl-t{border-color:var(--brand)}
 #wv-posten td:nth-child(2){text-align:right;font-variant-numeric:tabular-nums}
 .wv-meer{margin-top:8px}.wv-meer summary{cursor:pointer;font-weight:700;min-height:44px;display:flex;align-items:center}
 #wv-form fieldset.q .check{display:flex;margin:4px 0}
+/* Betaald warmteverliesrapport 21-12 */
+.wv-koop{display:grid;grid-template-columns:1.3fr 1fr;gap:24px;margin:24px 0;align-items:start}
+.wv-koop h2{margin-top:0}.wv-koop-lijst{padding-left:1.2em}.wv-prijs{font:800 1.8rem/1.1 var(--head);color:var(--green);margin:0 0 8px}.wv-prijs small{font-size:.9rem;font-weight:500;color:var(--muted)}
+.wv-koop-form input{width:100%}
+@media (max-width:760px){.wv-koop{grid-template-columns:1fr}}
+.wvr-acties{display:flex;flex-wrap:wrap;gap:12px;align-items:center;margin:8px 0 20px}
+.wvr-doc{background:#fff;border:1px solid var(--line);border-radius:var(--r);padding:32px;margin-bottom:24px}
+.wvr-kop{border-bottom:3px solid var(--green);margin-bottom:16px;padding-bottom:8px}.wvr-merk{font:800 1rem var(--head);color:var(--brand);margin:0}
+.wvr-sam{background:var(--green-soft);border-radius:var(--r);padding:16px 20px;margin-bottom:8px}
+.wvr-doc .data{width:100%;border-collapse:collapse}.wvr-doc .data td,.wvr-doc .data th{padding:6px 4px;border-bottom:1px solid var(--line);text-align:left}.wvr-doc .data .n{text-align:right;white-space:nowrap}
+.wvr-partijen{display:grid;grid-template-columns:1fr 1fr;gap:24px}
+@media print{.wvr-doc{font-size:14px;line-height:1.45}.wvr-doc h2{font-size:1.15rem;margin:18px 0 6px}.wvr-acties,.crumbs,.stamp{display:none!important}.wvr-doc{border:0;padding:0;margin:0}.wvr-factuur{break-before:page}.wvr-doc h2{break-after:avoid}.wvr-sam,.wvr-doc tr{break-inside:avoid}body,main,.wrap{background:#fff!important;box-shadow:none!important}}
