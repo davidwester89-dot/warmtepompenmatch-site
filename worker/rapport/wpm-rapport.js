@@ -15,6 +15,7 @@ const hex = () => [...crypto.getRandomValues(new Uint8Array(16))].map((b) => b.t
 const jaarNL = () => Number(new Date().toLocaleDateString("sv-SE", { timeZone: "Europe/Amsterdam" }).slice(0, 4));
 // Alleen bekende velden van de rekentool bewaren (geen vrije tekst).
 const VELDEN = { type: /^(appartement|tussen|hoek|twee|vrijstaand)$/, bouwjaar: /^(voor1945|1945-1974|1975-1991|1992-2005|2006-2014|vanaf2015)$/, positie: /^(midden|boven|onder)$/, glas: /^(enkel|dubbel|hrpp|triple)$/, ventilatie: /^(natuurlijk|c|d)$/, kieren: /^(tochtig|normaal|dicht)$/, afgifte: /^(oud|lt|vloer)$/ };
+const FUNCTIE = /^(woonkamer|keuken|slaapkamer|werkkamer|badkamer|toilet|hal|zolder)$/;
 const getal = (v, min, max) => { const n = parseFloat(String(v ?? "").replace(",", ".")); return Number.isFinite(n) && n >= min && n <= max ? n : null; };
 export function invoerSchoon(i) {
   if (!i || typeof i !== "object") return null;
@@ -28,6 +29,16 @@ export function invoerSchoon(i) {
   o.iso = { gevel: !!(i.iso && i.iso.gevel), dak: !!(i.iso && i.iso.dak), vloer: !!(i.iso && i.iso.vloer) };
   o.opp = {};
   for (const k of ["gevel", "glas", "dak", "vloer"]) { const n = getal(i.opp && i.opp[k], 0.1, 5000); if (n) o.opp[k] = n; }
+  // kamers (per ruimte rekenen): maximaal 40, alleen bekende functies en getallen
+  if (Array.isArray(i.ruimtes) && i.ruimtes.length) {
+    o.ruimtes = i.ruimtes.slice(0, 40).filter((r) => r && FUNCTIE.test(String(r.functie || ""))).map((r) => {
+      const k = { functie: String(r.functie) };
+      for (const v of ["m2", "gevel", "glas", "dak", "vloer", "buren", "onverwarmd"]) k[v] = getal(r[v], 0, 2000) || 0;
+      const t = getal(r.t, 10, 26); if (t) k.t = t;
+      return k;
+    }).filter((r) => r.m2 > 0);
+    if (!o.ruimtes.length) delete o.ruimtes;
+  }
   return o;
 }
 async function mollie(env, pad, body) {
