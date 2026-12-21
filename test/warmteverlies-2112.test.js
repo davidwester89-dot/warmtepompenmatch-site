@@ -41,3 +41,17 @@ test('wpm-rapport worker: invoer schoon, betaald krijgt factuurnummer, bedrag mo
   assert.equal(await verwerk({ DB }, { id: 'tr_abc123', status: 'paid', method: 'ideal', amount: { currency: 'EUR', value: '39.00' }, metadata: { rapport: k } }), 'betaald');
   assert.match(upd[0][1][6], /^WPM-\d{4}-001$/);
 });
+test('per ruimte: sjabloon dekt het woonoppervlak, kamers warmer dan hal, woning kleiner dan som kamers', async () => {
+  const { sjabloon, perRuimte } = await import('../src/lib/ruimtes.js');
+  const inv = { type: 'tussen', bouwjaar: '1975-1991', m2: 120, lagen: 2 };
+  const k = sjabloon(inv);
+  assert.ok(Math.abs(k.reduce((s, x) => s + x.m2, 0) - 120) < 1);
+  const r = perRuimte(inv, k);
+  assert.ok(r.woning < r.somVertrekken);
+  assert.ok(r.kw > 6 && r.kw < 11, `tussenwoning ${r.kw}`);
+  const woon = r.ruimtes.find((x) => x.functie === 'woonkamer'); const hal = r.ruimtes.find((x) => x.functie === 'hal');
+  assert.equal(woon.t, 22); assert.ok(woon.totaal / woon.m2 > hal.totaal / hal.m2);
+  const { invoerSchoon } = await import('../worker/rapport/wpm-rapport.js');
+  const s = invoerSchoon({ ...inv, ruimtes: [{ functie: 'woonkamer', m2: '30', gevel: '12,5' }, { functie: 'kelder', m2: 5 }] });
+  assert.deepEqual(s.ruimtes, [{ functie: 'woonkamer', m2: 30, gevel: 12.5, glas: 0, dak: 0, vloer: 0, buren: 0, onverwarmd: 0 }]);
+});

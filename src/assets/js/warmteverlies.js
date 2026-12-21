@@ -1,5 +1,6 @@
 // Warmteverliesberekening hele woning. Rekent met ./lib/warmteverlies.js. Niets verlaat de browser.
 import { warmteverlies, advies, geometrie, POST_NAMEN } from './lib/warmteverlies.js';
+import { FUNCTIES, sjabloon, perRuimte } from './lib/ruimtes.js';
 
 const $ = (id) => document.getElementById(id);
 const form = $('wv-form');
@@ -13,7 +14,40 @@ function invoer() {
     type: waarde('type'), bouwjaar: $('wv-bouwjaar').value, m2: $('wv-m2').value, lagen: $('wv-lagen').value, positie: $('wv-positie').value,
     glas: $('wv-glas').value, ventilatie: $('wv-ventilatie').value, kieren: $('wv-kieren').value, binnen: $('wv-binnen').value,
     nachtverlaging: $('wv-nacht').checked, iso: { gevel: $('wv-iso-gevel').checked, dak: $('wv-iso-dak').checked, vloer: $('wv-iso-vloer').checked }, opp,
+    ...(kamers ? { ruimtes: kamers } : {}),
   };
+}
+
+// ---- Per kamer ----
+let kamers = null;
+const VELD = ['m2', 'gevel', 'glas', 'dak', 'vloer', 'buren', 'onverwarmd'];
+const fOpts = (sel) => Object.entries(FUNCTIES).map(([k, f]) => `<option value="${k}"${k === sel ? ' selected' : ''}>${f.naam}</option>`).join('');
+function tekenKamers() {
+  $('wv-r-rijen').innerHTML = kamers.map((k, i) => `<tr data-i="${i}"><td><select data-k="functie" aria-label="Soort kamer ${i + 1}">${fOpts(k.functie)}</select></td>${VELD.map((v) => `<td><input type="text" inputmode="decimal" data-k="${v}" value="${String(k[v] ?? 0).replace('.', ',')}" aria-label="${v} kamer ${i + 1}"></td>`).join('')}<td><input type="text" inputmode="decimal" data-k="t" value="${k.t ?? ''}" placeholder="${FUNCTIES[k.functie].t}" aria-label="Temperatuur kamer ${i + 1}"></td><td class="n" data-uit="${i}"></td><td><button type="button" class="wv-r-weg" data-weg="${i}" aria-label="Verwijder kamer ${i + 1}">×</button></td></tr>`).join('');
+  rekenKamers();
+}
+function rekenKamers() {
+  if (!kamers) return;
+  const w = invoer();
+  const r = perRuimte(w, kamers);
+  r.ruimtes.forEach((x, i) => { const c = document.querySelector(`[data-uit="${i}"]`); if (c) c.textContent = `${nl(x.totaal)} W`; });
+  $('wv-r-kw').textContent = `${nl(r.kw, 1)} kW voor de hele woning`;
+  $('wv-r-sub').textContent = `${nl(r.wm2)} W per m². Opgeteld per kamer: ${nl(r.somVertrekken / 1000, 1)} kW (zo groot moeten de radiatoren samen zijn).`;
+}
+const rStart = $('wv-r-start');
+if (rStart) {
+  const verdeel = () => { kamers = sjabloon(invoer()); $('wv-r').hidden = false; rStart.hidden = true; tekenKamers(); };
+  rStart.addEventListener('click', verdeel);
+  $('wv-r-reset').addEventListener('click', verdeel);
+  $('wv-r-plus').addEventListener('click', () => { kamers.push({ functie: 'slaapkamer', naam: 'Slaapkamer', m2: 10, h: 2.6, gevel: 6, glas: 2, dak: 0, vloer: 0, buren: 0, onverwarmd: 0 }); tekenKamers(); });
+  $('wv-r-rijen').addEventListener('input', (e) => {
+    const tr = e.target.closest('tr'); const k = e.target.dataset.k; if (!tr || !k) return;
+    const i = Number(tr.dataset.i);
+    kamers[i][k] = k === 'functie' ? e.target.value : e.target.value.replace(',', '.');
+    if (k === 'functie') { kamers[i].naam = FUNCTIES[e.target.value].naam; tr.querySelector('[data-k="t"]').placeholder = FUNCTIES[e.target.value].t; }
+    rekenKamers();
+  });
+  $('wv-r-rijen').addEventListener('click', (e) => { const b = e.target.closest('[data-weg]'); if (!b) return; kamers.splice(Number(b.dataset.weg), 1); tekenKamers(); });
 }
 
 const SOORT = {
@@ -41,6 +75,7 @@ function reken() {
   $('wv-posten').innerHTML = rij.map(([p, w]) => `<tr><td>${POST_NAMEN[p]}</td><td>${nl(w)} W</td><td>${nl((w / r.totaal) * 100)}%</td></tr>`).join('') + `<tr class="total"><td>Totaal</td><td>${nl(r.totaal)} W</td><td>100%</td></tr>`;
   const grootste = rij[0] ? POST_NAMEN[rij[0][0]].toLowerCase() : '';
   $('wv-tip').textContent = grootste ? `Het meeste warmte verlies je via: ${grootste}.` : '';
+  rekenKamers();
 }
 form.addEventListener('input', reken);
 form.addEventListener('change', reken);

@@ -831,3 +831,6 @@ a.card:hover .vsl-t{border-color:var(--brand)}
 .wvr-doc .data{width:100%;border-collapse:collapse}.wvr-doc .data td,.wvr-doc .data th{padding:6px 4px;border-bottom:1px solid var(--line);text-align:left}.wvr-doc .data .n{text-align:right;white-space:nowrap}
 .wvr-partijen{display:grid;grid-template-columns:1fr 1fr;gap:24px}
 @media print{.wvr-doc{font-size:14px;line-height:1.45}.wvr-doc h2{font-size:1.15rem;margin:18px 0 6px}.wvr-acties,.crumbs,.stamp{display:none!important}.wvr-doc{border:0;padding:0;margin:0}.wvr-factuur{break-before:page}.wvr-doc h2{break-after:avoid}.wvr-sam,.wvr-doc tr{break-inside:avoid}body,main,.wrap{background:#fff!important;box-shadow:none!important}}
+.wv-ruimtes{margin:24px 0}.wv-r-tabel input,.wv-r-tabel select{width:100%;min-width:64px;font:inherit;font-size:.95rem;padding:6px 8px;border:1.5px solid #c3d0c0;border-radius:var(--r-sm);background:#fff}
+.wv-r-tabel select{min-width:150px}.wv-r-tabel td,.wv-r-tabel th{padding:4px;font-size:.9rem;white-space:nowrap}.wv-r-weg{border:0;background:none;font-size:1.3rem;cursor:pointer;color:var(--bad);min-width:32px;min-height:32px}
+.wv-r-uit{margin-top:12px}
