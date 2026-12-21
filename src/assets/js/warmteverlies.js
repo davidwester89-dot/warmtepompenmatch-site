@@ -84,15 +84,22 @@ reken();
 
 // Betaald rapport: invoer naar wpm-rapport, daarna naar de betaalpagina van Mollie.
 const koop = $('wv-koop-form');
+if (koop && $('wv-zak')) $('wv-zak').addEventListener('change', (e) => { $('wv-zak-velden').hidden = !e.target.checked; if (e.target.checked) $('wv-bedrijf').focus(); });
+const zakelijk = () => {
+  if (!$('wv-zak') || !$('wv-zak').checked) return null;
+  return { bedrijf: $('wv-bedrijf').value.trim(), btwnr: $('wv-btwnr').value.trim(), adres: $('wv-adres').value.trim(), postcode: $('wv-postcode').value.trim(), plaats: $('wv-plaats').value.trim(), land: $('wv-land').value };
+};
 if (koop) koop.addEventListener('submit', async (e) => {
   e.preventDefault();
   const st = $('wv-koop-status'); const knop = koop.querySelector('button');
   const email = $('wv-email').value.trim();
   if (!/^[^\s@]+@[^\s@]+\.[a-z]{2,}$/i.test(email)) { st.textContent = 'Vul een geldig e-mailadres in.'; $('wv-email').focus(); return; }
+  const zak = zakelijk();
+  if (zak && zak.bedrijf.length < 2) { st.textContent = 'Vul je bedrijfsnaam in.'; $('wv-bedrijf').focus(); return; }
   knop.disabled = true; st.textContent = 'Je gaat naar de betaalpagina…';
   try {
     const inv = invoer(); inv.afgifte = $('wv-afgifte').value;
-    const r = await fetch('https://wpm-rapport.matchteller.workers.dev/bestel', { method: 'POST', headers: { 'content-type': 'application/json' }, body: JSON.stringify({ invoer: inv, naam: $('wv-naam').value.trim(), email }) });
+    const r = await fetch('https://wpm-rapport.matchteller.workers.dev/bestel', { method: 'POST', headers: { 'content-type': 'application/json' }, body: JSON.stringify({ invoer: inv, naam: $('wv-naam').value.trim(), email, ...(zak ? { zakelijk: zak } : {}) }) });
     const j = await r.json();
     if (j.ok && /^https:\/\/[a-z0-9.-]*mollie\.com\//.test(j.checkout)) { location.href = j.checkout; return; }
     st.textContent = j.fout === 'nog niet actief' ? 'Het rapport is nog niet te koop. Probeer het later nog eens.' : 'Dat lukte niet. Probeer het nog eens.';
