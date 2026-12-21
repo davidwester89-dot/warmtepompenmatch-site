@@ -94,15 +94,16 @@ if (koop) koop.addEventListener('submit', async (e) => {
   const st = $('wv-koop-status'); const knop = koop.querySelector('button');
   const email = $('wv-email').value.trim();
   if (!/^[^\s@]+@[^\s@]+\.[a-z]{2,}$/i.test(email)) { st.textContent = 'Vul een geldig e-mailadres in.'; $('wv-email').focus(); return; }
+  if (!$('wv-akkoord').checked) { st.textContent = 'Vink aan dat je akkoord gaat met de voorwaarden.'; $('wv-akkoord').focus(); return; }
   const zak = zakelijk();
   if (zak && zak.bedrijf.length < 2) { st.textContent = 'Vul je bedrijfsnaam in.'; $('wv-bedrijf').focus(); return; }
   knop.disabled = true; st.textContent = 'Je gaat naar de betaalpagina…';
   try {
     const inv = invoer(); inv.afgifte = $('wv-afgifte').value;
-    const r = await fetch('https://wpm-rapport.matchteller.workers.dev/bestel', { method: 'POST', headers: { 'content-type': 'application/json' }, body: JSON.stringify({ invoer: inv, naam: $('wv-naam').value.trim(), email, ...(zak ? { zakelijk: zak } : {}) }) });
+    const r = await fetch('https://wpm-rapport.matchteller.workers.dev/bestel', { method: 'POST', headers: { 'content-type': 'application/json' }, body: JSON.stringify({ invoer: inv, naam: $('wv-naam').value.trim(), email, akkoord: true, ...(zak ? { zakelijk: zak } : {}) }) });
     const j = await r.json();
     if (j.ok && /^https:\/\/[a-z0-9.-]*mollie\.com\//.test(j.checkout)) { location.href = j.checkout; return; }
-    st.textContent = j.fout === 'nog niet actief' ? 'Het rapport is nog niet te koop. Probeer het later nog eens.' : 'Dat lukte niet. Probeer het nog eens.';
+    st.textContent = j.fout === 'akkoord' ? 'Vink aan dat je akkoord gaat met de voorwaarden.' : j.fout === 'nog niet actief' ? 'Het rapport is nog niet te koop. Probeer het later nog eens.' : 'Dat lukte niet. Probeer het nog eens.';
   } catch { st.textContent = 'Dat lukte niet. Controleer je verbinding en probeer het nog eens.'; }
   knop.disabled = false;
 });
