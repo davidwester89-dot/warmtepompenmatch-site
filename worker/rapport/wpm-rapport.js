@@ -1,6 +1,7 @@
 // wpm-rapport: betaald warmteverliesrapport (€ 39 incl. btw) voor warmtepompenmatch.nl via Mollie.
 // Geen sleutels in de code: secret MOLLIE_KEY (Mollie-profiel WarmtepompenMatch). D1-binding DB (klikteller), tabel wpm_rapport.
 // POST /bestel          {invoer, naam, email, zakelijk?} -> rij in wpm_rapport + Mollie-betaling; antwoord {ok, checkout}
+// GET  /verkoper       vestigingsadres voor /voorwaarden/ (alleen adres + postcode/plaats, geen btw-id)
 // GET  /status/<sleutel> stand voor /warmteverliesberekening/rapport/; na betaling ook invoer, factuurnummer en verkoper
 // POST /mollie/webhook   Mollie meldt een statuswijziging; we halen de betaling zelf op bij Mollie
 // Met een testsleutel (test_…) kunnen alleen testbestellingen (e-mail op @matchcheck.nl of @warmtepompenmatch.nl) betalen.
@@ -99,6 +100,11 @@ export default {
       } catch (e) { return new Response("", { status: 503 }); }
       return new Response("", { status: 200 });
     }
+    if (u.pathname === "/verkoper" && req.method === "GET") {
+      let v = [];
+      try { const r = await env.DB.prepare(`SELECT waarde FROM instelling WHERE sleutel = 'factuur_verkoper'`).first(); v = String((r && r.waarde) || "").split("|").slice(1, 3).map((x) => schoon(x, 100)); } catch (e) {}
+      return json({ ok: true, verkoper: v });
+    }
     if (u.pathname === "/bestel" && req.method === "POST") {
       let d = null; try { d = await req.json(); } catch (e) {}
       const invoer = invoerSchoon(d && d.invoer);
@@ -107,10 +113,12 @@ export default {
       if (!/^[^\s@]+@[^\s@]+\.[a-z]{2,}$/i.test(email)) return json({ ok: false, fout: "email" }, 400);
       if (test && !isTest(email)) return json({ ok: false, fout: "nog niet actief" }, 503);
       const zak = d && d.zakelijk ? zakelijkSchoon(d.zakelijk) : null;
+      // akkoord met voorwaarden + (consument) directe levering en verlies herroepingsrecht, art. 6:230p sub g BW
+      if (!d || d.akkoord !== true) return json({ ok: false, fout: "akkoord" }, 400);
       if (d && d.zakelijk && !zak) return json({ ok: false, fout: "bedrijf" }, 400);
       const vl = await verlegd(zak), prijs = vl ? EXCL : PRIJS;
       const sleutel = hex(), nu = new Date().toISOString();
-      await env.DB.prepare(`INSERT INTO wpm_rapport (sleutel, tijd, invoer, naam, email, incl, test, zakelijk, verlegd) VALUES (?1, ?2, ?3, ?4, ?5, ?6, ?7, ?8, ?9)`).bind(sleutel, nu, JSON.stringify(invoer), naam || null, email, prijs, isTest(email) ? 1 : 0, zak ? JSON.stringify(zak) : null, vl ? 1 : 0).run();
+      await env.DB.prepare(`INSERT INTO wpm_rapport (sleutel, tijd, invoer, naam, email, incl, test, zakelijk, verlegd, akkoord) VALUES (?1, ?2, ?3, ?4, ?5, ?6, ?7, ?8, ?9, ?10)`).bind(sleutel, nu, JSON.stringify(invoer), naam || null, email, prijs, isTest(email) ? 1 : 0, zak ? JSON.stringify(zak) : null, vl ? 1 : 0, `voorwaarden v1 + directe levering, ${nu}`).run();
       const r = await mollie(env, "payments", { amount: { currency: "EUR", value: bedrag(prijs) }, description: "Warmteverliesrapport WarmtepompenMatch", redirectUrl: `${SITE}/warmteverliesberekening/rapport/?k=${sleutel}`, webhookUrl: `${ZELF}/mollie/webhook`, locale: "nl_NL", metadata: { rapport: sleutel } });
       const link = r.ok && r.j && r.j._links && r.j._links.checkout && r.j._links.checkout.href;
       if (!link || !/^https:\/\/[a-z0-9.-]*mollie\.com\//.test(link)) return json({ ok: false, fout: "betaling", mollie: schoon(r.j && (r.j.detail || r.j.title), 160) || null }, 502);

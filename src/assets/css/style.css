@@ -837,3 +837,4 @@ a.card:hover .vsl-t{border-color:var(--brand)}
 .wv-r-tabel select{min-width:150px}.wv-r-tabel td,.wv-r-tabel th{padding:4px;font-size:.9rem;white-space:nowrap}.wv-r-weg{border:0;background:none;font-size:1.3rem;cursor:pointer;color:var(--bad);min-width:32px;min-height:32px}
 .wv-r-uit{margin-top:12px}
 .wv-link{margin:24px 0;border-left:4px solid var(--green)}.wv-link h2{margin-top:0}
+.wv-akkoord{display:flex;gap:8px;align-items:flex-start;margin:8px 0 14px;font-size:.92rem}.wv-akkoord input{width:auto!important;margin-top:.25em}
