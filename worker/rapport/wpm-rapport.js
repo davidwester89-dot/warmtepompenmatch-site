@@ -89,7 +89,7 @@ export default {
       await env.DB.prepare(`INSERT INTO wpm_rapport (sleutel, tijd, invoer, naam, email, incl, test) VALUES (?1, ?2, ?3, ?4, ?5, ?6, ?7)`).bind(sleutel, nu, JSON.stringify(invoer), naam || null, email, PRIJS, isTest(email) ? 1 : 0).run();
       const r = await mollie(env, "payments", { amount: { currency: "EUR", value: bedrag(PRIJS) }, description: "Warmteverliesrapport WarmtepompenMatch", redirectUrl: `${SITE}/warmteverliesberekening/rapport/?k=${sleutel}`, webhookUrl: `${ZELF}/mollie/webhook`, locale: "nl_NL", metadata: { rapport: sleutel } });
       const link = r.ok && r.j && r.j._links && r.j._links.checkout && r.j._links.checkout.href;
-      if (!link || !/^https:\/\/[a-z0-9.-]*mollie\.com\//.test(link)) return json({ ok: false, fout: "betaling" }, 502);
+      if (!link || !/^https:\/\/[a-z0-9.-]*mollie\.com\//.test(link)) return json({ ok: false, fout: "betaling", mollie: schoon(r.j && (r.j.detail || r.j.title), 160) || null }, 502);
       await env.DB.prepare(`UPDATE wpm_rapport SET mollie_id = ?2, mollie_status = ?3, pogingen = 1 WHERE sleutel = ?1`).bind(sleutel, r.j.id, schoon(r.j.status || "open", 20)).run();
       return json({ ok: true, checkout: link });
     }
