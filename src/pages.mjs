@@ -301,7 +301,7 @@ export const TAAL21_PADEN = new Set(['/merken/nefit-bosch/', '/warmtepomp-keuzeh
 export const ZOEK20_UPD = '2026-12-20';
 // Zoekronde 21-12 (punt 2): vs-pagina Daikin/Mitsubishi met modellen (Altherma vs Ecodan) en airco (GSC: 'daikin of mitsubishi airco' pos 78, 'daikin altherma 3 of mitsubishi ecodan' pos 31).
 export const ZOEK21_UPD = '2026-12-21';
-export const ZOEK21_PADEN = new Set(['/vergelijken/daikin-vs-mitsubishi-electric/']);
+export const ZOEK21_PADEN = new Set(['/vergelijken/daikin-vs-mitsubishi-electric/', '/', '/blog/cv-ketel-huren-of-kopen/' /* lease-sectie + BKR (GSC 'cv ketel leasen' pos 17-29) */, '/hybride-of-all-electric/' /* inlink beste all-electric */, '/blog/']);
 export const ZOEK20_PADEN = new Set(['/merken/daikin/', '/merken/vaillant/', '/merken/mitsubishi-electric/', '/merken/nefit-bosch/', '/merken/panasonic/', '/warmtepomp-geluid/', '/warmtepomp-kosten/', '/blog/lucht-lucht-warmtepomp-kosten/']);
 export const TAAL20_PADEN = new Set(['/blog/vaillant-hybride-warmtepomp/', '/blog/hybride-cv-ketel-kosten/', '/blog/daikin-thermostaat-warmtepomp/', '/merken/vaillant/' /* GSC 20-12: link naar Vaillant-hybrideblog bovenaan (kannibalisatie 'vaillant hybride') */]);
 export const TH18_UPD = '2026-12-18';
@@ -754,7 +754,7 @@ export const hybrideAe = {
 <h2>Kies hybride als</h2><ul><li>je huis matig of slecht geïsoleerd is;</li><li>je budget onder de € 10.000 ligt;</li><li>je eerst wilt isoleren en later volledig elektrisch wilt (kies dan "all-electric ready").</li></ul>
 <h2>Kies all-electric als</h2><ul><li>je huis minstens redelijk geïsoleerd is (Rc 2,5 in dak en vloer, geïsoleerde spouw, hr++-glas). Kosten van die stappen: <a href="https://verduurzaammatch.nl/spouwmuurisolatie-kosten/">spouw</a>, <a href="https://verduurzaammatch.nl/dakisolatie-kosten/">dak</a> en <a href="https://verduurzaammatch.nl/vloerisolatie-kosten/">vloer</a> op VerduurzaamMatch. Milieu Centraal: huizen van 1992 tot 2000 zijn vaak redelijk geïsoleerd, vanaf 2000 beter en vanaf 2009 goed tot zeer goed. Bij oudere huizen hangt het af van wat er later is verbeterd;</li><li>je helemaal van het gas af wilt;</li><li>je ruimte hebt voor een boilervat: ongeveer 80 liter voor 2 personen, 150 liter voor 4 en 220 liter voor 6.</li></ul>
 ${partnerBlok('Wil je eerst isoleren, dan is Essent Isolatie een partner voor die stap.', essentIsolatieKnop('hybride-ae'))}
-<h2>Welke merken leveren wat?</h2><p><strong>Hybride:</strong> ${typeLijst('hybride')}. Lees ook <a href="/blog/beste-hybride-warmtepomp/">welke hybride warmtepomp het beste bij je huis past</a>.</p><p><strong>All-electric:</strong> ${typeLijst('allelectric')}.</p><p><strong>Bodem:</strong> ${typeLijst('bodem')}.</p>
+<h2>Welke merken leveren wat?</h2><p><strong>Hybride:</strong> ${typeLijst('hybride')}. Lees ook <a href="/blog/beste-hybride-warmtepomp/">welke hybride warmtepomp het beste bij je huis past</a>.</p><p><strong>All-electric:</strong> ${typeLijst('allelectric')}. Lees ook <a href="/blog/beste-all-electric-warmtepomp/">welke all-electric warmtepomp het beste bij je huis past</a>.</p><p><strong>Bodem:</strong> ${typeLijst('bodem')}.</p>
 ${leadCta('hybride', 'gids_hae')}${faqHtml(haeFaq)}${matchCta('Wat past bij jouw huis?')}${bron(B('mcHybride', 'mcVolledig', 'rvo2026'))}</article>`,
 };
 

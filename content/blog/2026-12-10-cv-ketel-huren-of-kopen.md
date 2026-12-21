@@ -1,14 +1,15 @@
 ---
-title: Cv-ketel huren of kopen: wat is voordeliger in 2026?
-seo_title: Cv-ketel huren of kopen: kosten en wat voordeliger is
-description: Cv-ketel huren, leasen of kopen? Wat elke keuze over 12 jaar kost, waar je op let in een huurcontract en wanneer een hybride warmtepomp erbij slim is.
+title: Cv-ketel huren, leasen of kopen: wat is voordeliger in 2026?
+seo_title: Cv-ketel huren, leasen of kopen: kosten in 2026
+description: Cv-ketel huren, leasen of kopen? Wat elke keuze kost, wat lease per maand kost, hoe het zit met BKR en wanneer een hybride warmtepomp erbij slim is.
 date: 2026-12-10
-updated: 2026-12-10
-checked: 2026-12-10
+updated: 2026-12-21
+checked: 2026-12-21
 tools: /warmtepomp-keuzehulp/, /terugverdientijd-berekenen/
 sources:
 - Consumentenbond: Cv-ketel huren, leasen of kopen | https://www.consumentenbond.nl/cv-ketel/cv-ketel-kopen-of-huren
 - Consumentenbond: Kosten cv-ketel | https://www.consumentenbond.nl/cv-ketel/kosten
+- MAX Vandaag: Een nieuwe cv-ketel kopen, huren of leasen | https://www.maxvandaag.nl/sessies/themas/consument/een-nieuwe-cv-ketel-kopen-huren-of-leasen-dit-zijn-de-voor-en-nadelen/
 - Milieu Centraal: Hybride warmtepomp | https://www.milieucentraal.nl/energie-besparen/duurzaam-verwarmen-en-koelen/hybride-warmtepomp/
 - RVO: ISDE voor een warmtepomp (woningeigenaren) | https://www.rvo.nl/subsidies-financiering/isde/woningeigenaren/warmtepomp
 - Rijksoverheid: slimme en hybride warmtepompen vanaf 2029 de standaard | https://www.rijksoverheid.nl/actueel/nieuws/2026/10/07/slimme-en-hybride-warmtepompen-vanaf-2029-de-nieuwe-standaard
@@ -50,11 +51,21 @@ Zo zien de drie routes eruit over 12 jaar, volgens het rekenvoorbeeld van de Con
 
 Dit zijn schattingen. Prijzen van ketels, installatie, onderhoud en huurcontracten verschillen flink. Leg daarom je eigen offerte en je eigen huurcontract naast deze tabel.
 
-## Hoe werkt een cv-ketel leasen?
+## Cv-ketel leasen: hoe werkt het en wat kost het?
 
-Leasen lijkt op huren, met één verschil: aan het eind van de looptijd is de ketel van jou. Een leasecontract loopt meestal 5 jaar of langer. Het rentedeel is aftrekbaar als de woning je hoofdverblijf is.
+Leasen lijkt op huren, met één verschil: aan het eind van de looptijd is de ketel van jou. Je betaalt een vast bedrag per maand. MAX Vandaag noemt voor huren en leasen meestal **€ 25 tot € 50 per maand**. Dit zegt de Consumentenbond over leasen:
 
-Volgens de Consumentenbond is leasen duurder dan kopen, en bieden steeds minder bedrijven het aan.
+- **Looptijd:** meestal 5 jaar of langer. Een ketel gaat gemiddeld zo'n 15 jaar mee.
+- **Eigendom:** na de laatste termijn is de ketel van jou.
+- **Onderhoud:** een all-in onderhoudscontract zit er meestal bij.
+- **Rente:** het rentedeel is aftrekbaar als de woning je hoofdverblijf is. Daardoor is leasen voordeliger dan huren.
+- **Nadelen:** leasen is duurder dan kopen, en je hebt weinig of geen keuze in merk, type en installateur.
+
+Steeds minder bedrijven bieden leasen aan. Een totaalbedrag over de looptijd noemt de Consumentenbond niet, dus vraag het aanbod altijd als totaalbedrag op en leg het naast de tabel hierboven.
+
+### Leasen, huurkoop en BKR
+
+Leasen is in feite een lening. MAX Vandaag waarschuwt daarom dat er een BKR-registratie kan volgen, en raadt aan de aanbieder daarnaar te vragen. Huurkoop werkt in de praktijk hetzelfde: je betaalt termijnen en de ketel wordt aan het eind van jou. Bij gewone huur blijft de ketel van de aanbieder; een BKR-registratie noemt MAX Vandaag alleen bij lease. Twijfel je, vraag het dan vóór je tekent na.
 
 ## Waar let je op in een huurcontract?
 
@@ -88,6 +99,12 @@ De Consumentenbond rekent met zo'n € 30 tot € 35 per maand, inclusief onderh
 
 ### Wat kost een nieuwe cv-ketel inclusief installatie?
 Gemiddeld € 1.600 tot € 3.400, volgens de Consumentenbond. Een goede ketel kost € 1.000 tot € 1.200 en de installatie al snel zo'n € 600.
+
+### Wat kost een cv-ketel leasen per maand?
+MAX Vandaag noemt voor huren en leasen meestal € 25 tot € 50 per maand. Een leasecontract loopt volgens de Consumentenbond meestal 5 jaar of langer en is duurder dan kopen. Vraag altijd het totaalbedrag over de hele looptijd.
+
+### Kom je bij cv-ketel leasen in het BKR?
+Dat kan. Leasen is in feite een lening, en MAX Vandaag raadt aan de aanbieder te vragen of er een BKR-registratie volgt. Bij gewone huur blijft de ketel van de aanbieder.
 
 ### Wat is het verschil tussen een cv-ketel huren en leasen?
 Bij huur blijft de ketel van de aanbieder. Bij lease is de ketel aan het eind van de looptijd van jou. Leasecontracten lopen meestal 5 jaar of langer en zijn duurder dan kopen.
