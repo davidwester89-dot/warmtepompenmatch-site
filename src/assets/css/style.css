@@ -694,7 +694,8 @@ footer.site .fine{color:var(--foot-c);border-top:1px solid rgba(255,255,255,.14)
   .kop-na .kop-ico{width:152px;height:152px}
   .kop-na .kop-ico svg{width:152px;height:152px}
   article.prose:has(.kopkolom),article:has(.kopkolom),article.met-iconen{max-width:none}
-  article.met-iconen>h2{float:left;width:190px;clear:both;margin:1.75em 40px .4em 0}
+  article.met-iconen>h2{float:left;width:190px;clear:both;margin:1.75em 40px .4em 0;hyphens:auto;-webkit-hyphens:auto;overflow-wrap:break-word}
+  .kopkolom .kop-side h2,.kopkolom .kop-side .sec-head{hyphens:auto;-webkit-hyphens:auto;overflow-wrap:break-word}
   article.met-iconen .kop-na{display:block;margin:1.75em 0 0}
   article.met-iconen .kop-na .kop-ico{float:left;clear:left;width:152px;height:152px;margin:.2em 48px 1em 0}
   article.met-iconen .kop-na .kop-ico svg{width:152px;height:152px}
