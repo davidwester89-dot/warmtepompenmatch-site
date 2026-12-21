@@ -813,3 +813,9 @@ a.card:hover .vsl-t{border-color:var(--brand)}
 .topofferte{margin:.9rem 0 1.25rem}
 .topofferte .btn{min-height:48px;font-size:1.05rem}
 @media(max-width:600px){.topofferte .btn{width:100%}}
+/* Warmteverliesberekening 21-12 */
+.wv-label{display:inline-block;border-radius:99px;padding:3px 12px;font-size:.92rem;font-weight:700}
+.wv-label.laag{background:var(--green-soft);color:var(--ok)}.wv-label.gemiddeld{background:#fbf0dc;color:var(--warn)}.wv-label.hoog{background:#f8e3e3;color:var(--bad)}
+#wv-posten td:nth-child(2){text-align:right;font-variant-numeric:tabular-nums}
+.wv-meer{margin-top:8px}.wv-meer summary{cursor:pointer;font-weight:700;min-height:44px;display:flex;align-items:center}
+#wv-form fieldset.q .check{display:flex;margin:4px 0}

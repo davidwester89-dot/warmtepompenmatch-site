@@ -17,6 +17,7 @@ import { PRIJS_LBL, PRIJSLIJST, prijsCel, peerst, ptag, isPartner, M, by, bron, 
 import { leadCta, privacyOffertes } from './offerte.mjs';
 import { LEADS_AAN } from './leads.config.mjs';
 import { MODELLEN, QUATT, POSTEN as OC_POSTEN } from './lib/offertecheck.js';
+import { warmteverlies, advies as wvAdvies, WONINGTYPES, BOUWJAREN, GLAS, VENTILATIE, KIEREN } from './lib/warmteverlies.js';
 import { VS3, VS3_UPD, rijen as vs3Rijen, standaardFaq, LBL, NIET_VERGELIJKBAAR } from './vs-reeks.mjs';
 // Checklistscores weggehaald (29-10-2026): bijgewerkt-datum, lastmod en dateModified van alle pagina's die een score toonden.
 // (Daarvoor: quatt, remeha, vaillant en nefitbosch 2026-10-26, de rest 2026-10-17.)
@@ -1018,6 +1019,77 @@ ${faqHtml(ocFaq)}
 ${bron(B('mcHybride', 'mcVolledig', 'rvoWp', 'rvo2027'))}</section>`,
 };
 
+// ---- Warmteverliesberekening hele woning (21-12-2026, gratis tool; rekent in de browser, niets opslaan) ----
+export const WARMTEVERLIES_UPD = '2026-12-21';
+export const WARMTEVERLIES_PADEN = new Set(['/gidsen/', '/warmteverliesberekening/']); // L7: hub krijgt kaart naar de nieuwe rekentool
+const wvFaq = [
+  ['Wat is een warmteverliesberekening?', 'Een berekening van hoeveel warmte je huis verliest op een koude dag, uitgedrukt in watt of kilowatt. In Nederland rekent men met een buitentemperatuur van -10 °C (ISSO 51). Het warmteverlies is de basis voor het vermogen van je warmtepomp: te klein en het huis wordt niet warm, te groot en de warmtepomp slaat steeds aan en uit, wat rendement en levensduur kost.'],
+  ['Wat kost een warmteverliesberekening laten maken?', 'Een berekening door een adviesbureau kost voor een bestaande woning ongeveer € 130 tot € 820 inclusief btw. Een berekening van de hele woning vanaf tekening zit aan de onderkant, een berekening per ruimte met opname bij je thuis aan de bovenkant. Met deze rekentool krijg je gratis een eerste schatting voor de hele woning.'],
+  ['Hoe nauwkeurig is deze rekentool?', 'Het is een schatting voor de hele woning. We rekenen met typische isolatiewaarden per bouwjaar en schatten de oppervlakken van gevels, ramen, dak en vloer uit je woningtype. Ken je de echte oppervlakken, vul ze dan in bij Eigen maten. Voor vloerverwarming of het kiezen van radiatoren per kamer heb je een berekening per ruimte nodig.'],
+  ['Hoeveel watt per m² is normaal?', 'Een nieuwe woning verliest ongeveer 25 tot 35 W per m², een woning uit de jaren 80 of 90 die goed is nageïsoleerd 40 tot 60 W per m². Een oud, niet geïsoleerd huis kan boven de 100 W per m² komen. De vuistregel van 50 W per m² zit er bij nieuwe huizen vaak twee keer naast.'],
+  ['Welk vermogen warmtepomp heb ik nodig?', 'Voor een all-electric warmtepomp moet het vermogen bij -10 °C buiten minstens even groot zijn als het warmteverlies. Let op: fabrikanten noemen vaak het vermogen bij +7 °C, dat is hoger. Een hybride warmtepomp hoeft maar 40 tot 50% van het warmteverlies te leveren, de cv-ketel springt bij op de koudste dagen. Bereken je ISDE per vermogen met de <a href="/isde-subsidie-berekenen/">ISDE-rekentool</a>.'],
+  ['Moet de installateur een warmteverliesberekening maken?', 'Het is niet verplicht voor de ISDE-subsidie, maar een goede installateur rekent het vermogen uit voordat hij een offerte maakt. Staat er geen berekening of onderbouwing van het vermogen in je offerte, vraag er dan naar. Check je offerte met de <a href="/warmtepomp-offerte-check/">gratis offertecheck</a>.'],
+  ['Slaan jullie mijn gegevens op?', 'Nee. De berekening gebeurt helemaal in je eigen browser. We sturen niets naar een server en vragen geen adres of e-mail.'],
+];
+const wvSel = (o, def) => Object.entries(o).map(([k, v]) => `<option value="${k}"${k === def ? ' selected' : ''}>${esc(v.naam)}</option>`).join('');
+const WV_EMBED = `<p>Hoeveel warmte verliest je huis? Reken het uit met de <a href="https://warmtepompenmatch.nl/warmteverliesberekening/">gratis warmteverliesberekening van WarmtepompenMatch</a>.</p>`;
+const WV_VB = [
+  ['Appartement uit 2000, 80 m²', { type: 'appartement', bouwjaar: '1992-2005', m2: 80 }],
+  ['Tussenwoning uit 1985, 120 m², HR++ glas', { type: 'tussen', bouwjaar: '1975-1991', m2: 120, lagen: 2 }],
+  ['Twee-onder-een-kap uit 1998, 150 m²', { type: 'twee', bouwjaar: '1992-2005', m2: 150, lagen: 2 }],
+  ['Jaren-30-hoekwoning, 140 m², nageïsoleerd', { type: 'hoek', bouwjaar: 'voor1945', m2: 140, lagen: 3, iso: { gevel: 1, dak: 1, vloer: 1 } }],
+  ['Vrijstaand uit 2018, 160 m², balansventilatie', { type: 'vrijstaand', bouwjaar: 'vanaf2015', m2: 160, lagen: 2, glas: 'triple', ventilatie: 'd', kieren: 'dicht' }],
+];
+const wvVbTabel = () => `<div class="table-wrap"><table class="data stack"><caption class="sr-only">Voorbeelden warmteverlies per woning</caption><thead><tr><th scope="col">Woning</th><th scope="col">Warmteverlies</th><th scope="col">Per m²</th><th scope="col">All-electric</th><th scope="col">Hybride</th></tr></thead><tbody>${WV_VB.map(([n, i]) => { const r = warmteverlies(i); const a = wvAdvies(r); return `<tr><th scope="row">${esc(n)}</th><td class="n" data-l="Warmteverlies">${r.kw.toLocaleString('nl-NL', { maximumFractionDigits: 1, minimumFractionDigits: 1 })} kW</td><td class="n" data-l="Per m²">${Math.round(r.wm2)} W</td><td class="n" data-l="All-electric">${a.allelectric} kW</td><td class="n" data-l="Hybride">${a.hybride} kW</td></tr>`; }).join('')}</tbody></table></div>`;
+const WV0 = warmteverlies({ type: 'tussen', bouwjaar: '1975-1991', m2: 120, lagen: 2 });
+const WVA0 = wvAdvies(WV0);
+export const warmteverliesTool = {
+  path: '/warmteverliesberekening/', title: 'Warmteverliesberekening woning: gratis rekentool (ISSO 51)', lastmod: WARMTEVERLIES_UPD, h1: 'Warmteverliesberekening voor je woning', crumb: 'Warmteverliesberekening', og: 'home', noCta: false,
+  description: 'Bereken gratis het warmteverlies van je huis bij -10 °C en zie welk vermogen warmtepomp je nodig hebt: hybride of all-electric, met opbouw per post.',
+  stamp: { updated: WARMTEVERLIES_UPD },
+  scripts: ['/js/warmteverlies.js'],
+  schema: [
+    { '@context': 'https://schema.org', '@type': 'WebApplication', name: 'Warmteverliesberekening woning', applicationCategory: 'UtilitiesApplication', operatingSystem: 'Web', url: SITE.domain + '/warmteverliesberekening/', description: 'Bereken het warmteverlies van je woning en het vermogen van je warmtepomp.', inLanguage: 'nl-NL', offers: { '@type': 'Offer', price: '0', priceCurrency: 'EUR' }, publisher: ORG, datePublished: WARMTEVERLIES_UPD, dateModified: WARMTEVERLIES_UPD },
+    faqSchema(wvFaq),
+  ],
+  body: `<h1>Warmteverliesberekening voor je woning</h1><p class="lead">Een warmtepomp is een maatpak: het vermogen moet passen bij hoeveel warmte je huis verliest. Vul je woning in en zie in een minuut je warmteverlies bij -10 °C, welk vermogen je nodig hebt en waar de warmte weglekt.</p>
+<div class="grid calc">
+<form class="calc-form card" id="wv-form" novalidate>
+<fieldset class="q"><legend>Soort woning</legend><div class="opts">${Object.entries(WONINGTYPES).map(([k, v]) => `<label><input type="radio" name="type" value="${k}"${k === 'tussen' ? ' checked' : ''}><span>${woningIcoon(k)}${esc(v.naam)}</span></label>`).join('')}</div></fieldset>
+<div class="field"><label for="wv-bouwjaar">Bouwjaar</label><select id="wv-bouwjaar" name="bouwjaar">${wvSel(BOUWJAREN, '1975-1991')}</select></div>
+<div class="field"><label for="wv-m2">Woonoppervlak (verwarmd)</label><div class="inline"><input type="text" inputmode="decimal" id="wv-m2" name="m2" value="120"><span class="unit">m²</span></div><span class="hint">Staat op je energielabel of in de WOZ-gegevens (gebruiksoppervlakte).</span></div>
+<div class="field" id="wv-lagen-veld"><label for="wv-lagen">Aantal verdiepingen</label><select id="wv-lagen" name="lagen"><option value="1">1</option><option value="2" selected>2</option><option value="3">3 (met verwarmde zolder)</option></select></div>
+<div class="field" id="wv-positie-veld" hidden><label for="wv-positie">Ligging appartement</label><select id="wv-positie" name="positie"><option value="midden">Tussen andere woningen</option><option value="boven">Bovenste verdieping (eigen dak)</option><option value="onder">Begane grond (eigen vloer)</option></select></div>
+<fieldset class="q"><legend>Wat is er nageïsoleerd?</legend><label class="check"><input type="checkbox" id="wv-iso-gevel"><span>Spouwmuur of gevel</span></label><label class="check"><input type="checkbox" id="wv-iso-dak"><span>Dak</span></label><label class="check"><input type="checkbox" id="wv-iso-vloer"><span>Vloer of bodem</span></label><span class="hint">Alleen aanvinken als het later is geïsoleerd. Wat bij de bouw al geïsoleerd was, zit in het bouwjaar.</span></fieldset>
+<div class="field"><label for="wv-glas">Ramen</label><select id="wv-glas" name="glas">${wvSel(GLAS, 'hrpp')}</select></div>
+<div class="field"><label for="wv-ventilatie">Ventilatie</label><select id="wv-ventilatie" name="ventilatie">${wvSel(VENTILATIE, 'c')}</select></div>
+<div class="field"><label for="wv-kieren">Tocht en kieren</label><select id="wv-kieren" name="kieren">${wvSel(KIEREN, 'normaal')}</select></div>
+<div class="field"><label for="wv-afgifte">Verwarming in huis</label><select id="wv-afgifte" name="afgifte"><option value="oud">Gewone radiatoren</option><option value="lt">Grote of lage-temperatuurradiatoren</option><option value="vloer">Vloerverwarming</option></select></div>
+<details class="wv-meer"><summary>Meer instellingen en eigen maten</summary>
+<div class="field"><label for="wv-binnen">Binnentemperatuur</label><div class="inline"><input type="text" inputmode="decimal" id="wv-binnen" name="binnen" value="20"><span class="unit">°C</span></div></div>
+<label class="check"><input type="checkbox" id="wv-nacht"><span>Ik zet de thermostaat 's nachts lager (opwarmtoeslag)</span></label>
+<p class="hint">Ken je de echte oppervlakken? Vul ze in, anders rekenen we met de schatting.</p>
+<div class="oc-grid">${[['gevel', 'Gevels zonder ramen'], ['glas', 'Ramen en deuren'], ['dak', 'Dak'], ['vloer', 'Begane grondvloer']].map(([k, n]) => `<div class="field"><label for="wv-opp-${k}">${n}</label><div class="inline"><input type="text" inputmode="decimal" id="wv-opp-${k}" name="opp-${k}"><span class="unit">m²</span></div></div>`).join('')}</div>
+</details>
+</form>
+<aside class="card result" id="wv-result" aria-live="polite"><h2>Jouw warmteverlies</h2><p class="big" id="wv-kw">${WV0.kw.toLocaleString('nl-NL', { maximumFractionDigits: 1, minimumFractionDigits: 1 })} kW</p><p class="sub" id="wv-wm2">${Math.round(WV0.wm2)} W per m² bij -10 °C buiten en 20 °C binnen</p><p><span class="wv-label ${WVA0.label}" id="wv-label">Gemiddeld warmteverlies</span></p>
+<table class="kv"><caption class="sr-only">Vermogen warmtepomp</caption><tbody><tr><td>All-electric warmtepomp, vermogen bij -10 °C</td><td id="wv-ae">${WVA0.allelectric} kW</td></tr><tr><td>Hybride warmtepomp</td><td id="wv-hy">${WVA0.hybride} kW</td></tr></tbody></table>
+<p id="wv-soort"></p>
+<details open><summary>Waar lekt de warmte weg?</summary><table class="kv"><caption class="sr-only">Opbouw warmteverlies</caption><tbody id="wv-posten"></tbody></table><p class="sub" id="wv-tip"></p></details>
+<p class="sub">Een schatting voor de hele woning, geen berekening per ruimte.</p></aside>
+</div>
+${leadCta('hybride', 'warmteverlies')}
+<section class="prose"><h2>Waarom een warmteverliesberekening zo belangrijk is</h2><p>Bij een cv-ketel maakte het vermogen weinig uit: een ketel van 24 kW kan bijna elk huis warm stoken. Een warmtepomp werkt anders. Is hij te klein, dan wordt het op koude dagen niet warm en springt het elektrische element bij, en dat is duur. Is hij te groot, dan slaat hij steeds aan en uit. Dat kost rendement en slijt de compressor. Veel huiseigenaren vertrouwen op het vermogen dat de installateur kiest, zonder te weten waar dat op gebaseerd is. Met je eigen warmteverlies kun je de offerte controleren.</p>
+<h2>Zo rekent deze tool</h2><p>We volgen de opbouw van ISSO 51, de Nederlandse methode voor het warmteverlies van woningen:</p><ul><li><strong>Transmissie:</strong> per gevel, raam, dak en vloer de isolatiewaarde (U-waarde) maal het oppervlak maal het temperatuurverschil, met een toeslag voor koudebruggen. De vloer telt minder mee, omdat de kruipruimte warmer is dan de buitenlucht.</li><li><strong>Ventilatie en infiltratie:</strong> de verse lucht die je huis binnenkomt via roosters, ventilatie en kieren moet ook worden opgewarmd. Balansventilatie met warmteterugwinning scheelt hier veel.</li><li><strong>Ontwerpcondities:</strong> -10 °C buiten en 20 °C binnen, tenzij je iets anders kiest.</li></ul><p>De isolatiewaarden per bouwjaar zijn typische waarden voor Nederlandse woningen. De oppervlakken schatten we uit je woonoppervlak, het aantal verdiepingen en het woningtype. Een kwart van de gevel rekenen we als raam of deur.</p>
+<h2>Voorbeelden: warmteverlies per woning</h2><p>Zo komt de rekentool uit voor vijf veelvoorkomende woningen (verder standaardinstellingen):</p>${wvVbTabel()}
+<h2>Wat kost een warmteverliesberekening laten maken?</h2><p>Een adviesbureau rekent voor een bestaande woning ongeveer € 130 tot € 820 inclusief btw. Het verschil zit in de aanpak: een berekening van de hele woning vanaf de bouwtekening is het goedkoopst, een berekening per ruimte met een opname bij je thuis het duurst. Een berekening per ruimte heb je nodig als je vloerverwarming laat aanleggen of radiatoren per kamer wilt kiezen. Wil je alleen weten welk vermogen warmtepomp past, dan geeft deze rekentool je gratis een goede eerste schatting.</p>
+<h2>Hybride of all-electric?</h2><p>Een <strong>hybride warmtepomp</strong> werkt samen met je cv-ketel. Hij hoeft maar 40 tot 50% van het warmteverlies te leveren en doet dan toch het grootste deel van het jaar het werk. Een <strong>all-electric warmtepomp</strong> verwarmt alles zelf en moet bij -10 °C het hele warmteverlies leveren. Dat gaat het best boven 40 tot 60 W per m² niet meer zonder eerst te isoleren, en met radiatoren die genoeg warmte geven bij lage temperatuur. Twijfel je? De <a href="/warmtepomp-keuzehulp/">keuzehulp</a> zet het op een rij, en in <a href="/hybride-of-all-electric/">hybride of all-electric</a> lees je de verschillen.</p>
+<h2>Let op het vermogen in de offerte</h2><p>Fabrikanten noemen vaak het vermogen bij +7 °C buiten. Bij -10 °C levert dezelfde warmtepomp soms 30% minder. Vraag de installateur naar het vermogen bij A-10/W35 (vloerverwarming) of A-10/W45 tot W55 (radiatoren) en leg het naast je warmteverlies. Staat er geen onderbouwing van het vermogen in je offerte, vraag er dan naar. Je kunt je offerte ook checken met de <a href="/warmtepomp-offerte-check/">offertecheck</a> en je subsidie uitrekenen met de <a href="/isde-subsidie-berekenen/">ISDE-rekentool</a>.</p>
+<h2>Warmteverlies verlagen: waar begin je?</h2><p>Kijk in de opbouw welke post het grootst is. Bij oudere huizen zijn dat vaak de gevels en het dak, bij huizen uit de jaren 80 en 90 de ramen en de ventilatie. Spouwmuurisolatie is meestal de goedkoopste stap, HR++ of triple glas helpt vooral bij veel raamoppervlak, en kieren dichten kost bijna niets. Elke kilowatt minder warmteverlies maakt je warmtepomp kleiner en goedkoper.</p>
+${faqHtml(wvFaq)}
+<details class="embed"><summary>Deel de rekentool op je site of forum</summary><label for="embed-code" class="sr-only">Code om te delen</label><textarea id="embed-code" rows="3" readonly>${esc(WV_EMBED)}</textarea></details></section>`,
+};
+
 export const gidsHub = {
   path: '/gidsen/', title: 'Gidsen over warmtepompen | WarmtepompenMatch', h1: 'Warmtepomp kiezen: alle gidsen', crumb: 'Gidsen', og: 'gidsen',
   // L7-hubregel D gold zolang de hub zelf niet wijzigde. CTA-copy 3-12 is een eigen bodywijziging: lastmod + dateModified mee.
@@ -1026,7 +1098,7 @@ export const gidsHub = {
   schema: [
     { '@context': 'https://schema.org', '@type': 'CollectionPage', name: 'Warmtepomp kiezen: alle gidsen', url: SITE.domain + '/gidsen/', description: 'Gidsen over de kosten van een warmtepomp, de terugverdientijd, de ISDE-subsidie van 2026, hybride of all-electric, geluid en of je huis geschikt is.', inLanguage: 'nl-NL', dateModified: GIDSEN_UPD },
   ],
-  body: `<h1>Warmtepomp kiezen: alle gidsen</h1><div class="grid cards two">${guides.map((g) => `<a class="card" href="${g.path}"><h2 class="h3">${esc(g.h1)}</h2><p>${esc(g.description)}</p><span class="more">Lees de gids →</span></a>`).join('')}<a class="card" href="/isde-subsidie-berekenen/"><h2 class="h3">ISDE-rekentool: kopen in 2026 of 2027?</h2><p>${esc(isdeTool.description)}</p><span class="more">Naar de rekentool →</span></a><a class="card" href="/terugverdientijd-berekenen/"><h2 class="h3">Rekenhulp: terugverdientijd berekenen</h2><p>${esc(calc.description)}</p><span class="more">Naar de rekenhulp →</span></a></div>${matchCta()}`,
+  body: `<h1>Warmtepomp kiezen: alle gidsen</h1><div class="grid cards two">${guides.map((g) => `<a class="card" href="${g.path}"><h2 class="h3">${esc(g.h1)}</h2><p>${esc(g.description)}</p><span class="more">Lees de gids →</span></a>`).join('')}<a class="card" href="/isde-subsidie-berekenen/"><h2 class="h3">ISDE-rekentool: kopen in 2026 of 2027?</h2><p>${esc(isdeTool.description)}</p><span class="more">Naar de rekentool →</span></a><a class="card" href="/warmteverliesberekening/"><h2 class="h3">Warmteverliesberekening: welk vermogen past?</h2><p>Bereken gratis het warmteverlies van je huis bij -10 °C en het vermogen warmtepomp dat je nodig hebt.</p><span class="more">Naar de rekentool →</span></a><a class="card" href="/terugverdientijd-berekenen/"><h2 class="h3">Rekenhulp: terugverdientijd berekenen</h2><p>${esc(calc.description)}</p><span class="more">Naar de rekenhulp →</span></a></div>${matchCta()}`,
 };
 
 // ---- Statisch ----

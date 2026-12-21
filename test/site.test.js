@@ -19,7 +19,7 @@ const HUISASSIST_ECTA = /^https:\/\/glp8\.net\/c\/\?si=22344&amp;li=1962824&amp;
 test('build (productie): pagina’s, sitemap, robots, IndexNow, CNAME, huisregels', () => {
   buildLive();
   const html = htmlFiles();
-  assert.equal(html.length, 59 + loadPosts().length); // + /links/ (link-in-bio social, 9-12) // + 20 vs-pagina's en /contact/ (6-12) + /warmtepomp-offerte-check/ (5-12) + /isde-subsidie-berekenen/ (3-12) + /offerte/ en /offerte/bedankt/ (noindex, Slimster 3-12) // 27 (incl. /hybride-warmtepomp-kosten/) + 5 vs-pagina's (2-12) + blogindex + gepubliceerde blogposts (datum <= vandaag)
+  assert.equal(html.length, 60 + loadPosts().length); // + /warmteverliesberekening/ (21-12) + /links/ (link-in-bio social, 9-12) // + 20 vs-pagina's en /contact/ (6-12) + /warmtepomp-offerte-check/ (5-12) + /isde-subsidie-berekenen/ (3-12) + /offerte/ en /offerte/bedankt/ (noindex, Slimster 3-12) // 27 (incl. /hybride-warmtepomp-kosten/) + 5 vs-pagina's (2-12) + blogindex + gepubliceerde blogposts (datum <= vandaag)
   const sm = read('dist/sitemap.xml');
   assert.equal((sm.match(/<loc>/g) || []).length, html.length - 4); // zonder 404, de twee noindex-offertepagina's en /links/ (link-in-bio)
   assert.match(read('dist/robots.txt'), /Sitemap: https:\/\/warmtepompenmatch.nl\/sitemap.xml/);
@@ -105,7 +105,7 @@ test('build: componenten, vergelijking in vaste volgorde, keuzehulp en rekenhulp
   for (const f of htmlFiles()) {
     const n = (read(f).match(/class="wico"/g) || []).length;
     const pad = '/' + f.replace(/^dist\/?/, '').replace(/index\.html$/, '');
-    assert.equal(n, pad === '/' || pad === '/warmtepomp-keuzehulp/' ? 5 : 0, pad);
+    assert.equal(n, pad === '/' || pad === '/warmtepomp-keuzehulp/' || pad === '/warmteverliesberekening/' /* woningtype 21-12 */ ? 5 : 0, pad);
   }
   assert.match(read('src/offerte.mjs'), /name === 'woning' \? woningIcoon\(k\)/);
   const c = read('dist/terugverdientijd-berekenen/index.html');
