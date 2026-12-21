@@ -120,7 +120,7 @@ export const TAAL19_TEST = new Set(['/blog/remeha-elga-ace/']);
 export const TAAL20_TEST = new Set(['/blog/vaillant-hybride-warmtepomp/', '/blog/hybride-cv-ketel-kosten/', '/blog/daikin-thermostaat-warmtepomp/', '/merken/vaillant/']);
 export const ZOEK20_TEST = new Set(['/merken/daikin/', '/merken/vaillant/', '/merken/mitsubishi-electric/', '/merken/nefit-bosch/', '/merken/panasonic/', '/warmtepomp-geluid/', '/warmtepomp-kosten/', '/blog/lucht-lucht-warmtepomp-kosten/']);
 export const TAAL21_TEST = new Set(['/merken/nefit-bosch/', '/warmtepomp-keuzehulp/' /* laadt js/lib/merken.js client-side */]);
-export const ZOEK21_TEST = new Set(['/vergelijken/daikin-vs-mitsubishi-electric/', '/', '/blog/', '/blog/cv-ketel-huren-of-kopen/', '/hybride-of-all-electric/', '/blog/beste-all-electric-warmtepomp/']); // + zoekronde 21-12 middag: lease-sectie, blog beste all-electric
+export const ZOEK21_TEST = new Set(['/vergelijken/daikin-vs-mitsubishi-electric/', '/', '/blog/', '/blog/cv-ketel-huren-of-kopen/', '/hybride-of-all-electric/', '/blog/beste-all-electric-warmtepomp/', '/isde-subsidie-warmtepomp-2026/', '/isde-subsidie-berekenen/']); // + zoekronde 21-12 middag: lease-sectie, blog beste all-electric
 export const WV21_TEST = new Set(['/gidsen/', '/warmteverliesberekening/']); // warmteverliesberekening 21-12
 export { WVLINK_PADEN as WVLINK_TEST } from '../src/kruislinks-wv.mjs'; // interne links warmteverliesberekening 21-12
 import { WVLINK_PADEN as WVL } from '../src/kruislinks-wv.mjs';

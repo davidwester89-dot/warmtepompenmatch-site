@@ -301,7 +301,9 @@ export const TAAL21_PADEN = new Set(['/merken/nefit-bosch/', '/warmtepomp-keuzeh
 export const ZOEK20_UPD = '2026-12-20';
 // Zoekronde 21-12 (punt 2): vs-pagina Daikin/Mitsubishi met modellen (Altherma vs Ecodan) en airco (GSC: 'daikin of mitsubishi airco' pos 78, 'daikin altherma 3 of mitsubishi ecodan' pos 31).
 export const ZOEK21_UPD = '2026-12-21';
-export const ZOEK21_PADEN = new Set(['/vergelijken/daikin-vs-mitsubishi-electric/', '/', '/blog/cv-ketel-huren-of-kopen/' /* lease-sectie + BKR (GSC 'cv ketel leasen' pos 17-29) */, '/hybride-of-all-electric/' /* inlink beste all-electric */, '/blog/']);
+// ISDE-budget 2026 op (RVO, gecheckt 21-12-2026). Na 5-1-2027 weghalen of herschrijven.
+export const ISDE_BUDGET_NOTE = '<p class="alert"><strong>Het ISDE-budget voor 2026 is op.</strong> RVO wijst nieuwe aanvragen af. Vanaf dinsdag 5 januari 2027, 12:00 uur, kun je weer aanvragen. Koop je uiterlijk 31 december 2026, dan houd je met bewijs van aankoop het bedrag van 2026, ook als je in 2027 aanvraagt. Installeerde je tussen 17 en 31 december 2024? Vraag dan toch nog in 2026 aan: die afwijzing heb je nodig om in 2027 alsnog aan te vragen (<a href="https://www.rvo.nl/subsidies-financiering/isde/woningeigenaren/warmtepomp" rel="noopener">RVO</a>).</p>';
+export const ZOEK21_PADEN = new Set(['/vergelijken/daikin-vs-mitsubishi-electric/', '/', '/blog/cv-ketel-huren-of-kopen/' /* lease-sectie + BKR (GSC 'cv ketel leasen' pos 17-29) */, '/hybride-of-all-electric/' /* inlink beste all-electric */, '/blog/', '/isde-subsidie-warmtepomp-2026/', '/isde-subsidie-berekenen/' /* ISDE-budget 2026 op (RVO) */]);
 export const ZOEK20_PADEN = new Set(['/merken/daikin/', '/merken/vaillant/', '/merken/mitsubishi-electric/', '/merken/nefit-bosch/', '/merken/panasonic/', '/warmtepomp-geluid/', '/warmtepomp-kosten/', '/blog/lucht-lucht-warmtepomp-kosten/']);
 export const TAAL20_PADEN = new Set(['/blog/vaillant-hybride-warmtepomp/', '/blog/hybride-cv-ketel-kosten/', '/blog/daikin-thermostaat-warmtepomp/', '/merken/vaillant/' /* GSC 20-12: link naar Vaillant-hybrideblog bovenaan (kannibalisatie 'vaillant hybride') */]);
 export const TH18_UPD = '2026-12-18';
@@ -714,6 +716,7 @@ export const isde = {
   ...article({ path: '/isde-subsidie-warmtepomp-2026/', title: 'ISDE-subsidie warmtepomp 2026: bedragen en regels', h1: 'ISDE-subsidie voor een warmtepomp in 2026', description: 'ISDE 2026 voor een warmtepomp: € 1.025 plus € 225 per kW, € 200 extra bij A+++. Voorbeeld 4 kW: € 2.125. Alle voorwaarden en wat er in 2027 verandert.', og: 'isde-subsidie-warmtepomp-2026', parents: G, faq: isdeFaq }),
   navPath: '/gidsen/',
   body: `<article class="prose"><h1>ISDE-subsidie voor een warmtepomp in 2026</h1>${by()}<p class="lead">Met de ISDE (Investeringssubsidie duurzame energie en energiebesparing) krijg je een deel van je warmtepomp terug van RVO. In 2026 is het bedrag voor een lucht-waterwarmtepomp anders berekend dan in 2025.</p>
+${ISDE_BUDGET_NOTE}
 <h2>Bedragen in 2026</h2><div class="table-wrap"><table class="data stack"><thead><tr><th scope="col">Onderdeel</th><th scope="col">Bedrag</th></tr></thead><tbody>
 <tr><th scope="row">Startbedrag, eerste lucht-waterwarmtepomp</th><td class="n" data-l="Bedrag">€ 1.025</td></tr>
 <tr><th scope="row">Per kW vermogen, vanaf de eerste kW</th><td class="n" data-l="Bedrag">€ 225</td></tr>
@@ -936,6 +939,7 @@ export const isdeTool = {
     faqSchema(isdeToolFaq),
   ],
   body: `<h1>ISDE-subsidie voor je warmtepomp berekenen</h1><p class="lead">Vanaf 1 januari 2027 daalt de ISDE voor een lucht-waterwarmtepomp van € 225 naar € 120 per kW. Vul je warmtepomp in en zie wat je krijgt als je uiterlijk 31 december 2026 koopt, en wat als je wacht tot 2027.</p>
+${ISDE_BUDGET_NOTE}
 <div class="grid calc">
 <form class="calc-form card" id="isde-form" novalidate>
 <div class="field"><label for="kw">Vermogen van je warmtepomp</label><div class="inline"><input type="text" inputmode="decimal" id="kw" name="kw" value="4"><span class="unit">kW</span></div><span class="hint">Het vermogen bij je meldcode op de lijst van RVO. Een hybride is meestal 3 tot 5 kW, een all-electric 6 tot 12 kW.</span></div>
