@@ -29,3 +29,15 @@ test('warmteverlies: pagina, script en kaart op /gidsen/', () => {
   assert.match(h, /\/js\/warmteverlies\.js/);
   assert.match(readFileSync('dist/gidsen/index.html', 'utf8'), /href="\/warmteverliesberekening\/"/);
 });
+test('wpm-rapport worker: invoer schoon, betaald krijgt factuurnummer, bedrag moet kloppen', async () => {
+  const { invoerSchoon, verwerk } = await import('../worker/rapport/wpm-rapport.js');
+  assert.equal(invoerSchoon({ type: 'kasteel', bouwjaar: '1975-1991', m2: 100 }), null);
+  const i = invoerSchoon({ type: 'tussen', bouwjaar: '1975-1991', m2: '120', glas: '<script>', opp: { dak: '', gevel: '50' } });
+  assert.deepEqual([i.m2, i.glas, i.opp], [120, undefined, { gevel: 50 }]);
+  const rij = { incl: 3900, status: 'open', test: 0 }; const upd = [];
+  const DB = { prepare: (sql) => ({ bind: (...a) => ({ first: async () => (sql.includes('MAX(volg)') ? { n: 1 } : rij), run: async () => { upd.push([sql, a]); } }) }) };
+  const k = 'a'.repeat(32);
+  assert.equal(await verwerk({ DB }, { id: 'tr_abc123', status: 'paid', amount: { currency: 'EUR', value: '1.00' }, metadata: { rapport: k } }), false);
+  assert.equal(await verwerk({ DB }, { id: 'tr_abc123', status: 'paid', method: 'ideal', amount: { currency: 'EUR', value: '39.00' }, metadata: { rapport: k } }), 'betaald');
+  assert.match(upd[0][1][6], /^WPM-\d{4}-001$/);
+});
