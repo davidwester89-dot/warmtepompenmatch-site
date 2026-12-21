@@ -293,6 +293,9 @@ export const TAAL19_UPD = '2026-12-19';
 export const TAAL19_PADEN = new Set(['/blog/remeha-elga-ace/']);
 // Taalronde 20-12: woordvolgorde (vaillant-hybride), 'kosten verwarming en warm water' (hybride-cv-ketel-kosten), 'Meer over het merk' (daikin-thermostaat). L7.
 export const TAAL20_UPD = '2026-12-20';
+// Taalronde 21-12: komma na bijzin 'Hoe dat werkt, lees je' (Nefit Bosch, ISDE-alinea).
+export const TAAL21_UPD = '2026-12-21';
+export const TAAL21_PADEN = new Set(['/merken/nefit-bosch/', '/warmtepomp-keuzehulp/' /* laadt js/lib/merken.js client-side */]);
 // Zoekronde WPM 20-12 (GSC 3 mnd, Dave koos punten 2-5): merkpagina's Daikin/Vaillant/Mitsubishi uitgebreid, lucht-lucht-inlinks, geluid: afstand tot het huis.
 export const ZOEK20_UPD = '2026-12-20';
 export const ZOEK20_PADEN = new Set(['/merken/daikin/', '/merken/vaillant/', '/merken/mitsubishi-electric/', '/merken/nefit-bosch/', '/merken/panasonic/', '/warmtepomp-geluid/', '/warmtepomp-kosten/', '/blog/lucht-lucht-warmtepomp-kosten/']);
