@@ -1,5 +1,5 @@
 ---
-title: Warmtepomp zonder buitenunit: 4 opties en wat ze kosten
+title: Warmtepomp zonder buitenunit: welke 4 opties zijn er en wat kosten ze?
 seo_title: Warmtepomp zonder buitenunit: 4 opties en wat ze kosten
 description: Geen plek of geen zin in een buitenunit? Ventilatie-, bodem-, pvt- of binnenwarmtepomp: wat ze kosten, de ISDE in 2026 en voor welk huis elke optie past.
 date: 2026-12-15

@@ -16,7 +16,7 @@ sources:
 - Nefit Bosch: Prijslijst november 2026 | https://nefit-nl-nl-b.boschhc-documents.com/download/pdf/file/6720817889.pdf
 - Remeha: Azorra Ace | https://www.remeha.nl/product/azorra-ace
 - Remeha: Product prijslijst 2026 | https://www.remeha.nl/zakelijk/documentatie/product-prijslijst
-- Vaillant: aroSTOR plus | https://www.vaillant.nl/producten/arostor-plus/
+- Vaillant: aroSTOR plus | https://www.vaillant.nl/producten/arostor-plus-6/
 - Daikin: Daikin Altherma M HW | https://www.daikin.nl/nl_nl/consument/products-and-advice/product-categories/heat-pumps/domestic-hot-water-heat-pumps/daikin-altherma-m-hw.html
 - Panasonic: Aquarea DHW | https://www.aircon.panasonic.eu/NL_nl/ranges/dhw-heat-pump/dhw/
 ---

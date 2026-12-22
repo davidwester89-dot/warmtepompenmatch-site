@@ -1,5 +1,5 @@
 ---
-title: Lucht-water warmtepomp prijs 2026: kosten en subsidie
+title: Lucht-water warmtepomp: prijs, kosten en subsidie in 2026
 seo_title: Lucht-water warmtepomp prijs 2026: kosten en subsidie
 description: Wat kost een lucht-water warmtepomp in 2026? Hybride rond € 6.200, all-electric rond € 12.000, inclusief installatie. Plus monoblock of split en ISDE.
 date: 2026-12-02

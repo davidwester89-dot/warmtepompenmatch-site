@@ -1,5 +1,5 @@
 ---
-title: Huisassist: warmtepompoffertes aanvragen, zo werkt het
+title: Warmtepompoffertes aanvragen via Huisassist: zo werkt het
 seo_title: Huisassist: warmtepompoffertes aanvragen, zo werkt het
 description: Warmtepompoffertes aanvragen via Huisassist: hoe het werkt, wat het kost, wat je invult en hoe je de offertes daarna goed vergelijkt.
 date: 2026-12-09
