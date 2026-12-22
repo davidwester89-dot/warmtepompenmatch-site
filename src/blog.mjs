@@ -17,6 +17,8 @@ export const TOOLNAMES = {
   '/vergelijken/': 'Alle warmtepompmerken vergelijken',
   '/merken/': 'Alle merken op een rij',
   '/terugverdientijd-berekenen/': 'Terugverdientijd berekenen',
+  '/isde-subsidie-berekenen/': 'ISDE-subsidie berekenen',
+  '/warmteverliesberekening/': 'Warmteverlies van je huis berekenen',
 };
 const readMin = (w) => Math.max(1, Math.round(w / 200));
 const IMG = (name, w) => `/img/blog/${name}-${w}.webp`;

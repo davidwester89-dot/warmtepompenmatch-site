@@ -16,7 +16,7 @@ sources:
 ---
 Een cv-ketel kopen is over de hele looptijd goedkoper dan huren. De Consumentenbond rekent over 12 jaar met ongeveer **€ 3.220 tot € 3.500** voor kopen, inclusief installatie en onderhoud, tegen zo'n **€ 5.000** voor huren. Huren geeft wel zekerheid: geen grote uitgave en onderhoud en storingen in één contract.
 
-> **Moet je ketel toch vervangen?** Dan is het hét moment om een hybride warmtepomp mee te nemen. Vraag offertes aan voor ketel en warmtepomp samen, of doe eerst de [warmtepomp-keuzehulp](/warmtepomp-keuzehulp/).
+> **Moet je je ketel toch vervangen?** Dan is het hét moment om een hybride warmtepomp mee te nemen. Vraag offertes aan voor ketel en warmtepomp samen, of doe eerst de [warmtepomp-keuzehulp](/warmtepomp-keuzehulp/).
 
 ## Wat kost een cv-ketel kopen?
 
@@ -76,7 +76,7 @@ Leasen is in feite een lening. MAX Vandaag waarschuwt daarom dat er een BKR-regi
 
 ## Ketel vervangen: neem je meteen een hybride warmtepomp?
 
-Moet je ketel toch vervangen, dan kun je in één keer ook een hybride warmtepomp laten plaatsen. De warmtepomp verwarmt je huis het grootste deel van het jaar, de ketel springt bij als het hard vriest. Milieu Centraal rekent zo op 60 tot 70 procent minder gas voor verwarming.
+Moet je je ketel toch vervangen, dan kun je in één keer ook een hybride warmtepomp laten plaatsen. De warmtepomp verwarmt je huis het grootste deel van het jaar, de ketel springt bij als het hard vriest. Milieu Centraal rekent zo op 60 tot 70 procent minder gas voor verwarming.
 
 | Situatie | Gemiddelde prijs | ISDE 2026 | Je betaalt netto |
 |---|---|---|---|
