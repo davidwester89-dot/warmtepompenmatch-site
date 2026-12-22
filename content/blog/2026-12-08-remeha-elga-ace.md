@@ -1,5 +1,5 @@
 ---
-title: Remeha Elga Ace: prijs, besparing en voor wie in 2026
+title: Remeha Elga Ace: wat kost hij en voor wie is hij geschikt?
 seo_title: Remeha Elga Ace: prijs, besparing en voor wie in 2026
 description: Wat kost de Remeha Elga Ace hybride warmtepomp en voor wie past hij? Lijstprijs, vermogens, GasLos-garantie, subsidie en waar je op let in de offerte.
 date: 2026-12-08
