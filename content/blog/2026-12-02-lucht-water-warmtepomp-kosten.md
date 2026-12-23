@@ -34,7 +34,7 @@ Er zijn twee soorten lucht-waterwarmtepompen. Een hybride werkt samen met je cv-
 Een paar dingen om op te letten:
 
 - **Nieuwe cv-ketel erbij?** Koop je bij een hybride meteen een nieuwe ketel, dan kom je gemiddeld rond € 8.300 uit.
-- **Verwarming aanpassen.** Een all-electric warmtepomp verwarmt met lager water. Heb je alleen smalle radiatoren, dan moet je er soms een paar vervangen of vloerverwarming nemen. Reken daarvoor op gemiddeld € 3.500.
+- **Verwarming aanpassen.** Een all-electric warmtepomp verwarmt met minder heet water. Heb je alleen smalle radiatoren, dan moet je er soms een paar vervangen of vloerverwarming nemen. Reken daarvoor op gemiddeld € 3.500.
 - **Je eigen huis telt.** Het vermogen dat je nodig hebt, en dus de prijs, hangt af van je woning en je isolatie. Alleen een offerte geeft je echte bedrag.
 
 Meer prijzen per type, ook voor een bodemwarmtepomp, vind je bij [wat een warmtepomp kost](/warmtepomp-kosten/).
@@ -78,7 +78,7 @@ De ISDE is in 2026 € 1.025 plus € 225 per kW, plus € 200 bij energielabel 
 
 ### Is een monoblock duurder dan een split?
 
-Meestal wel: een split-systeem is doorgaans lager geprijsd. Bij een monoblock is wel geen koudemiddel-certificering van de installateur nodig. Vergelijk daarom altijd complete offertes.
+Meestal wel: een split-systeem is doorgaans lager geprijsd. Bij een monoblock is wel geen koudemiddelcertificering van de installateur nodig. Vergelijk daarom altijd complete offertes.
 
 ### Wat is het verschil tussen lucht-water en lucht-lucht?
 
