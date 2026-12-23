@@ -307,6 +307,8 @@ export const ZOEK21_PADEN = new Set(['/vergelijken/daikin-vs-mitsubishi-electric
 export const ZOEK20_PADEN = new Set(['/merken/daikin/', '/merken/vaillant/', '/merken/mitsubishi-electric/', '/merken/nefit-bosch/', '/merken/panasonic/', '/warmtepomp-geluid/', '/warmtepomp-kosten/', '/blog/lucht-lucht-warmtepomp-kosten/']);
 export const TAAL20_PADEN = new Set(['/blog/vaillant-hybride-warmtepomp/', '/blog/hybride-cv-ketel-kosten/', '/blog/daikin-thermostaat-warmtepomp/', '/merken/vaillant/' /* GSC 20-12: link naar Vaillant-hybrideblog bovenaan (kannibalisatie 'vaillant hybride') */]);
 // Taalronde 22-12: kromme zin (warmteverliesberekening), linktekst toolblok (beste all-electric), 'Moet je je ketel' (cv-ketel). L7.
+export const TAAL23_UPD = '2026-12-23';
+export const TAAL23_PADEN = new Set(['/blog/lucht-water-warmtepomp-kosten/']); // taalronde 23-12
 export const TAAL22_UPD = '2026-12-22';
 export const TAAL22_PADEN = new Set(['/warmteverliesberekening/', '/blog/beste-all-electric-warmtepomp/', '/blog/cv-ketel-huren-of-kopen/', '/blog/hybride-cv-ketel-kosten/', '/blog/warmtepomp-prijzen-per-merk-2027/', '/blog/vaillant-hybride-warmtepomp/']);
 // Semrush-ronde 22-12: h1 anders dan title (6x), nofollow weg op home, dode Vaillant-bron, inlink DeWarmte-artikel, contact uitgebreid. L7.
