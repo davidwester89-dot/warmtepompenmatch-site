@@ -1034,7 +1034,9 @@ ${bron(B('mcHybride', 'mcVolledig', 'rvoWp', 'rvo2027'))}</section>`,
 // ---- Warmteverliesberekening hele woning (21-12-2026, gratis tool; rekent in de browser, niets opslaan) ----
 export const WARMTEVERLIES_UPD = '2026-12-21';
 // Betaald rapport (Dave 21-12: € 39 incl. btw). Aan zodra worker wpm-rapport een Mollie-sleutel heeft.
-export const RAPPORT_OPEN = false;
+export const RAPPORT_OPEN = true;
+export const RAPPORT23_UPD = '2026-12-23'; // L7: koopknop rapport aan (Mollie goedgekeurd 23-12)
+export const RAPPORT23_PADEN = new Set(['/warmteverliesberekening/']);
 export const RAPPORT_WORKER = 'https://wpm-rapport.matchteller.workers.dev';
 export const WARMTEVERLIES_PADEN = new Set(['/gidsen/', '/warmteverliesberekening/']); // L7: hub krijgt kaart naar de nieuwe rekentool
 const wvFaq = [
