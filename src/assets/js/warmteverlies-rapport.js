@@ -59,7 +59,7 @@ function rapport(d) {
   const lg = typeof d.logo === 'string' && /^data:image\/png;base64,[A-Za-z0-9+/=]+$/.test(d.logo) ? d.logo : '';
   const z = d.zakelijk;
   const v = d.verkoper || [];
-  return `<div class="wvr-acties"><button type="button" class="btn" id="wvr-print">Download als PDF</button><span class="sub">Kies bij printen "Opslaan als PDF". Bewaar ook de link van deze pagina.</span></div>
+  return `<div class="wvr-acties"><button type="button" class="btn" id="wvr-print">Download als PDF</button><span class="sub">Kies bij printen "Opslaan als PDF". ${d.factuurnr ? `Je krijgt de link ook per mail op ${esc(d.email)}.` : 'Bewaar ook de link van deze pagina.'}</span></div>
 ${pakketBlok(d)}<article class="wvr-doc">
 <header class="wvr-kop${lg ? ' wvr-kop-logo' : ''}">${lg ? `<img class="wvr-klantlogo" src="${lg}" alt="${esc(d.zakelijk?.bedrijf || 'Logo')}">` : '<p class="wvr-merk">WarmtepompenMatch</p>'}<h1>${naam}</h1><p class="sub">${esc(lg && d.zakelijk?.bedrijf ? d.zakelijk.bedrijf + ', ' : '')}${esc(d.naam ? d.naam + ', ' : '')}${datum(d.datum)}${d.factuurnr ? ` · rapport ${esc(d.factuurnr)}` : ''}</p></header>
 ${(SECTIES[d.product] || warmteSecties)(d.invoer)}
@@ -78,6 +78,8 @@ async function laad(poging = 0) {
     if (d.ok && d.status === 'betaald') {
       box.innerHTML = rapport(d);
       document.getElementById('wvr-print').addEventListener('click', () => window.print());
+      // De bevestigingsmail meteen laten versturen; lukt dit niet, dan gaat hij binnen een half uur vanzelf.
+      if (d.factuurnr) fetch('https://mailsync.matchteller.workers.dev/rapport/mail', { method: 'POST' }).catch(() => {});
       return;
     }
     if (d.ok && ['canceled', 'expired', 'failed'].includes(d.mollie)) { st('De betaling is niet gelukt. Ga terug naar de rekentool en probeer het opnieuw.'); return; }

@@ -119,3 +119,10 @@ test('voorwaarden: versie op de pagina is de versie die de worker bij de bestell
   assert.ok(readFileSync('worker/rapport/wpm-rapport.js', 'utf8').includes(`voorwaarden v${v} + directe levering`));
   for (const p of Object.values(PRIJZEN)) assert.ok(h.includes(`€ ${p}`), String(p));
 });
+test('bevestigingsmail: rapportpagina mag mailsync aanroepen, bijlage en voorwaarden bestaan', () => {
+  const blok = readFileSync('worker/rapport/mailsync-rapport.js', 'utf8');
+  assert.match(blok, /factuurnr IS NOT NULL AND gemaild IS NULL/); // kindrapporten uit een pakket krijgen geen eigen mail
+  const pdf = readFileSync(`dist/voorwaarden/${blok.match(/WR_AV = "([^"]+)"/)[1]}`);
+  assert.equal(pdf.subarray(0, 4).toString(), '%PDF'); assert.ok(pdf.length < 600000);
+  for (const p of ['rapport', 'warmteverliesberekening/rapport']) assert.match(readFileSync(`dist/${p}/index.html`, 'utf8'), /connect-src[^;]*mailsync\.matchteller/);
+});
