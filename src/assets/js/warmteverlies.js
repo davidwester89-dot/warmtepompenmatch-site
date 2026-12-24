@@ -1,5 +1,5 @@
 // Warmteverliesberekening hele woning. Rekent met ./lib/warmteverlies.js. Niets verlaat de browser.
-import { warmteverlies, advies, geometrie, POST_NAMEN } from './lib/warmteverlies.js';
+import { warmteverlies, advies, geometrie, scenarios, POST_NAMEN } from './lib/warmteverlies.js';
 import { FUNCTIES, sjabloon, perRuimte } from './lib/ruimtes.js';
 
 const $ = (id) => document.getElementById(id);
@@ -33,9 +33,9 @@ function rekenKamers() {
   if (!kamers) return;
   const w = invoer();
   const r = perRuimte(w, kamers);
-  r.ruimtes.forEach((x, i) => { const c = document.querySelector(`[data-uit="${i}"]`); if (c) { c.textContent = vb(`${nl(x.totaal)} W`); if (VERBERG) c.classList.add('wv-blur'); } });
+  r.ruimtes.forEach((x, i) => { const c = document.querySelector(`[data-uit="${i}"]`); if (c) c.textContent = VERBERG ? `${nl((x.totaal / r.somVertrekken) * 100)}%` : `${nl(x.totaal)} W`; });
   $('wv-r-kw').textContent = vb(`${nl(r.kw, 1)} kW`) + ' voor de hele woning';
-  $('wv-r-sub').textContent = vb(`${nl(r.wm2)} W per m². Opgeteld per kamer: ${nl(r.somVertrekken / 1000, 1)} kW (zo groot moeten de radiatoren samen zijn).`);
+  $('wv-r-sub').textContent = VERBERG ? 'Per kamer zie je hier het aandeel in het totale verlies. Het vermogen per kamer in watt, voor je radiatoren of vloerverwarming, staat in je rapport.' : `${nl(r.wm2)} W per m². Opgeteld per kamer: ${nl(r.somVertrekken / 1000, 1)} kW (zo groot moeten de radiatoren samen zijn).`;
 }
 const rStart = $('wv-r-start');
 if (rStart) {
@@ -75,9 +75,11 @@ function reken() {
   $('wv-hy').textContent = vb(`${a.hybride} kW`);
   $('wv-soort').textContent = SOORT[a.soort];
   const rij = Object.entries(r.posten).filter(([, w]) => w > 0.5).sort((x, y) => y[1] - x[1]);
-  $('wv-posten').innerHTML = rij.map(([p, w]) => `<tr><td>${POST_NAMEN[p]}</td><td${VERBERG ? ' class="wv-blur" aria-hidden="true"' : ''}>${vb(nl(w))} W</td><td>${nl((w / r.totaal) * 100)}%</td></tr>`).join('') + `<tr class="total"><td>Totaal</td><td${VERBERG ? ' class="wv-blur" aria-hidden="true"' : ''}>${vb(nl(r.totaal))} W</td><td>100%</td></tr>`;
+  $('wv-posten').innerHTML = rij.map(([p, w]) => (VERBERG ? `<tr><td>${POST_NAMEN[p]}</td><td class="wv-balk"><span style="width:${Math.round((w / rij[0][1]) * 100)}%"></span></td><td>${nl((w / r.totaal) * 100)}%</td></tr>` : `<tr><td>${POST_NAMEN[p]}</td><td>${nl(w)} W</td><td>${nl((w / r.totaal) * 100)}%</td></tr>`)).join('') + (VERBERG ? '' : `<tr class="total"><td>Totaal</td><td>${nl(r.totaal)} W</td><td>100%</td></tr>`);
   const grootste = rij[0] ? POST_NAMEN[rij[0][0]].toLowerCase() : '';
   $('wv-tip').textContent = grootste ? `Het meeste warmte verlies je via: ${grootste}.` : '';
+  const iso = $('wv-iso');
+  if (iso) { const sc = scenarios(inv).slice(0, 3); iso.innerHTML = sc.length ? sc.map((x) => `<li><strong>${x.naam}:</strong> ${nl((x.minder * 1000 / r.totaal) * 100)}% minder warmteverlies</li>`).join('') : '<li>Je woning is al goed geïsoleerd.</li>'; }
   rekenKamers();
 }
 form.addEventListener('input', reken);
