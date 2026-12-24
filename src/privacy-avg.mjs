@@ -71,7 +71,7 @@ export function grondslag() {
 
 /** Betaald warmteverliesrapport (keuze Dave 24-12). Velden en opslag volgens worker/rapport/wpm-rapport.js, termijn volgens /voorwaarden/ art. 12. */
 export function rapportPrivacy() {
-  return `<h2 id="rapport">Warmteverliesrapport bestellen</h2><p>De gratis <a href="/warmteverliesberekening/">warmteverliesberekening</a> gebeurt in je browser. Bestel je het rapport van € 39, dan slaan we op wat je over je woning hebt ingevuld, je naam, je e-mailadres en de gegevens van je betaling. Reken je af als bedrijf, dan bewaren we ook je bedrijfsnaam, adres en btw-nummer. Een btw-nummer uit een ander EU-land controleren we bij VIES, de controledienst van de Europese Commissie.</p>
+  return `<h2 id="rapport">Warmteverliesrapport bestellen</h2><p>Het invullen van de <a href="/warmteverliesberekening/">warmteverliesberekening</a> gebeurt in je browser. Bestel je het rapport van € 39, dan slaan we op wat je over je woning hebt ingevuld, je naam, je e-mailadres en de gegevens van je betaling. Reken je af als bedrijf, dan bewaren we ook je bedrijfsnaam, adres en btw-nummer. Een btw-nummer uit een ander EU-land controleren we bij VIES, de controledienst van de Europese Commissie.</p>
 <p>We gebruiken deze gegevens om het rapport te leveren en je bestelling af te handelen (uitvoering van de overeenkomst, artikel 6 lid 1 sub b AVG) en voor de factuur en onze boekhouding (wettelijke plicht, artikel 6 lid 1 sub c AVG). Voor de boekhouding bewaren we ze 7 jaar. De bestelling staat in een database bij Cloudflare. Betalen gaat via Mollie; zie het <a href="https://www.mollie.com/nl/privacy" rel="noopener">privacybeleid van Mollie</a>.</p>`;
 }
 

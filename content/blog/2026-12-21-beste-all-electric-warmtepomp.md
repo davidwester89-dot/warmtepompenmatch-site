@@ -24,7 +24,7 @@ sources:
 ---
 De beste all-electric warmtepomp van 2026 is de warmtepomp die past bij het warmteverlies van jouw huis. Kies eerst het vermogen, check of je huis goed genoeg geïsoleerd is en vergelijk daarna koudemiddel, garantie en wat er in de prijs zit. Een all-electric lucht-waterwarmtepomp van 8 kW kost gemiddeld **€ 12.000** inclusief installatie, met **€ 3.025** ISDE in 2026 (Milieu Centraal, RVO).
 
-> **Eerst weten welk vermogen je nodig hebt?** Doe de gratis [warmteverliesberekening](/warmteverliesberekening/) of de [warmtepomp-keuzehulp](/warmtepomp-keuzehulp/) en vraag daarna offertes aan voor het juiste type.
+> **Eerst weten welk vermogen je nodig hebt?** Doe de [warmteverliesberekening](/warmteverliesberekening/) of de [warmtepomp-keuzehulp](/warmtepomp-keuzehulp/) en vraag daarna offertes aan voor het juiste type.
 
 ## Wat is een all-electric warmtepomp?
 
