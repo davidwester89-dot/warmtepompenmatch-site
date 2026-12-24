@@ -13,7 +13,7 @@ export const WVLINK_PADEN = new Set([
 
 const ALINEA = (p) => {
   const kop = p.path.startsWith('/vergelijken/') || p.path.startsWith('/merken/') ? 'Welk model past bij jouw huis?' : p.path.includes('kosten') || p.path.includes('terugverdientijd') ? 'Betaal niet voor een te grote warmtepomp' : 'Hoeveel vermogen heeft jouw huis nodig?';
-  return `<aside class="card wv-link"><h2 class="h3">${kop}</h2><p>Het vermogen van je warmtepomp hangt af van het warmteverlies van je woning. Met onze <a href="/warmteverliesberekening/">warmteverliesberekening</a> vul je je woning in, voor het hele huis of per kamer. In het rapport van € 39 zie je het warmteverlies bij -10 °C en of hybride volstaat of all-electric past. Neem de uitkomst mee als je offertes vergelijkt.</p><p><a class="btn ghost sm" href="/warmteverliesberekening/">Bereken je warmteverlies</a></p></aside>`;
+  return `<aside class="card wv-link"><h2 class="h3">${kop}</h2><p>Het vermogen van je warmtepomp hangt af van het warmteverlies van je woning. Met onze <a href="/warmteverliesberekening/">warmteverliesberekening</a> vul je je woning in, voor het hele huis of per kamer. In het rapport zie je het warmteverlies bij -10 °C en of hybride volstaat of all-electric past. Neem de uitkomst mee als je offertes vergelijkt.</p><p><a class="btn ghost sm" href="/warmteverliesberekening/">Bereken je warmteverlies</a></p></aside>`;
 };
 
 export function wvlink(p) {
