@@ -7,6 +7,11 @@ const form = $('wv-form');
 const nl = (n, d = 0) => n.toLocaleString('nl-NL', { minimumFractionDigits: d, maximumFractionDigits: d });
 // 24-12: geen vermogen op de toolpagina (ook niet geblurd); kW, W en watt per kamer staan alleen in het betaalde rapport.
 const VERBERG = document.getElementById('wv-result')?.dataset.verberg === '1';
+// Uitkomsten niet kopiëren: geen selectie, kopieer- of contextmenu in het uitkomstblok en de kamertabel (invoervelden blijven werken).
+if (VERBERG) for (const el of [document.getElementById('wv-result'), document.getElementById('per-ruimte')]) {
+  if (!el) continue;
+  for (const ev of ['copy', 'cut', 'contextmenu', 'selectstart', 'dragstart']) el.addEventListener(ev, (e) => { if (!e.target.closest('input, select')) e.preventDefault(); });
+}
 const waarde = (name) => form.querySelector(`[name="${name}"]:checked`)?.value ?? form.elements[name]?.value;
 
 function invoer() {
