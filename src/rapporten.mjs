@@ -150,7 +150,7 @@ ${faqHtml(klFaq)}</section>${meerBerekeningen('koellast')}`,
 /** Rapportpagina voor alle producten (noindex): de browser haalt de stand op bij wpm-rapport en maakt het rapport. */
 export const rapportPagina = {
   path: '/rapport/', title: `Je rapport | ${SITE.name}`, h1: 'Je rapport', crumb: 'Rapport', og: 'home', noindex: true, noCta: true,
-  description: `Je rapport van ${SITE.name}.`, scripts: ['/js/warmteverlies-rapport.js'], connect: RAPPORT_WORKER,
+  description: `Je rapport van ${SITE.name}.`, scripts: ['/js/warmteverlies-rapport.js'], connect: `${RAPPORT_WORKER} https://mailsync.matchteller.workers.dev`,
   body: `<div class="wvr" id="wvr" data-worker="${RAPPORT_WORKER}"><h1>Je rapport</h1><p class="lead" id="wvr-status">Even geduld, we halen je rapport op.</p></div>`,
 };
 export const RAPPORT_PAGINAS = [geluidTool, radiatorTool, koellastTool, rapportPagina];
