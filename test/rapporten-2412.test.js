@@ -113,3 +113,9 @@ test('pagina\'s: gebouwd, prijs klopt, in sitemap; rapportpagina noindex; geen u
   }
   assert.match(readFileSync('dist/rapport/index.html', 'utf8'), /noindex/); assert.ok(!sm.includes('/rapport/'));
 });
+test('voorwaarden: versie op de pagina is de versie die de worker bij de bestelling vastlegt', () => {
+  const h = readFileSync('dist/voorwaarden/index.html', 'utf8');
+  const v = h.match(/Versie (\d+),/)[1];
+  assert.ok(readFileSync('worker/rapport/wpm-rapport.js', 'utf8').includes(`voorwaarden v${v} + directe levering`));
+  for (const p of Object.values(PRIJZEN)) assert.ok(h.includes(`€ ${p}`), String(p));
+});
