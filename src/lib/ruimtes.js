@@ -73,11 +73,55 @@ export function sjabloon(inv = {}) {
         dak: boven && (!app || inv.positie === 'boven') ? r1(m2 * (app ? 1 : 1.2)) : 0,
         vloer: onder && (!app || inv.positie === 'onder') ? r1(m2) : 0,
         buren: r1(burenPerLaag * aV + (app ? (inv.positie !== 'boven' ? m2 : 0) + (inv.positie !== 'onder' ? m2 : 0) : 0)),
-        onverwarmd: 0,
+        onverwarmd: 0, laag: i,
       });
     }
   });
   return ruimtes;
+}
+
+// Hoeveel buitengevel een vertrek naar verhouding heeft (per m² vloer) als alleen de plattegrond bekend is.
+const GEVELDEEL = { woonkamer: 1, keuken: 1.2, slaapkamer: 1.25, werkkamer: 1.25, badkamer: 1.1, zolder: 1, toilet: 0, hal: 0 };
+
+/**
+ * Vertrekken uit een gelezen plattegrond: vloer per kamer komt van de tekening, gevel, ramen, dak en buren schatten we per verdieping.
+ * gelezen = [{functie, verdieping, m2, geschat}]. Verdiepingen die niet op de tekening staan, komen uit het sjabloon.
+ */
+export function uitPlattegrond(inv = {}, gelezen = []) {
+  const app = inv.type === 'appartement';
+  const warm = gelezen.filter((r) => FUNCTIES[r.functie] && r.m2 > 0).map((r) => ({ ...r, verdieping: app ? 0 : r.verdieping || 0 }));
+  if (!warm.length) return null;
+  const lagen = app ? 1 : Math.max(geometrie(inv).lagen, ...warm.map((r) => r.verdieping + 1));
+  const basis = sjabloon({ ...inv, lagen });
+  const kamers = [];
+  for (let i = 0; i < lagen; i++) {
+    const hier = warm.filter((r) => r.verdieping === i);
+    if (!hier.length) { kamers.push(...basis.filter((k) => k.laag === i)); continue; }
+    const vloer = hier.reduce((s, r) => s + r.m2, 0);
+    const laag = sjabloon({ ...inv, lagen, m2: vloer * lagen }).filter((k) => k.laag === i);
+    const som = (v) => laag.reduce((s, k) => s + k[v], 0);
+    const tot = { gevel: som('gevel'), glas: som('glas'), dak: som('dak'), vloer: som('vloer'), buren: som('buren') };
+    const weeg = (r) => r.m2 * (r.functie === 'hal' && i === 0 && !app ? 0.8 : GEVELDEEL[r.functie]);
+    const w = hier.reduce((s, r) => s + weeg(r), 0);
+    for (const r of hier) {
+      const v = r.m2 / vloer; const g = w ? weeg(r) / w : v;
+      kamers.push({ functie: r.functie, naam: FUNCTIES[r.functie].naam, m2: r1(r.m2), h: 2.6, gevel: r1(tot.gevel * g), glas: r1(tot.glas * g), dak: r1(tot.dak * v), vloer: r1(tot.vloer * v), buren: r1(tot.buren * v), onverwarmd: 0, laag: i, ...(r.geschat ? { geschat: true } : {}) });
+    }
+  }
+  return kamers;
+}
+
+/** Meerdere tekeningen samen: staat een verdieping al op een eerdere tekening, dan is dit de eerstvolgende vrije laag. */
+export function stapelTekeningen(tekeningen = []) {
+  const bezet = new Set(); const uit = [];
+  for (const t of tekeningen) {
+    const eigen = [...new Set(t.map((r) => r.verdieping || 0))];
+    let op = 0;
+    if (eigen.some((v) => bezet.has(v))) { const vrij = Math.max(...bezet) + 1; op = vrij - Math.min(...eigen); }
+    for (const v of eigen) bezet.add(v + op);
+    uit.push(...t.map((r) => ({ ...r, verdieping: (r.verdieping || 0) + op })));
+  }
+  return uit;
 }
 
 /** Warmteverlies per vertrek en voor de hele woning. w = woninginstellingen, ruimtes = lijst vertrekken. */
