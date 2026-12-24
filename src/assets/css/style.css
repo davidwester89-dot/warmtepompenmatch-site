@@ -840,3 +840,4 @@ a.card:hover .vsl-t{border-color:var(--brand)}
 .wv-akkoord{display:flex;gap:8px;align-items:flex-start;margin:8px 0 14px;font-size:.92rem}.wv-akkoord input{width:auto!important;margin-top:.25em}
 .wv-blur{filter:blur(7px);user-select:none;pointer-events:none}.wv-slot{margin:.4em 0 .6em}
 @media print{.wv-blur{filter:none;visibility:hidden}}
+.wv-balk{width:45%}.wv-balk span{display:block;height:10px;border-radius:5px;background:var(--green);min-width:4px}.wv-iso{margin:.4em 0;padding-left:1.1em}
