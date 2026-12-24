@@ -5,6 +5,9 @@ import { FUNCTIES, sjabloon, perRuimte } from './lib/ruimtes.js';
 const $ = (id) => document.getElementById(id);
 const form = $('wv-form');
 const nl = (n, d = 0) => n.toLocaleString('nl-NL', { minimumFractionDigits: d, maximumFractionDigits: d });
+// 24-12: uitkomsten geblurd; de echte getallen komen niet in de pagina (cijfers worden 8), alleen in het betaalde rapport.
+const VERBERG = document.getElementById('wv-result')?.dataset.verberg === '1';
+const vb = (t) => (VERBERG ? String(t).replace(/\d/g, '8') : t);
 const waarde = (name) => form.querySelector(`[name="${name}"]:checked`)?.value ?? form.elements[name]?.value;
 
 function invoer() {
@@ -30,9 +33,9 @@ function rekenKamers() {
   if (!kamers) return;
   const w = invoer();
   const r = perRuimte(w, kamers);
-  r.ruimtes.forEach((x, i) => { const c = document.querySelector(`[data-uit="${i}"]`); if (c) c.textContent = `${nl(x.totaal)} W`; });
-  $('wv-r-kw').textContent = `${nl(r.kw, 1)} kW voor de hele woning`;
-  $('wv-r-sub').textContent = `${nl(r.wm2)} W per m². Opgeteld per kamer: ${nl(r.somVertrekken / 1000, 1)} kW (zo groot moeten de radiatoren samen zijn).`;
+  r.ruimtes.forEach((x, i) => { const c = document.querySelector(`[data-uit="${i}"]`); if (c) { c.textContent = vb(`${nl(x.totaal)} W`); if (VERBERG) c.classList.add('wv-blur'); } });
+  $('wv-r-kw').textContent = vb(`${nl(r.kw, 1)} kW`) + ' voor de hele woning';
+  $('wv-r-sub').textContent = vb(`${nl(r.wm2)} W per m². Opgeteld per kamer: ${nl(r.somVertrekken / 1000, 1)} kW (zo groot moeten de radiatoren samen zijn).`);
 }
 const rStart = $('wv-r-start');
 if (rStart) {
@@ -64,15 +67,15 @@ function reken() {
   for (const k of ['gevel', 'glas', 'dak', 'vloer']) $(`wv-opp-${k}`).placeholder = nl(g[k]);
   const r = warmteverlies(inv);
   const a = advies(r, { radiatoren: $('wv-afgifte').value });
-  $('wv-kw').textContent = `${nl(r.kw, 1)} kW`;
-  $('wv-wm2').textContent = `${nl(r.wm2)} W per m² bij -10 °C buiten en ${nl(r.binnen)} °C binnen`;
+  $('wv-kw').textContent = vb(`${nl(r.kw, 1)} kW`);
+  $('wv-wm2').textContent = vb(`${nl(r.wm2)} W per m² bij -10 °C buiten en ${nl(r.binnen)} °C binnen`);
   $('wv-label').textContent = { laag: 'Laag warmteverlies', gemiddeld: 'Gemiddeld warmteverlies', hoog: 'Hoog warmteverlies' }[a.label];
   $('wv-label').className = `wv-label ${a.label}`;
-  $('wv-ae').textContent = `${a.allelectric} kW`;
-  $('wv-hy').textContent = `${a.hybride} kW`;
+  $('wv-ae').textContent = vb(`${a.allelectric} kW`);
+  $('wv-hy').textContent = vb(`${a.hybride} kW`);
   $('wv-soort').textContent = SOORT[a.soort];
   const rij = Object.entries(r.posten).filter(([, w]) => w > 0.5).sort((x, y) => y[1] - x[1]);
-  $('wv-posten').innerHTML = rij.map(([p, w]) => `<tr><td>${POST_NAMEN[p]}</td><td>${nl(w)} W</td><td>${nl((w / r.totaal) * 100)}%</td></tr>`).join('') + `<tr class="total"><td>Totaal</td><td>${nl(r.totaal)} W</td><td>100%</td></tr>`;
+  $('wv-posten').innerHTML = rij.map(([p, w]) => `<tr><td>${POST_NAMEN[p]}</td><td${VERBERG ? ' class="wv-blur" aria-hidden="true"' : ''}>${vb(nl(w))} W</td><td>${nl((w / r.totaal) * 100)}%</td></tr>`).join('') + `<tr class="total"><td>Totaal</td><td${VERBERG ? ' class="wv-blur" aria-hidden="true"' : ''}>${vb(nl(r.totaal))} W</td><td>100%</td></tr>`;
   const grootste = rij[0] ? POST_NAMEN[rij[0][0]].toLowerCase() : '';
   $('wv-tip').textContent = grootste ? `Het meeste warmte verlies je via: ${grootste}.` : '';
   rekenKamers();
