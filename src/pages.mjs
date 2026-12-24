@@ -4,7 +4,7 @@ import { KEUZEHULP_HREF, KEUZEHULP_KNOP } from './cta-copy.mjs';
 import { SOCIAL_POSTS } from './social-posts.mjs';
 import { woningIcoon } from './woning-iconen.mjs';
 import { kopkolom, kopRij } from './sectie-iconen.mjs';
-import { PRIVACY_UPDATED, cookieTabel, partnerNetwerk, grondslag, doorgifte, bewaartermijnen, rechten } from './privacy-avg.mjs';
+import { PRIVACY_UPDATED, cookieTabel, partnerNetwerk, grondslag, doorgifte, bewaartermijnen, rechten, rapportPrivacy } from './privacy-avg.mjs';
 import { CONSENT_KEY } from './lib/consent.js';
 import { PARTNERLINKS, GROENPAND_TT_URL, HUISASSIST_URL, ESSENT_ISOLATIE_URL, ENERGIEDIRECT_URL, FRANK_ENERGIE_URL, essentIsolatieKnop, energieContractKnoppen } from './lib/partnerlinks.js';
 import { HERO_ART } from './hero-art.mjs';
@@ -308,7 +308,7 @@ export const ZOEK20_PADEN = new Set(['/merken/daikin/', '/merken/vaillant/', '/m
 export const TAAL20_PADEN = new Set(['/blog/vaillant-hybride-warmtepomp/', '/blog/hybride-cv-ketel-kosten/', '/blog/daikin-thermostaat-warmtepomp/', '/merken/vaillant/' /* GSC 20-12: link naar Vaillant-hybrideblog bovenaan (kannibalisatie 'vaillant hybride') */]);
 // Taalronde 22-12: kromme zin (warmteverliesberekening), linktekst toolblok (beste all-electric), 'Moet je je ketel' (cv-ketel). L7.
 export const TAAL24_UPD = '2026-12-24';
-export const TAAL24_PADEN = new Set(['/warmteverliesberekening/', '/hybride-warmtepomp-kosten/']); // taalronde 24-12
+export const TAAL24_PADEN = new Set(['/warmteverliesberekening/', '/hybride-warmtepomp-kosten/', '/privacy/' /* betaald rapport */]); // taalronde 24-12
 export const TAAL23_UPD = '2026-12-23';
 export const TAAL23_PADEN = new Set(['/blog/lucht-water-warmtepomp-kosten/']); // taalronde 23-12
 export const TAAL22_UPD = '2026-12-22';
@@ -1179,7 +1179,7 @@ export const privacy = {
   body: `<article class="prose"><h1>Privacy en cookies</h1>
 <p>Vragen? Mail naar <a href="mailto:${SITE.email}">${SITE.email}</a>.</p>
 <h2>Wie is verantwoordelijk?</h2><p>Verantwoordelijk voor de verwerking van persoonsgegevens op deze site: ${SITE.name}, <a href="mailto:${SITE.email}">${SITE.email}</a>.</p>
-<h2>Welke gegevens?</h2><p>Je antwoorden in de keuzehulp en de rekenhulp blijven in je browser. We slaan ze niet op en sturen ze nergens heen. We vragen geen naam, e-mailadres of andere persoonsgegevens.</p>
+<h2>Welke gegevens?</h2><p>Je antwoorden in de keuzehulp en de rekenhulp blijven in je browser. We slaan ze niet op en sturen ze nergens heen. We vragen daarbij geen naam, e-mailadres of andere persoonsgegevens. Alleen als je het betaalde <a href="#rapport">warmteverliesrapport</a> bestelt, hebben we die nodig.</p>
 ${GA_ID ? `<h2 id="cookies">Cookies en statistieken</h2><p>We gebruiken geen advertentiecookies. Statistieken met Google Analytics zetten we alleen aan als je in de cookiemelding op "Accepteren" klikt. Kies je "Alleen essentieel", dan laden we Google Analytics niet en gaat er niets naar Google.</p>
 <p>Geef je toestemming, dan plaatst Google Analytics cookies (zoals <code>_ga</code>) en meten we welke pagina's bezocht worden en op welke knoppen en links wordt geklikt. Google Analytics 4 slaat geen IP-adressen op. We gebruiken de gegevens alleen voor statistieken (zie <a href="#bewaren">bewaartermijnen</a>). Google verwerkt de gegevens als verwerker; zie het <a href="https://policies.google.com/privacy" rel="noopener">privacybeleid van Google</a>.</p>
 <p>Je keuze bewaren we 12 maanden in je browser: in lokale opslag (<code>${CONSENT_KEY}</code>) en in een cookie van deze site met dezelfde naam. De cookie geldt alleen via https (Secure), met SameSite=Lax en pad /. Je kunt je keuze altijd wijzigen via <a href="/privacy/#cookies" data-consent-open>Cookie-instellingen</a> (ook onderaan elke pagina). Kies je daarna "Alleen essentieel", dan stoppen we Google Analytics en wissen we de <code>_ga</code>-cookies.</p>
@@ -1187,6 +1187,7 @@ ${GA_ID ? `<h2 id="cookies">Cookies en statistieken</h2><p>We gebruiken geen adv
 <h2>Links naar merken</h2><p>Klik je door naar een merk, dan geldt de privacyverklaring van dat merk.</p>
 ${partnerNetwerk(SITE.name, { ...PARTNERLINKS, groenpand: GROENPAND_TT_URL, huisassist: HUISASSIST_URL, essentisolatie: ESSENT_ISOLATIE_URL, energiedirect: ENERGIEDIRECT_URL, frankenergie: FRANK_ENERGIE_URL })}
 ${privacyOffertes()}
+${RAPPORT_OPEN ? rapportPrivacy() : ''}
 ${grondslag()}
 ${doorgifte()}
 ${bewaartermijnen(14)}

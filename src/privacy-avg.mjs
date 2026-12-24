@@ -1,7 +1,7 @@
 // Aanvullende AVG-blokken voor /privacy/ (audit beveiliging & juridisch 20-10-2026, punt A.6 / F1).
 // Alleen vaststaande feiten: cookielooptijd uit consent.js (cookie_expires), GA4-bewaartermijn uit de property-instelling.
 // "Wie is verantwoordelijk?" staat hier bewust NIET in: dat volgt na het KvK-besluit.
-export const PRIVACY_UPDATED = '2026-12-13';
+export const PRIVACY_UPDATED = '2026-12-24';
 
 const NETWERKEN = [
   { re: /(^|\.)pxf\.io$|impact\.com$/, naam: 'Impact', privacy: 'https://impact.com/privacy-policy/' },
@@ -69,8 +69,14 @@ export function grondslag() {
 <li><strong>Hosting:</strong> technische gegevens zoals je IP-adres zijn nodig om de site veilig te leveren. Ook dat is gerechtvaardigd belang (artikel 6 lid 1 sub f AVG).</li></ul>`;
 }
 
+/** Betaald warmteverliesrapport (keuze Dave 24-12). Velden en opslag volgens worker/rapport/wpm-rapport.js, termijn volgens /voorwaarden/ art. 12. */
+export function rapportPrivacy() {
+  return `<h2 id="rapport">Warmteverliesrapport bestellen</h2><p>De gratis <a href="/warmteverliesberekening/">warmteverliesberekening</a> gebeurt in je browser. Bestel je het rapport van € 39, dan slaan we op wat je over je woning hebt ingevuld, je naam, je e-mailadres en de gegevens van je betaling. Reken je af als bedrijf, dan bewaren we ook je bedrijfsnaam, adres en btw-nummer. Een btw-nummer uit een ander EU-land controleren we bij VIES, de controledienst van de Europese Commissie.</p>
+<p>We gebruiken deze gegevens om het rapport te leveren en je bestelling af te handelen (uitvoering van de overeenkomst, artikel 6 lid 1 sub b AVG) en voor de factuur en onze boekhouding (wettelijke plicht, artikel 6 lid 1 sub c AVG). Voor de boekhouding bewaren we ze 7 jaar. De bestelling staat in een database bij Cloudflare. Betalen gaat via Mollie; zie het <a href="https://www.mollie.com/nl/privacy" rel="noopener">privacybeleid van Mollie</a>.</p>`;
+}
+
 export function doorgifte() {
-  return `<h2>Gegevens buiten de EU</h2><p>Google (Google Analytics), GitHub (hosting) en Cloudflare (klik- en bezoekteller) kunnen gegevens verwerken in de Verenigde Staten. Google LLC, GitHub, Inc. en Cloudflare, Inc. doen mee aan het EU-US Data Privacy Framework. De Europese Commissie heeft besloten dat gegevens bij deelnemende bedrijven voldoende beschermd zijn (<a href="https://eur-lex.europa.eu/eli/dec_impl/2023/1795/oj" rel="noopener">besluit (EU) 2023/1795</a>). Je kunt de deelnemers opzoeken in de <a href="https://www.dataprivacyframework.gov/list" rel="noopener">DPF-lijst</a>.</p>`;
+  return `<h2>Gegevens buiten de EU</h2><p>Google (Google Analytics), GitHub (hosting) en Cloudflare (klik- en bezoekteller en bestellingen van het rapport) kunnen gegevens verwerken in de Verenigde Staten. Google LLC, GitHub, Inc. en Cloudflare, Inc. doen mee aan het EU-US Data Privacy Framework. De Europese Commissie heeft besloten dat gegevens bij deelnemende bedrijven voldoende beschermd zijn (<a href="https://eur-lex.europa.eu/eli/dec_impl/2023/1795/oj" rel="noopener">besluit (EU) 2023/1795</a>). Je kunt de deelnemers opzoeken in de <a href="https://www.dataprivacyframework.gov/list" rel="noopener">DPF-lijst</a>.</p>`;
 }
 
 /** eventMaanden: GA4-instelling "Bewaring van gebeurtenisgegevens" van deze property. */
@@ -78,6 +84,7 @@ export function bewaartermijnen(eventMaanden) {
   return `<h2 id="bewaren">Bewaartermijnen</h2><ul>
 <li><strong>Google Analytics:</strong> gegevens over bezoeken en klikken bewaart Google ${eventMaanden} maanden, gegevens op gebruikersniveau maximaal 14 maanden. Daarna worden ze automatisch verwijderd. Totalen in rapporten, zonder gegevens per bezoeker, blijven bestaan.</li>
 <li><strong>Cookies:</strong> zie de tabel hierboven.</li>
+<li><strong>Bestelling van het warmteverliesrapport:</strong> 7 jaar, voor onze boekhouding.</li>
 <li><strong>E-mail:</strong> zolang nodig is om je vraag te beantwoorden.</li></ul>`;
 }
 
