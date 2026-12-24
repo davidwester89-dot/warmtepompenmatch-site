@@ -94,6 +94,31 @@ reken();
 // Betaald rapport: invoer naar wpm-rapport, daarna naar de betaalpagina van Mollie.
 const koop = $('wv-koop-form');
 if (koop && $('wv-zak')) $('wv-zak').addEventListener('change', (e) => { $('wv-zak-velden').hidden = !e.target.checked; if (e.target.checked) $('wv-bedrijf').focus(); });
+// Eigen logo (alleen zakelijk, + € 5): in de browser verkleind tot een PNG van max. 600 x 240 px.
+let logo = null;
+const prijsTekst = () => {
+  const aan = !!($('wv-zak') && $('wv-zak').checked && $('wv-logo-aan') && $('wv-logo-aan').checked);
+  if ($('wv-prijs')) $('wv-prijs').innerHTML = `€ ${aan ? 44 : 39} <small>incl. btw, eenmalig</small>`;
+  if ($('wv-zak-excl')) $('wv-zak-excl').textContent = `€ ${aan ? '36,36' : '32,23'} excl. btw. Met een geldig btw-nummer uit een ander EU-land wordt de btw verlegd.`;
+};
+if (koop && $('wv-logo-aan')) {
+  $('wv-zak').addEventListener('change', prijsTekst);
+  $('wv-logo-aan').addEventListener('change', (e) => { $('wv-logo-veld').hidden = !e.target.checked; prijsTekst(); });
+  $('wv-logo').addEventListener('change', (e) => {
+    const f = e.target.files && e.target.files[0]; logo = null; $('wv-logo-voorbeeld').hidden = true;
+    if (!f || !/^image\/(png|jpeg|webp)$/.test(f.type) || f.size > 10e6) return;
+    const img = new Image(), fr = new FileReader(); // data-URL: de CSP staat geen blob: toe
+    img.onload = () => {
+      const s = Math.min(1, 600 / img.naturalWidth, 240 / img.naturalHeight);
+      const c = document.createElement('canvas'); c.width = Math.max(1, Math.round(img.naturalWidth * s)); c.height = Math.max(1, Math.round(img.naturalHeight * s));
+      c.getContext('2d').drawImage(img, 0, 0, c.width, c.height);
+      logo = c.toDataURL('image/png'); if (logo.length > 300000) logo = null;
+      if (logo) { $('wv-logo-voorbeeld').src = logo; $('wv-logo-voorbeeld').hidden = false; }
+    };
+    fr.onload = () => { img.src = fr.result; };
+    fr.readAsDataURL(f);
+  });
+}
 const zakelijk = () => {
   if (!$('wv-zak') || !$('wv-zak').checked) return null;
   return { bedrijf: $('wv-bedrijf').value.trim(), btwnr: $('wv-btwnr').value.trim(), adres: $('wv-adres').value.trim(), postcode: $('wv-postcode').value.trim(), plaats: $('wv-plaats').value.trim(), land: $('wv-land').value };
@@ -106,13 +131,15 @@ if (koop) koop.addEventListener('submit', async (e) => {
   if (!$('wv-akkoord').checked) { st.textContent = 'Vink aan dat je akkoord gaat met de voorwaarden.'; $('wv-akkoord').focus(); return; }
   const zak = zakelijk();
   if (zak && zak.bedrijf.length < 2) { st.textContent = 'Vul je bedrijfsnaam in.'; $('wv-bedrijf').focus(); return; }
+  const metLogo = !!(zak && $('wv-logo-aan') && $('wv-logo-aan').checked);
+  if (metLogo && !logo) { st.textContent = 'Kies je logo (PNG, JPG of WebP), of vink het logo uit.'; $('wv-logo').focus(); return; }
   knop.disabled = true; st.textContent = 'Je gaat naar de betaalpagina…';
   try {
     const inv = invoer(); inv.afgifte = $('wv-afgifte').value;
-    const r = await fetch('https://wpm-rapport.matchteller.workers.dev/bestel', { method: 'POST', headers: { 'content-type': 'application/json' }, body: JSON.stringify({ invoer: inv, naam: $('wv-naam').value.trim(), email, akkoord: true, ...(zak ? { zakelijk: zak } : {}) }) });
+    const r = await fetch('https://wpm-rapport.matchteller.workers.dev/bestel', { method: 'POST', headers: { 'content-type': 'application/json' }, body: JSON.stringify({ invoer: inv, naam: $('wv-naam').value.trim(), email, akkoord: true, ...(zak ? { zakelijk: zak } : {}), ...(metLogo ? { logo } : {}) }) });
     const j = await r.json();
     if (j.ok && /^https:\/\/[a-z0-9.-]*mollie\.com\//.test(j.checkout)) { location.href = j.checkout; return; }
-    st.textContent = j.fout === 'akkoord' ? 'Vink aan dat je akkoord gaat met de voorwaarden.' : j.fout === 'nog niet actief' ? 'Het rapport is nog niet te koop. Probeer het later nog eens.' : 'Dat lukte niet. Probeer het nog eens.';
+    st.textContent = j.fout === 'akkoord' ? 'Vink aan dat je akkoord gaat met de voorwaarden.' : j.fout === 'logo' ? 'Je logo lukte niet. Kies een ander bestand.' : j.fout === 'nog niet actief' ? 'Het rapport is nog niet te koop. Probeer het later nog eens.' : 'Dat lukte niet. Probeer het nog eens.';
   } catch { st.textContent = 'Dat lukte niet. Controleer je verbinding en probeer het nog eens.'; }
   knop.disabled = false;
 });
