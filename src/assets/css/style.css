@@ -844,3 +844,4 @@ a.card:hover .vsl-t{border-color:var(--brand)}
 /* 24-12: uitkomsten niet te selecteren of te kopiëren (alleen met WV_VERBERG) */
 [data-verberg] ,[data-verberg] *,.wv-geen-kopie,.wv-geen-kopie *{-webkit-user-select:none;user-select:none;-webkit-touch-callout:none}
 .wv-geen-kopie input,.wv-geen-kopie select{-webkit-user-select:text;user-select:text}
+.wvr-klantlogo{display:block;max-height:64px;max-width:240px;margin:0 0 6px}.wv-logo-vb{display:block;max-height:48px;max-width:200px;margin-top:6px}
