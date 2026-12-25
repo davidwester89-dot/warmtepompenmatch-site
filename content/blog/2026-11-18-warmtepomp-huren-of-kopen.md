@@ -3,7 +3,7 @@ title: Warmtepomp huren, leasen of kopen: wat is voordeliger?
 seo_title: Warmtepomp huren of kopen: wat is voordeliger?
 description: Warmtepomp huren of kopen? Wat kopen na ISDE over 15 jaar per maand kost, hoe je een huurprijs daarmee vergelijkt, en wanneer welke keuze voordeliger is.
 date: 2026-11-18
-updated: 2026-11-18
+updated: 2026-12-25
 checked: 2026-11-18
 tools: /warmtepomp-keuzehulp/, /terugverdientijd-berekenen/
 sources:
@@ -68,7 +68,7 @@ Geen spaargeld? Ook dan kun je kopen. Met de Energiebespaarlening van het Warmte
 - Levensduur: circa 15 jaar, dus 180 maanden.
 - € 4.075 / 180 = **€ 22,64 per maand**.
 
-Betaal je bij huur meer dan € 22,64 per maand over 15 jaar, dan ben je met kopen goedkoper uit. Tenminste, als je het onderhoud niet meetelt. Bij kopen komt onderhoud er nog bij; een onderhoudsbeurt om het jaar is verstandig. Vraag daarvoor een prijs bij je installateur en tel die op.
+Betaal je bij huur meer dan € 22,64 per maand over 15 jaar, dan ben je met kopen goedkoper uit. Tenminste, als je het onderhoud niet meetelt. Bij kopen komt onderhoud er nog bij; een onderhoudsbeurt om het jaar is verstandig. Vraag daarvoor een prijs bij je installateur en tel die op. Richtbedragen per type staan in [warmtepomp onderhoud: kosten](/blog/warmtepomp-onderhoud-kosten/).
 
 **Zelfde som voor all-electric (8 kW):** € 8.975 / 180 = **€ 49,86 per maand**.
 

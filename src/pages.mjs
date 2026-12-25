@@ -310,7 +310,7 @@ export const ZOEK20_PADEN = new Set(['/merken/daikin/', '/merken/vaillant/', '/m
 export const TAAL20_PADEN = new Set(['/blog/vaillant-hybride-warmtepomp/', '/blog/hybride-cv-ketel-kosten/', '/blog/daikin-thermostaat-warmtepomp/', '/merken/vaillant/' /* GSC 20-12: link naar Vaillant-hybrideblog bovenaan (kannibalisatie 'vaillant hybride') */]);
 // Taalronde 22-12: kromme zin (warmteverliesberekening), linktekst toolblok (beste all-electric), 'Moet je je ketel' (cv-ketel). L7.
 export const TAAL25_UPD = '2026-12-25';
-export const TAAL25_PADEN = new Set(['/radiator-vermogen-berekenen/', '/koelvermogen-berekenen/', '/warmteverliesberekening/']); // taalronde 25-12
+export const TAAL25_PADEN = new Set(['/radiator-vermogen-berekenen/', '/koelvermogen-berekenen/', '/warmteverliesberekening/', '/', '/blog/', '/blog/warmtepomp-huren-of-kopen/' /* blogs top 4 25-12: onderhoudsblog + inlink */]); // taalronde 25-12
 export const TAAL24_UPD = '2026-12-24';
 export const TAAL24_PADEN = new Set(['/warmteverliesberekening/', '/hybride-warmtepomp-kosten/', '/privacy/' /* betaald rapport */]); // taalronde 24-12
 export const TAAL23_UPD = '2026-12-23';
