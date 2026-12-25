@@ -69,7 +69,7 @@ export const SOCIAL_POSTS = [
 {
 "d": "2026-12-28",
 "k": "Hybride of all-electric?",
-"s": "Hybride werkt samen met je cv-ketel, all-electric vervangt hem helemaal. Welke past bij jou hangt af van je isolatie, je radiatoren en je budget.",
+"s": "Hybride werkt samen met je cv-ketel, all-electric vervangt hem helemaal. Welke bij jou past, hangt af van je isolatie, je radiatoren en je budget.",
 "h": "/hybride-of-all-electric/"
 },
 {
