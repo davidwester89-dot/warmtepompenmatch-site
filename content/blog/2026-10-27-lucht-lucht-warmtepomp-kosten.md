@@ -1,13 +1,15 @@
 ---
 title: Lucht-lucht warmtepomp: prijs en kosten in 2026
-seo_title: Lucht-lucht warmtepomp prijs en kosten 2026
-description: Lucht-lucht warmtepomp prijs 2026: single-split € 1.500 tot € 3.500, multi-split € 3.000 tot € 6.000. Met installatie, stroomkosten en subsidie.
+seo_title: Luchtwarmtepomp kosten 2026: lucht-lucht warmtepomp prijs
+description: Luchtwarmtepomp kosten: lucht-lucht € 1.500 tot € 3.500 met één binnenunit, multi-split tot € 6.000. Lucht-water gemiddeld € 6.200. Met subsidie.
 date: 2026-10-27
 updated: 2026-12-20
 checked: 2026-12-02
 tools: /warmtepomp-keuzehulp/, /vergelijken/
 sources:
 - Milieu Centraal: Welke warmtepompen zijn er? | https://www.milieucentraal.nl/energie-besparen/duurzaam-verwarmen-en-koelen/welke-warmtepompen-zijn-er/
+- Milieu Centraal: Hybride warmtepomp | https://www.milieucentraal.nl/energie-besparen/duurzaam-verwarmen-en-koelen/hybride-warmtepomp/
+- Milieu Centraal: Volledige warmtepomp | https://www.milieucentraal.nl/energie-besparen/duurzaam-verwarmen-en-koelen/volledig-elektrische-warmtepomp/
 - Milieu Centraal: Airco en ventilatoren | https://www.milieucentraal.nl/energie-besparen/duurzaam-verwarmen-en-koelen/airco-en-ventilatoren/
 - RVO: ISDE, veelgestelde vragen woningeigenaren | https://www.rvo.nl/subsidies-financiering/isde/woningeigenaren/veelgestelde-vragen
 - Vereniging Eigen Huis: Wat kost een warmtepomp? | https://www.eigenhuis.nl/kennisbank/wat-kost-een-warmtepomp-5016
@@ -45,6 +47,19 @@ Tel deze regels niet bij elkaar op. Dit zijn aanschaframingen, geen offertes. Bt
 Milieu Centraal noemt multi-split minder efficiënt dan losse single-splits.
 
 Laat een split-airco plaatsen door een monteur met een F-gassendiploma. Milieu Centraal vraagt dat het bedrijf het BRL 100-certificaat heeft. Het STEK-logo is een extra kwaliteitskenmerk.
+
+## Luchtwarmtepomp kosten: lucht-lucht of lucht-water?
+
+Met een luchtwarmtepomp bedoelen mensen twee verschillende systemen. Allebei halen ze warmte uit de buitenlucht, maar de prijs en de subsidie verschillen flink:
+
+| Soort luchtwarmtepomp | Kosten | ISDE 2026 |
+|---|---|---|
+| Lucht-lucht, één binnenunit | € 1.500 tot € 3.500 | geen |
+| Lucht-lucht, multi-split | € 3.000 tot € 6.000 | geen |
+| Lucht-water, hybride van 4 kW | gemiddeld € 6.200 | € 2.125 |
+| Lucht-water, all-electric van 8 kW | gemiddeld € 12.000 | € 3.025 |
+
+De bedragen voor lucht-lucht komen van Vereniging Eigen Huis, die voor lucht-water van Milieu Centraal, inclusief btw en plaatsen. Wil je je cv-ketel ontlasten of vervangen, dan heb je lucht-water nodig. Wil je één of twee kamers verwarmen en koelen, dan is lucht-lucht meestal goedkoper.
 
 ## Wat zit er wel en niet in de prijs?
 
@@ -130,6 +145,9 @@ Daikin en Mitsubishi Electric verkopen via installateurs. Zie [Daikin vs Mitsubi
 Zoek je de prijs van een Daikin lucht-lucht warmtepomp? Daikin zet geen airco-prijzen op de pagina zelf. Op de pagina over lucht-luchtwarmtepompen vraag je een prijslijst aan, die Daikin per mail stuurt. Wat je met installatie betaalt, staat in de offerte van je installateur.
 
 ## Veelgestelde vragen
+
+### Wat kost een luchtwarmtepomp?
+Een lucht-luchtwarmtepomp kost € 1.500 tot € 3.500 met één binnenunit en € 3.000 tot € 6.000 als multi-split (Vereniging Eigen Huis). Een lucht-waterwarmtepomp kost gemiddeld € 6.200 als hybride van 4 kW en € 12.000 als all-electric van 8 kW, inclusief btw en plaatsen (Milieu Centraal). Alleen voor lucht-water krijg je ISDE-subsidie.
 
 ### Wat kost een lucht-luchtwarmtepomp?
 Milieu Centraal noemt € 2.500 voor een single-split. Op de kostenpagina noemt Vereniging Eigen Huis € 1.500 tot € 3.500 en € 3.000 tot € 6.000. Op Verwarmen met airco is dat zo'n € 1.800 tot € 3.500 en zo'n € 1.500 tot € 2.000 per extra binnenunit. Btw-basis niet vermeld.
