@@ -39,7 +39,7 @@ Een contract kan ook je garantie verlengen. In Europa krijg je minstens twee jaa
 
 Nee. Bij een warmtepomp vindt geen verbranding plaats, anders dan bij een cv-ketel. Daarom is onderhoud niet verplicht (Bosch). Alleen bij grote installaties met meer dan 5 ton CO2-equivalent aan koudemiddel is een lektest wettelijk verplicht. Een gewone warmtepomp in een woonhuis valt daar meestal niet onder.
 
-Toch raden installateurs en fabrikanten het aan. Een vuile buitenunit, een verstopt filter of te weinig waterdruk kosten rendement. Je warmtepomp verbruikt dan meer stroom voor dezelfde warmte.
+Toch raden installateurs en fabrikanten het aan. Een vuile buitenunit, een verstopt filter of te weinig waterdruk kost rendement. Je warmtepomp verbruikt dan meer stroom voor dezelfde warmte.
 
 ## Hoe vaak moet een warmtepomp onderhouden worden?
 
@@ -73,11 +73,11 @@ Met een paar minuten per maand houd je je warmtepomp in goede conditie.
 1. **Houd de buitenunit vrij.** Haal bladeren, sneeuw, stof en onkruid weg. Gebruik geen chemische onkruidverdelger rond de unit (Bosch).
 2. **Maak de lamellen schoon** met een vochtige doek. Nooit met een hogedrukreiniger, want dan buigen de lamellen.
 3. **Reinig de filters.** ID.nl adviseert bij een lucht-waterwarmtepomp om de 60 dagen. Kijk in je handleiding waar ze zitten.
-4. **Controleer de waterdruk.** Die hoort tussen 1,5 en 2 bar. Te laag? Bijvullen volgens de handleiding.
+4. **Controleer de waterdruk.** Die hoort tussen 1,5 en 2 bar. Te laag? Vul dan water bij volgens de handleiding.
 5. **Houd de condensafvoer vrij**, zeker in de winter.
 6. **Ontlucht je radiatoren** of vloerverwarming volgens de handleiding.
 
-Hoort je buitenunit opeens luider dan normaal? Lees dan wat er speelt bij [warmtepomp geluid](/warmtepomp-geluid/).
+Klinkt je buitenunit opeens luider dan normaal? Lees dan wat er speelt bij [warmtepomp geluid](/warmtepomp-geluid/).
 
 ## Telt onderhoud mee in de terugverdientijd?
 
@@ -93,7 +93,7 @@ Voor een lucht-waterwarmtepomp € 150 tot € 300, voor een hybride € 150 tot
 
 Niet verplicht. Een contract is handig als je zeker wilt zijn van een vaste beurt. Soms verlengt de fabrikant de garantie tot vijf jaar als je direct een contract afsluit.
 
-### Hoe vaak moet een warmtepomp een onderhoudsbeurt?
+### Hoe vaak heeft een warmtepomp een onderhoudsbeurt nodig?
 
 Een hybride en een warmtepompboiler elk jaar, een lucht-waterwarmtepomp elk jaar of om het jaar en een bodemwarmtepomp elke 2 tot 3 jaar.
 
