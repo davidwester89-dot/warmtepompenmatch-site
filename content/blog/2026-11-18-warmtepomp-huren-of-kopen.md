@@ -19,7 +19,7 @@ sources:
 ---
 Een warmtepomp kost al snel duizenden euro's. Huren of leasen lijkt dan aantrekkelijk: geen grote uitgave, gewoon een vast bedrag per maand. Maar is dat op de lange termijn voordeliger dan kopen? Hier lees je hoe je de twee eerlijk naast elkaar zet.
 
-> **Kort gezegd:** een hybride warmtepomp kopen kost gemiddeld **€ 6.200**, na **€ 2.125** ISDE-subsidie blijft er **€ 4.075** over. Hij gaat ongeveer 15 jaar mee. Tel bij huur alle maandbedragen over de looptijd op en zet die naast de koopprijs min subsidie. Huur je, vraag dan altijd wie de subsidie krijgt.
+> **Kort gezegd:** een hybride warmtepomp kopen kost gemiddeld **€ 6.200**. Na **€ 2.125** ISDE-subsidie blijft er **€ 4.075** over. Hij gaat ongeveer 15 jaar mee. Tel bij huur alle maandbedragen over de looptijd op en zet die naast de koopprijs min subsidie. Huur je, vraag dan altijd wie de subsidie krijgt.
 
 Wil je eerst weten welke warmtepomp bij jouw huis past? Doe de [warmtepomp-keuzehulp](/warmtepomp-keuzehulp/).
 
@@ -47,7 +47,7 @@ Koop je de warmtepomp, dan betaal je apparaat en installatie in één keer. Dit 
 | Hybride met een nieuwe cv-ketel | € 8.300 | € 2.125 | € 6.175 |
 | All-electric met buitenunit, 8 kW | € 12.000 | € 3.025 | € 8.975 |
 
-De subsidie geldt bij het genoemde vermogen en energielabel A+++. Meer per type lees je in [warmtepomp kosten](/warmtepomp-kosten/) en [hybride warmtepomp kosten](/hybride-warmtepomp-kosten/). Van de merken die we vergelijken noemt alleen [Quatt](/merken/quatt/) consumentenprijzen op de eigen site.
+De subsidie geldt bij het genoemde vermogen en energielabel A+++. Meer per type lees je in [warmtepomp kosten](/warmtepomp-kosten/) en [hybride warmtepomp kosten](/hybride-warmtepomp-kosten/). Van de merken die we vergelijken, noemt alleen [Quatt](/merken/quatt/) consumentenprijzen op de eigen site.
 
 De ISDE is er voor eigenaar-bewoners: je bent eigenaar van de woning en woont er zelf. De voorwaarden voor de warmtepomp:
 
@@ -99,7 +99,7 @@ Wil je weten hoe snel kopen zich terugbetaalt? Reken het uit met [terugverdienti
 - **Neem de tijd.** Krijg je een aanbod aan de telefoon of aan de deur? Stop het gesprek en zoek zelf uit wat bij je huis past. Teken niet onder druk.
 - **Bedenktijd.** Teken je thuis tijdens een verkoopgesprek, online of via de telefoon, dan heb je 14 dagen bedenktijd. Koop je in een showroom, dan niet. Laat je de installatie binnen de bedenktijd al starten, dan kan je bedenktijd vervallen.
 - **Levensduur.** Belooft de verkoper dat de warmtepomp 15 jaar meegaat, en staat dat ook in de folder van de fabrikant? Dan mag je ervan uitgaan dat hij ongeveer zo lang meegaat.
-- **Installateur.** Vraag of het bedrijf de juiste certificaten heeft, zoals een F-gassen-certificaat bij een synthetisch koudemiddel.
+- **Installateur.** Vraag of het bedrijf de juiste certificaten heeft, zoals een F-gassencertificaat bij een synthetisch koudemiddel.
 - **Op papier.** Vraag de voorwaarden schriftelijk: looptijd, prijsstijging, eigendom, onderhoud, wat er gebeurt als je verhuist en wie de subsidie krijgt.
 
 Twee aanbiedingen naast elkaar? Gebruik de checklist in [warmtepompoffertes vergelijken](/blog/warmtepomp-offerte-vergelijken/). Twijfel je nog over het type? Doe de [warmtepomp-keuzehulp](/warmtepomp-keuzehulp/).

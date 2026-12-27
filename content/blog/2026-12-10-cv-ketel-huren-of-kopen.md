@@ -110,7 +110,7 @@ Vraag dat na bij de aanbieder, want contracten tot 12 jaar komen nog voor. Een k
 Je hebt geen grote uitgave in één keer, en onderhoud en storingen zitten meestal in één contract. Daar staat tegenover dat je over 12 jaar meer betaalt: zo'n € 5.000, tegen € 3.220 tot € 3.500 bij kopen.
 
 ### Kun je een hybride cv-ketel huren?
-Een hybride cv-ketel is een cv-ketel met een warmtepomp ernaast. Een warmtepomp kun je ook huren of leasen. Reken wel na of het loont: een hybride warmtepomp kopen kost na ISDE € 4.075, over 15 jaar is dat € 22,64 per maand zonder onderhoud. Zit de huur daarboven, dan is kopen goedkoper. Meer in [warmtepomp huren of kopen](/blog/warmtepomp-huren-of-kopen/).
+Een hybride cv-ketel is een cv-ketel met een warmtepomp ernaast. Een warmtepomp kun je ook huren of leasen. Reken wel na of het loont: een hybride warmtepomp kopen kost na ISDE € 4.075. Over 15 jaar is dat € 22,64 per maand zonder onderhoud. Zit de huur daarboven, dan is kopen goedkoper. Lees meer in [warmtepomp huren of kopen](/blog/warmtepomp-huren-of-kopen/).
 
 ### Wat kost een nieuwe cv-ketel inclusief installatie?
 Gemiddeld € 1.600 tot € 3.400, volgens de Consumentenbond. Een goede ketel kost € 1.000 tot € 1.200 en de installatie al snel zo'n € 600.
@@ -119,7 +119,7 @@ Gemiddeld € 1.600 tot € 3.400, volgens de Consumentenbond. Een goede ketel k
 MAX Vandaag noemt voor huren en leasen meestal € 25 tot € 50 per maand. Een leasecontract loopt volgens de Consumentenbond meestal 5 jaar of langer en is duurder dan kopen. Vraag altijd het totaalbedrag over de hele looptijd.
 
 ### Kan ik een cv-ketel huren of leasen zonder BKR?
-Bij leasen kan een BKR-registratie volgen, omdat leasen in feite een lening is. MAX Vandaag raadt aan de aanbieder ernaar te vragen. Bij gewone huur blijft de ketel van de aanbieder; een BKR-registratie noemt MAX Vandaag daar niet. Vraag vóór je tekent of de aanbieder je gegevens toetst.
+Bij leasen kan een BKR-registratie volgen, omdat leasen in feite een lening is. MAX Vandaag raadt aan de aanbieder ernaar te vragen. Bij gewone huur blijft de ketel van de aanbieder. Over een BKR-registratie zegt MAX Vandaag daar niets. Vraag vóór je tekent of de aanbieder je gegevens toetst.
 
 ### Wat is het verschil tussen een cv-ketel huren en leasen?
 Bij huur blijft de ketel van de aanbieder. Bij lease is de ketel aan het eind van de looptijd van jou. Leasecontracten lopen meestal 5 jaar of langer en zijn duurder dan kopen.

@@ -311,6 +311,8 @@ export const TAAL20_PADEN = new Set(['/blog/vaillant-hybride-warmtepomp/', '/blo
 // Taalronde 22-12: kromme zin (warmteverliesberekening), linktekst toolblok (beste all-electric), 'Moet je je ketel' (cv-ketel). L7.
 // Zoekronde 26-12 (GSC + Ahrefs): terugverdientijd warmtepomp, luchtwarmtepomp kosten, cv ketel huren, hybride warmtepomp prijs. L7.
 // Nachtrun 27-12: Weheat-pagina met inlinks vanaf Quatt en twee blogs. L7.
+export const TAAL27_UPD = '2026-12-27';
+export const TAAL27_PADEN = new Set(['/blog/warmtepomp-offerte-vergelijken/', '/blog/warmtepompboiler-kosten/', '/blog/cv-ketel-huren-of-kopen/', '/blog/warmtepomp-huren-of-kopen/', '/blog/dewarmte-warmtepomp-geluid/']); // taalronde 27-12
 export const NACHT27_UPD = '2026-12-27';
 export const NACHT27_PADEN = new Set(['/', '/blog/', '/merken/quatt/', '/blog/beste-all-electric-warmtepomp/', '/blog/warmtepomp-prijzen-per-merk-2027/']);
 export const ZOEK26_UPD = '2026-12-26';
