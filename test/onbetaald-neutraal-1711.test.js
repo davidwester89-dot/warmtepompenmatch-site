@@ -25,7 +25,7 @@ const HUISASSIST_ECTA = /^https:\/\/glp8\.net\/c\/\?si=22344&amp;li=1962824&amp;
 
 test('statisch: geen enkele knop/data-cta/data-vendor/sponsored-link naar een merk zonder goedgekeurde partnerlink', () => {
   const extra = [ESSENT_ISOLATIE_URL, ENERGIEDIRECT_URL, FRANK_ENERGIE_URL, DELTA_ENERGIE_URL, ESSENT_URL].flatMap((u) => [u, u.replace(/&/g, '&amp;')]);
-  const betaald = new Set(['https://www.dewarmte.nl/producten/' /* gesponsord artikel 4-12, betaald */, ...Object.values(PARTNERLINKS), GROENPAND_TT_URL, GROENPAND_TT_URL.replace(/&/g, '&amp;'), ...extra]);
+  const betaald = new Set(['https://matchcheck.nl/adverteren-en-samenwerken/#bestellen' /* eigen bestelpagina, /installateurs/ 27-12 */, 'https://www.dewarmte.nl/producten/' /* gesponsord artikel 4-12, betaald */, ...Object.values(PARTNERLINKS), GROENPAND_TT_URL, GROENPAND_TT_URL.replace(/&/g, '&amp;'), ...extra]);
   const fout = [];
   for (const f of files('dist')) for (const [tag] of readFileSync(f, 'utf8').matchAll(/<a\b[^>]*>/g)) {
     const href = (tag.match(/href="([^"]*)"/) || [])[1] || '';

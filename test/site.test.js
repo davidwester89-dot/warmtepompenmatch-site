@@ -19,7 +19,7 @@ const HUISASSIST_ECTA = /^https:\/\/glp8\.net\/c\/\?si=22344&amp;li=1962824&amp;
 test('build (productie): pagina’s, sitemap, robots, IndexNow, CNAME, huisregels', () => {
   buildLive();
   const html = htmlFiles();
-  assert.equal(html.length, 66 + loadPosts().length); // + drie berekeningen en /rapport/ (noindex, 24-12) + /voorwaarden/ (noindex, 21-12) + /warmteverliesberekening/rapport/ (noindex, 21-12) // + /warmteverliesberekening/ (21-12) + /links/ (link-in-bio social, 9-12) // + 20 vs-pagina's en /contact/ (6-12) + /warmtepomp-offerte-check/ (5-12) + /isde-subsidie-berekenen/ (3-12) + /offerte/ en /offerte/bedankt/ (noindex, Slimster 3-12) // 27 (incl. /hybride-warmtepomp-kosten/) + 5 vs-pagina's (2-12) + blogindex + gepubliceerde blogposts (datum <= vandaag)
+  assert.equal(html.length, 67 /* + /installateurs/ 27-12 */ + loadPosts().length); // + drie berekeningen en /rapport/ (noindex, 24-12) + /voorwaarden/ (noindex, 21-12) + /warmteverliesberekening/rapport/ (noindex, 21-12) // + /warmteverliesberekening/ (21-12) + /links/ (link-in-bio social, 9-12) // + 20 vs-pagina's en /contact/ (6-12) + /warmtepomp-offerte-check/ (5-12) + /isde-subsidie-berekenen/ (3-12) + /offerte/ en /offerte/bedankt/ (noindex, Slimster 3-12) // 27 (incl. /hybride-warmtepomp-kosten/) + 5 vs-pagina's (2-12) + blogindex + gepubliceerde blogposts (datum <= vandaag)
   const sm = read('dist/sitemap.xml');
   assert.equal((sm.match(/<loc>/g) || []).length, html.length - 7); // + /voorwaarden/ (noindex); zonder 404, de twee noindex-offertepagina's en /links/ (link-in-bio)
   assert.match(read('dist/robots.txt'), /Sitemap: https:\/\/warmtepompenmatch.nl\/sitemap.xml/);
@@ -32,7 +32,7 @@ test('build (productie): pagina’s, sitemap, robots, IndexNow, CNAME, huisregel
   for (const f of html) if (f !== join('dist', 'index.html')) assert.ok(!read(f).includes('e08923fead07e26'), `${f}: Daisycon-meta hoort alleen op /`);
   for (const f of html) {
     const s = read(f);
-    for (const r of [...VERBODEN, ...NEP]) assert.ok(!r.test(s), `${f} bevat ${r}`);
+    for (const r of [...VERBODEN, ...NEP]) if (!(f === join('dist', 'over', 'index.html') && r.source === 'Dave')) /* verhaal over Dave 27-12 */ assert.ok(!r.test(s), `${f} bevat ${r}`);
     if (!f.endsWith('404.html') && !f.includes(join('dist', 'offerte')) && !f.includes(join('dist', 'links')) && !f.includes(join('rapport', 'index.html')) && !f.includes(join('dist', 'voorwaarden'))) { assert.match(s, /<link rel="canonical" href="https:\/\/warmtepompenmatch.nl\//); assert.ok(!s.includes('noindex'), f); }
     const title = s.match(/<title>(.*?)<\/title>/)[1]; assert.ok(title.length <= 60, `${f}: titel te lang (${title.length})`);
     assert.match(s, /Ook van ons/); assert.match(s, /https:\/\/thuisaccumatch.nl\//);

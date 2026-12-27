@@ -1,7 +1,7 @@
 // Aanvullende AVG-blokken voor /privacy/ (audit beveiliging & juridisch 20-10-2026, punt A.6 / F1).
 // Alleen vaststaande feiten: cookielooptijd uit consent.js (cookie_expires), GA4-bewaartermijn uit de property-instelling.
 // "Wie is verantwoordelijk?" staat hier bewust NIET in: dat volgt na het KvK-besluit.
-export const PRIVACY_UPDATED = '2026-12-24';
+export const PRIVACY_UPDATED = '2026-12-27';
 
 const NETWERKEN = [
   { re: /(^|\.)pxf\.io$|impact\.com$/, naam: 'Impact', privacy: 'https://impact.com/privacy-policy/' },
@@ -75,8 +75,14 @@ export function rapportPrivacy() {
 <p>We gebruiken deze gegevens om het rapport te leveren en je bestelling af te handelen (uitvoering van de overeenkomst, artikel 6 lid 1 sub b AVG) en voor de factuur en onze boekhouding (wettelijke plicht, artikel 6 lid 1 sub c AVG). Voor de boekhouding bewaren we ze 7 jaar. De bestelling staat in een database bij Cloudflare. Na de betaling mailen we je een bevestiging; onze e-mail loopt via STRATO. Betalen gaat via Mollie; zie het <a href="https://www.mollie.com/nl/privacy" rel="noopener">privacybeleid van Mollie</a>.</p>`;
 }
 
+/** Resultaat per e-mail (27-12). Velden en termijnen volgens worker/wpm-resultaat.js. */
+export function resultaatPrivacy() {
+  return `<h2 id="resultaatmail">Resultaat per e-mail</h2><p>Laat je je advies uit de keuzehulp of de uitkomst van de offertecheck mailen, dan gebruiken we je e-mailadres om die ene mail te sturen. Je antwoorden gaan mee om de mail en de PDF te maken. We bewaren je e-mailadres en je antwoorden daarna niet in onze database en zetten je niet op een mailinglijst. De verstuurde mail loopt via STRATO. Tegen misbruik tellen we met een versleutelde code hoe vaak een adres dit op een dag gebruikt. Die code wissen we binnen drie dagen.</p>
+<p>Alleen als je het vakje voor de herinnering aanvinkt, bewaren we je e-mailadres en de link naar je resultaat twee weken. Je krijgt dan één mail en daarna wissen we beide. Eerder stoppen kan met de link in de eerste mail. Grond: je verzoek (artikel 6 lid 1 sub b AVG) en voor de herinnering je toestemming (artikel 6 lid 1 sub a AVG). De database staat bij Cloudflare.</p>`;
+}
+
 export function doorgifte() {
-  return `<h2>Gegevens buiten de EU</h2><p>Google (Google Analytics), GitHub (hosting) en Cloudflare (klik- en bezoekteller en bestellingen van het rapport) kunnen gegevens verwerken in de Verenigde Staten. Google LLC, GitHub, Inc. en Cloudflare, Inc. doen mee aan het EU-US Data Privacy Framework. De Europese Commissie heeft besloten dat gegevens bij deelnemende bedrijven voldoende beschermd zijn (<a href="https://eur-lex.europa.eu/eli/dec_impl/2023/1795/oj" rel="noopener">besluit (EU) 2023/1795</a>). Je kunt de deelnemers opzoeken in de <a href="https://www.dataprivacyframework.gov/list" rel="noopener">DPF-lijst</a>.</p>`;
+  return `<h2>Gegevens buiten de EU</h2><p>Google (Google Analytics), GitHub (hosting) en Cloudflare (klik- en bezoekteller, resultaat per e-mail en bestellingen van het rapport) kunnen gegevens verwerken in de Verenigde Staten. Google LLC, GitHub, Inc. en Cloudflare, Inc. doen mee aan het EU-US Data Privacy Framework. De Europese Commissie heeft besloten dat gegevens bij deelnemende bedrijven voldoende beschermd zijn (<a href="https://eur-lex.europa.eu/eli/dec_impl/2023/1795/oj" rel="noopener">besluit (EU) 2023/1795</a>). Je kunt de deelnemers opzoeken in de <a href="https://www.dataprivacyframework.gov/list" rel="noopener">DPF-lijst</a>.</p>`;
 }
 
 /** eventMaanden: GA4-instelling "Bewaring van gebeurtenisgegevens" van deze property. */
@@ -85,6 +91,7 @@ export function bewaartermijnen(eventMaanden) {
 <li><strong>Google Analytics:</strong> gegevens over bezoeken en klikken bewaart Google ${eventMaanden} maanden, gegevens op gebruikersniveau maximaal 14 maanden. Daarna worden ze automatisch verwijderd. Totalen in rapporten, zonder gegevens per bezoeker, blijven bestaan.</li>
 <li><strong>Cookies:</strong> zie de tabel hierboven.</li>
 <li><strong>Bestelling van een rapport:</strong> 7 jaar, voor onze boekhouding.</li>
+<li><strong>Resultaat per e-mail:</strong> je adres niet, of twee weken als je om een herinnering vraagt.</li>
 <li><strong>E-mail:</strong> zolang nodig is om je vraag te beantwoorden.</li></ul>`;
 }
 

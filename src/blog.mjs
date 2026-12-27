@@ -10,6 +10,7 @@ import { parsePost, markdown, inline } from './markdown.mjs';
 import { knop, energieContractKnoppen, energieKaarten, HUISASSIST_URL } from './lib/partnerlinks.js';
 import { MERKEN as PLATFORMS } from './lib/merken.js';
 import { faqHtml, matchCta, PTAG } from './parts.mjs';
+import { schaalSvg, matenTabel, fotoHtml, FOTOS } from './maten.mjs';
 import { kopRij } from './sectie-iconen.mjs';
 
 export const TOOLNAMES = {
@@ -59,6 +60,10 @@ function tokens(html, slug, sponsor = null) {
     .replace(/<p>\{\{huisassistkaart:([^|}]+)\|([^|}]+)\|([^}]+)\}\}<\/p>/g, (_, naam, tekst, kt) => `<div class="out ekaarten"><div class="ekaart"><p><strong>${naam}</strong>${PTAG}</p><p class="ekaart-usp">${tekst}</p>${haKnop(kt, `blog_${++n}`)}</div></div>`)
     .replace(/<p>\{\{energiecontracten\}\}<\/p>/g, () => `<div class="out">${energieContractKnoppen(`blog_${++n}`)}</div>`)
     .replace(/<p>\{\{energiekaarten\}\}<\/p>/g, () => energieKaarten(`blog_${++n}`, PTAG))
+    // Units op schaal en echte foto's (27-12, src/maten.mjs): {{schaal:nibe}} of {{schaal:remeha,nibe}}, {{maten}}, {{foto:vaillant}}.
+    .replace(/<p>\{\{schaal:([a-z,]+)\}\}<\/p>/g, (_, ids) => schaalSvg(ids.split(',')))
+    .replace(/<p>\{\{maten\}\}<\/p>/g, () => matenTabel())
+    .replace(/<p>\{\{foto:([a-z]+)\}\}<\/p>/g, (_, id) => fotoHtml(FOTOS[id]))
     .replace(/\{\{ptag\}\}/g, PTAG)
     .replace(/\{\{score:([a-z]+)\}\}/g, () => { throw new Error(`${slug}: {{score}}-token wordt niet meer getoond`); });
 }
