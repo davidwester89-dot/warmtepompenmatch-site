@@ -3,8 +3,7 @@
 /* Fallback met Inter-maten (geen verspringing als het lettertype binnenkomt) */
 @font-face{font-family:"Inter Fallback";src:local("Arial");ascent-override:90.49%;descent-override:22.56%;line-gap-override:0%;size-adjust:107.06%}
 @font-face{font-family:Inter;font-style:normal;font-weight:400;font-display:swap;src:url(/fonts/inter-400.woff2) format("woff2")}
-@font-face{font-family:Inter;font-style:normal;font-weight:500 650;font-display:swap;src:url(/fonts/inter-600.woff2) format("woff2")}
-@font-face{font-family:Inter;font-style:normal;font-weight:700 900;font-display:swap;src:url(/fonts/inter-800.woff2) format("woff2")}
+@font-face{font-family:Inter;font-style:normal;font-weight:500 900;font-display:swap;src:url(/fonts/inter-600.woff2) format("woff2")}
 *{box-sizing:border-box}html{-webkit-text-size-adjust:100%;scroll-padding-top:12px}
 body{margin:0;font:17px/1.6 var(--sans);font-feature-settings:"cv11";color:var(--ink);background:var(--bg)}
 a{color:var(--brand-d);text-underline-offset:2px}a:hover{color:var(--brand)}

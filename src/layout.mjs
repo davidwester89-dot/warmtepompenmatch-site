@@ -36,7 +36,7 @@ export const ICONS = {
 };
 
 const NAV = [
-  [KEUZEHULP_HREF, KEUZEHULP_KNOP, 'nav-cta'],
+  [KEUZEHULP_HREF, 'Keuzehulp'],
   ['/vergelijken/', 'Vergelijken'],
   ['/merken/', 'Merken'],
   ['/terugverdientijd-berekenen/', 'Rekenhulp'],
@@ -47,7 +47,7 @@ const NAV = [
 // De blog staat alleen in het menu als er posts zijn (build.mjs zet HAS_BLOG).
 export const NAV_OPT = { blog: false };
 const navLinks = (navPath) => NAV.filter(([, , , k]) => !k || NAV_OPT[k]).map(([h, t, c]) => `<a href="${h}"${c ? ` class="${c}"` : ''}${navPath.startsWith(h) ? ' aria-current="page"' : ''}>${esc(t)}</a>`).join('');
-const CSS = readFileSync(new URL('./assets/css/style.css', import.meta.url), 'utf8')
+const CSS = ['style', 'apple'].map((n) => readFileSync(new URL(`./assets/css/${n}.css`, import.meta.url), 'utf8')).join('\n')
   .replace(/\/\*[\s\S]*?\*\//g, '').replace(/\s*\n\s*/g, '').replace(/\s*([{};:,>])\s*/g, '$1').replace(/;}/g, '}');
 const cspHash = (src) => `'sha256-${createHash('sha256').update(src).digest('base64')}'`;
 // Inline stub: Consent Mode v2 default denied (gtag.js zelf pas na Accepteren) en geen flits van de muur als de keuze al vastligt.
@@ -102,7 +102,7 @@ ${p.article ? `<meta property="article:published_time" content="${p.article.date
 <meta name="theme-color" content="${SITE.theme}">
 <link rel="icon" href="/favicon.svg" type="image/svg+xml"><link rel="icon" href="/favicon-32.png" sizes="32x32"><link rel="apple-touch-icon" href="/apple-touch-icon.png"><link rel="manifest" href="/site.webmanifest">
 ${NAV_OPT.blog ? `<link rel="alternate" type="application/rss+xml" title="${SITE.name} blog" href="/blog/feed.xml">` : ''}
-<link rel="preload" href="/fonts/inter-400.woff2" as="font" type="font/woff2" crossorigin><link rel="preload" href="/fonts/inter-800.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="/fonts/inter-400.woff2" as="font" type="font/woff2" crossorigin><link rel="preload" href="/fonts/inter-600.woff2" as="font" type="font/woff2" crossorigin>
 <style>${CSS}</style>
 ${ld.map((x) => `<script type="application/ld+json">${JSON.stringify(x).replace(/</g, '\\u003c')}</script>`).join('\n')}
 </head>
@@ -113,7 +113,7 @@ ${PREVIEW ? '<p class="preview">Testversie van WarmtepompenMatch.nl, nog niet li
 <header class="site"><div class="wrap">
 <a class="logo" href="/" aria-label="${SITE.name}, naar de homepage">${LOGO}<span>${BRAND}</span></a>
 <nav class="main" aria-label="Hoofdmenu">${navLinks(navPath)}</nav>
-<details class="menu"><summary><span class="burger" aria-hidden="true"></span><span class="menu-txt">Menu</span></summary><nav aria-label="Hoofdmenu">${navLinks(navPath)}</nav></details>
+<a class="btn kop-offerte" href="/offerte/" data-lead="warmtepomp" data-pos="kop"${navPath.startsWith('/offerte/') ? ' aria-current="page"' : ''}>Offertes</a><details class="menu"><summary><span class="burger" aria-hidden="true"></span><span class="menu-txt">Menu</span></summary><nav aria-label="Hoofdmenu">${navLinks(navPath)}</nav></details>
 </div></header>
 ${p.full ? `<main id="inhoud" class="full">
 ${a11yTabellen(p.body)}

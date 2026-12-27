@@ -86,7 +86,10 @@ test('build: componenten, vergelijking in vaste volgorde, keuzehulp en rekenhulp
   assert.deepEqual(rows.map((r) => r[1]), peerst(ranglijst())); // partners eerst (Dave 2-12)
   for (const [, id, sc] of rows) assert.equal(Number(sc), score(id).totaal);
   const h = read('dist/index.html');
-  for (const k of ['class="hero-q"', 'class="trustbar"', 'class="logobar"', 'method-band']) assert.ok(h.includes(k), k);
+  for (const k of ['class="hero-q"', 'class="logobar"', 'href="/over/#methode"', 'src="/js/home.js"', '<h1>De warmtepomp die bij je huis past.</h1>']) assert.ok(h.includes(k), k);
+  // Offerteroute op de homepage: kop, boven de vouw, prijscheck en slot, alle vier gemeten via data-lead.
+  for (const pos of ['kop', 'home_hero', 'home_prijscheck', 'home_slot']) assert.match(h, new RegExp(`href="/offerte/" data-lead="warmtepomp" data-pos="${pos}"`), pos);
+  for (const w of [800, 1600]) for (const n of ['dag', 'dag-rooster', 'nacht', 'nacht-rooster']) assert.ok(existsSync(`dist/img/home/${n}-${w}.webp`), `${n}-${w}`);
   assert.equal((h.match(/class="logo-tile"/g) || []).length, 8);
   const q = read('dist/warmtepomp-keuzehulp/index.html');
   assert.match(q, /id="result"/); assert.match(q, /Zo werkt de keuzehulp/); assert.equal((q.match(/<fieldset class="q">/g) || []).length, 6);
