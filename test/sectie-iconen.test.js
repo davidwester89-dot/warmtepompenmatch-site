@@ -51,19 +51,8 @@ test('elke topniveau-kop in een artikel krijgt de kolom, pictogrammen nooit dubb
   }
 });
 
-test('homepage: elke tweekoloms-sectie heeft een icoon', () => {
-  const homeUit = home.body;
-  const kolommen = homeUit.match(/class="kopkolom"/g) || [];
-  const rijen = homeUit.match(/class="kop-rij"/g) || [];
-  assert.equal(kolommen.length, 4, 'soorten, merken, werkwijze, vergelijkingen');
-  assert.equal(rijen.length, 1, 'gidsen; de blogkolom komt uit latestHtml');
-  assert.equal((homeUit.match(/data-ico="/g) || []).length, 5);
-  svgOk(homeUit);
-  assert.match(homeUit, /data-ico="warmtepomp"/);
-  assert.match(homeUit, /data-ico="merken"/);
-  assert.match(homeUit, /data-ico="stappen"/);
-  assert.match(homeUit, /data-ico="vergelijk"/);
-  assert.match(homeUit, /data-ico="gids"/);
+test('homepage: geen sectiepictogrammen (nieuwe stijl 27-12)', () => {
+  assert.doesNotMatch(home.body, /data-ico=|class="kopkolom"|class="kop-rij"/);
 });
 
 test('reduced-motion zet de pictogram-animatie uit en de maat is gereserveerd', () => {
