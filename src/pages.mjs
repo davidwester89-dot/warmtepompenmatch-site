@@ -192,7 +192,7 @@ const RELATED = {
 };
 // Contextlink naar de vergelijking die dicht bij pagina 1 staat (GSC wk 43: quatt-vs-remeha pos. 5, vaillant-vs-nefit-bosch pos. 10).
 const VS_CONTEXT = {
-  quatt: '<p>Twijfel je tussen Quatt en Remeha? Allebei leveren ze een hybride warmtepomp, maar Quatt noemt een vaste prijs en Remeha verkoopt via de installateur. Zie <a href="/vergelijken/quatt-vs-remeha/">Quatt of Remeha: welke hybride warmtepomp kies je?</a></p>',
+  quatt: '<p>Twijfel je tussen Quatt en Remeha? Allebei leveren ze een hybride warmtepomp, maar Quatt noemt een vaste prijs en Remeha verkoopt via de installateur. Zie <a href="/vergelijken/quatt-vs-remeha/">Quatt of Remeha: welke hybride warmtepomp kies je?</a></p><p>Twijfel je tussen Quatt en Weheat? Prijzen, modellen en het verschil tussen die twee staan in <a href="/blog/weheat-warmtepomp/">Weheat warmtepomp: prijs, modellen en voor wie</a>.</p>',
   remeha: '<p>Twijfel je tussen Remeha en Quatt? Allebei leveren ze een hybride warmtepomp, maar Quatt noemt een vaste prijs en Remeha verkoopt via de installateur. Zie <a href="/vergelijken/quatt-vs-remeha/">Quatt of Remeha: welke hybride warmtepomp kies je?</a></p>',
   vaillant: '<p>Zoek je de Vaillant hybride warmtepomp, de aroTHERM plus naast je cv-ketel? Prijs, vermogen en ISDE per model staan in <a href="/blog/vaillant-hybride-warmtepomp/">Vaillant hybride warmtepomp: prijs, modellen en ISDE</a>.</p><p>Twijfel je tussen Vaillant en Nefit Bosch? Het zijn twee grote ketelmerken met propaanwarmtepompen. Zie <a href="/vergelijken/vaillant-vs-nefit-bosch/">Vaillant of Nefit Bosch: welke warmtepomp kies je?</a></p>',
   nefitbosch: '<p>Twijfel je tussen Nefit Bosch en Vaillant? Het zijn twee grote ketelmerken met propaanwarmtepompen. Zie <a href="/vergelijken/vaillant-vs-nefit-bosch/">Vaillant of Nefit Bosch: welke warmtepomp kies je?</a></p>',
@@ -310,6 +310,9 @@ export const ZOEK20_PADEN = new Set(['/merken/daikin/', '/merken/vaillant/', '/m
 export const TAAL20_PADEN = new Set(['/blog/vaillant-hybride-warmtepomp/', '/blog/hybride-cv-ketel-kosten/', '/blog/daikin-thermostaat-warmtepomp/', '/merken/vaillant/' /* GSC 20-12: link naar Vaillant-hybrideblog bovenaan (kannibalisatie 'vaillant hybride') */]);
 // Taalronde 22-12: kromme zin (warmteverliesberekening), linktekst toolblok (beste all-electric), 'Moet je je ketel' (cv-ketel). L7.
 // Zoekronde 26-12 (GSC + Ahrefs): terugverdientijd warmtepomp, luchtwarmtepomp kosten, cv ketel huren, hybride warmtepomp prijs. L7.
+// Nachtrun 27-12: Weheat-pagina met inlinks vanaf Quatt en twee blogs. L7.
+export const NACHT27_UPD = '2026-12-27';
+export const NACHT27_PADEN = new Set(['/', '/blog/', '/merken/quatt/', '/blog/beste-all-electric-warmtepomp/', '/blog/warmtepomp-prijzen-per-merk-2027/']);
 export const ZOEK26_UPD = '2026-12-26';
 export const ZOEK26_PADEN = new Set(['/warmtepomp-terugverdientijd/', '/blog/lucht-lucht-warmtepomp-kosten/', '/blog/cv-ketel-huren-of-kopen/', '/hybride-warmtepomp-kosten/', '/gidsen/', '/blog/' /* omschrijving en leestijd op de kaarten */]);
 export const TAAL26_UPD = '2026-12-26';

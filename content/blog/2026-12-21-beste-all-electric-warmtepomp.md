@@ -3,7 +3,7 @@ title: De beste all-electric warmtepomp van 2026
 seo_title: Beste all-electric warmtepomp 2026: 8 merken vergeleken
 description: Beste all-electric warmtepomp 2026: modellen van 8 merken naast elkaar, lijstprijzen, ISDE 2026 en 2027 en wanneer je huis er klaar voor is.
 date: 2026-12-21
-updated: 2026-12-21
+updated: 2026-12-27
 checked: 2026-12-21
 tools: /warmtepomp-keuzehulp/, /warmteverliesberekening/, /terugverdientijd-berekenen/
 sources:
@@ -62,7 +62,7 @@ Hieronder de all-electric modellen van de merken op onze site, op alfabet. Alles
 
 {{kaart:remeha|Remeha via Groenpand|Bekijk de Remeha-warmtepompen bij Groenpand, installateur van Remeha.}}
 
-Propaan (R290) is beter voor het klimaat en valt niet onder de strenger wordende Europese F-gassenregels. Alle merken naast elkaar op 10 punten zie je bij [merken vergelijken](/vergelijken/).
+Propaan (R290) is beter voor het klimaat en valt niet onder de strenger wordende Europese F-gassenregels. Alle merken naast elkaar op 10 punten zie je bij [merken vergelijken](/vergelijken/). Zoek je een Nederlands merk dat plat op het dak kan? Bekijk dan de [Weheat warmtepomp](/blog/weheat-warmtepomp/).
 
 ## Lijstprijzen van all-electric modellen
 

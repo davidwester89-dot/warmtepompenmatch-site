@@ -3,7 +3,7 @@ title: "Warmtepompprijzen per merk 2027: 16 modellen, lijstprijs en ISDE"
 seo_title: Warmtepomp prijzen per merk 2027: 16 modellen vergeleken
 description: Warmtepompprijzen per merk 2027: lijstprijzen van Remeha, Intergas, Itho Daalderop, Nefit Bosch en Quatt, en wat de lagere ISDE 2027 per model scheelt.
 date: 2026-12-05
-updated: 2026-12-05
+updated: 2026-12-27
 checked: 2026-12-05
 tools: /isde-subsidie-berekenen/, /warmtepomp-keuzehulp/, /terugverdientijd-berekenen/
 sources:
@@ -89,7 +89,7 @@ Een hybride warmtepomp kost je in 2027 dus gemiddeld zo'n € 4.450 na subsidie,
 
 Quatt noemt als enige een vaste prijs inclusief basisinstallatie. De Hybrid Single kost € 7.274 voor subsidie. Quatt rekent met € 2.825 ISDE in 2026 en € 1.985 in 2027. De Hybrid Duo kost € 10.024 voor subsidie, met € 4.625 ISDE in 2026 en € 2.945 in 2027.
 
-Vaillant en Daikin publiceren geen openbare prijslijst. Vaillant noemt een richtprijs van € 10.000 tot € 20.000 voor een lucht-waterwarmtepomp inclusief installatie, voor subsidie. Meer over dat merk lees je bij [Vaillant hybride warmtepomp](/blog/vaillant-hybride-warmtepomp/).
+Vaillant en Daikin publiceren geen openbare prijslijst. Vaillant noemt een richtprijs van € 10.000 tot € 20.000 voor een lucht-waterwarmtepomp inclusief installatie, voor subsidie. Meer over dat merk lees je bij [Vaillant hybride warmtepomp](/blog/vaillant-hybride-warmtepomp/). Ook Weheat noemt geen prijs per model, maar installateurs wel: zie [wat een Weheat warmtepomp kost](/blog/weheat-warmtepomp/).
 
 ## Nog in 2026 kopen of wachten tot 2027?
 

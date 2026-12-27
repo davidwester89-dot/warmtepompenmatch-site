@@ -65,6 +65,7 @@ cards={
  'blog-remeha-elga-ace':('Remeha Elga Ace','Prijs, besparing en voor wie'),
  'blog-huisassist-warmtepomp-offertes':('Huisassist warmtepompoffertes','Gratis offertes aanvragen en vergelijken'),
  'blog-daikin-thermostaat-warmtepomp':('Daikin thermostaat','Madoka, Home Controls of Onecta'),
+ 'blog-weheat-warmtepomp':('Weheat warmtepomp','Prijs, modellen, ISDE en geluid'),
  'blog-warmtepomp-onderhoud-kosten':('Warmtepomp onderhoud','Kosten per type en wat je zelf doet'),
  'blog-beste-all-electric-warmtepomp':('Beste all-electric warmtepomp','8 merken, lijstprijzen en ISDE'),
  'blog-warmtepomp-zonder-buitenunit':('Warmtepomp zonder buitenunit','Vier opties, kosten en ISDE 2026'),
