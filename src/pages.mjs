@@ -21,7 +21,7 @@ import { LEADS_AAN } from './leads.config.mjs';
 import { MODELLEN, QUATT, POSTEN as OC_POSTEN } from './lib/offertecheck.js';
 import { warmteverlies, advies as wvAdvies, WONINGTYPES, BOUWJAREN, GLAS, VENTILATIE, KIEREN } from './lib/warmteverlies.js';
 import { maatBlok, maatVs, maatBronnen } from './maten.mjs';
-import { ZON, RESULTAAT_WORKER, mailBlok } from './lib/vervolg.js';
+import { RESULTAAT_WORKER, RESULTAAT_AAN, mailBlok } from './lib/vervolg.js';
 import { VS3, VS3_UPD, rijen as vs3Rijen, standaardFaq, LBL, NIET_VERGELIJKBAAR } from './vs-reeks.mjs';
 // Checklistscores weggehaald (29-10-2026): bijgewerkt-datum, lastmod en dateModified van alle pagina's die een score toonden.
 // (Daarvoor: quatt, remeha, vaillant en nefitbosch 2026-10-26, de rest 2026-10-17.)
@@ -170,14 +170,14 @@ ${faqHtml(homeFaq)}
 export const quiz = {
   path: '/warmtepomp-keuzehulp/', title: 'Warmtepomp keuzehulp: welke past bij jouw huis?', h1: 'Welke warmtepomp past bij jouw huis?', crumb: 'Keuzehulp', og: 'match', noCta: true, lastmod: SCORE_WEG,
   description: 'Zes vragen over je huis, isolatie, budget en gasverbruik. Je krijgt advies (hybride of all-electric) met kosten, ISDE-subsidie, besparing en merken.',
-  scripts: ['/js/keuzehulp.js'], connect: RESULTAAT_WORKER, // alleen als je je resultaat laat mailen
+  scripts: ['/js/keuzehulp.js'], connect: RESULTAAT_AAN ? RESULTAAT_WORKER : undefined, // alleen als je je resultaat laat mailen
   schema: [{ '@context': 'https://schema.org', '@type': 'WebPage', name: 'WarmtepompenMatch keuzehulp', url: SITE.domain + '/warmtepomp-keuzehulp/', inLanguage: 'nl-NL', isAccessibleForFree: true, publisher: ORG, dateModified: WONING_UPD }],
   body: `<h1>Welke warmtepomp past bij jouw huis?</h1><p class="lead">Beantwoord ${VRAGEN.length} korte vragen. Je ziet meteen welk type past, wat het kost, hoeveel subsidie je krijgt en wanneer je het terugverdient. Liever zelf vergelijken? Bekijk <a href="/merken/">alle warmtepompmerken op een rij</a>.</p>
 <div class="mgrid">
 <form id="form" class="quiz card" novalidate>
 <div class="qprog"><p id="q-prog" aria-live="polite">0 van ${VRAGEN.length} vragen beantwoord</p><div class="qbar"><span id="q-bar"></span></div></div>
 ${VRAGEN.map((v, i) => `<fieldset class="q"><legend>${i + 1}. ${esc(v.vraag)}</legend>${v.hint ? `<p class="hint">${esc(v.hint)}</p>` : ''}<div class="opts">${v.opties.map(([val, t]) => `<label><input type="radio" name="${v.id}" value="${val}" required><span>${v.id === 'woning' ? woningIcoon(val) : ''}${esc(t)}</span></label>`).join('')}</div></fieldset>`).join('')}
-<div class="qdone"><button class="btn" type="submit">Toon mijn advies</button><p class="sub">Gratis, zonder account. Je antwoorden blijven in je browser, tenzij je je resultaat laat mailen.</p></div>
+<div class="qdone"><button class="btn" type="submit">Toon mijn advies</button><p class="sub">Gratis, zonder account. Je antwoorden blijven in je browser${RESULTAAT_AAN ? ', tenzij je je resultaat laat mailen' : ''}.</p></div>
 </form>
 <aside class="card mpanel" id="result" aria-live="polite"><h2>Jouw advies</h2><p class="mwait">Beantwoord de vragen. Je advies verschijnt hier, met kosten, subsidie en de merken die het leveren.</p><p class="sub">Of bekijk <a href="/vergelijken/">alle 8 merken naast elkaar</a>.</p></aside>
 </div>
@@ -1033,7 +1033,7 @@ export const offertecheck = {
   description: 'Plak je warmtepompofferte en zie direct of de prijs past bij het gemiddelde en de lijstprijs per merk, hoeveel ISDE je krijgt en welke posten ontbreken. Gratis.',
   stamp: { updated: OFFERTECHECK_UPD },
   scripts: ['/js/offertecheck.js'],
-  connect: `https://offertecheck.matchteller.workers.dev ${RESULTAAT_WORKER}`, // AI-worker (Workers AI), alleen op deze pagina in de CSP
+  connect: `https://offertecheck.matchteller.workers.dev${RESULTAAT_AAN ? ` ${RESULTAAT_WORKER}` : ''}`, // AI-worker (Workers AI), alleen op deze pagina in de CSP
   schema: [
     { '@context': 'https://schema.org', '@type': 'WebPage', name: 'Offertecheck warmtepomp', url: SITE.domain + '/warmtepomp-offerte-check/', description: 'Check de prijs, de ISDE-subsidie en de posten van je offerte voor een warmtepomp.', inLanguage: 'nl-NL', isAccessibleForFree: true, publisher: ORG, datePublished: OFFERTECHECK_UPD, dateModified: OFFERTECHECK_UPD },
     faqSchema(ocFaq),
@@ -1243,13 +1243,13 @@ export const contact = {
 
 export const privacy = {
   path: '/privacy/', title: 'Privacy en cookies | WarmtepompenMatch', h1: 'Privacy en cookies', crumb: 'Privacy', og: 'home', lastmod: PRIVACY_UPDATED, stamp: { updated: PRIVACY_UPDATED },
-  description: 'Hoe WarmtepompenMatch met gegevens omgaat: geen account, antwoorden blijven in je browser, tenzij je ze laat mailen. Statistieken alleen na toestemming.',
+  description: `Hoe WarmtepompenMatch met gegevens omgaat: geen account, antwoorden blijven in je browser${RESULTAAT_AAN ? ', tenzij je ze laat mailen' : ''}. Statistieken alleen na toestemming.`,
   // WebPage met dateModified: elke lastmod-lift vereist dateModified (les 19-11 / SEO 23-11).
-  schema: [{ '@context': 'https://schema.org', '@type': 'WebPage', name: 'Privacy en cookies', url: SITE.domain + '/privacy/', description: 'Hoe WarmtepompenMatch met gegevens omgaat: geen account, antwoorden blijven in je browser, tenzij je ze laat mailen. Statistieken alleen na toestemming.', inLanguage: 'nl-NL', dateModified: PRIVACY_UPDATED }],
+  schema: [{ '@context': 'https://schema.org', '@type': 'WebPage', name: 'Privacy en cookies', url: SITE.domain + '/privacy/', description: `Hoe WarmtepompenMatch met gegevens omgaat: geen account, antwoorden blijven in je browser${RESULTAAT_AAN ? ', tenzij je ze laat mailen' : ''}. Statistieken alleen na toestemming.`, inLanguage: 'nl-NL', dateModified: PRIVACY_UPDATED }],
   body: `<article class="prose"><h1>Privacy en cookies</h1>
 <p>Vragen? Mail naar <a href="mailto:${SITE.email}">${SITE.email}</a>.</p>
 <h2>Wie is verantwoordelijk?</h2><p>Verantwoordelijk voor de verwerking van persoonsgegevens op deze site: ${SITE.name}, <a href="mailto:${SITE.email}">${SITE.email}</a>.</p>
-<h2>Welke gegevens?</h2><p>Je antwoorden in de keuzehulp en de rekenhulp blijven in je browser. We slaan ze niet op en sturen ze nergens heen, behalve als je zelf vraagt om je <a href="#resultaatmail">resultaat per e-mail</a>. Alleen een <a href="#plattegrond">plattegrond</a> die je zelf uploadt, gaat naar een AI-model om hem te lezen. We vragen daarbij geen naam, e-mailadres of andere persoonsgegevens. Die hebben we alleen nodig als je je resultaat laat mailen (alleen je e-mailadres) of een betaald <a href="#rapport">rapport</a> bestelt.</p>
+<h2>Welke gegevens?</h2><p>Je antwoorden in de keuzehulp en de rekenhulp blijven in je browser. We slaan ze niet op en sturen ze nergens heen${RESULTAAT_AAN ? ', behalve als je zelf vraagt om je <a href="#resultaatmail">resultaat per e-mail</a>' : ''}. Alleen een <a href="#plattegrond">plattegrond</a> die je zelf uploadt, gaat naar een AI-model om hem te lezen. We vragen daarbij geen naam, e-mailadres of andere persoonsgegevens. Die hebben we alleen nodig als je ${RESULTAAT_AAN ? 'je resultaat laat mailen (alleen je e-mailadres) of ' : ''}een betaald <a href="#rapport">rapport</a> bestelt.</p>
 ${GA_ID ? `<h2 id="cookies">Cookies en statistieken</h2><p>We gebruiken geen advertentiecookies. Statistieken met Google Analytics zetten we alleen aan als je in de cookiemelding op "Accepteren" klikt. Kies je "Alleen essentieel", dan laden we Google Analytics niet en gaat er niets naar Google.</p>
 <p>Geef je toestemming, dan plaatst Google Analytics cookies (zoals <code>_ga</code>) en meten we welke pagina's bezocht worden en op welke knoppen en links wordt geklikt. Google Analytics 4 slaat geen IP-adressen op. We gebruiken de gegevens alleen voor statistieken (zie <a href="#bewaren">bewaartermijnen</a>). Google verwerkt de gegevens als verwerker; zie het <a href="https://policies.google.com/privacy" rel="noopener">privacybeleid van Google</a>.</p>
 <p>Je keuze bewaren we 12 maanden in je browser: in lokale opslag (<code>${CONSENT_KEY}</code>) en in een cookie van deze site met dezelfde naam. De cookie geldt alleen via https (Secure), met SameSite=Lax en pad /. Je kunt je keuze altijd wijzigen via <a href="/privacy/#cookies" data-consent-open>Cookie-instellingen</a> (ook onderaan elke pagina). Kies je daarna "Alleen essentieel", dan stoppen we Google Analytics en wissen we de <code>_ga</code>-cookies.</p>
@@ -1258,7 +1258,7 @@ ${GA_ID ? `<h2 id="cookies">Cookies en statistieken</h2><p>We gebruiken geen adv
 ${partnerNetwerk(SITE.name, { ...PARTNERLINKS, groenpand: GROENPAND_TT_URL, huisassist: HUISASSIST_URL, essentisolatie: ESSENT_ISOLATIE_URL, energiedirect: ENERGIEDIRECT_URL, frankenergie: FRANK_ENERGIE_URL })}
 ${privacyOffertes()}
 ${RAPPORT_OPEN ? rapportPrivacy() : ''}
-${resultaatPrivacy()}
+${RESULTAAT_AAN ? resultaatPrivacy() : ''}
 ${grondslag()}
 ${doorgifte()}
 ${bewaartermijnen(14)}

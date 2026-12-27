@@ -3,7 +3,7 @@ import test from 'node:test';
 import assert from 'node:assert/strict';
 import { readFileSync } from 'node:fs';
 import worker, { maakInhoud, maakPdf } from '../worker/wpm-resultaat.js';
-import { zonAdvies, ZON, RESULTAAT_WORKER } from '../src/lib/vervolg.js';
+import { zonAdvies, ZON, RESULTAAT_WORKER, RESULTAAT_AAN } from '../src/lib/vervolg.js';
 import { MERKPAGINA } from '../src/lib/offertecheck.js';
 import { existsSync } from 'node:fs';
 
@@ -58,6 +58,6 @@ test('worker: herkomst, honeypot, limiet, fout adres en mislukte mail', async ()
 test('site: vervolgvraag, CSP en merkpagina\'s in de offertecheck', () => {
   for (const [v] of ZON) assert.ok(zonAdvies(v, 1800).links.length);
   assert.equal(zonAdvies('x', 1), null);
-  for (const p of ['warmtepomp-keuzehulp', 'warmtepomp-offerte-check']) assert.ok(readFileSync(`dist/${p}/index.html`, 'utf8').includes(RESULTAAT_WORKER), p);
+  for (const p of ['warmtepomp-keuzehulp', 'warmtepomp-offerte-check']) assert.equal(readFileSync(`dist/${p}/index.html`, 'utf8').includes(RESULTAAT_WORKER), RESULTAAT_AAN, p);
   for (const p of Object.values(MERKPAGINA)) assert.ok(existsSync(`dist${p}index.html`), p);
 });

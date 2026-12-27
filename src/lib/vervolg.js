@@ -1,6 +1,8 @@
 // Vervolgvraag over zonnepanelen en thuisaccu, en het blok "resultaat per e-mail" (27-12-2026).
 // Puur: gebruikt door de keuzehulp, de offertecheck en worker/wpm-resultaat.js. Beide zijn vrijwillig en staan onder de offerteknop.
 export const RESULTAAT_WORKER = 'https://wpm-resultaat.matchteller.workers.dev';
+// Pas aan zetten als worker wpm-resultaat en de route in mailsync live staan. Uit = geen mailblok, geen extra CSP en geen privacytekst erover.
+export const RESULTAAT_AAN = false;
 export const ZON = [['geen', 'Geen van beide'], ['panelen', 'Zonnepanelen'], ['beide', 'Zonnepanelen en thuisaccu']];
 const VM = 'https://verduurzaammatch.nl'; const TAM = 'https://thuisaccumatch.nl';
 const kwhTekst = (kwh) => (kwh ? `ongeveer ${Math.round(kwh / 100) * 100 >= 1000 ? (Math.round(kwh / 100) * 100).toLocaleString('nl-NL') : Math.round(kwh / 100) * 100} kWh` : 'meer stroom');
@@ -16,7 +18,7 @@ export function zonAdvies(zon, kwh) {
 export const isolatieLink = (niveau) => (niveau === 'slecht' || niveau === 'matig' ? ['Wat kost het om je huis te isoleren?', `${VM}/blog/huis-isoleren-kosten/`] : null);
 
 /** Formulier "resultaat per e-mail". soort = 'advies' (keuzehulp) of 'uitkomst' (offertecheck). */
-export const mailBlok = (soort, base = '') => `<section class="vervolg" aria-labelledby="rm-kop"><h3 id="rm-kop">Later rustig nalezen?</h3><form class="rm" novalidate><div class="field"><label for="rm-mail">Stuur mijn ${soort} als PDF naar</label><input type="email" id="rm-mail" name="email" autocomplete="email" inputmode="email" placeholder="jij@voorbeeld.nl" required></div><input type="text" name="website" tabindex="-1" autocomplete="off" class="sr-only" aria-hidden="true"><label class="check"><input type="checkbox" name="herinner"><span>Herinner me over twee weken één keer om offertes te vergelijken</span></label><button type="submit" class="btn ghost">Mail mijn ${soort}</button><p class="sub">Alleen voor deze mail, geen nieuwsbrief. <a href="${base}/privacy/#resultaatmail">Privacy</a></p><p class="rm-stand" role="status" aria-live="polite"></p></form></section>`;
+export const mailBlok = (soort, base = '') => (!RESULTAAT_AAN ? '' : `<section class="vervolg" aria-labelledby="rm-kop"><h3 id="rm-kop">Later rustig nalezen?</h3><form class="rm" novalidate><div class="field"><label for="rm-mail">Stuur mijn ${soort} als PDF naar</label><input type="email" id="rm-mail" name="email" autocomplete="email" inputmode="email" placeholder="jij@voorbeeld.nl" required></div><input type="text" name="website" tabindex="-1" autocomplete="off" class="sr-only" aria-hidden="true"><label class="check"><input type="checkbox" name="herinner"><span>Herinner me over twee weken één keer om offertes te vergelijken</span></label><button type="submit" class="btn ghost">Mail mijn ${soort}</button><p class="sub">Alleen voor deze mail, geen nieuwsbrief. <a href="${base}/privacy/#resultaatmail">Privacy</a></p><p class="rm-stand" role="status" aria-live="polite"></p></form></section>`);
 
 /** Koppelt het formulier. gegevens() geeft wat de worker nodig heeft, of null als er geen resultaat is. */
 export function koppelMail(wortel, gegevens, klaar) {

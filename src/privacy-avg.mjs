@@ -1,6 +1,7 @@
 // Aanvullende AVG-blokken voor /privacy/ (audit beveiliging & juridisch 20-10-2026, punt A.6 / F1).
 // Alleen vaststaande feiten: cookielooptijd uit consent.js (cookie_expires), GA4-bewaartermijn uit de property-instelling.
 // "Wie is verantwoordelijk?" staat hier bewust NIET in: dat volgt na het KvK-besluit.
+import { RESULTAAT_AAN } from './lib/vervolg.js';
 export const PRIVACY_UPDATED = '2026-12-27';
 
 const NETWERKEN = [
@@ -82,7 +83,7 @@ export function resultaatPrivacy() {
 }
 
 export function doorgifte() {
-  return `<h2>Gegevens buiten de EU</h2><p>Google (Google Analytics), GitHub (hosting) en Cloudflare (klik- en bezoekteller, resultaat per e-mail en bestellingen van het rapport) kunnen gegevens verwerken in de Verenigde Staten. Google LLC, GitHub, Inc. en Cloudflare, Inc. doen mee aan het EU-US Data Privacy Framework. De Europese Commissie heeft besloten dat gegevens bij deelnemende bedrijven voldoende beschermd zijn (<a href="https://eur-lex.europa.eu/eli/dec_impl/2023/1795/oj" rel="noopener">besluit (EU) 2023/1795</a>). Je kunt de deelnemers opzoeken in de <a href="https://www.dataprivacyframework.gov/list" rel="noopener">DPF-lijst</a>.</p>`;
+  return `<h2>Gegevens buiten de EU</h2><p>Google (Google Analytics), GitHub (hosting) en Cloudflare (klik- en bezoekteller${RESULTAAT_AAN ? ', resultaat per e-mail' : ''} en bestellingen van het rapport) kunnen gegevens verwerken in de Verenigde Staten. Google LLC, GitHub, Inc. en Cloudflare, Inc. doen mee aan het EU-US Data Privacy Framework. De Europese Commissie heeft besloten dat gegevens bij deelnemende bedrijven voldoende beschermd zijn (<a href="https://eur-lex.europa.eu/eli/dec_impl/2023/1795/oj" rel="noopener">besluit (EU) 2023/1795</a>). Je kunt de deelnemers opzoeken in de <a href="https://www.dataprivacyframework.gov/list" rel="noopener">DPF-lijst</a>.</p>`;
 }
 
 /** eventMaanden: GA4-instelling "Bewaring van gebeurtenisgegevens" van deze property. */
@@ -91,8 +92,7 @@ export function bewaartermijnen(eventMaanden) {
 <li><strong>Google Analytics:</strong> gegevens over bezoeken en klikken bewaart Google ${eventMaanden} maanden, gegevens op gebruikersniveau maximaal 14 maanden. Daarna worden ze automatisch verwijderd. Totalen in rapporten, zonder gegevens per bezoeker, blijven bestaan.</li>
 <li><strong>Cookies:</strong> zie de tabel hierboven.</li>
 <li><strong>Bestelling van een rapport:</strong> 7 jaar, voor onze boekhouding.</li>
-<li><strong>Resultaat per e-mail:</strong> je adres niet, of twee weken als je om een herinnering vraagt.</li>
-<li><strong>E-mail:</strong> zolang nodig is om je vraag te beantwoorden.</li></ul>`;
+${RESULTAAT_AAN ? '<li><strong>Resultaat per e-mail:</strong> je adres niet, of twee weken als je om een herinnering vraagt.</li>\n' : ''}<li><strong>E-mail:</strong> zolang nodig is om je vraag te beantwoorden.</li></ul>`;
 }
 
 export function rechten(email) {
