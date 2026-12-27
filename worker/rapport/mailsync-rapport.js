@@ -31,7 +31,7 @@ function wpmBevestiging(b, pdf) {
     [b.pakket ? "Bedankt voor je bestelling. Je eerste rapport staat klaar. Op dezelfde pagina maak je de andere drie, die zijn al betaald." : "Bedankt voor je bestelling. Je rapport staat klaar.", "Bewaar deze mail: met de knop open je je rapport en je factuur altijd opnieuw."],
     [["Bestelling", naam + (b.logo_aan ? ", met eigen logo" : "")], ["Factuurnummer", b.factuurnr], ["Bedrag", `${fcEur(b.incl)} ${b.verlegd ? "(btw verlegd)" : "inclusief btw"}`], ["Betaald op", fcDatum(new Date(b.betaald_op)) + (via ? `, via ${via}` : "")]],
     { tekst: "Open rapport en factuur", url: `${WR_SITE}/rapport/?k=${b.sleutel}` },
-    [...(b.zakelijk ? [] : ["Je hebt bij je bestelling gevraagd om directe levering en verklaard dat je daarmee je herroepingsrecht verliest. De bedenktijd van 14 dagen is daarom vervallen (artikel 6:230p, onder g, BW)."]),
+    [...(b.zakelijk ? [] : ["Je hebt bij je bestelling gevraagd om directe levering en verklaard dat je daarmee je herroepingsrecht verliest. De bedenktijd van 14 dagen is daarom vervallen (artikel 6:230p, onder g, BW)." + (b.pakket ? " Voor rapporten uit je pakket die je nog niet hebt gemaakt, kun je binnen 14 dagen na je bestelling wel je geld terugvragen: antwoord dan op deze mail." : "")]),
       `Het rapport is een indicatie op basis van je eigen invoer. Onze algemene voorwaarden ${pdf ? "vind je in de bijlage" : `staan op ${WR_SITE}/voorwaarden/`}.`, "Klopt er iets niet of heb je een vraag? Antwoord op deze mail."], pdf);
 }
 async function wpmRapportMail(env) {
