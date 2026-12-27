@@ -69,7 +69,7 @@ Een klant uit Almere liet de Pomp MP direct onder zijn slaapkamerraam plaatsen. 
 
 ## Wat kun je zelf checken?
 
-- Vraag het datasheet van het exacte model, met de meetcondities erbij.
+- Vraag de datasheet van het exacte model, met de meetcondities erbij.
 - Vraag de installateur welke plek hij voorstelt en waarom.
 - Check de geluidsregels van je gemeente. Die bepalen mede hoe dicht je de unit bij de erfgrens mag zetten.
 - Plan een warmtepompadvies, waarin jouw woning en tuin worden beoordeeld.

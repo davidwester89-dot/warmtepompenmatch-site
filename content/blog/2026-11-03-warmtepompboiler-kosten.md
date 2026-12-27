@@ -63,13 +63,13 @@ Remeha zet erbij dat de prijzen exclusief btw zijn. De Hybride-uitvoering heeft 
 
 Zoek je de prijs van een complete warmtepomp, niet alleen de boiler? Die lijstprijzen staan per merk in de [Nefit Bosch prijslijst 2026](/merken/nefit-bosch/) en de [Remeha prijslijst 2026](/merken/remeha/).
 
-Welke maat heb je nodig? Nefit Bosch noemt 80 tot 100 liter voor 2 tot 3 personen en 150 tot 200 liter voor 4 tot 5 personen. Remeha noemt de Azorra Ace 250 genoeg voor gezinnen tot circa 6 personen, en Vaillant noemt de aroSTOR plus geschikt voor drie tot zes personen.
+Welke maat heb je nodig? Nefit Bosch noemt 80 tot 100 liter voor 2 tot 3 personen en 150 tot 200 liter voor 4 tot 5 personen. Volgens Remeha is de Azorra Ace 250 groot genoeg voor gezinnen tot circa 6 personen. Vaillant noemt de aroSTOR plus geschikt voor drie tot zes personen.
 
 ## Installatiekosten
 
 Nefit Bosch noemt gemiddeld € 2.000 voor het plaatsen, en zegt dat dit sterk afhangt van hoe ingewikkeld de installatie is. Waar je op let:
 
-- **De plek.** Nefit Bosch raadt een leefruimte af, want hij koelt de ruimte af. Een berging, stookruimte of schuur is ideaal.
+- **De plek.** Nefit Bosch raadt een leefruimte af, want de boiler koelt de ruimte af. Een berging, stookruimte of schuur is ideaal.
 - **Onderhoud.** Nefit Bosch raadt jaarlijks of tweejaarlijks onderhoud aan.
 - **Een installatiebedrijf.** Zonder installatiebedrijf krijg je geen subsidie, zie hieronder.
 

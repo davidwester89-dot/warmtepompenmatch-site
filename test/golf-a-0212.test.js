@@ -5,7 +5,7 @@ import test from 'node:test';
 import assert from 'node:assert/strict';
 import { readFileSync } from 'node:fs';
 import { GOLFA_UPD, GOLFA_PADEN, LW_PADEN, VAST_1130, VAST_1130_PADEN, OFFERTE_PADEN } from '../src/pages.mjs';
-import { NACHT27_TEST, ZOEK26_TEST, TAAL25_TEST, WV24_TEST, TAAL24_TEST, TAAL23_TEST, TAAL22_TEST, ZOEK21_TEST, WVLINK_TEST, TH18_TEST, BU15_TEST, PB9_TEST, PB8_TEST, OFFERTEKNOP_TEST, GOLFA_PADEN as HELPER_PADEN, VS2_PADEN, VS2_NIEUW, DR_PADEN_TEST, NOOT_PADEN_TEST, VERBETER_TEST, AUTEUR_TEST , ZUSLINK_TEST , TAAL14_TEST , ZOEK20_TEST } from './nuchter-datums-helper.mjs';
+import { NACHT27_TEST, ZOEK26_TEST, TAAL27_TEST, TAAL25_TEST, WV24_TEST, TAAL24_TEST, TAAL23_TEST, TAAL22_TEST, ZOEK21_TEST, WVLINK_TEST, TH18_TEST, BU15_TEST, PB9_TEST, PB8_TEST, OFFERTEKNOP_TEST, GOLFA_PADEN as HELPER_PADEN, VS2_PADEN, VS2_NIEUW, DR_PADEN_TEST, NOOT_PADEN_TEST, VERBETER_TEST, AUTEUR_TEST , ZUSLINK_TEST , TAAL14_TEST , ZOEK20_TEST } from './nuchter-datums-helper.mjs';
 import { VS3 } from '../src/vs-reeks.mjs';
 const VERBETER_NIEUW = [...VS3.map((x) => `/vergelijken/${x.slug}/`), '/contact/']; // verbeterplan 6-12
 import { buildLive } from './helpers.js';
@@ -46,7 +46,7 @@ test('Golf A: alleen Golf A + lucht-water + vier vs-pagina\'s met inlinks (2-12)
 test('PICTO_UPD-lift weg: vaste vloer 30-11 houdt vier pagina\'s op hun live datum', () => {
   assert.doesNotMatch(readFileSync('build.mjs', 'utf8'), /PICTO_UPD/);
   assert.equal(VAST_1130, '2026-11-30');
-  for (const p of VAST_1130_PADEN) assert.equal(lastmod(p), TAAL25_TEST.has(p) ? '2026-12-25' : TAAL24_TEST.has(p) ? '2026-12-24' : TAAL23_TEST.has(p) ? '2026-12-23' : TAAL22_TEST.has(p) ? '2026-12-22' /* Semrush-ronde 22-12 */ : TAAL14_TEST.has(p) ? '2026-12-14' /* taalronde 14-12 */ : ZUSLINK_TEST.has(p) ? '2026-12-10' /* kruislinks 10-12 */ : PB9_TEST.has(p) ? '2026-12-09' /* partnerblog Huisassist 9-12 */ : OFFERTEKNOP_TEST.has(p) ? '2026-12-07' /* offerteknop 7-12 */ : (VERBETER_TEST.has(p) || AUTEUR_TEST.has(p)) ? '2026-12-06' /* verbeterplan / auteursnamen 6-12 */ : p === '/blog/warmtepompboiler-kosten/' ? '2026-12-04' /* nachtrun 4-12 */ : ISDE27.has(p) || OFFERTE_PADEN.has(p) ? '2026-12-03' : DR_PADEN_TEST.has(p) ? '2026-12-02' : '2026-11-30', p); // /over/: design 2-12
+  for (const p of VAST_1130_PADEN) assert.equal(lastmod(p), TAAL27_TEST.has(p) ? '2026-12-27' : TAAL25_TEST.has(p) ? '2026-12-25' : TAAL24_TEST.has(p) ? '2026-12-24' : TAAL23_TEST.has(p) ? '2026-12-23' : TAAL22_TEST.has(p) ? '2026-12-22' /* Semrush-ronde 22-12 */ : TAAL14_TEST.has(p) ? '2026-12-14' /* taalronde 14-12 */ : ZUSLINK_TEST.has(p) ? '2026-12-10' /* kruislinks 10-12 */ : PB9_TEST.has(p) ? '2026-12-09' /* partnerblog Huisassist 9-12 */ : OFFERTEKNOP_TEST.has(p) ? '2026-12-07' /* offerteknop 7-12 */ : (VERBETER_TEST.has(p) || AUTEUR_TEST.has(p)) ? '2026-12-06' /* verbeterplan / auteursnamen 6-12 */ : p === '/blog/warmtepompboiler-kosten/' ? '2026-12-04' /* nachtrun 4-12 */ : ISDE27.has(p) || OFFERTE_PADEN.has(p) ? '2026-12-03' : DR_PADEN_TEST.has(p) ? '2026-12-02' : '2026-11-30', p); // /over/: design 2-12
 });
 
 test('Golf A title/meta/H1: lengtes en exacte teksten', () => {

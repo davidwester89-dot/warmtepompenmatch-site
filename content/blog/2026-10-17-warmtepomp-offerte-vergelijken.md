@@ -46,7 +46,7 @@ Ligt een offerte er duidelijk onder? Vraag dan waarom. Milieu Centraal waarschuw
 3. **Check merk, type en meldcode.** RVO raadt aan om vóór de aankoop te kijken of de warmtepomp op de meldcodelijst staat. Staat hij er niet op, dan kan RVO je subsidieaanvraag afwijzen. Split lucht-waterwarmtepompen met minder dan 3 kilo koudemiddel en een GWP boven 750 krijgen geen subsidie.
 4. **Kijk wat er in de prijs zit.** Staan de binnen- en buitenunit erin, en waar komen ze? Zijn er andere radiatoren nodig, of een zwaardere aansluiting en groepenkast in de meterkast? Bij all-electric komt er een voorraadvat voor warm water bij. Wat niet in de offerte staat, betaal je later apart.
 5. **Vraag naar garantie en onderhoud.** De fabrieksgarantie verschilt per merk, en het installatiebedrijf geeft daarnaast eigen garantie op het werk. Vraag ook of het bedrijf het onderhoud wil doen. Wil het dat niet, dan is dat volgens Milieu Centraal geen goed teken.
-6. **Check de certificaten van het bedrijf.** Werkt de warmtepomp met een synthetisch koudemiddel, dan moet de monteur een F-gassen-certificaat hebben en het bedrijf een BRL 100-certificaat. Komt er een nieuwe cv-ketel bij, dan heeft het bedrijf een CO-vrij-certificaat nodig. Je zoekt bedrijven op in het Centraal Register Techniek.
+6. **Check de certificaten van het bedrijf.** Werkt de warmtepomp met een synthetisch koudemiddel, dan moet de monteur een F-gassencertificaat hebben en het bedrijf een BRL 100-certificaat. Komt er een nieuwe cv-ketel bij, dan heeft het bedrijf een CO-vrij-certificaat nodig. Je zoekt bedrijven op in het Centraal Register Techniek.
 
 Twijfel je nog tussen hybride en all-electric? De [keuzehulp](/warmtepomp-keuzehulp/) geeft in zes vragen advies voor jouw huis.
 
@@ -88,4 +88,4 @@ Niet altijd. Is een offerte duidelijk goedkoper, kijk dan wat er niet in zit: bi
 Ja. Koop je uiterlijk 31 december 2026 en wordt de warmtepomp in 2027 geplaatst, dan accepteert RVO een getekende offerte of een opdrachtbevestiging uit 2026. Je krijgt dan € 225 per kW.
 
 ### Moet het installatiebedrijf gecertificeerd zijn?
-Voor de ISDE moet een bouwinstallatiebedrijf de warmtepomp installeren. Bij een synthetisch koudemiddel heeft de monteur een F-gassen-certificaat nodig en het bedrijf een BRL 100-certificaat. Bedrijven met deze certificaten vind je in het Centraal Register Techniek.
+Voor de ISDE moet een bouwinstallatiebedrijf de warmtepomp installeren. Bij een synthetisch koudemiddel heeft de monteur een F-gassencertificaat nodig en het bedrijf een BRL 100-certificaat. Bedrijven met deze certificaten vind je in het Centraal Register Techniek.
