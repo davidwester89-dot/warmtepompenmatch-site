@@ -1,8 +1,8 @@
 // Vervolgvraag over zonnepanelen en thuisaccu, en het blok "resultaat per e-mail" (27-12-2026).
 // Puur: gebruikt door de keuzehulp, de offertecheck en worker/wpm-resultaat.js. Beide zijn vrijwillig en staan onder de offerteknop.
 export const RESULTAAT_WORKER = 'https://wpm-resultaat.matchteller.workers.dev';
-// Pas aan zetten als worker wpm-resultaat en de route in mailsync live staan. Uit = geen mailblok, geen extra CSP en geen privacytekst erover.
-export const RESULTAAT_AAN = false;
+// Schakelaar voor het mailblok (worker wpm-resultaat, live sinds 27-12-2026). Uit = geen mailblok, geen extra CSP en geen privacytekst erover.
+export const RESULTAAT_AAN = true;
 export const ZON = [['geen', 'Geen van beide'], ['panelen', 'Zonnepanelen'], ['beide', 'Zonnepanelen en thuisaccu']];
 const VM = 'https://verduurzaammatch.nl'; const TAM = 'https://thuisaccumatch.nl';
 const kwhTekst = (kwh) => (kwh ? `ongeveer ${Math.round(kwh / 100) * 100 >= 1000 ? (Math.round(kwh / 100) * 100).toLocaleString('nl-NL') : Math.round(kwh / 100) * 100} kWh` : 'meer stroom');
