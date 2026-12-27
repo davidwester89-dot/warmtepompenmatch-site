@@ -858,3 +858,10 @@ form.calc-form fieldset.km{position:relative;border:1.5px solid var(--line);bord
 .wvr-pakket li a{display:inline-block;padding:10px 0;min-height:44px}
 @media screen and (max-width:640px){.wvr-doc h1{font-size:clamp(1.3rem,6.4vw,1.9rem)}.wvr-doc>.data{display:block;overflow-x:auto}}
 @media(max-width:420px){main:has(#wv-form) h1{font-size:clamp(1.3rem,6.4vw,1.9rem);overflow-wrap:break-word}}
+
+/* 27-12: units op schaal, geluidsladder, vervolgvraag, resultaat per mail, maker */
+.schaal{display:block;width:100%;max-width:560px;height:auto;background:#fff;border:1px solid var(--line);border-radius:var(--r);padding:14px 10px 8px;margin:14px 0}
+.dbl{list-style:none;padding:0;margin:16px 0;display:grid;gap:10px}.prose .dbl li{margin:0}.dbl li{display:grid;grid-template-columns:1fr auto;gap:2px 12px;align-items:center}.dbl-t{grid-column:1/-1}.dbl-b{background:var(--sand);border-radius:99px;height:12px}.dbl-b span{display:block;height:12px;border-radius:99px;background:#aebdab}.dbl .wp .dbl-b span{background:var(--brand)}.dbl .grens .dbl-b span{background:var(--amber)}.dbl b{min-width:3.6em;text-align:right}
+.dbh h3{margin-top:0}.dbh .btn small{font-weight:500}.dbh .btn[aria-pressed=true]{background:var(--green);border-color:var(--green);color:#fff}
+.vervolg{margin:18px 0;padding:16px;background:var(--sand);border-radius:var(--r)}.vervolg h3{margin:0 0 10px}.vervolg p:last-child,.vervolg ul:last-child{margin-bottom:0}.vervolg ul{padding-left:1.2em}.vervolg form .btn{width:100%}.vervolg [aria-live]:empty{display:none}#zon-uit:not(:empty){margin-top:14px}
+.maker{display:grid;gap:18px;align-items:start}.maker img{width:min(60vw,240px);height:auto;border-radius:var(--r)}.maker p:first-child{margin-top:0}@media(min-width:640px){.maker{grid-template-columns:240px 1fr;gap:28px}}

@@ -4,7 +4,7 @@ import { KEUZEHULP_HREF, KEUZEHULP_KNOP } from './cta-copy.mjs';
 import { SOCIAL_POSTS } from './social-posts.mjs';
 import { woningIcoon } from './woning-iconen.mjs';
 import { kopkolom, kopRij } from './sectie-iconen.mjs';
-import { PRIVACY_UPDATED, cookieTabel, partnerNetwerk, grondslag, doorgifte, bewaartermijnen, rechten, rapportPrivacy } from './privacy-avg.mjs';
+import { PRIVACY_UPDATED, cookieTabel, partnerNetwerk, grondslag, doorgifte, bewaartermijnen, rechten, rapportPrivacy, resultaatPrivacy } from './privacy-avg.mjs';
 import { CONSENT_KEY } from './lib/consent.js';
 import { PARTNERLINKS, GROENPAND_TT_URL, HUISASSIST_URL, ESSENT_ISOLATIE_URL, ENERGIEDIRECT_URL, FRANK_ENERGIE_URL, essentIsolatieKnop, energieContractKnoppen } from './lib/partnerlinks.js';
 import { HERO_ART } from './hero-art.mjs';
@@ -20,6 +20,8 @@ import { PRIJZEN, RAPPORTEN, exclBtw } from './lib/prijzen.js';
 import { LEADS_AAN } from './leads.config.mjs';
 import { MODELLEN, QUATT, POSTEN as OC_POSTEN } from './lib/offertecheck.js';
 import { warmteverlies, advies as wvAdvies, WONINGTYPES, BOUWJAREN, GLAS, VENTILATIE, KIEREN } from './lib/warmteverlies.js';
+import { maatBlok, maatVs, maatBronnen } from './maten.mjs';
+import { RESULTAAT_WORKER, RESULTAAT_AAN, mailBlok } from './lib/vervolg.js';
 import { VS3, VS3_UPD, rijen as vs3Rijen, standaardFaq, LBL, NIET_VERGELIJKBAAR } from './vs-reeks.mjs';
 // Checklistscores weggehaald (29-10-2026): bijgewerkt-datum, lastmod en dateModified van alle pagina's die een score toonden.
 // (Daarvoor: quatt, remeha, vaillant en nefitbosch 2026-10-26, de rest 2026-10-17.)
@@ -168,14 +170,14 @@ ${faqHtml(homeFaq)}
 export const quiz = {
   path: '/warmtepomp-keuzehulp/', title: 'Warmtepomp keuzehulp: welke past bij jouw huis?', h1: 'Welke warmtepomp past bij jouw huis?', crumb: 'Keuzehulp', og: 'match', noCta: true, lastmod: SCORE_WEG,
   description: 'Zes vragen over je huis, isolatie, budget en gasverbruik. Je krijgt advies (hybride of all-electric) met kosten, ISDE-subsidie, besparing en merken.',
-  scripts: ['/js/keuzehulp.js'],
+  scripts: ['/js/keuzehulp.js'], connect: RESULTAAT_AAN ? RESULTAAT_WORKER : undefined, // alleen als je je resultaat laat mailen
   schema: [{ '@context': 'https://schema.org', '@type': 'WebPage', name: 'WarmtepompenMatch keuzehulp', url: SITE.domain + '/warmtepomp-keuzehulp/', inLanguage: 'nl-NL', isAccessibleForFree: true, publisher: ORG, dateModified: WONING_UPD }],
   body: `<h1>Welke warmtepomp past bij jouw huis?</h1><p class="lead">Beantwoord ${VRAGEN.length} korte vragen. Je ziet meteen welk type past, wat het kost, hoeveel subsidie je krijgt en wanneer je het terugverdient. Liever zelf vergelijken? Bekijk <a href="/merken/">alle warmtepompmerken op een rij</a>.</p>
 <div class="mgrid">
 <form id="form" class="quiz card" novalidate>
 <div class="qprog"><p id="q-prog" aria-live="polite">0 van ${VRAGEN.length} vragen beantwoord</p><div class="qbar"><span id="q-bar"></span></div></div>
 ${VRAGEN.map((v, i) => `<fieldset class="q"><legend>${i + 1}. ${esc(v.vraag)}</legend>${v.hint ? `<p class="hint">${esc(v.hint)}</p>` : ''}<div class="opts">${v.opties.map(([val, t]) => `<label><input type="radio" name="${v.id}" value="${val}" required><span>${v.id === 'woning' ? woningIcoon(val) : ''}${esc(t)}</span></label>`).join('')}</div></fieldset>`).join('')}
-<div class="qdone"><button class="btn" type="submit">Toon mijn advies</button><p class="sub">Gratis, zonder account. Je antwoorden blijven in je browser.</p></div>
+<div class="qdone"><button class="btn" type="submit">Toon mijn advies</button><p class="sub">Gratis, zonder account. Je antwoorden blijven in je browser${RESULTAAT_AAN ? ', tenzij je je resultaat laat mailen' : ''}.</p></div>
 </form>
 <aside class="card mpanel" id="result" aria-live="polite"><h2>Jouw advies</h2><p class="mwait">Beantwoord de vragen. Je advies verschijnt hier, met kosten, subsidie en de merken die het leveren.</p><p class="sub">Of bekijk <a href="/vergelijken/">alle 8 merken naast elkaar</a>.</p></aside>
 </div>
@@ -315,6 +317,9 @@ export const TAAL27_UPD = '2026-12-27';
 export const TAAL27_PADEN = new Set(['/blog/warmtepomp-offerte-vergelijken/', '/blog/warmtepompboiler-kosten/', '/blog/cv-ketel-huren-of-kopen/', '/blog/warmtepomp-huren-of-kopen/', '/blog/dewarmte-warmtepomp-geluid/']); // taalronde 27-12
 export const NACHT27_UPD = '2026-12-27';
 export const NACHT27_PADEN = new Set(['/', '/blog/', '/merken/quatt/', '/blog/beste-all-electric-warmtepomp/', '/blog/warmtepomp-prijzen-per-merk-2027/']);
+// Verbeterronde 27-12 (Dave): maten op schaal en foto's, geluid horen, vervolgvraag zon/accu, resultaat per mail, merken Intergas/LG/NIBE, installateurs, verhaal Dave. L7.
+export const ADVIES27_UPD = '2026-12-27';
+export const ADVIES27_PAD = (p) => /^\/(merken|vergelijken)\/./.test(p) || ['/merken/', '/warmtepomp-keuzehulp/', '/warmtepomp-offerte-check/', '/warmtepomp-geluid/', '/over/', '/contact/', '/privacy/', '/installateurs/', '/blog/weheat-warmtepomp/'].includes(p);
 export const ZOEK26_UPD = '2026-12-26';
 export const ZOEK26_PADEN = new Set(['/warmtepomp-terugverdientijd/', '/blog/lucht-lucht-warmtepomp-kosten/', '/blog/cv-ketel-huren-of-kopen/', '/hybride-warmtepomp-kosten/', '/gidsen/', '/blog/' /* omschrijving en leestijd op de kaarten */]);
 export const TAAL26_UPD = '2026-12-26';
@@ -466,7 +471,7 @@ const merkPagesRaw = IDS.map((id) => {
 <ul class="pc-facts"><li><span>Propaan (R290)</span><span>${fv(FEATURES[id].propaan, false)}</span></li><li><span>${PRIJS_LBL}</span><span>${prijsCel(id)}</span></li><li><span>Garantie 5 jaar</span><span>${fv(FEATURES[id].garantie, false)}</span></li><li><span>Plek in de vergelijking</span><span>${pos} van ${IDS.length}</span></li></ul>
 <div class="pc-cta">${knop(id, 'merk_top')}<a href="${KEUZEHULP_HREF}">Past het bij mijn huis? ${KEUZEHULP_KNOP} →</a></div></div>
 <h2>Modellen</h2><div class="table-wrap"><table class="data stack"><thead><tr><th scope="col">Model of lijn</th><th scope="col">Wat</th></tr></thead><tbody>${[...p.lijnen, ...(u.lijnen || [])].map(([n, w]) => `<tr><th scope="row">${esc(n)}</th><td data-l="Wat">${esc(w)}</td></tr>`).join('')}</tbody></table></div>
-${LL_CONTEXT[id] || ''}${p.extra || ''}${prijsBlok}${u.extra || ''}
+${LL_CONTEXT[id] || ''}${p.extra || ''}${maatBlok(id)}${prijsBlok}${u.extra || ''}
 <h2>Checklist: wat biedt ${esc(p.naam)}?</h2><p class="sub">Tien vaste punten, uit de site van het merk. Niet vermeld levert geen punt op, net als nee. <a href="/over/#methode">Zo tellen we</a></p>${checklistTable(id)}
 <h2>Sterk en let op</h2><div class="pm"><div class="card plus"><h3>Sterk</h3><ul>${p.plus.map((x) => `<li>${esc(x)}</li>`).join('')}</ul></div><div class="card min"><h3>Let op</h3><ul>${p.min.map((x) => `<li>${esc(x)}</li>`).join('')}</ul></div></div>
 <h2>Voor wie?</h2><p>${esc(p.voor)}</p>
@@ -476,7 +481,8 @@ ${faqAll ? faqHtml(faqAll) : ''}${leadCta(typeVan(id), 'merk')}
 <p class="sub">Alle merken: ${IDS.filter((x) => x !== id).map((x) => `<a href="/merken/${M[x].slug}/">${esc(M[x].naam)}</a>`).join(' · ')}</p>
 <h2>Vergelijk ${esc(p.naam)} met een ander merk</h2><ul class="gidslijst">${VS.filter(([h]) => h.split('/')[2].split('-vs-').some((sl) => (VS_ID[sl] || sl) === id)).map(([h, tt, dd]) => `<li><a href="${h}">${esc(tt)}</a> · ${esc(dd)}</li>`).join('')}</ul>
 <h2>Voor je tekent</h2><ul class="gidslijst"><li><a href="/blog/warmtepomp-offerte-vergelijken/">Warmtepompoffertes vergelijken in 6 stappen</a></li><li><a href="/isde-subsidie-warmtepomp-2026/">ISDE-subsidie 2026: bedragen en voorwaarden</a></li><li><a href="/warmtepomp-kosten/">Wat kost een warmtepomp in 2026?</a></li></ul>
-${matchCta(`Past ${esc(p.naam)} bij jouw huis?`)}${bron([...p.bronnen, ...(u.bronnen || [])], featureBronnen(id))}</article>`,
+<p class="sub">Installeer je ${esc(p.naam)}? Lees hoe je als <a href="/installateurs/">installateur Official Partner</a> wordt.</p>
+${matchCta(`Past ${esc(p.naam)} bij jouw huis?`)}${bron([...p.bronnen, ...(u.bronnen || [])], featureBronnen(id), maatBronnen(id))}</article>`,
   };
 });
 
@@ -493,6 +499,8 @@ export const merkHub = {
   body: `<h1>Alle warmtepompmerken op een rij</h1><p class="lead">Acht merken die in Nederland warmtepompen leveren.</p>
 <div class="actions"><a class="btn" href="${KEUZEHULP_HREF}">${KEUZEHULP_KNOP}</a><a class="btn ghost" href="/vergelijken/">Filter en vergelijk</a></div>
 <ol class="plist">${PRANG.map((id, i) => pcard(id, { rank: i + 1, pos: 'lijst' })).join('')}</ol>
+<h2>Meer merken</h2><p>Van deze merken lees je prijzen, modellen en subsidie in een eigen artikel. Ze staan niet in de vergelijkingstabel.</p><ul class="gidslijst"><li><a href="/blog/intergas-warmtepomp/">Intergas warmtepomp</a> · Xtend hybride en Xceed all-electric</li><li><a href="/blog/lg-warmtepomp/">LG warmtepomp</a> · Therma V met propaan, tot 75 °C</li><li><a href="/blog/nibe-warmtepomp/">NIBE warmtepomp</a> · lucht, bodem of ventilatielucht</li><li><a href="/blog/weheat-warmtepomp/">Weheat warmtepomp</a> · Flint, Sparrow en Blackbird</li></ul>
+<p class="sub">Installeer je warmtepompen? Lees hoe je als <a href="/installateurs/">installateur Official Partner</a> wordt.</p>
 ${methodBox()}`,
 };
 
@@ -533,10 +541,10 @@ const cmp = ({ slug, a, b, h1, title, description, intro, rows, kiesA, kiesB, fa
 <h2>Snel antwoord</h2><div class="verdict">${side(a, kiesA, 'vs_a')}${side(b, kiesB, 'vs_b')}</div>
 ${landing ? kosten + cta : ''}
 <h2>Verschillen</h2><div class="table-wrap"><table class="data side"><thead><tr><th scope="col"></th><th scope="col"><span class="thlogo">${logo(a, 'sm')}</span>${esc(M[a].naam)}</th><th scope="col"><span class="thlogo">${logo(b, 'sm')}</span>${esc(M[b].naam)}</th></tr></thead><tbody>${rows.map((r) => sideRow(...r)).join('')}</tbody></table></div>
-${extra}<h2>Checklist naast elkaar</h2><p class="sub">Tien vaste punten uit de sites van de merken. <a href="/over/#methode">Zo tellen we</a></p>
+${extra}${maatVs(a, b)}<h2>Checklist naast elkaar</h2><p class="sub">Tien vaste punten uit de sites van de merken. <a href="/over/#methode">Zo tellen we</a></p>
 <div class="table-wrap"><table class="data side"><thead><tr><th scope="col">Checklistpunt</th><th scope="col"><span class="thlogo">${logo(a, 'sm')}</span>${esc(M[a].naam)}</th><th scope="col"><span class="thlogo">${logo(b, 'sm')}</span>${esc(M[b].naam)}</th></tr></thead><tbody>${GROEPEN.map((g) => `<tr><th colspan="3" scope="colgroup" style="background:var(--sand)">${esc(g.naam)}</th></tr>${g.punten.map((k) => sideRow(esc(PUNTEN[k].lang), fv(FEATURES[a][k]), fv(FEATURES[b][k]))).join('')}`).join('')}</tbody></table></div>
 <div class="out">${knop(a, 'vs_a', 'btn ghost')}${knop(b, 'vs_b', 'btn ghost')}</div>
-${faqHtml(faq)}${landing ? '' : cta}<p>Meer weten? <a href="/merken/${M[a].slug}/">${esc(M[a].naam)}</a> · <a href="/merken/${M[b].slug}/">${esc(M[b].naam)}</a> · <a href="/vergelijken/">alle merken</a></p>${bron(M[a].bronnen, M[b].bronnen, featureBronnen(a, b), extraBronnen)}</article>`,
+${faqHtml(faq)}${landing ? '' : cta}<p>Meer weten? <a href="/merken/${M[a].slug}/">${esc(M[a].naam)}</a> · <a href="/merken/${M[b].slug}/">${esc(M[b].naam)}</a> · <a href="/vergelijken/">alle merken</a></p>${bron(M[a].bronnen, M[b].bronnen, featureBronnen(a, b), extraBronnen, [a, b].flatMap((x) => maatBronnen(x).slice(0, 1)))}</article>`,
   };
 };
 
@@ -858,12 +866,18 @@ const geluidFaq = [
   ['Hoe ver kan een warmtepomp van het huis staan?', 'Bij een monoblock lopen er waterleidingen tussen buitenunit en huis. Nefit Bosch noemt doorgaans maximaal 20 meter enkele leidinglengte; daarboven kan de circulatiepomp te weinig opvoerhoogte hebben en neemt het warmteverlies toe. Vaillant adviseert de warmtepomp dicht bij het huis te zetten, met 30 tot 50 cm tussen unit en muur. Houd rondom de unit minstens 50 cm vrij (Nefit Bosch).'],
   ['Wat als mijn warmtepomp aan de regel voldoet, maar de buren last hebben?', 'Dat kan. Ook als je aan de 40 dB voldoet, kunnen buren het geluid hinderlijk vinden; de een is gevoeliger dan de ander (Omgevingsdienst Twente). Kies daarom een plek uit het zicht van de buren en zo ver mogelijk van hun slaapkamer.'],
 ];
+// Geluid zichtbaar en hoorbaar (27-12): vergelijkingswaarden uit de RIVM-tabel; het fragment laat alleen het verschil horen.
+const DB_LADDER = [[20, 'Druppelende kraan op 1 meter'], [27, 'Stille buitenunits op 3 meter', 'wp'], [30, 'Tikkende klok op 1 meter'], [40, 'Grens op de erfgrens, avond en nacht', 'grens'], [45, 'Grens overdag', 'grens'], [50, 'Radio op de achtergrond'], [60, 'Normaal gesprek op 1 meter']];
+const GELUID_HOREN = `<h2 id="horen">Hoe hard is 40 dB?</h2><p>40 dB zit tussen een tikkende klok (30 dB) en een radio op de achtergrond (50 dB) in. Elke 10 dB erbij klinkt voor de meeste mensen ongeveer twee keer zo hard (RIVM). De stilste buitenunits in de tabel verderop noemen 26,5 tot 28 dB(A) op 3 meter.</p>
+<ul class="dbl" aria-label="Geluid in dB">${DB_LADDER.map(([n, t, k]) => `<li${k ? ` class="${k}"` : ''}><span class="dbl-t">${t}</span><span class="dbl-b"><span style="width:${Math.round((n / 60) * 100)}%"></span></span><b>${n} dB</b></li>`).join('')}</ul>
+<div class="card dbh" id="dbh" hidden><h3>Luister naar het verschil</h3><p>Start met 60 dB en zet je volume zo dat het ongeveer zo hard klinkt als iemand die naast je praat. Laat je volume daarna staan en kies 40 dB.</p><div class="opts" role="group" aria-label="Kies een geluidsniveau">${[[60, 'gesprek'], [45, 'grens overdag'], [40, 'grens in de nacht'], [30, 'tikkende klok']].map(([n, t]) => `<button type="button" class="btn ghost" data-db="${n}" aria-pressed="false">${n} dB <small>${t}</small></button>`).join('')}</div><p class="sub" id="dbh-stand" aria-live="polite">Het geluid is een nagemaakte ventilator. Je hoort het verschil tussen de niveaus, niet het exacte geluid van een merk.</p></div>`;
 export const geluid = {
   ...article({ path: '/warmtepomp-geluid/', title: 'Warmtepomp geluid en erfgrens: regels en afstand', h1: 'Warmtepomp en geluid: regels en afstand tot de erfgrens', description: 'Een warmtepomp mag 40 dB maken op de erfgrens van de buren. Wat de wet zegt over afstand, hoe ver de buitenunit moet staan en wat een scherm doet.', og: 'warmtepomp-geluid', parents: G, faq: geluidFaq }),
-  crumb: 'Warmtepomp en geluid',
+  crumb: 'Warmtepomp en geluid', scripts: ['/js/geluid-horen.js'],
   navPath: '/gidsen/',
   body: `<article class="prose"><h1>Warmtepomp en geluid: regels en afstand tot de erfgrens</h1>${by()}<p class="lead">De buitenunit van een lucht-waterwarmtepomp maakt geluid. Volgens Milieu Centraal heeft 72% van de eigenaren daar nooit last van. Voor de buren gelden vaste regels.</p>
 <h2>De regels</h2><ul><li>Maximaal <strong>40 dB op de erfgrens</strong> van de buren, in de avond en nacht (19:00 tot 07:00 uur).</li><li>Overdag (07:00 tot 19:00 uur) mag <strong>45 dB</strong> als de installatie meerdere standen heeft.</li><li>Een andere woning op hetzelfde terrein, zoals een bovenwoning: de 40 dB geldt bij een <strong>open raam of deur</strong> van die woning.</li><li>Warmtepompen tot 1 meter hoog en 2 m² zijn meestal <strong>vergunningvrij</strong>. Je gemeente kan in het omgevingsplan regels opnemen.</li></ul>
+${GELUID_HOREN}
 <h2>Hoe ver moet een warmtepomp van de erfgrens staan?</h2><p>De wet noemt geen vaste afstand in meters. Het Besluit bouwwerken leefomgeving (Bbl) regelt alleen hoeveel geluid er bij de buren mag aankomen: ten hoogste <strong>40 dB</strong> (artikel 4.107 lid 2). Die 40 dB meet je niet zomaar met een geluidsmeter. Hij wordt berekend volgens de regels van de Omgevingsregeling (artikel 5.59 en bijlage XVII); de overheid heeft daar een rekentool voor. Hoe ver je buitenunit moet staan, hangt dus af van hoe hard hij is en waar hij staat.</p>
 <ul><li><strong>Waar de 40 dB telt:</strong> op de perceelsgrens met het erf van een andere woning. Grenst jouw erf niet direct aan dat van een andere woning, bijvoorbeeld omdat er een stoep of plantsoen tussen ligt? Dan geldt deze grens op de perceelsgrens niet.</li><li><strong>Woning op hetzelfde perceel</strong>, zoals in een appartementencomplex: daar telt de 40 dB bij een te openen raam of deur van een kamer van die woning (artikel 4.108 lid 3 Bbl).</li><li><strong>Avond en nacht of overdag:</strong> 40 dB geldt van 19:00 tot 07:00 uur. Overdag mag een unit met meerdere standen 45 dB maken.</li><li><strong>Vuistregel, geen wet:</strong> het Nationaal Programma Lokale Warmtetransitie adviseert 3 tot 4 meter tot de erfgrens als de unit vrij staat (minstens 2 meter van een gevel), en 4 tot 5 meter als hij tegen een gevel of berging staat.</li></ul>
 <p>Je gemeente kan voor een gewone warmtepomp bij een woning geen strengere geluidsregels stellen: die staan volledig in het Bbl.</p>
@@ -878,7 +892,7 @@ export const geluid = {
 <h2>Praat vooraf met je buren</h2><p>Zien je buren de unit niet, dan is de kans op hinder kleiner (Omgevingsdienst Twente). Vertel vooraf waar de unit komt en welk model het wordt.</p>
 <h2>Hoe stil zijn de merken?</h2><div class="table-wrap"><table class="data stack"><thead><tr><th scope="col">Model</th><th scope="col">Geluid</th></tr></thead><tbody><tr><th scope="row"><a href="/merken/nefit-bosch/">Nefit Bosch Compress 5800i AW</a></th><td data-l="Geluid">26,5 dB(A) op 3 meter</td></tr><tr><th scope="row"><a href="/merken/vaillant/">Vaillant aroTHERM plus</a></th><td data-l="Geluid">27,5 dB(A) op 3 meter</td></tr><tr><th scope="row"><a href="/merken/daikin/">Daikin Altherma 4 H</a></th><td data-l="Geluid">28 dB op 3 meter</td></tr><tr><th scope="row"><a href="/merken/itho-daalderop/">Itho Daalderop Amber</a></th><td data-l="Geluid">Geluidsvermogen 54 tot 56 dB</td></tr><tr><th scope="row"><a href="/merken/mitsubishi-electric/">Mitsubishi Electric Ecodan split</a></th><td data-l="Geluid">Buitendeel 40 dB op 1 meter</td></tr></tbody></table></div>
 <p>Let op het verschil: geluid op een afstand (dB(A) op 3 meter) is iets anders dan het geluidsvermogen van de bron. Vergelijk dus dezelfde soort waarde. Mitsubishi Electric noemt de waarde op 1 meter, niet op 3 meter. De andere merken uit onze vergelijking noemen geen vergelijkbaar getal op hun consumentensite.</p>
-${faqHtml(geluidFaq)}${matchCta()}${bron([['Besluit bouwwerken leefomgeving, artikel 4.107 en 4.108', 'https://wetten.overheid.nl/jci1.3:c:BWBR0041297&hoofdstuk=4&afdeling=4.2&paragraaf=4.2.6&artikel=4.107'], ['IPLO: geluid van bouwwerkinstallaties', 'https://iplo.nl/regelgeving/regels-voor-activiteiten/technische-bouwactiviteit/nieuwbouw/rijksregels/geluid-bouwwerkinstallaties/'], ['Omgevingsdienst Twente: warmtepomp, airco en geluid', 'https://www.odtwente.nl/kennisbank/warmtepomp-airco-en-geluid/'], ['IPLO: ruimtelijke inpassing warmtepomp', 'https://iplo.nl/thema/toepassing-regels-praktijk/warmtepomp/ruimtelijke-inpassing/'], ['NPLW: omgaan met geluid van warmtepompen', 'https://www.nplw.nl/warmte-en-ruimte/omgaan-met-geluid-warmtepompen']], B('mcVolledig'), [['Nefit Bosch all-electric', 'https://www.nefit-bosch.nl/producten/warmtepompen/all-electric-warmtepompen/'], ['Vaillant aroTHERM plus', 'https://www.vaillant.nl/producten/arothermplus/'], ['Daikin Altherma 4 H', 'https://www.daikin.nl/nl_nl/consument/products-and-advice/product-categories/heat-pumps/air-to-water-heat-pumps/daikin-altherma-4.html'], ['Itho Daalderop Amber', 'https://www.ithodaalderop.nl/amber'], ['Mitsubishi Electric Ecodan all-electric', 'https://mitsubishicomfort.nl/producten/ecodan-all-electric-warmtepomp/'], ['Nefit Bosch: leidingdiametertabellen Compress 5800i AW en 2000 AWF', 'https://www.nefit-bosch.nl/producten/warmtepompen/leidingdiametertabellen-compress-5800-2000/'], ['Nefit Bosch: de buitenunit van een warmtepomp', 'https://www.nefit-bosch.nl/producten/warmtepompen/warmtepomp-buitenunit/'], ['Vaillant: locatie van de warmtepomp', 'https://www.vaillant.nl/advies/technologie-begrijpen/warmtepompen/locatie-van-de-warmtepomp/']])}</article>`,
+${faqHtml(geluidFaq)}${matchCta()}${bron([['RIVM: vergelijking geluidsniveau verschillende geluiden (PDF)', 'https://www.rivm.nl/sites/default/files/2024-12/Infographic_Visuals%20vliegtuiggeluiden_TG.pdf'], ['RIVM: grondbeginselen geluid', 'https://www.rivm.nl/ggd-richtlijn-mmk-omgevingsgeluid/achtergronden-wetten-regels-beleid/grondbeginselen-geluid'], ['Besluit bouwwerken leefomgeving, artikel 4.107 en 4.108', 'https://wetten.overheid.nl/jci1.3:c:BWBR0041297&hoofdstuk=4&afdeling=4.2&paragraaf=4.2.6&artikel=4.107'], ['IPLO: geluid van bouwwerkinstallaties', 'https://iplo.nl/regelgeving/regels-voor-activiteiten/technische-bouwactiviteit/nieuwbouw/rijksregels/geluid-bouwwerkinstallaties/'], ['Omgevingsdienst Twente: warmtepomp, airco en geluid', 'https://www.odtwente.nl/kennisbank/warmtepomp-airco-en-geluid/'], ['IPLO: ruimtelijke inpassing warmtepomp', 'https://iplo.nl/thema/toepassing-regels-praktijk/warmtepomp/ruimtelijke-inpassing/'], ['NPLW: omgaan met geluid van warmtepompen', 'https://www.nplw.nl/warmte-en-ruimte/omgaan-met-geluid-warmtepompen']], B('mcVolledig'), [['Nefit Bosch all-electric', 'https://www.nefit-bosch.nl/producten/warmtepompen/all-electric-warmtepompen/'], ['Vaillant aroTHERM plus', 'https://www.vaillant.nl/producten/arothermplus/'], ['Daikin Altherma 4 H', 'https://www.daikin.nl/nl_nl/consument/products-and-advice/product-categories/heat-pumps/air-to-water-heat-pumps/daikin-altherma-4.html'], ['Itho Daalderop Amber', 'https://www.ithodaalderop.nl/amber'], ['Mitsubishi Electric Ecodan all-electric', 'https://mitsubishicomfort.nl/producten/ecodan-all-electric-warmtepomp/'], ['Nefit Bosch: leidingdiametertabellen Compress 5800i AW en 2000 AWF', 'https://www.nefit-bosch.nl/producten/warmtepompen/leidingdiametertabellen-compress-5800-2000/'], ['Nefit Bosch: de buitenunit van een warmtepomp', 'https://www.nefit-bosch.nl/producten/warmtepompen/warmtepomp-buitenunit/'], ['Vaillant: locatie van de warmtepomp', 'https://www.vaillant.nl/advies/technologie-begrijpen/warmtepompen/locatie-van-de-warmtepomp/']])}</article>`,
 };
 
 // Uitgebreid 23-10-2026 (Bbl 4.107, ODT, NPLW, Daikin opnieuw gecontroleerd). Datum bij push gelijkzetten aan de pushdatum.
@@ -1019,7 +1033,7 @@ export const offertecheck = {
   description: 'Plak je warmtepompofferte en zie direct of de prijs past bij het gemiddelde en de lijstprijs per merk, hoeveel ISDE je krijgt en welke posten ontbreken. Gratis.',
   stamp: { updated: OFFERTECHECK_UPD },
   scripts: ['/js/offertecheck.js'],
-  connect: 'https://offertecheck.matchteller.workers.dev', // AI-worker (Workers AI), alleen op deze pagina in de CSP
+  connect: `https://offertecheck.matchteller.workers.dev${RESULTAAT_AAN ? ` ${RESULTAAT_WORKER}` : ''}`, // AI-worker (Workers AI), alleen op deze pagina in de CSP
   schema: [
     { '@context': 'https://schema.org', '@type': 'WebPage', name: 'Offertecheck warmtepomp', url: SITE.domain + '/warmtepomp-offerte-check/', description: 'Check de prijs, de ISDE-subsidie en de posten van je offerte voor een warmtepomp.', inLanguage: 'nl-NL', isAccessibleForFree: true, publisher: ORG, datePublished: OFFERTECHECK_UPD, dateModified: OFFERTECHECK_UPD },
     faqSchema(ocFaq),
@@ -1028,7 +1042,7 @@ export const offertecheck = {
 <form class="card oc-form" id="oc-form" novalidate>
 <div class="field"><label for="oc-tekst">Plak hier je offerte</label><textarea id="oc-tekst" name="tekst" rows="8" maxlength="12000" placeholder="Bijvoorbeeld: Levering en installatie Remeha Elga Ace 4 kW hybride warmtepomp, montage buitenunit op muursteun, elektra, inregelen. Totaal € 6.950 incl. btw"></textarea><span class="hint">Haal je naam eruit. E-mail, telefoon, IBAN en adres halen we zelf weg.</span></div>
 <input type="text" id="oc-web" name="website" tabindex="-1" autocomplete="off" class="sr-only" aria-hidden="true">
-<p class="oc-ai-melding">Deze check gebruikt AI om je offerte uit te lezen. We bewaren niets.</p>
+<p class="oc-ai-melding">Deze check gebruikt AI om je offerte uit te lezen. We bewaren je offertetekst niet.</p>
 <div class="actions"><button type="submit" class="btn">Check mijn offerte</button></div>
 <p class="sub" id="oc-status" aria-live="polite"></p>
 <details class="oc-velden" open><summary>Gegevens uit je offerte</summary>
@@ -1048,8 +1062,10 @@ export const offertecheck = {
 <div class="oc-ai" id="oc-ai" hidden><h3>Wat de AI in je offerte ziet</h3><p class="oc-ai-label">Door AI geschreven</p><div id="oc-ai-tekst" data-ai-generated="true"></div></div>
 <div class="oc-kolommen"><div><h3>Ontbreekt of niet genoemd</h3><ul id="oc-ontbreekt"></ul></div><div><h3>Staat erin</h3><ul id="oc-aanwezig"></ul></div></div>
 <h3>Vijf vragen voor je installateur</h3><ol id="oc-vragen"></ol>
+<p id="oc-merk" hidden></p>
 </section>
 ${leadCta('hybride', 'offertecheck')}
+<div id="oc-mail" hidden>${mailBlok('uitkomst')}</div>
 <section class="prose"><h2>Wat checkt de offertecheck?</h2><ul><li><strong>Prijs:</strong> je totaalprijs tegenover het gemiddelde van Milieu Centraal voor jouw soort warmtepomp, of de vaste prijs van Quatt.</li><li><strong>Lijstprijs per merk:</strong> staat je model in onze <a href="/blog/warmtepomp-prijzen-per-merk-2027/">prijsstudie per merk</a>, dan zie je de lijstprijs van het apparaat en wat er overblijft voor installatie en materiaal.</li><li><strong>ISDE-subsidie:</strong> het bedrag bij tekenen in 2026 en in 2027, en wat je na subsidie betaalt.</li><li><strong>Posten:</strong> welke vaste onderdelen van een complete offerte ontbreken.</li><li><strong>Vragen:</strong> vijf vragen om je installateur te stellen voordat je tekent.</li></ul>
 <h2>Wat kost een warmtepomp gemiddeld?</h2><div class="table-wrap"><table class="data stack"><caption class="sr-only">Gemiddelde prijs per soort warmtepomp inclusief installatie</caption><thead><tr><th scope="col">Soort</th><th scope="col">Gemiddeld incl. installatie</th><th scope="col">Zo oordeelt de check</th></tr></thead><tbody>${['hybride', 'allelectric', 'bodem'].map((k) => `<tr><th scope="row">${esc(TYPES[k].naam)}</th><td class="n" data-l="Gemiddeld incl. installatie">${eur(TYPES[k].kosten)}</td><td data-l="Zo oordeelt de check">tot ${eur(TYPES[k].kosten * 1.15)} rond het gemiddelde, boven ${eur(TYPES[k].kosten * 1.4)} ruim erboven</td></tr>`).join('')}</tbody></table></div>
 <p>Een voorbeeld: een offerte van € 6.950 voor een Remeha Elga Ace 4 kW ligt 12% boven het gemiddelde voor een hybride. De lijstprijs van het apparaat is ${eur(ocVb.incl)} inclusief btw, dus de installateur rekent ${eur(6950 - ocVb.incl)} voor installatie en materiaal. Je krijgt ${eur(ocVb.isde26)} ISDE als je in 2026 tekent en ${eur(ocVb.isde27)} in 2027.</p>
@@ -1184,9 +1200,31 @@ export const over = {
 <p>Veel informatie over warmtepompen komt van installateurs en merken die je hun eigen product willen verkopen. Wij zetten de merken naast elkaar met wat ze zelf op hun site zetten, en rekenen met de onafhankelijke cijfers van Milieu Centraal en RVO.</p>
 <h2>Hoe we werken</h2><ul><li><strong>Alleen de bron.</strong> Elk checklistpunt komt van de site van het merk, elk bedrag van Milieu Centraal, RVO of het merk zelf, met link.</li><li><strong>Niets verzonnen.</strong> Staat iets niet op de site van het merk, dan staat er "niet vermeld". We plaatsen geen reviews of beoordelingen.</li><li><strong>Onafhankelijk.</strong> We installeren geen warmtepompen en verkopen niets.</li><li><strong>Partners staan bovenaan</strong> in overzichten, met de tag Official Partner. In het advies van de keuzehulp tellen ze nooit mee. Partnerlinks worden bij de knoppen vermeld.</li></ul>
 <h2 id="partners">Welke partijen zijn partner?</h2><p>We verdienen aan partnerlinks. Een partner herken je aan de tag Official Partner of aan een knop met de naam van de partner. Er zijn drie soorten:</p><ul><li><strong>Merkpartner.</strong> Een partij die één merk levert of laat installeren. Bij ons is dat Groenpand voor Remeha. Daarom heeft Remeha in de vergelijkingstabel de tag Official Partner en staat Remeha in overzichten bovenaan.</li><li><strong>Offertepartners.</strong> Slimster en Huisassist brengen je in contact met installateurs voor een offerte, voor elk merk. Ze horen bij geen enkel merk. Daarom staan ze in een eigen blok en niet in de merkentabel.</li><li><strong>Energie en isolatie.</strong> Voor een energiecontract of isolatie linken we naar DELTA Energie, energiedirect, Essent, Frank Energie en Essent Isolatie.</li></ul><p>In de keuzehulp en in de checklist tellen partners nooit mee.</p>
-<h2 id="wie">Wie zit erachter?</h2><p>WarmtepompenMatch is onderdeel van <a href="https://matchcheck.nl/" rel="noopener">Matchcheck</a>, uit Nederland (KvK 42213411). Bij elk artikel staat wie het schreef, en bij elk bedrag hoort een bron. Elk bedrag en elk checklistpunt controleren we bij de bron, en een correctie verwerken we met een nieuwe datum op de pagina. We installeren geen warmtepompen en verkopen niets. Een vraag of een fout gezien? Kijk op de <a href="/contact/">contactpagina</a>.</p>
+<h2 id="dave">Hoi, ik ben Dave</h2><div class="maker"><img src="/img/dave-480.webp" srcset="/img/dave-480.webp 480w, /img/dave-800.webp 800w" sizes="(max-width: 640px) 60vw, 240px" width="480" height="600" alt="Dave van WarmtepompenMatch" loading="lazy" decoding="async"><div><p>Ik maak en onderhoud WarmtepompenMatch. Stuur je een mail, dan krijg je mij.</p><p>Een warmtepomp is een grote uitgave, en bijna iedereen die erover vertelt, wil er een verkopen. Ik verkoop ze niet en installeer ze niet. Ik zet naast elkaar wat merken en overheid zelf opschrijven, zodat jij met een rustig hoofd aan een offerte begint.</p><p>Ik hou van kort en duidelijk. Een vergelijking moet je in een paar minuten verder helpen, ook op je telefoon. Daar bekijk ik elke pagina zelf ook eerst op.</p><p>In mijn vrije tijd zit ik graag in de racesimulator.</p><p>Zie je een bedrag dat niet klopt? <a href="/contact/">Laat het me weten</a>, dan pas ik het aan.</p></div></div>
+<h2 id="wie">Wie zit erachter?</h2><p>WarmtepompenMatch is onderdeel van <a href="https://matchcheck.nl/" rel="noopener">Matchcheck</a>, uit Nederland (KvK 42213411). Bij elk bedrag hoort een bron. Elk bedrag en elk checklistpunt controleren we bij de bron, en een correctie verwerken we met een nieuwe datum op de pagina. We installeren geen warmtepompen en verkopen niets. Een vraag of een fout gezien? Kijk op de <a href="/contact/">contactpagina</a>.</p>
 </article>${methodBox()}<article class="prose"><h2>Wat telt de checklist?</h2><ul>${GROEPEN.map((g) => `<li><strong>${esc(g.naam)}:</strong> ${g.punten.map((k) => esc(PUNTEN[k].lang[0].toLowerCase() + PUNTEN[k].lang.slice(1))).join(', ')}.</li>`).join('')}</ul><p>"Standaard minstens 5 jaar garantie" is ja als het merk dat zonder voorwaarden geeft, deels als het alleen met een voorwaarde kan (zoals registratie of inbedrijfname door het merk) en nee als de standaardgarantie korter is. Noemt een merk een punt niet op de eigen site, dan staat er "niet vermeld". Dat levert geen punt op, net als nee. Zo kan een merk in de volgorde lager uitkomen omdat het minder openbaar maakt. In de keuzehulp tonen we alleen merken die het geadviseerde type zelf noemen (ja of deels), in dezelfde volgorde. Mist er iets? Mail ons, dan passen we het aan met bron.</p>
 <p>Fout gezien? Mail naar <a href="mailto:${SITE.email}">${SITE.email}</a>.</p>${LEADS_AAN ? `<p>Offertes vraag je aan via een offertepartner. ${SITE.name} is geen partij bij de offerte of de opdracht en ontvangt een vergoeding per aanvraag.</p>` : ''}</article>`,
+};
+
+// Installateurs (27-12): bestaande vaste prijs van Official Partner, bestellen gaat via matchcheck.nl.
+const instFaq = [
+  ['Wat kost Official Partner?', 'Official Partner kost € 295 per jaar voor één site, exclusief btw. Een gesponsord artikel van 12 maanden kost eenmalig € 295 exclusief btw.'],
+  ['Kan ik betalen voor een beter advies in de keuzehulp?', 'Nee. De keuzehulp en de checklist volgen alleen het huis en de antwoorden van de bezoeker. Als partner sta je bovenaan in een overzicht, herkenbaar met de tag Official Partner.'],
+  ['Kan ik eerst de bezoekcijfers zien?', 'Ja. Die vraag je gratis aan via het formulier op Matchcheck. Je krijgt ze voordat je betaalt.'],
+  ['Moet ik een merk vertegenwoordigen?', 'Nee, maar het helpt wel. Installeer je vooral één of twee merken, dan past een plek op die merkpagina\'s het best. Zeg bij je aanvraag met welke merken en in welke regio je werkt.'],
+];
+export const installateurs = {
+  path: '/installateurs/', title: 'Installateur? Word Official Partner | WarmtepompenMatch', h1: 'Official Partner worden als installateur', crumb: 'Voor installateurs', og: 'home', noCta: true, stamp: { updated: ADVIES27_UPD }, lastmod: ADVIES27_UPD,
+  description: 'Installeer je warmtepompen? Als Official Partner sta je met logo en link bij het merk dat je plaatst. Vaste prijs van € 295 per jaar, excl. btw.',
+  schema: [{ '@context': 'https://schema.org', '@type': 'WebPage', name: 'Official Partner worden als installateur', url: SITE.domain + '/installateurs/', inLanguage: 'nl-NL', dateModified: ADVIES27_UPD, about: ORG }, faqSchema(instFaq)],
+  body: `<article class="prose"><h1>Official Partner worden als installateur</h1><p class="lead">Op WarmtepompenMatch komen huiseigenaren die een merk of een offerte aan het vergelijken zijn. Installeer jij warmtepompen, dan kun je daar staan op het moment dat ze kiezen.</p>
+<p><a class="btn" href="https://matchcheck.nl/adverteren-en-samenwerken/#bestellen" data-cta="installateur_aanvraag">Official Partner aanvragen</a></p>
+<h2>Wat krijg je?</h2><ul><li><strong>Een plek bij jouw merk.</strong> Je logo en een knop naar je eigen site, op de pagina van het merk dat je installeert en bovenaan in het overzicht waar je past.</li><li><strong>De tag Official Partner.</strong> Bezoekers zien dat het een betaalde plek is. Dat houdt het eerlijk.</li><li><strong>Je werkgebied erbij.</strong> Werk je in een regio, dan zetten we die bij je naam.</li></ul>
+<h2>Wat kost het?</h2><p>Official Partner kost <strong>€ 295 per jaar</strong>, exclusief btw. Wil je liever een artikel over jouw werk of aanpak, dan kan een gesponsord artikel: eenmalig € 295 exclusief btw, 12 maanden online, met één link naar je site.</p>
+<h2>Wat verandert er niet?</h2><p>De <a href="/warmtepomp-keuzehulp/">keuzehulp</a> en de checklist blijven onafhankelijk. Partners tellen daar niet mee. We plaatsen geen beoordelingen en beloven geen aantal aanvragen.</p>
+<h2>Zo werkt het</h2><ol><li>Je vult het formulier in op Matchcheck, het bedrijf achter deze site. Kies WarmtepompenMatch en noem je merken en regio.</li><li>Je krijgt uiterlijk de volgende werkdag antwoord. Wil je eerst cijfers zien, kies dan "Eerst de cijfers ontvangen".</li><li>Je keurt de plaatsing goed voordat hij online gaat.</li></ol>
+<p><a class="btn" href="https://matchcheck.nl/adverteren-en-samenwerken/#bestellen" data-cta="installateur_aanvraag">Official Partner aanvragen</a></p>
+${faqHtml(instFaq)}</article>`,
 };
 
 // Contactpagina (plan 6-12, taak 5): naast de mailto een echte pagina; het formulier is dat van matchcheck.nl (zelfde postvak).
@@ -1199,19 +1237,19 @@ export const contact = {
 <h2>Fout gezien?</h2><p>Klopt een bedrag of een checklistpunt niet meer? Stuur de link van de pagina en, als je die hebt, de bron mee. Dan passen we het aan, met bron en controledatum.</p>
 <h2>Advies of een offerte</h2><p>We geven geen persoonlijk installatieadvies en maken zelf geen offertes. Welk type bij je huis past, zie je in de <a href="${KEUZEHULP_HREF}">keuzehulp</a>. Hoe we vergelijken, staat op <a href="/over/">over ons</a>.</p>
 <h2>Vaak snel gevonden op de site</h2><ul><li><strong>Kosten:</strong> bekijk <a href="/warmtepomp-kosten/">wat een warmtepomp kost</a>, met prijzen per type.</li><li><strong>Subsidie:</strong> reken je bedrag uit met de <a href="/isde-subsidie-berekenen/">ISDE-rekentool</a>. De aanvraag zelf doe je bij RVO.</li><li><strong>Offerte in huis?</strong> Leg de prijs en de posten langs de <a href="/warmtepomp-offerte-check/">offertecheck</a>.</li><li><strong>Offerte aangevraagd via een partner?</strong> Neem voor je afspraak of offerte contact op met die partij. Wij kunnen je aanvraag niet inzien of wijzigen.</li></ul>
-<h2>Adverteren of samenwerken</h2><p>Voor partners en merken: zie <a href="https://matchcheck.nl/adverteren-en-samenwerken/" rel="noopener">adverteren en samenwerken bij Matchcheck</a>. Partners tellen nooit mee in de keuzehulp of de checklist.</p>
+<h2>Adverteren of samenwerken</h2><p>Ben je installateur? Lees wat <a href="/installateurs/">Official Partner voor installateurs</a> inhoudt en wat het kost. Voor andere partners en merken: zie <a href="https://matchcheck.nl/adverteren-en-samenwerken/" rel="noopener">adverteren en samenwerken bij Matchcheck</a>. Partners tellen nooit mee in de keuzehulp of de checklist.</p>
 <p class="sub">WarmtepompenMatch is onderdeel van Matchcheck · Uit Nederland · KvK 42213411</p></article>`,
 };
 
 export const privacy = {
   path: '/privacy/', title: 'Privacy en cookies | WarmtepompenMatch', h1: 'Privacy en cookies', crumb: 'Privacy', og: 'home', lastmod: PRIVACY_UPDATED, stamp: { updated: PRIVACY_UPDATED },
-  description: 'Hoe WarmtepompenMatch met je gegevens omgaat: geen account, je antwoorden blijven in je browser en statistieken alleen na jouw toestemming.',
+  description: `Hoe WarmtepompenMatch met gegevens omgaat: geen account, antwoorden blijven in je browser${RESULTAAT_AAN ? ', tenzij je ze laat mailen' : ''}. Statistieken alleen na toestemming.`,
   // WebPage met dateModified: elke lastmod-lift vereist dateModified (les 19-11 / SEO 23-11).
-  schema: [{ '@context': 'https://schema.org', '@type': 'WebPage', name: 'Privacy en cookies', url: SITE.domain + '/privacy/', description: 'Hoe WarmtepompenMatch met je gegevens omgaat: geen account, je antwoorden blijven in je browser en statistieken alleen na jouw toestemming.', inLanguage: 'nl-NL', dateModified: PRIVACY_UPDATED }],
+  schema: [{ '@context': 'https://schema.org', '@type': 'WebPage', name: 'Privacy en cookies', url: SITE.domain + '/privacy/', description: `Hoe WarmtepompenMatch met gegevens omgaat: geen account, antwoorden blijven in je browser${RESULTAAT_AAN ? ', tenzij je ze laat mailen' : ''}. Statistieken alleen na toestemming.`, inLanguage: 'nl-NL', dateModified: PRIVACY_UPDATED }],
   body: `<article class="prose"><h1>Privacy en cookies</h1>
 <p>Vragen? Mail naar <a href="mailto:${SITE.email}">${SITE.email}</a>.</p>
 <h2>Wie is verantwoordelijk?</h2><p>Verantwoordelijk voor de verwerking van persoonsgegevens op deze site: ${SITE.name}, <a href="mailto:${SITE.email}">${SITE.email}</a>.</p>
-<h2>Welke gegevens?</h2><p>Je antwoorden in de keuzehulp en de rekenhulp blijven in je browser. We slaan ze niet op en sturen ze nergens heen. Alleen een <a href="#plattegrond">plattegrond</a> die je zelf uploadt, gaat naar een AI-model om hem te lezen. We vragen daarbij geen naam, e-mailadres of andere persoonsgegevens. Alleen als je een betaald <a href="#rapport">rapport</a> bestelt, hebben we die nodig.</p>
+<h2>Welke gegevens?</h2><p>Je antwoorden in de keuzehulp en de rekenhulp blijven in je browser. We slaan ze niet op en sturen ze nergens heen${RESULTAAT_AAN ? ', behalve als je zelf vraagt om je <a href="#resultaatmail">resultaat per e-mail</a>' : ''}. Alleen een <a href="#plattegrond">plattegrond</a> die je zelf uploadt, gaat naar een AI-model om hem te lezen. We vragen daarbij geen naam, e-mailadres of andere persoonsgegevens. Die hebben we alleen nodig als je ${RESULTAAT_AAN ? 'je resultaat laat mailen (alleen je e-mailadres) of ' : ''}een betaald <a href="#rapport">rapport</a> bestelt.</p>
 ${GA_ID ? `<h2 id="cookies">Cookies en statistieken</h2><p>We gebruiken geen advertentiecookies. Statistieken met Google Analytics zetten we alleen aan als je in de cookiemelding op "Accepteren" klikt. Kies je "Alleen essentieel", dan laden we Google Analytics niet en gaat er niets naar Google.</p>
 <p>Geef je toestemming, dan plaatst Google Analytics cookies (zoals <code>_ga</code>) en meten we welke pagina's bezocht worden en op welke knoppen en links wordt geklikt. Google Analytics 4 slaat geen IP-adressen op. We gebruiken de gegevens alleen voor statistieken (zie <a href="#bewaren">bewaartermijnen</a>). Google verwerkt de gegevens als verwerker; zie het <a href="https://policies.google.com/privacy" rel="noopener">privacybeleid van Google</a>.</p>
 <p>Je keuze bewaren we 12 maanden in je browser: in lokale opslag (<code>${CONSENT_KEY}</code>) en in een cookie van deze site met dezelfde naam. De cookie geldt alleen via https (Secure), met SameSite=Lax en pad /. Je kunt je keuze altijd wijzigen via <a href="/privacy/#cookies" data-consent-open>Cookie-instellingen</a> (ook onderaan elke pagina). Kies je daarna "Alleen essentieel", dan stoppen we Google Analytics en wissen we de <code>_ga</code>-cookies.</p>
@@ -1220,6 +1258,7 @@ ${GA_ID ? `<h2 id="cookies">Cookies en statistieken</h2><p>We gebruiken geen adv
 ${partnerNetwerk(SITE.name, { ...PARTNERLINKS, groenpand: GROENPAND_TT_URL, huisassist: HUISASSIST_URL, essentisolatie: ESSENT_ISOLATIE_URL, energiedirect: ENERGIEDIRECT_URL, frankenergie: FRANK_ENERGIE_URL })}
 ${privacyOffertes()}
 ${RAPPORT_OPEN ? rapportPrivacy() : ''}
+${RESULTAAT_AAN ? resultaatPrivacy() : ''}
 ${grondslag()}
 ${doorgifte()}
 ${bewaartermijnen(14)}

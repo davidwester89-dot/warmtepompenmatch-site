@@ -30,6 +30,8 @@ export const QUATT = [
   { merk: 'Quatt', model: 'Hybrid Single', type: 'hybride', vast: 7274, isde26: 2825, isde27: 1985, re: /quatt|hybrid\s*single/i },
 ];
 
+// Pagina per merk: merkpagina (vergelijking) of eigen artikel.
+export const MERKPAGINA = { Quatt: '/merken/quatt/', Remeha: '/merken/remeha/', 'Itho Daalderop': '/merken/itho-daalderop/', 'Nefit Bosch': '/merken/nefit-bosch/', Vaillant: '/merken/vaillant/', Daikin: '/merken/daikin/', 'Mitsubishi Electric': '/merken/mitsubishi-electric/', Panasonic: '/merken/panasonic/', Intergas: '/blog/intergas-warmtepomp/', NIBE: '/blog/nibe-warmtepomp/', LG: '/blog/lg-warmtepomp/', Weheat: '/blog/weheat-warmtepomp/', DeWarmte: '/blog/dewarmte-warmtepomp-geluid/' };
 export const MERKNAMEN = ['Quatt', 'Remeha', 'Intergas', 'Itho Daalderop', 'Nefit Bosch', 'Vaillant', 'Daikin', 'Mitsubishi Electric', 'Panasonic', 'Atlantic', 'Alpha Innotec', 'LG', 'Samsung', 'Toshiba', 'Weheat', 'Adlår', 'Feenstra', 'DeWarmte', 'Elga', 'NIBE', 'Viessmann', 'Bosch', 'Nefit'];
 const MERK_RE = [['Nefit Bosch', /nefit|bosch/i], ['Itho Daalderop', /itho|daalderop/i], ['Remeha', /remeha|elga|mercuria|confida/i], ['Intergas', /intergas|xtend|xceed/i], ['Quatt', /quatt/i], ['Vaillant', /vaillant|arotherm/i], ['Daikin', /daikin|altherma/i], ['Mitsubishi Electric', /mitsubishi|ecodan/i], ['Panasonic', /panasonic|aquarea/i], ['Atlantic', /atlantic/i], ['Alpha Innotec', /alpha\s*innotec/i], ['NIBE', /\bnibe\b/i], ['Viessmann', /viessmann|vitocal/i], ['Weheat', /weheat/i], ['DeWarmte', /dewarmte/i], ['LG', /\bLG\b|therma\s*v/], ['Samsung', /samsung/i], ['Toshiba', /toshiba/i]];
 

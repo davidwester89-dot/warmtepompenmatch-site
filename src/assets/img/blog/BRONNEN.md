@@ -59,3 +59,19 @@ Regel: geen foto's met een zichtbaar merk of logo (een vergelijkingssite mag gee
 - Licentie: CC0 1.0 Universal (Public Domain Dedication), https://creativecommons.org/publicdomain/zero/1.0/deed.nl
 - Aanpassingen: dezelfde uitsnede als op ThuisaccuMatch (/blog/thuisbatterij-dynamisch-contract/), 3-12-2026 overgenomen; 1200, 900 en 600 breed, WebP kwaliteit 72.
 - Merkcontrole 3-12-2026: hoogspanningsmasten en bomen; geen merknaam, logo of personen.
+
+## ../merken/vaillant-buitenunit-{600,1200}.webp
+
+- Gebruikt in: /merken/vaillant/ en /blog/hoe-groot-is-een-warmtepomp/
+- Origineel: "Wärmepumpe Außeneinheit", Mueller felix, CC BY-SA 4.0, https://commons.wikimedia.org/wiki/File:W%C3%A4rmepumpe_Au%C3%9Feneinheit.jpg
+- Aanpassingen: verkleind, WebP (27-12-2026). Maker en licentie staan in de bronnenlijst op de pagina.
+
+## ../merken/mitsubishi-buitenunit-{600,1200}.webp
+
+- Gebruikt in: /merken/mitsubishi-electric/ en /blog/hoe-groot-is-een-warmtepomp/
+- Origineel: "Tuppenny Barn heat pump unit", Djm-leighpark, CC BY-SA 4.0, https://commons.wikimedia.org/wiki/File:Tuppenny_Barn_heat_pump_unit.jpg
+- Aanpassingen: bijgesneden en verkleind, WebP (27-12-2026). Maker en licentie staan in de bronnenlijst op de pagina.
+
+## ../dave-{480,800}.webp
+
+- Gebruikt in: /over/. Zelfde foto als op toolmatch.nl en matchcheck.nl; wijzigt hij daar, dan ook hier.

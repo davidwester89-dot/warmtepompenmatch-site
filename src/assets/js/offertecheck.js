@@ -1,8 +1,10 @@
 // Offertecheck warmtepomp. Prijsoordeel en ISDE rekent ./lib/offertecheck.js in de browser.
 // Alleen bij "Check mijn offerte" gaat de geplakte tekst, zonder e-mail, telefoon, IBAN, postcode en adres, naar onze AI-worker.
-// Niets wordt opgeslagen. Werkt de AI niet, dan blijft de check werken met wat de site zelf uit de tekst leest.
-import { leesOfferte, beoordeel, anonimiseer, MODELLEN, QUATT, BTW } from './lib/offertecheck.js';
+// De offertetekst wordt niet opgeslagen. De uitkomst mailen (./lib/vervolg.js) stuurt alleen de ingevulde velden naar worker wpm-resultaat.
+// Werkt de AI niet, dan blijft de check werken met wat de site zelf uit de tekst leest.
+import { leesOfferte, beoordeel, anonimiseer, MODELLEN, QUATT, BTW, MERKPAGINA } from './lib/offertecheck.js';
 import { eur } from './lib/kosten.js';
+import { koppelMail } from './lib/vervolg.js';
 
 const AI_URL = 'https://offertecheck.matchteller.workers.dev/';
 const $ = (id) => document.getElementById(id);
@@ -12,6 +14,8 @@ const esc = (s) => String(s).replace(/[&<>"]/g, (c) => ({ '&': '&amp;', '<': '&l
 const getal = (v) => { const n = parseFloat(String(v || '').replace(/[€\s]/g, '').replace(/\.(?=\d{3}(\D|$))/g, '').replace(',', '.')); return Number.isFinite(n) ? n : null; };
 let posten = new Set();
 let ai = null;
+let merk = null; // herkend in de offertetekst, ook als het model niet in de prijslijst staat
+const BASE = document.body.dataset.base || '';
 
 function invoer() {
   const mi = $('oc-model').value;
@@ -23,6 +27,7 @@ function invoer() {
 function toon() {
   const v = invoer();
   const out = $('oc-uitkomst');
+  $('oc-mail').hidden = !v.prijs;
   if (!v.prijs) { out.hidden = true; return; }
   const r = beoordeel(v);
   out.hidden = false;
@@ -45,6 +50,9 @@ function toon() {
   $('oc-ontbreekt').innerHTML = r.ontbreekt.length ? r.ontbreekt.map((p) => `<li>${esc(p.naam)}</li>`).join('') : '<li>Alle vaste posten staan erin.</li>';
   $('oc-aanwezig').innerHTML = r.aanwezig.length ? r.aanwezig.map((p) => `<li>${esc(p.naam)}</li>`).join('') : '<li>Geen van de vaste posten herkend.</li>';
   $('oc-vragen').innerHTML = r.vragen.map((q) => `<li>${esc(q)}</li>`).join('');
+  const mk = v.model?.merk || merk;
+  $('oc-merk').hidden = !MERKPAGINA[mk];
+  if (MERKPAGINA[mk]) $('oc-merk').innerHTML = `Lees ook: <a href="${BASE}${MERKPAGINA[mk]}">prijzen, modellen en geluid van ${esc(mk)}</a>.`;
   if (window.gtag) window.gtag('event', 'offertecheck', { oordeel: o.id, type: r.type });
 }
 
@@ -74,6 +82,7 @@ async function vraagAi(tekst) {
     const j = await res.json().catch(() => ({}));
     if (!res.ok || !j.ok) { st.textContent = j.fout === 'onderwerp' ? 'De AI herkent dit niet als offerte voor een warmtepomp. Vul de velden zelf in.' : j.fout === 'limiet' ? 'Je hebt de AI al vaak gebruikt. De check hieronder werkt zonder AI.' : 'De AI is nu niet bereikbaar. De check hieronder werkt zonder AI.'; return; }
     ai = j.ai;
+    if (!merk && MERKPAGINA[ai.merk]) merk = ai.merk;
     // De AI vult alleen aan wat de site zelf niet vond; posten worden samengevoegd.
     const eigen = leesOfferte(tekst);
     const model = eigen.model || ALLE.find((m) => ai.model && (m.re.test(ai.model) || m.re.test(`${ai.merk} ${ai.model}`))) || null;
@@ -87,7 +96,7 @@ async function vraagAi(tekst) {
 form.addEventListener('submit', (e) => {
   e.preventDefault();
   const tekst = $('oc-tekst').value.trim();
-  ai = null; $('oc-ai').hidden = true;
+  ai = null; merk = leesOfferte(tekst).merk || null; $('oc-ai').hidden = true;
   if (tekst.length >= 30) { vulVelden(leesOfferte(tekst)); vraagAi(tekst); }
   else $('oc-status').textContent = tekst ? 'Plak wat meer tekst uit je offerte, of vul de velden zelf in.' : 'Vul de velden in, of plak eerst je offerte.';
   toon();
@@ -100,3 +109,14 @@ form.addEventListener('change', (e) => {
   if (e.target.id !== 'oc-tekst') toon();
 });
 form.querySelectorAll('#oc-prijs, #oc-kw').forEach((el) => el.addEventListener('input', toon));
+
+// Uitkomst per e-mail, en de link uit die mail die de velden weer invult.
+const naam = (m) => `${m.merk} ${m.model}`;
+koppelMail($('oc-mail'), () => { const v = invoer(); return v.prijs ? { soort: 'offertecheck', type: v.type, prijs: v.prijs, kw: v.kw, model: v.model ? naam(v.model) : '', posten: v.posten, eerste: v.eerste } : null; }, () => window.gtag && window.gtag('event', 'resultaat_mail', { bron: 'offertecheck' }));
+const q = new URLSearchParams(location.search);
+if (getal(q.get('prijs'))) {
+  if ([...$('oc-type').options].some((o) => o.value === q.get('type'))) $('oc-type').value = q.get('type');
+  vulVelden({ prijs: getal(q.get('prijs')), kw: getal(q.get('kw')), model: ALLE.find((m) => naam(m) === q.get('model')) || null, posten: (q.get('posten') || '').split(',') });
+  $('oc-eerste').checked = q.get('eerste') !== '0';
+  toon();
+}

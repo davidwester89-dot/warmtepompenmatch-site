@@ -11,7 +11,7 @@ async function wpmVoorwaarden() {
     return b.length > 1000 && b.length < 600000 && b[0] === 0x25 && b[1] === 0x50 && b[2] === 0x44 && b[3] === 0x46 ? b : null;
   } catch (e) { return null; }
 }
-function wpmMail(aan, onderwerp, aanhef, voor, tabel, knop, na, pdf) {
+function wpmMail(aan, onderwerp, aanhef, voor, tabel, knop, na, pdf, pdfNaam = WR_AV) {
   const F = "font-family:Arial,Helvetica,sans-serif", G = "#2f7a3a", p = (a) => `<p style="margin:0 0 14px 0">${esc(a)}</p>`;
   const lijn = (i) => (i < tabel.length - 1 ? "border-bottom:1px solid #e3e8e3" : "");
   const kaart = tabel.length ? `<table cellpadding="0" cellspacing="0" border="0" width="100%" style="margin:0 0 20px 0;border:1px solid #d5ddd6;border-collapse:separate;border-radius:10px">${tabel.map(([k, v], i) => `<tr><td valign="top" width="150" style="${F};font-size:13px;line-height:20px;color:#5f6b63;padding:10px 10px 10px 16px;${lijn(i)}">${esc(k)}</td><td valign="top" style="${F};font-size:14px;line-height:20px;color:#1a1a1a;font-weight:bold;padding:10px 16px 10px 0;${lijn(i)}">${esc(v)}</td></tr>`).join("")}</table>` : "";
@@ -20,7 +20,7 @@ function wpmMail(aan, onderwerp, aanhef, voor, tabel, knop, na, pdf) {
   const alt = "=_wa_" + crypto.randomUUID().replace(/-/g, ""), mix = "=_wm_" + crypto.randomUUID().replace(/-/g, "");
   const deel = (type, s) => `--${alt}\r\nContent-Type: ${type}; charset=utf-8\r\nContent-Transfer-Encoding: base64\r\n\r\n${wrap76(b64(s))}`;
   const kop = [`From: =?UTF-8?B?${b64("WarmtepompenMatch")}?= <${WR_VAN}>`, `To: <${aan}>`, `Subject: =?UTF-8?B?${b64(onderwerp)}?=`, `Date: ${new Date().toUTCString().replace("GMT", "+0000")}`, `Message-ID: <wr-${crypto.randomUUID()}@warmtepompenmatch.nl>`, "MIME-Version: 1.0", `Content-Type: multipart/mixed; boundary="${mix}"`];
-  const bijlage = pdf ? `--${mix}\r\nContent-Type: application/pdf; name="${WR_AV}"\r\nContent-Disposition: attachment; filename="${WR_AV}"\r\nContent-Transfer-Encoding: base64\r\n\r\n${wrap76(b64b(pdf))}` : "";
+  const bijlage = pdf ? `--${mix}\r\nContent-Type: application/pdf; name="${pdfNaam}"\r\nContent-Disposition: attachment; filename="${pdfNaam}"\r\nContent-Transfer-Encoding: base64\r\n\r\n${wrap76(b64b(pdf))}` : "";
   const body = `--${mix}\r\nContent-Type: multipart/alternative; boundary="${alt}"\r\n\r\n${deel("text/plain", msHtmlNaarTekst(html))}${deel("text/html", html)}--${alt}--\r\n${bijlage}--${mix}--\r\n`;
   return { onderwerp, html, bytes: new TextEncoder().encode(kop.join("\r\n") + "\r\n\r\n" + body) };
 }
@@ -55,4 +55,31 @@ async function wpmRapportRoute(req, env) {
   if (req.method !== "POST") return new Response("{}", { status: 405, headers: kop });
   try { await wpmRapportMail(env); } catch (e) {}
   return new Response('{"ok":true}', { headers: kop });
+}
+// Resultaat per e-mail (worker wpm-resultaat, 27-12): POST assistent.intern/wpm-mail, alleen via de service binding.
+async function wpmLosseMail(req, env) {
+  const antw = (o, s = 200) => new Response(JSON.stringify(o), { status: s, headers: { "content-type": "application/json" } });
+  const pw = env.PW_WARMTEPOMPENMATCH || env.MAIL_PW; if (!pw) return antw({ fout: "geen wachtwoord" }, 500);
+  let d; try { d = await req.json(); } catch (e) { return antw({ fout: "ongeldig" }, 400); }
+  const aan = String(d.aan || "").trim(), naam = String(d.pdfNaam || "");
+  if (!/^[^\s@<>,;]+@[^\s@<>,;]+\.[a-z]{2,}$/i.test(aan) || !d.onderwerp || !/^[a-z0-9-]+\.pdf$/.test(naam)) return antw({ fout: "velden" }, 422);
+  try {
+    const pdf = Uint8Array.from(atob(String(d.pdf || "")), (c) => c.charCodeAt(0));
+    await smtpVerstuur(WR_VAN, pw, WR_VAN, [aan], wpmMail(aan, String(d.onderwerp), "Hallo,", d.voor || [], d.tabel || [], d.knop || null, d.na || [], pdf, naam).bytes);
+    return antw({ ok: true });
+  } catch (e) { return antw({ fout: String(e.message || e).slice(0, 200) }, 502); }
+}
+// Elk half uur via de cron: de ene herinnering na twee weken (alleen met vinkje), daarna adres en link wissen. Oude tellers gaan na twee dagen weg.
+async function wpmHerinner(env) {
+  const dag = new Date().toLocaleDateString("sv-SE", { timeZone: "Europe/Amsterdam" });
+  await env.DB.prepare(`DELETE FROM wpm_resultaat WHERE dag < ?1 AND herinner_op IS NULL`).bind(new Date(Date.now() - 2 * 864e5).toISOString().slice(0, 10)).run();
+  const uur = Number(new Date().toLocaleString("nl-NL", { timeZone: "Europe/Amsterdam", hour: "numeric" })); if (uur < 9 || uur > 20) return;
+  const pw = env.PW_WARMTEPOMPENMATCH || env.MAIL_PW; if (!pw) return;
+  const { results } = await env.DB.prepare(`SELECT code, email, link FROM wpm_resultaat WHERE herinner_op <= ?1 LIMIT 5`).bind(dag).all();
+  for (const b of results || []) {
+    // Eerst wissen, dan sturen: liever geen herinnering dan twee keer dezelfde.
+    const weg = await env.DB.prepare(`DELETE FROM wpm_resultaat WHERE code = ?1`).bind(b.code).run();
+    if (!weg.meta || weg.meta.changes !== 1) continue;
+    try { await smtpVerstuur(WR_VAN, pw, WR_VAN, [b.email], wpmMail(b.email, "Je warmtepomp: tijd om offertes te vergelijken", "Hallo,", ["Twee weken geleden vroeg je om een herinnering. Leg een paar offertes naast elkaar voordat je kiest: de prijs en wat erbij zit verschillen per installateur."], [], { tekst: "Vergelijk offertes", url: b.link }, [`Heb je al een offerte? Controleer hem gratis op ${WR_SITE}/warmtepomp-offerte-check/.`, "Dit was de enige herinnering. We hebben je e-mailadres gewist."], null).bytes); } catch (e) {}
+  }
 }
