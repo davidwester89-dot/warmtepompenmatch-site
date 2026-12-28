@@ -3,19 +3,18 @@ title: Hoe groot is een warmtepomp? Afmetingen per merk
 seo_title: Hoe groot is een warmtepomp? Afmetingen buitenunit
 description: Hoe groot is een warmtepomp? Afmetingen van de buitenunit van elf merken, op schaal naast een kliko, plus de binnenunit en wat er zonder vergunning mag.
 date: 2026-12-27
-updated: 2026-12-27
-checked: 2026-12-27
+updated: 2026-12-28
+checked: 2026-12-28
 tools: /warmtepomp-keuzehulp/, /merken/, /vergelijken/
 sources:
 - Quatt: afmetingen Quatt Hybrid | https://www.quatt.io/waarom-quatt/hybride-warmtepomp/specificaties-unit
-- Daikin: maten Altherma 4 H | https://catalogues.daikin.eu/flipbooks/EN/General_catalogue/03heating/108/
+- Daikin: maten Altherma 4 H | https://www.daikin.eu/en_us/products/product.table.html/EPSKS-AV3.html
 - Mitsubishi Electric: programma Ecodan (PDF) | https://www.mitsubishi-les.com/de-m/dam-upload/cbecodannl.pdf?rev=277862
 - Foto Mitsubishi Electric: Djm-leighpark, CC BY-SA 4.0 (bijgesneden) | https://commons.wikimedia.org/wiki/File:Tuppenny_Barn_heat_pump_unit.jpg
-- Vaillant: technische fiche aroTHERM plus (PDF) | https://www.vaillant.be/arotherm-plus/vai-166-tf-arothermplus-vwl230v-02-1762998.pdf
+- Vaillant: spec sheet aroTHERM plus (PDF) | https://professional.vaillant.co.uk/downloads/aproducts/renewables-1/arotherm-plus/arotherm-plus-spec-sheet-1892564.pdf
 - Foto Vaillant: Mueller felix, CC BY-SA 4.0 (verkleind) | https://commons.wikimedia.org/wiki/File:W%C3%A4rmepumpe_Au%C3%9Feneinheit.jpg
-- Nefit Bosch: brochure Compress 5800i AW (PDF) | https://www.woonwijzerwinkel.nl/wp-content/uploads/2022/12/Brochure-Nefit-Bosch-monoblock-Compress-5800i-AW.pdf
+- Bosch: brochure Compress 5800i AW (PDF) | https://www.bosch-homecomfort.com/be/media/country_pool/professionals/brochures_1/2024-0161_brochure_compress_5800i_aw-2.pdf
 - Itho Daalderop: leaflet Amber (PDF) | https://ithodaalderop.compano.com/Data/Environments/000001/Attachment/Bijlage/Leaflet%20Amber_WEB.pdf
-- New Heating: maten Remeha Elga Ace 6 kW | https://new-heating.com/en/remeha-elga-ace-awhpt-outdoor-unit-6-kw.html
 - Panasonic: brochure Aquarea L (PDF) | https://www.panasonicproclub.com/uploads/NL/catalogues/Aquarea%20L%20Brochure%20NL%20LR.pdf
 - Intergas: installatievoorschrift Xtend Eco (PDF) | https://www.intergas-verwarming.nl/app/uploads/2025/12/88104400e-Installatievoorschrift-Xtend-Eco.pdf
 - Duurzaam Thuislab: NIBE S2125, maten en geluid | https://duurzaamthuislab.nl/posts/nibe-warmtepomp-review-2026/
