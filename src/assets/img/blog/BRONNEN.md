@@ -75,3 +75,41 @@ Regel: geen foto's met een zichtbaar merk of logo (een vergelijkingssite mag gee
 ## ../dave-{480,800}.webp
 
 - Gebruikt in: /over/. Zelfde foto als op toolmatch.nl en matchcheck.nl; wijzigt hij daar, dan ook hier.
+
+## ../kop/foto-*.webp en ../kop/scene-*.webp (fabrikantfoto's, 28-12-2026)
+
+- Gebruikt in: kop, kaarten, merkenlijst, vergelijkingstabel en de -vs--pagina's. Welke foto waar staat: src/aankleding.config.mjs.
+- Aanleiding: opdracht Dave 28-12-2026 ("Veel dezelfde afbeeldingen in de vergelijker. Gebruik fabrikant foto's."). Geen bronvermelding op de pagina, net als bij de opdracht van 1-12-2026.
+- Gebruiksrecht: productfoto's van de fabrikant zelf, alleen bij het eigen merk of product. Zelfde lijn als bij de logo's (besluit 30-10): getoond, weghalen op verzoek van het merk. Weghalen = beide webp-bestanden van dat merk verwijderen; de pagina valt dan vanzelf terug op het algemene beeld (haal hem ook uit de groepen met een plus).
+- Bewerking: witte achtergrond egaal wit gemaakt, bijgesneden, 960 en 480 breed, WebP. Kleuren en vorm van het product zijn niet veranderd.
+- Opgehaald 28-12-2026.
+
+| Bestand | Wat | Bron | Opmerking |
+|---|---|---|---|
+| foto-quatt | Quatt Hybrid buitenunit | https://www.quatt.io/waarom-quatt/hybride-warmtepomp/prijs-kopen |  |
+| scene-quatt | Quatt Hybrid bij een woning | https://www.quatt.io/waarom-quatt/hybride-warmtepomp/prijs-kopen |  |
+| foto-remeha | Remeha Elga Ace Monoblock, buitenunit | https://remeha.stockpress.co/s/269e29ce (openbare Remeha-beeldbank via https://tools.remeha.nl/remeha-beeldbank/) | beeldbank: "Download en gebruik de items die je nodig hebt" |
+| foto-remeha-elga | Remeha Elga Ace All-in-one met buitenunit | https://remeha.stockpress.co/s/269e29ce (zelfde beeldbank) | beeldbank, openbaar |
+| foto-daikin | Daikin Altherma 4 H, vrijstaand gemaakt uit scene-daikin | https://www.daikin.nl/nl_nl/consument/products-and-advice/product-categories/heat-pumps/air-to-water-heat-pumps/daikin-altherma-4.html | achtergrond weggehaald, zachte schaduw eronder |
+| scene-daikin | Daikin Altherma 4 H tegen een gevel | zelfde pagina |  |
+| foto-mitsubishi-electric | Ecodan monoblock R290, buitenunit | https://mitsubishicomfort.nl/producten/ecodan-monoblock-r290-warmtepomp/ |  |
+| foto-mitsubishi-binnen | Ecodan buitenunit met binnenunit | zelfde pagina |  |
+| foto-vaillant | aroTHERM plus | https://www.vaillant.nl/producten/arotherm-plus-8-1/ |  |
+| scene-vaillant | aroTHERM plus bij een bakstenen gevel (zelfde foto als WP1 van Dave, 28-12-2026) | zelfde pagina |  |
+| scene-vaillant-gevel | aroTHERM plus voor een wit huis | zelfde pagina |  |
+| scene-vaillant-monteur | Vaillant, monteur bij buitenunit | aangeleverd door Dave 28-12-2026 (WP5) |  |
+| scene-vaillant-kelder | Vaillant, installateur in technische ruimte met boilervat | aangeleverd door Dave 28-12-2026 (WP bodem) |  |
+| foto-nefit-bosch | Compress 2000 AWF buitenunit | https://www.nefit-bosch.nl/ocs/compress-2000-awf-21071387-p/ |  |
+| scene-nefit-bosch | Bosch-buitenunit op een terras | https://www.nefit-bosch.nl/producten/warmtepompen/all-electric-warmtepompen/ |  |
+| foto-itho-daalderop | Amber buitenunit | https://www.ithodaalderop.nl/nl-NL/consument/product/03-00765 |  |
+| foto-itho-binnen | Amber buiten- en binnenunit | zelfde pagina |  |
+| foto-panasonic | Aquarea L-serie buitenunit | https://www.aircon.panasonic.eu/NL_nl/happening/aquarea-l-generation/ | keurmerken rechts afgesneden |
+| scene-panasonic | Aquarea L-serie bij een woning | zelfde pagina | app-kader rechts afgesneden |
+| foto-intergas | Xtend Eco buitenunit | https://www.intergas-verwarming.nl/consument/producten/xtend-eco/ |  |
+| scene-intergas | Xtend binnenunit naast cv-ketel | https://www.intergas-verwarming.nl/en/consumer/products/xtend/ |  |
+| foto-lg | Therma V R290 monobloc | https://www.lg.com/nl/warmtepomp/hm091hf-ub40/ |  |
+| foto-nibe | S2125 | https://www.nibe.com/products/heat-pump/air-to-water-heat-pump/s2125 |  |
+| scene-nibe | S2125 bij een houten woning | zelfde pagina |  |
+| foto-weheat | Flint P40 | https://www.weheat.com/nl-nl/producten/flint |  |
+| scene-weheat | Flint bij een stenen muur | zelfde pagina |  |
+| scene-weheat-monteur | Flint met monteur | zelfde pagina |  |

@@ -229,3 +229,18 @@ main .kopb h1{font-size:clamp(2.1rem,4.4vw,3.3rem);margin:.25em 0 .4em}
 :is(.slotb.slotb,.cta:has(>.slotb-b))>p{max-width:34em}:is(.slotb.slotb,.cta:has(>.slotb-b))>:last-child{margin-bottom:0}
 @media(min-width:760px){:is(.slotb.slotb,.cta:has(>.slotb-b)){padding:52px 44% 52px 48px;min-height:290px;display:flex;flex-direction:column;align-items:flex-start;justify-content:center}.slotb-b{position:absolute;right:28px;top:24px;bottom:24px;width:38%;margin:0}.slotb-b img{max-height:260px}}
 @media print{.kopb-b,.kaartb,.middenb,.slotb-b{display:none}}
+/* fabrikantfoto's (28-12-2026): product op wit valt weg tegen de achtergrond, sfeerfoto met ronde hoeken, meer foto's naast elkaar */
+img.foto{mix-blend-mode:multiply}img.scene{border-radius:22px}
+.duo{display:grid;grid-template-columns:1fr 1fr;gap:18px 22px;align-items:end;justify-items:center;width:100%}.duo.n3{grid-template-columns:repeat(3,1fr)}
+.kopb-b .duo img{max-height:150px}.kopb-b img.scene{max-height:none;width:100%}
+.kaartb .duo{gap:14px}.kaartb .duo img{max-height:118px}.kaartb img.scene{border-radius:16px}
+.kaartb:has(+.vsl),.kaartb:has(>.duo){height:124px}
+.middenb.groot{padding:0;background:none}.middenb.groot img{width:100%;max-width:none;max-height:none;border-radius:28px}
+.middenb.twee .duo:not(.n3){gap:16px}.middenb.twee:has(.scene){padding:0;background:none}
+.middenb.twee .duo:not(.n3) img{width:100%;max-width:none;height:auto;max-height:none;aspect-ratio:4/3;object-fit:cover;border-radius:22px;align-self:stretch}
+.middenb.twee .duo:not(.n3) img.foto{object-fit:contain;mix-blend-mode:normal;background:#fff;padding:14px;border:1px solid var(--line)}
+.pc-foto{display:grid;place-items:center;height:180px}.pc-foto img{width:auto;max-width:100%;height:auto;max-height:180px}
+@media(min-width:900px){.pc-foto{grid-column:3;grid-row:1;height:210px}.pc-foto img{max-height:210px}.pcard:has(>.pc-foto)>.pc-head{grid-column:1;grid-row:1}.pcard:has(>.pc-foto)>.pc-facts{grid-column:2;grid-row:1}.kopb-b .duo img{max-height:170px}}
+@media(max-width:899px){th:has(>.rijfoto){z-index:auto!important}}
+.rijfoto{display:block;margin:0 0 10px}.rijfoto img{display:block;width:auto;max-width:104px;height:auto;max-height:78px}
+@media print{.pc-foto,.rijfoto{display:none}}
