@@ -9,6 +9,7 @@ import { iconenInHtml } from './src/sectie-iconen.mjs';
 import { mkdirSync, writeFileSync, cpSync, rmSync } from 'node:fs';
 import { dirname, join } from 'node:path';
 import { vulAuteur, AUTEUR_UPD, AUTEUR_PADEN } from './src/auteurs.mjs';
+import { kleedAan } from './src/aankleding.mjs';
 import { layout, SITE, BASE, PREVIEW, NAV_OPT, fmtDate } from './src/layout.mjs';
 import { partnerNoten, NOOT_HTML } from './src/lib/partnerlinks.js';
 import { DR_UPD, DR_PADEN, NOOT_PADEN, kortNoot, PL_UPD } from './src/l7-design-0212.mjs';
@@ -25,7 +26,7 @@ rmSync(OUT, { recursive: true, force: true });
 // Logo's in tabelcellen met precies de naam van een aanbieder (30-10); zelfde vak voor iedereen, alleen beeld.
 // Niet voor merken in ZONDER_LOGO (merkrichtlijn vraagt toestemming; SC 30-10): daar blijft alleen de naam.
 const logoCellen = maakLogoCellen(Object.entries(MERKEN).filter(([id]) => !ZONDER_LOGO.has(id)).map(([id, m]) => ({ namen: [...new Set([m.naam, m.naam.split(' ')[0]])], src: `${BASE}/logos/${id}.svg`, merk: m.naam })), { productrijen: true });
-const write = (p, s) => { mkdirSync(dirname(p), { recursive: true }); writeFileSync(p, vulAuteur(p, p.endsWith('.html') ? logoCellen(s) : s)); };
+const write = (p, s) => { mkdirSync(dirname(p), { recursive: true }); writeFileSync(p, p.endsWith('.html') ? kleedAan(vulAuteur(p, logoCellen(s)), p.slice(OUT.length).replace(/\\/g, '/').replace(/index\.html$/, ''), BASE) : vulAuteur(p, s)); };
 // Blog: content/blog/*.md (nieuwste eerst; posts met een datum in de toekomst worden overgeslagen). Geen posts = geen blog in menu en sitemap.
 const posts = loadPosts();
 NAV_OPT.blog = posts.length > 0;

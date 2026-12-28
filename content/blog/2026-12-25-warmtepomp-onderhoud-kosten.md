@@ -3,7 +3,7 @@ title: Warmtepomp onderhoud: kosten, hoe vaak en wat je zelf doet
 seo_title: Warmtepomp onderhoud kosten: € 100 tot € 300 per jaar
 description: Wat kost onderhoud van een warmtepomp? Bedragen per type, onderhoudscontract of losse beurt, hoe vaak het moet en wat je zelf doet aan de buitenunit.
 date: 2026-12-25
-updated: 2026-12-25
+updated: 2026-12-28
 checked: 2026-12-25
 tools: /warmtepomp-keuzehulp/, /warmtepomp-offerte-check/, /terugverdientijd-berekenen/
 sources:

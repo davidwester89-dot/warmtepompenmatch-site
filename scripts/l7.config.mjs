@@ -10,6 +10,7 @@ export const CFG = {
   // E-CTA-1 (plan MM 17-11, Dave via GB2): de CTA-blokken A/C (src/e-cta.mjs) tellen niet als bodywijziging; geen datum-lift. Vraagt SC-OK.
   // Remeha → Groenpand (SEO-review 484cf28): zichtbare knoptekst + partnerzin telt wél als bodywijziging; geen stripCta, echte datumlift 26-11.
   stripCta: [
+    /<!--a-->[\s\S]*?<!--\/a-->/g, // Aankleding 28-12 (src/aankleding.mjs): beeld in de kop, op kaarten en in het slotblok. Alleen vormgeving, de tekst van de pagina blijft gelijk.
     /<aside class="ecta[^"]*"[^>]*data-ecta="[AC]"[^>]*>[\s\S]*?<\/aside>/g,
   ],
   // Alleen ONTBREKENDE velden die de template van deze pagina niet heeft. Een aanwezig veld moet altijd kloppen.
