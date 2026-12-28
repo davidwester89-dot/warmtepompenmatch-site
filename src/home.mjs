@@ -35,7 +35,7 @@ ${unit('dag', false)}
 
 <section class="hs hs-nacht hs-mid" id="geluid"><div class="wrap">
 <h2>Hoor hoe stil.</h2>
-<p class="intro">De stilste buitenunits noemen 26,5 tot 28&nbsp;dB op 3 meter. Een tikkende klok zit op 30.</p>
+<p class="intro">Volgens de fabrikanten maken de stilste buitenunits 26,5 tot 28&nbsp;dB op 3 meter. Een tikkende klok zit op 30.</p>
 <div class="schakel" id="db" role="group" aria-label="Kies een geluidsniveau" hidden>${[60, 40, 30].map((d) => `<button type="button" aria-pressed="false" data-db="${d}">${d} dB</button>`).join('')}</div>
 <p class="hoor" id="hoor" role="status" hidden>Begin met 60 dB en zet je volume zo hard als een gewoon gesprek.</p>
 <a class="meer" href="/geluidsberekening-warmtepomp/">Bereken het geluid bij je buren</a>

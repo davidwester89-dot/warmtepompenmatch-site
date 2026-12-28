@@ -246,6 +246,8 @@ export const TAAL20_PADEN = new Set(['/blog/vaillant-hybride-warmtepomp/', '/blo
 // Nachtrun 27-12: Weheat-pagina met inlinks vanaf Quatt en twee blogs. L7.
 export const TAAL27_UPD = '2026-12-27';
 export const TAAL27_PADEN = new Set(['/blog/warmtepomp-offerte-vergelijken/', '/blog/warmtepompboiler-kosten/', '/blog/cv-ketel-huren-of-kopen/', '/blog/warmtepomp-huren-of-kopen/', '/blog/dewarmte-warmtepomp-geluid/']); // taalronde 27-12
+export const TAAL28_UPD = '2026-12-28';
+export const TAAL28_PADEN = new Set(['/', '/warmtepomp-geluid/', '/merken/itho-daalderop/', '/blog/lg-warmtepomp/', '/blog/nibe-warmtepomp/', '/blog/intergas-warmtepomp/']); // taalronde 28-12
 export const NACHT27_UPD = '2026-12-27';
 export const NACHT27_PADEN = new Set(['/', '/blog/', '/merken/quatt/', '/blog/beste-all-electric-warmtepomp/', '/blog/warmtepomp-prijzen-per-merk-2027/']);
 // Verbeterronde 27-12 (Dave): maten op schaal en foto's, geluid horen, vervolgvraag zon/accu, resultaat per mail, merken Intergas/LG/NIBE, installateurs, verhaal Dave. L7.
@@ -799,7 +801,7 @@ const geluidFaq = [
 ];
 // Geluid zichtbaar en hoorbaar (27-12): vergelijkingswaarden uit de RIVM-tabel; het fragment laat alleen het verschil horen.
 const DB_LADDER = [[20, 'Druppelende kraan op 1 meter'], [27, 'Stille buitenunits op 3 meter', 'wp'], [30, 'Tikkende klok op 1 meter'], [40, 'Grens op de erfgrens, avond en nacht', 'grens'], [45, 'Grens overdag', 'grens'], [50, 'Radio op de achtergrond'], [60, 'Normaal gesprek op 1 meter']];
-const GELUID_HOREN = `<h2 id="horen">Hoe hard is 40 dB?</h2><p>40 dB zit tussen een tikkende klok (30 dB) en een radio op de achtergrond (50 dB) in. Elke 10 dB erbij klinkt voor de meeste mensen ongeveer twee keer zo hard (RIVM). De stilste buitenunits in de tabel verderop noemen 26,5 tot 28 dB(A) op 3 meter.</p>
+const GELUID_HOREN = `<h2 id="horen">Hoe hard is 40 dB?</h2><p>40 dB zit tussen een tikkende klok (30 dB) en een radio op de achtergrond (50 dB) in. Elke 10 dB erbij klinkt voor de meeste mensen ongeveer twee keer zo hard (RIVM). Volgens de fabrikanten maken de stilste buitenunits in de tabel verderop 26,5 tot 28 dB(A) op 3 meter.</p>
 <ul class="dbl" aria-label="Geluid in dB">${DB_LADDER.map(([n, t, k]) => `<li${k ? ` class="${k}"` : ''}><span class="dbl-t">${t}</span><span class="dbl-b"><span style="width:${Math.round((n / 60) * 100)}%"></span></span><b>${n} dB</b></li>`).join('')}</ul>
 <div class="card dbh" id="dbh" hidden><h3>Luister naar het verschil</h3><p>Start met 60 dB en zet je volume zo dat het ongeveer zo hard klinkt als iemand die naast je praat. Laat je volume daarna staan en kies 40 dB.</p><div class="opts" role="group" aria-label="Kies een geluidsniveau">${[[60, 'gesprek'], [45, 'grens overdag'], [40, 'grens in de nacht'], [30, 'tikkende klok']].map(([n, t]) => `<button type="button" class="btn ghost" data-db="${n}" aria-pressed="false">${n} dB <small>${t}</small></button>`).join('')}</div><p class="sub" id="dbh-stand" aria-live="polite">Het geluid is een nagemaakte ventilator. Je hoort het verschil tussen de niveaus, niet het exacte geluid van een merk.</p></div>`;
 export const geluid = {

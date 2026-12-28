@@ -35,7 +35,7 @@ Deze prijzen golden eind augustus 2026, inclusief btw en standaard installatie:
 | Xceed 8 | All-electric | € 11.835 | € 8.810 |
 | Xceed 12 | All-electric | € 12.520 | € 9.270 |
 
-Voor de Xceed vonden we één landelijke prijs. Vraag daarom altijd meer offertes aan. Let bij all-electric op de boiler en het aanpassen van radiatoren, want die zitten niet altijd in de standaard installatie. Met de [offertecheck](/warmtepomp-offerte-check/) zie je welke posten ontbreken.
+Voor de Xceed vonden we één landelijke prijs. Vraag daarom altijd meerdere offertes aan. Let bij all-electric op de boiler en het aanpassen van radiatoren, want die zitten niet altijd in de standaard installatie. Met de [offertecheck](/warmtepomp-offerte-check/) zie je welke posten ontbreken.
 
 ## Hoeveel ISDE krijg je op een Intergas?
 

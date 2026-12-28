@@ -51,7 +51,7 @@ export const fotoHtml = (f) => `<figure class="post-fig"><img src="/img/merken/$
 /** Blok voor een merkpagina. */
 export function maatBlok(id) {
   const m = MATEN[id]; const f = FOTOS[id];
-  return `<h2 id="maat">Hoe groot is de buitenunit van ${esc(m.naam)}?</h2><p>De ${esc(m.model)} is ${cm(m)}. ${esc(m.zin)}</p>${schaalSvg([id])}${f ? fotoHtml(f) : ''}${stil(m)}`;
+  return `<h2 id="maat">Hoe groot is de buitenunit van ${esc(m.naam)}?</h2><p>De ${esc(m.model)} ${/ en \d/.test(m.model.replace(/\(.*?\)/g, '')) ? 'zijn' : 'is'} ${cm(m)}. ${esc(m.zin)}</p>${schaalSvg([id])}${f ? fotoHtml(f) : ''}${stil(m)}`;
 }
 /** Blok voor een vergelijking van twee merken. */
 export function maatVs(a, b) {
