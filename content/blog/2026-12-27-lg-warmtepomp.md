@@ -29,7 +29,7 @@ Dit zijn prijzen van één installateur, eind 2026, inclusief btw en installatie
 | Therma V R290 14 kW | € 16.100 | € 3.700 | € 2.595 |
 | Therma V R290 16 kW | € 17.090 | € 3.925 | € 2.715 |
 
-De hybride versies kosten daar € 7.600 (5 kW) en € 8.452 (7 kW). Slimster noemt lagere richtprijzen, na subsidie en inclusief montage: vanaf € 7.845 voor de R290 en vanaf € 4.400 voor een Therma V Monobloc. Het verschil is groot, dus leg altijd meer offertes naast elkaar. Met de [offertecheck](/warmtepomp-offerte-check/) zie je of een prijs klopt en wat er ontbreekt.
+De hybride versies kosten daar € 7.600 (5 kW) en € 8.452 (7 kW). Slimster noemt lagere richtprijzen, na subsidie en inclusief montage: vanaf € 7.845 voor de R290 en vanaf € 4.400 voor een Therma V Monobloc. Het verschil is groot, dus leg altijd meerdere offertes naast elkaar. Met de [offertecheck](/warmtepomp-offerte-check/) zie je of een prijs klopt en wat er ontbreekt.
 
 Teken je uiterlijk 31 december 2026, dan houd je het subsidiebedrag van 2026. Bereken jouw bedrag met de [ISDE-rekentool](/isde-subsidie-berekenen/).
 
@@ -48,7 +48,7 @@ De Therma V R290 van 7 en 9 kW is 132 cm breed, 102 cm hoog en 52 cm diep. Dat i
 
 {{schaal:lg}}
 
-De modellen van 12, 14 en 16 kW zijn 156 cm breed en even hoog. Meet dus eerst je plek op. Op de grond staan is vergunningvrij tot 1 meter hoog, en deze unit zit daar net boven. Check het bij je gemeente. In [hoe groot is een warmtepomp](/blog/hoe-groot-is-een-warmtepomp/) vergelijk je de maten met andere merken.
+De modellen van 12, 14 en 16 kW zijn 156 cm breed en even hoog. Meet dus eerst je plek op. Op de grond is een buitenunit vergunningvrij tot 1 meter hoog, en deze zit daar net boven. Check het bij je gemeente. In [hoe groot is een warmtepomp](/blog/hoe-groot-is-een-warmtepomp/) vergelijk je de maten met andere merken.
 
 ## Hoeveel geluid maakt een LG warmtepomp?
 

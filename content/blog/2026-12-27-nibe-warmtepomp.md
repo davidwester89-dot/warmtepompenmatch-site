@@ -37,7 +37,7 @@ De buitenunit is 113 cm breed, 108 cm hoog en 62 cm diep. Dat is zo hoog als een
 
 {{schaal:nibe}}
 
-Op de grond staan is vergunningvrij tot 1 meter hoog. De S2125 is iets hoger, dus check vooraf bij je gemeente of je een vergunning nodig hebt. Alle maten naast elkaar vind je in [hoe groot is een warmtepomp](/blog/hoe-groot-is-een-warmtepomp/).
+Op de grond is een buitenunit vergunningvrij tot 1 meter hoog. De S2125 is iets hoger, dus check vooraf bij je gemeente of je een vergunning nodig hebt. Alle maten naast elkaar vind je in [hoe groot is een warmtepomp](/blog/hoe-groot-is-een-warmtepomp/).
 
 ## NIBE zonder buitenunit: de S735
 
