@@ -247,7 +247,7 @@ export const TAAL20_PADEN = new Set(['/blog/vaillant-hybride-warmtepomp/', '/blo
 export const TAAL27_UPD = '2026-12-27';
 export const TAAL27_PADEN = new Set(['/blog/warmtepomp-offerte-vergelijken/', '/blog/warmtepompboiler-kosten/', '/blog/cv-ketel-huren-of-kopen/', '/blog/warmtepomp-huren-of-kopen/', '/blog/dewarmte-warmtepomp-geluid/']); // taalronde 27-12
 export const TAAL29_UPD = '2026-12-29';
-export const TAAL29_PADEN = new Set(['/blog/weheat-warmtepomp/']); // taalronde 29-12
+export const TAAL29_PADEN = new Set(['/blog/weheat-warmtepomp/', '/', '/blog/', '/merken/', '/blog/stilste-warmtepomp/' /* blogs top 4 29-12 */]); // taalronde 29-12
 export const TAAL28_UPD = '2026-12-28';
 export const TAAL28_PADEN = new Set(['/', '/blog/warmtepomp-onderhoud-kosten/', '/warmtepomp-geluid/', '/merken/itho-daalderop/', '/blog/lg-warmtepomp/', '/blog/nibe-warmtepomp/', '/blog/intergas-warmtepomp/', '/blog/hoe-groot-is-een-warmtepomp/', '/merken/daikin/', '/merken/nefit-bosch/', '/merken/remeha/', '/merken/vaillant/', '/vergelijken/daikin-vs-itho-daalderop/', '/vergelijken/daikin-vs-mitsubishi-electric/', '/vergelijken/daikin-vs-nefit-bosch/', '/vergelijken/daikin-vs-panasonic/', '/vergelijken/daikin-vs-remeha/', '/vergelijken/itho-daalderop-vs-nefit-bosch/', '/vergelijken/itho-daalderop-vs-remeha/', '/vergelijken/itho-daalderop-vs-vaillant/', '/vergelijken/mitsubishi-electric-vs-nefit-bosch/', '/vergelijken/mitsubishi-electric-vs-remeha/', '/vergelijken/mitsubishi-electric-vs-vaillant/', '/vergelijken/panasonic-vs-nefit-bosch/', '/vergelijken/panasonic-vs-remeha/', '/vergelijken/panasonic-vs-vaillant/', '/vergelijken/quatt-vs-daikin/', '/vergelijken/quatt-vs-nefit-bosch/', '/vergelijken/quatt-vs-remeha/', '/vergelijken/quatt-vs-vaillant/', '/vergelijken/remeha-vs-nefit-bosch/', '/vergelijken/remeha-vs-vaillant/', '/vergelijken/vaillant-vs-daikin/', '/vergelijken/vaillant-vs-nefit-bosch/']); // taalronde + weekcheck (bronlinks) 28-12
 export const NACHT27_UPD = '2026-12-27';
@@ -435,6 +435,7 @@ export const merkHub = {
 <div class="actions"><a class="btn" href="${KEUZEHULP_HREF}">${KEUZEHULP_KNOP}</a><a class="btn ghost" href="/vergelijken/">Filter en vergelijk</a></div>
 <ol class="plist">${PRANG.map((id, i) => pcard(id, { rank: i + 1, pos: 'lijst' })).join('')}</ol>
 <h2>Meer merken</h2><p>Van deze merken lees je prijzen, modellen en subsidie in een eigen artikel. Ze staan niet in de vergelijkingstabel.</p><ul class="gidslijst"><li><a href="/blog/intergas-warmtepomp/">Intergas warmtepomp</a> · Xtend hybride en Xceed all-electric</li><li><a href="/blog/lg-warmtepomp/">LG warmtepomp</a> · Therma V met propaan, tot 75 °C</li><li><a href="/blog/nibe-warmtepomp/">NIBE warmtepomp</a> · lucht, bodem of ventilatielucht</li><li><a href="/blog/weheat-warmtepomp/">Weheat warmtepomp</a> · Flint, Sparrow en Blackbird</li></ul>
+<p>Zoek je vooral een stille buitenunit? Bekijk de <a href="/blog/stilste-warmtepomp/">stilste warmtepomp</a> per merk, met de dB-waarden die de merken zelf noemen.</p>
 <p class="sub">Installeer je warmtepompen? Lees hoe je als <a href="/installateurs/">installateur Official Partner</a> wordt.</p>
 ${methodBox()}`,
 };

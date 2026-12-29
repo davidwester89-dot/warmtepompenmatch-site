@@ -101,7 +101,7 @@ test('upgrade L7: hub /merken/ blijft 2026-11-26; itho en remeha later op 30-11 
   const lm = [...sm.matchAll(/<loc>https:\/\/warmtepompenmatch\.nl([^<]*)<\/loc><lastmod>([^<]*)<\/lastmod>/g)];
   const op26 = lm.filter((m) => m[2] === '2026-11-26').map((m) => m[1]).sort();
   // CTA-copy 3-12 tilt /merken/ en de merkpagina's voorbij 26-11.
-  assert.equal(revisieDatum('/merken/', '2026-11-26'), '2026-12-27'); // meer merken 27-12; daarvoor verbeterplan 6-12 (daarvoor Groenpand-knop 5-12) (eerder partnerlinks 3-12, design 2-12)
+  assert.equal(revisieDatum('/merken/', '2026-11-26'), '2026-12-29'); // link stilste warmtepomp 29-12; daarvoor meer merken 27-12; daarvoor verbeterplan 6-12 (daarvoor Groenpand-knop 5-12) (eerder partnerlinks 3-12, design 2-12)
   assert.ok(!op26.includes('/merken/'), 'hub /merken/ later getild');
   assert.ok(!op26.includes(IT) && !op26.includes(RM), 'merkpagina\'s later getild');
   assert.ok(!op26.includes('/vergelijken/quatt-vs-remeha/'), 'latere laag tilt quatt-vs-remeha voorbij 26-11');
