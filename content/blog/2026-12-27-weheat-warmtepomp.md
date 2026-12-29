@@ -3,7 +3,7 @@ title: Weheat warmtepomp: prijs, modellen en voor wie
 seo_title: Weheat warmtepomp: prijs Flint, Sparrow en Blackbird
 description: Wat kost een Weheat warmtepomp? Prijzen van de Flint, Sparrow en Blackbird, hybride en all-electric, met ISDE, geluid en het verschil met Quatt.
 date: 2026-12-27
-updated: 2026-12-27
+updated: 2026-12-29
 checked: 2026-12-27
 tools: /warmtepomp-keuzehulp/, /warmteverliesberekening/, /isde-subsidie-berekenen/
 sources:
@@ -38,7 +38,7 @@ Weheat noemt op de eigen site geen prijs per model. Wel zegt het merk dat een hy
 | Blackbird P60 (9 kW) | vanaf € 9.024 | vanaf € 14.808 | € 2.575 |
 | Blackbird P80 (11 kW) | € 10.024 tot € 11.930 | vanaf € 15.258 | € 3.025 |
 
-Het verschil tussen de laagste en hoogste prijs voor dezelfde Flint is ruim € 2.000. Check daarom wat erbij zit, zoals een buffervat, een boiler of het inregelen van je radiatoren. Leg altijd meer offertes naast elkaar. Met de [offertecheck](/warmtepomp-offerte-check/) zie je wat er mist.
+Het verschil tussen de laagste en hoogste prijs voor dezelfde Flint is ruim € 2.000. Check daarom wat erbij zit, zoals een buffervat, een boiler of het inregelen van je radiatoren. Leg altijd meerdere offertes naast elkaar. Met de [offertecheck](/warmtepomp-offerte-check/) zie je wat er mist.
 
 ## Hoeveel ISDE krijg je op een Weheat?
 
