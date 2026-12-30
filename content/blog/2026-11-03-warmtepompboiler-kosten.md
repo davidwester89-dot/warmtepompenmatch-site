@@ -22,7 +22,7 @@ sources:
 ---
 Een warmtepompboiler maakt alleen warm kraanwater, met warmte uit de lucht. Hij verwarmt je huis niet. Hier lees je wat een warmtepompboiler kost per inhoud, wat de plaatsing kost, hoeveel ISDE-subsidie je krijgt en wanneer hij slim is. Zoek je de prijs van een warmtepomp voor je verwarming? Die staat bij [wat kost een warmtepomp in 2026](/warmtepomp-kosten/).
 
-> **Kort gezegd:** in de prijslijsten van Nefit Bosch en Remeha kost een warmtepompboiler van 80 liter **€ 1.700** en een van 251 liter **€ 2.663**. Dat is de prijs van het toestel zelf. Nefit Bosch noemt **gemiddeld € 2.000** voor het plaatsen. Voor een Remeha Azorra Ace 250H geeft RVO **€ 725** ISDE. Milieu Centraal noemt hem alleen slim als je verwarming zelf geen warm water maakt.
+> **Kort gezegd:** in de prijslijsten van Nefit Bosch en Remeha kost een warmtepompboiler van 80 liter **€ 1.700** en een van 251 liter **€ 2.663**. Dat is de prijs van het toestel zelf. Nefit Bosch noemt **gemiddeld € 2.000** voor het plaatsen. Voor een Remeha Azorra Ace 250H geeft RVO **€ 725** ISDE. Volgens Milieu Centraal is hij alleen slim als je verwarming zelf geen warm water maakt.
 
 Wil je weten welke warmtepomp bij jouw huis past? Doe de [warmtepomp-keuzehulp](/warmtepomp-keuzehulp/).
 
@@ -63,7 +63,7 @@ Remeha zet erbij dat de prijzen exclusief btw zijn. De Hybride-uitvoering heeft 
 
 Zoek je de prijs van een complete warmtepomp, niet alleen de boiler? Die lijstprijzen staan per merk in de [Nefit Bosch prijslijst 2026](/merken/nefit-bosch/) en de [Remeha prijslijst 2026](/merken/remeha/).
 
-Welke maat heb je nodig? Nefit Bosch noemt 80 tot 100 liter voor 2 tot 3 personen en 150 tot 200 liter voor 4 tot 5 personen. Volgens Remeha is de Azorra Ace 250 groot genoeg voor gezinnen tot circa 6 personen. Vaillant noemt de aroSTOR plus geschikt voor drie tot zes personen.
+Welke maat heb je nodig? Nefit Bosch noemt 80 tot 100 liter voor 2 tot 3 personen en 150 tot 200 liter voor 4 tot 5 personen. Volgens Remeha is de Azorra Ace 250 groot genoeg voor gezinnen tot circa 6 personen. Volgens Vaillant is de aroSTOR plus geschikt voor drie tot zes personen.
 
 ## Installatiekosten
 

@@ -79,7 +79,7 @@ Alle opties staan in [warmtepomp zonder buitenunit](/blog/warmtepomp-zonder-buit
 
 ## Zo maak je elke warmtepomp stiller
 
-- **Plek.** Een unit in een hoek kaatst het geluid terug. Daar komt tot 6 dB meer bij de buren aan dan bij een vrije plek. Kies een plek met ruimte eromheen.
+- **Plek.** Staat de unit in een hoek, dan kaatst het geluid terug. Daar komt tot 6 dB meer bij de buren aan dan bij een vrije plek. Kies een plek met ruimte eromheen.
 - **Afstand.** Hoe verder van de erfgrens, hoe minder je buren horen.
 - **Scherm.** Een dicht scherm tussen de unit en de buren helpt. Een schutting met kieren doet weinig.
 - **Stille stand.** Veel warmtepompen hebben een nachtstand. NIBE noemt 5 dB minder in de stille stand van de S2125.
@@ -93,7 +93,7 @@ Op 3 meter afstand noemt Nefit Bosch de laagste waarde: 26,5 dB(A) voor de Compr
 
 ### Is 30 dB stil voor een warmtepomp?
 
-Ja. 30 dB is ongeveer een tikkende klok op 1 meter. De stilste buitenunits zitten op 3 meter afstand onder die waarde.
+Ja. 30 dB is ongeveer zo luid als een tikkende klok op 1 meter. De stilste buitenunits zitten op 3 meter afstand onder die waarde.
 
 ### Kan ik dB-waarden van verschillende merken vergelijken?
 
