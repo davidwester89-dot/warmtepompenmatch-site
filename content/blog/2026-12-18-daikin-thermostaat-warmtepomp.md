@@ -24,7 +24,7 @@ Daikin heeft drie manieren om je Altherma-warmtepomp te bedienen. De **Madoka** 
 | Home Controls | thermostaat per kamer, ook voor radiatoren | draadloos, via een toegangspunt | Daikin Altherma 3-series |
 | Onecta-app | app op je telefoon, ook met spraak | wifi, via een WLAN-adapter in de binnenunit | Altherma-units op de lijst van Daikin |
 
-Prijzen noemt Daikin niet op deze pagina's. Vraag ze daarom mee in je offerte.
+Prijzen noemt Daikin niet op deze pagina's. Laat ze daarom in je offerte opnemen.
 
 ## Madoka: de bedrade thermostaat
 
@@ -41,7 +41,7 @@ Omdat hij bedraad is, moet er een kabel liggen van de binnenunit naar de plek va
 
 Daikin Home Controls zijn draadloze ruimtethermostaten. Je zet er een in elke kamer die je apart wilt regelen. Ze werken via een toegangspunt en de Onecta-app. Daikin noemt ook koppeling met radiatoren en andere Home Controls-accessoires.
 
-Dit past als je niet overal dezelfde temperatuur wilt, bijvoorbeeld een warme badkamer en een koelere slaapkamer. Daikin noemt de Altherma 3-series.
+Dit past als je niet overal dezelfde temperatuur wilt, bijvoorbeeld een warme badkamer en een koelere slaapkamer. Volgens Daikin werken ze met de Altherma 3-series.
 
 ## Onecta-app: je warmtepomp op je telefoon
 
@@ -55,7 +55,7 @@ Je warmtepomp heeft daarvoor wel een **WLAN-adapter** nodig. Daikin houdt een li
 2. **Je wilt elke kamer apart regelen:** Daikin Home Controls.
 3. **Je wilt vooral via je telefoon bedienen:** de Onecta-app, eventueel naast een Madoka.
 
-Heb je een nieuwere Altherma, zoals de Altherma 4? Op deze bedieningspagina's noemt Daikin vooral de Altherma 3. Vraag je installateur welke bediening bij jouw model hoort. Meer over het merk lees je bij [Daikin](/merken/daikin/), en hoe Daikin het doet tegen Mitsubishi zie je in [Daikin vs Mitsubishi Electric](/vergelijken/daikin-vs-mitsubishi-electric/).
+Heb je een nieuwere Altherma, zoals de Altherma 4? Op deze bedieningspagina's noemt Daikin vooral de Altherma 3. Vraag je installateur welke bediening bij jouw model hoort. Meer over het merk lees je bij [Daikin](/merken/daikin/), en hoe Daikin zich verhoudt tot Mitsubishi, zie je in [Daikin vs Mitsubishi Electric](/vergelijken/daikin-vs-mitsubishi-electric/).
 
 ## Veelgestelde vragen
 
@@ -73,4 +73,4 @@ Ja. Volgens Daikin regel je met de Madoka de kamertemperatuur en de temperatuur 
 
 ### Wat kost een Daikin thermostaat?
 
-Daikin noemt geen prijs op de pagina's van de Madoka en Home Controls. Vraag de prijs mee in je offerte. Wat een hele warmtepomp kost, lees je bij [warmtepomp kosten](/warmtepomp-kosten/).
+Daikin noemt geen prijs op de pagina's van de Madoka en Home Controls. Laat de prijs in je offerte opnemen. Wat een hele warmtepomp kost, lees je bij [warmtepomp kosten](/warmtepomp-kosten/).

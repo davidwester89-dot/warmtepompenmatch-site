@@ -17,7 +17,7 @@ sources:
 ---
 Met een warmtepomp verbruik je minder gas en meer stroom. Daardoor telt de stroomprijs in je energiecontract zwaarder mee dan eerst. Welk soort contract past daarbij: vast, variabel of dynamisch?
 
-> **Kort gezegd:** een hybride warmtepomp gebruikt in het rekenvoorbeeld van Milieu Centraal ongeveer **1.600 kWh** stroom per jaar extra, een all-electric komt uit op **3.400 kWh** voor verwarming en warm water. Wil je zekerheid in de winter, kies dan een vast contract. Een dynamisch contract kan goedkoper zijn als je stroomverbruik meebeweegt met de prijs, bijvoorbeeld met een boiler of buffervat die overdag opwarmt.
+> **Kort gezegd:** een hybride warmtepomp gebruikt in het rekenvoorbeeld van Milieu Centraal ongeveer **1.600 kWh** extra stroom per jaar. Een all-electric komt uit op **3.400 kWh** voor verwarming en warm water. Wil je zekerheid in de winter, kies dan een vast contract. Een dynamisch contract kan goedkoper zijn als je stroomverbruik meebeweegt met de prijs, bijvoorbeeld met een boiler of buffervat die overdag opwarmt.
 
 Weet je nog niet welke warmtepomp je neemt? Doe eerst de [warmtepomp-keuzehulp](/warmtepomp-keuzehulp/).
 
@@ -51,7 +51,7 @@ Hoe hoger je stroomverbruik, hoe meer het uitmaakt wat je per kWh betaalt. Reken
 
 Dat hangt af van hoeveel van je verbruik je kunt verschuiven. Een warmtepomp verwarmt vooral als het koud is, en dat valt niet altijd samen met goedkope uren. Een paar situaties:
 
-- **All-electric met boiler of buffervat:** je kunt het warme water laten maken op uren met lage prijzen. Dan heeft een dynamisch contract het meeste zin.
+- **All-electric met boiler of buffervat:** je kunt het warme water laten maken als de stroomprijs laag is. Dan heeft een dynamisch contract het meeste zin.
 - **Hybride warmtepomp:** je huis wordt deels nog met gas verwarmd. Het extra stroomverbruik is kleiner, dus ook het verschil tussen de contracten.
 - **Geen sturing op de prijs:** draait je warmtepomp gewoon op de thermostaat, dan betaal je het gemiddelde van de dag. Een dure winterperiode kan dan tegenvallen.
 

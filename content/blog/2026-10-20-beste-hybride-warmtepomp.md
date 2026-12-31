@@ -68,7 +68,7 @@ Een hybride warmtepomp verwarmt je huis grotendeels met stroom. Je cv-ketel spri
 
 - **Rendement (SCOP of COP).** Hoeveel warmte je krijgt per kWh stroom. De SCOP is een gemiddelde over het stookseizoen, de COP een meting op één moment. Vergelijk dus SCOP met SCOP.
 - **Geluid in dB(A).** Fabrikanten geven óf het geluidsvermogen van het apparaat óf de geluidsdruk op een bepaalde afstand. Die getallen kun je niet naast elkaar leggen. Meer daarover lees je bij [warmtepomp en geluid](/warmtepomp-geluid/).
-- **Vermogen.** Milieu Centraal noemt 2 tot 6 kW gebruikelijk; 4 kW past vaak bij een tussenwoning, hoekwoning of kleine 2-onder-1-kapwoning.
+- **Vermogen.** Volgens Milieu Centraal is 2 tot 6 kW gebruikelijk; 4 kW past vaak bij een tussenwoning, hoekwoning of kleine 2-onder-1-kapwoning.
 - **Koppeling met je cv-ketel.** Werkt de warmtepomp met je huidige ketel, of hoort er een eigen ketel bij?
 - **Later all-electric.** Wil je ooit helemaal van het gas af? Milieu Centraal raadt dan aan meteen het vermogen te kiezen dat je all-electric nodig hebt, een warmtepomp die terugmoduleert tot onder 2 kW en een buffervat.
 
@@ -135,5 +135,5 @@ Meestal wel. Veel hybride warmtepompen werken met je bestaande ketel. Sommige se
 Milieu Centraal rekent voor een hybride van 4 kW bij je bestaande cv-ketel gemiddeld € 6.200 inclusief plaatsen. Na € 2.125 ISDE-subsidie (bij energielabel A+++) betaal je netto ongeveer € 4.075.
 
 ### Welk vermogen hybride warmtepomp heb ik nodig?
-Milieu Centraal noemt 2 tot 6 kW gebruikelijk; 4 kW past meestal bij een tussenwoning, hoekwoning of kleine 2-onder-1-kapwoning. Wil je later volledig elektrisch verwarmen, kies dan direct een all-electric-ready vermogen.
+Volgens Milieu Centraal is 2 tot 6 kW gebruikelijk; 4 kW past meestal bij een tussenwoning, hoekwoning of kleine 2-onder-1-kapwoning. Wil je later volledig elektrisch verwarmen, kies dan direct een all-electric-ready vermogen.
 
