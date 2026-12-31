@@ -236,6 +236,9 @@ export const TAAL21_PADEN = new Set(['/merken/nefit-bosch/', '/warmtepomp-keuzeh
 export const ZOEK20_UPD = '2026-12-20';
 // Zoekronde 21-12 (punt 2): vs-pagina Daikin/Mitsubishi met modellen (Altherma vs Ecodan) en airco (GSC: 'daikin of mitsubishi airco' pos 78, 'daikin altherma 3 of mitsubishi ecodan' pos 31).
 export const ZOEK21_UPD = '2026-12-21';
+// Jaarwissel 2027 (punt 1 zoekronde, Dave 20-12): titels naar 2027, Nefit Bosch prijspeil 1-1-2027, Remeha prijslijst 2027. Kostengidsen/ISDE/Quatt/Itho bewust nog niet (ISDE 2027 doorrekenen).
+export const JAAR27_UPD = '2026-12-31';
+export const JAAR27_PADEN = new Set(['/', '/merken/daikin/', '/merken/mitsubishi-electric/', '/merken/nefit-bosch/', '/merken/panasonic/', '/merken/remeha/', '/merken/vaillant/', '/vergelijken/', '/vergelijken/daikin-vs-itho-daalderop/', '/vergelijken/daikin-vs-mitsubishi-electric/', '/vergelijken/daikin-vs-nefit-bosch/', '/vergelijken/daikin-vs-panasonic/', '/vergelijken/daikin-vs-remeha/', '/vergelijken/itho-daalderop-vs-mitsubishi-electric/', '/vergelijken/itho-daalderop-vs-nefit-bosch/', '/vergelijken/itho-daalderop-vs-panasonic/', '/vergelijken/itho-daalderop-vs-remeha/', '/vergelijken/itho-daalderop-vs-vaillant/', '/vergelijken/mitsubishi-electric-vs-nefit-bosch/', '/vergelijken/mitsubishi-electric-vs-panasonic/', '/vergelijken/mitsubishi-electric-vs-remeha/', '/vergelijken/mitsubishi-electric-vs-vaillant/', '/vergelijken/panasonic-vs-nefit-bosch/', '/vergelijken/panasonic-vs-remeha/', '/vergelijken/panasonic-vs-vaillant/', '/vergelijken/quatt-vs-remeha/', '/vergelijken/remeha-vs-nefit-bosch/', '/vergelijken/remeha-vs-vaillant/', '/vergelijken/vaillant-vs-daikin/', '/vergelijken/vaillant-vs-nefit-bosch/', '/warmtepomp-keuzehulp/']);
 // ISDE-budget 2026 op (RVO, gecheckt 21-12-2026). Na 5-1-2027 weghalen of herschrijven.
 export const ISDE_BUDGET_NOTE = '<p class="alert"><strong>Het ISDE-budget voor 2026 is op.</strong> RVO wijst nieuwe aanvragen af. Vanaf dinsdag 5 januari 2027, 12:00 uur, kun je weer aanvragen. Koop je uiterlijk 31 december 2026, dan houd je met bewijs van aankoop het bedrag van 2026, ook als je in 2027 aanvraagt. Installeerde je tussen 17 en 31 december 2024? Vraag dan toch nog in 2026 aan: die afwijzing heb je nodig om in 2027 alsnog aan te vragen (<a href="https://www.rvo.nl/subsidies-financiering/isde/woningeigenaren/warmtepomp" rel="noopener">RVO</a>).</p>';
 export const ZOEK21_PADEN = new Set(['/vergelijken/daikin-vs-mitsubishi-electric/', '/', '/blog/cv-ketel-huren-of-kopen/' /* lease-sectie + BKR (GSC 'cv ketel leasen' pos 17-29) */, '/hybride-of-all-electric/' /* inlink beste all-electric */, '/blog/', '/isde-subsidie-warmtepomp-2026/', '/isde-subsidie-berekenen/' /* ISDE-budget 2026 op (RVO) */]);
@@ -290,7 +293,7 @@ export const CTA_PADEN = new Set([
 const UPGRADE = {
   daikin: {
     // Zoekronde 20-12-2026 (GSC 3 mnd: 'daikin warmtepomp' 701 vert. pos 61): modellen per situatie, geluid en FAQ. Feiten van daikin.nl (gecontroleerd 20-12).
-    title: 'Daikin warmtepomp 2026: modellen, geluid en prijs',
+    title: 'Daikin warmtepomp 2027: modellen, geluid en prijs',
     description: 'Daikin warmtepomp: Altherma 4 H met propaan (28 dB op 3 meter), Altherma 3 H HT, hybride, bodem en airco. Welk model past en wat het kost.',
     lijnen: [['Daikin Altherma H Hybride', 'Hybride warmtepompset naast je cv-ketel'], ['Daikin Altherma 3 H HT', 'Lucht-water, hoge temperatuur: vervangt je cv-ketel en houdt je radiatoren'], ['Daikin Altherma 3 M', 'Lucht-water, lage temperatuur']],
     extra: '<h2>Welke Daikin past bij jouw huis?</h2><ul><li><strong>Je houdt je cv-ketel:</strong> de Daikin Altherma H Hybride. Bij zacht weer, bijvoorbeeld 7 °C buiten, werkt alleen de warmtepomp. Bij kou, zoals -5 °C, werken warmtepomp en ketel samen. Rond -10 °C schakelt het systeem over op gas.</li><li><strong>Je gaat van het gas af en houdt je radiatoren:</strong> een hogetemperatuurwarmtepomp, zoals de Altherma 3 H HT. Daikin noemt die een vervanging van je bestaande ketel.</li><li><strong>Je huis is goed geïsoleerd, met lage aanvoertemperaturen zoals vloerverwarming:</strong> een lagetemperatuurwarmtepomp, zoals de Altherma 3 M.</li><li><strong>Je wilt geen buitenunit:</strong> de bodemwarmtepomp Altherma 3 GEO. Wat dat kost, lees je bij <a href="/blog/warmtepomp-zonder-buitenunit/">warmtepomp zonder buitenunit</a>.</li></ul><p>Twijfel je tussen hybride en all-electric? Lees <a href="/hybride-of-all-electric/">hybride of all-electric</a>.</p><h2>Hoe stil is een Daikin warmtepomp?</h2><p>Daikin noemt voor de Altherma 4 H 28 decibel op 3 meter afstand, en noemt hem de stilste warmtepomp in zijn klasse. Binnendelen maken volgens Daikin ongeveer 30 dB(A). Buitendelen zitten tussen 40 en 62 dB(A), afhankelijk van maat en type. Vergelijk zulke getallen alleen op dezelfde afstand. Wat er op de erfgrens van je buren mag aankomen, lees je in <a href="/warmtepomp-geluid/">warmtepomp en geluid</a>.</p>',
@@ -304,7 +307,7 @@ const UPGRADE = {
   },
   vaillant: {
     // Zoekronde 20-12-2026 ('vaillant warmtepomp' 325 vert. pos 71): alle aroTHERM-lijnen, plaatsing en FAQ. Hybride blijft bij de Vaillant-hybrideblog (kannibalisatie, PR 84).
-    title: 'Vaillant warmtepomp 2026: aroTHERM-modellen en prijs',
+    title: 'Vaillant warmtepomp 2027: aroTHERM-modellen en prijs',
     description: 'Vaillant warmtepomp: aroTHERM plus (3 tot 12 kW, 27,5 dB(A) op 3 meter), aroTHERM pro tot 70 °C en perform tot 20 kW. Richtprijs en checklist.',
     lijnen: [['aroTHERM pro', 'Lucht-water, R290, 5 tot 11 kW, cv-aanvoer tot 70 °C; de compactste van Vaillant'], ['aroTHERM perform', 'Lucht-water, 15 of 20 kW, voor grote woningen'], ['uniTOWER', 'Binnenunit met boiler van 190 liter voor warm water'], ['aroSTOR plus', 'Warmtepompboiler voor alleen warm water, 200 of 260 liter, R290']],
     extra: '<h2>Welke Vaillant past bij jouw huis?</h2><ul><li><strong>Je wilt zo stil mogelijk:</strong> de aroTHERM plus, 3 tot 12 kW, met 27,5 dB(A) op 3 meter. Volgens Vaillant heeft hij een kleinere veiligheidszone dan andere R290-warmtepompen, die minimaal een meter rondom het buitendeel nodig hebben.</li><li><strong>Je houdt je radiatoren:</strong> de aroTHERM pro, 5 tot 11 kW, met een cv-aanvoer tot 70 °C. Vaillant noemt hem de compactste warmtepomp in het aanbod.</li><li><strong>Je hebt een grote woning:</strong> de aroTHERM perform, in 15 of 20 kW.</li><li><strong>Je wilt alleen warm water:</strong> de warmtepompboiler aroSTOR plus, met 200 of 260 liter, voor huishoudens tot zes personen.</li><li><strong>Je houdt je cv-ketel:</strong> een hybride systeem. Prijs en modellen staan bij <a href="/blog/vaillant-hybride-warmtepomp/">Vaillant hybride warmtepomp</a>.</li></ul><h2>Waar zet je de buitenunit?</h2><p>Vaillant raadt 30 tot 50 cm afstand tussen de warmtepomp en de muur van je huis aan, voor een vrije luchtstroom, makkelijk onderhoud en minder geluid. Zet de warmtepomp verder dicht bij het huis, zodat er weinig warmte verloren gaat in de leidingen. Wat er op de erfgrens mag, lees je in <a href="/warmtepomp-geluid/">warmtepomp en geluid</a>.</p>',
@@ -317,7 +320,7 @@ const UPGRADE = {
   },
   mitsubishi: {
     // Zoekronde 20-12-2026 ('warmtepomp mitsubishi' 180 + 'mitsubishi warmtepomp' 121 vert., pos 73-74): Ecodan-lijnen, 50 °C-test en FAQ. Feiten van mitsubishicomfort.nl (20-12).
-    title: 'Mitsubishi Electric warmtepomp 2026: Ecodan-modellen',
+    title: 'Mitsubishi Electric warmtepomp 2027: Ecodan-modellen',
     description: 'Mitsubishi Electric warmtepomp: Ecodan monoblock met propaan (4 tot 12 kW, water tot 75 °C), Ecodan split tot 15 kW en de hybride. Welk model past.',
     lijnen: [['Ecodan monoblock R290', '4 tot 12 kW, met cilinderunit of hydrobox; water tot 75 °C bij -15 °C buiten'], ['Ecodan split (all-electric)', 'Tot 15 kW, warm tapwater tot 60 °C, energielabel A+++'], ['Ecodan hybride', 'Werkt met alle cv-ketels, maakt ook warm water en kan koelen']],
     extra: '<h2>Welke Ecodan past bij jouw huis?</h2><ul><li><strong>Je houdt je cv-ketel:</strong> de Ecodan hybride (All-Electric Ready). Mitsubishi Electric noemt hem geschikt voor alle cv-ketels. Hij maakt ook warm water en kan koelen. Later stap je over op volledig elektrisch.</li><li><strong>Bestaande bouw met radiatoren:</strong> de Ecodan monoblock met propaan (R290), van 4 tot 12 kW. Volgens Mitsubishi Electric maakt hij water tot 75 °C, ook bij -15 °C buiten.</li><li><strong>Je gaat meteen all-electric:</strong> de Ecodan split, tot 15 kW, met warm tapwater tot 60 °C.</li></ul><h2>Doe eerst de 50 °C-test</h2><p>Mitsubishi Electric raadt een eenvoudige test aan: zet je cv-ketel op een maximale aanvoertemperatuur van 50 °C. Blijft het comfortabel warm, dan kan een warmtepomp het waarschijnlijk ook. Voor woningen van na 2000 is volgens het merk vaak meteen een volledig elektrische warmtepomp mogelijk. Lees ook <a href="/is-mijn-huis-geschikt-voor-een-warmtepomp/">is mijn huis geschikt voor een warmtepomp?</a></p><h2>Hoe stil is een Ecodan?</h2><p>Voor de Ecodan split noemt Mitsubishi Electric een geluidsdrukniveau van 40 dB voor het buitendeel en 29 dB voor het binnendeel, op 1 meter afstand (EN 12102, bij 0/35 °C). Andere merken noemen hun waarde vaak op 3 meter; vergelijk alleen waarden op dezelfde afstand. Meer in <a href="/warmtepomp-geluid/">warmtepomp en geluid</a>.</p>',
@@ -330,14 +333,15 @@ const UPGRADE = {
   },
   nefitbosch: {
     // Nachtrun 18-12-2026: CTR-title (pos 3-9 op 'nefit prijslijst 2026', 0 kliks in 28d): laagste bedrag uit de tabel in title + meta.
-    title: 'Nefit Bosch prijslijst 2026: hybride vanaf € 7.644 excl. btw',
-    description: 'Nefit Bosch prijslijst 2026: de Compress 5800i AW hybride Box kost bruto € 7.644 (4 kW) tot € 8.523 (7 kW), excl. btw, prijspeil 1-7-2026. Met checklist.',
-    prijsH2: 'Nefit Bosch prijslijst 2026',
-    rijen: [['Compress 5800i AW hybride Box, 4 kW', '€ 7.644'], ['Compress 5800i AW hybride Box, 5 kW', '€ 8.084'], ['Compress 5800i AW hybride Box, 7 kW', '€ 8.523']],
-    prijsNoot: 'Hybride Box: standaard materiaallijsten Compress 5800i AW 4, 5 en 7 hybride Box (buitenunit, hybride set box en toebehoren, zonder cv-ketel), gecontroleerd op 2 december 2026, prijspeil 1 juli 2026',
+    // Jaarwissel 2027 (31-12-2026): materiaallijsten met prijspeil 1-1-2027 staan online; bedragen afgerond op hele euro's.
+    title: 'Nefit Bosch prijslijst 2027: hybride vanaf € 7.796 excl. btw',
+    description: 'Nefit Bosch prijslijst 2027: de Compress 5800i AW hybride Box kost bruto € 7.796 (4 kW) tot € 8.693 (7 kW), excl. btw, prijspeil 1-1-2027. Met checklist.',
+    prijsH2: 'Nefit Bosch prijslijst 2027',
+    rijen: [['Compress 5800i AW hybride Box, 4 kW', '€ 7.796'], ['Compress 5800i AW hybride Box, 5 kW', '€ 8.245'], ['Compress 5800i AW hybride Box, 7 kW', '€ 8.693']],
+    prijsNoot: 'Hybride Box: standaard materiaallijsten Compress 5800i AW 4, 5 en 7 hybride Box (buitenunit, hybride set box en toebehoren, zonder cv-ketel), gecontroleerd op 31 december 2026, prijspeil 1 januari 2027',
     faq: [
-      ['Wat kost een Nefit Bosch hybride warmtepomp volgens de prijslijst 2026?', 'In de standaard materiaallijsten van Nefit Bosch (prijspeil 1 juli 2026) kost een Compress 5800i AW hybride Box bruto € 7.644 (4 kW), € 8.084 (5 kW) of € 8.523 (7 kW), exclusief btw. Dat is de buitenunit met de hybride set box en standaard toebehoren. De cv-ketel en de installatie komen erbij. Wat je echt betaalt, staat in de offerte van je installateur. Zie ook <a href="/hybride-warmtepomp-kosten/">wat een hybride warmtepomp kost</a>.'],
-      ['Wat kost een Nefit Bosch all-electric warmtepomp?', 'Volgens dezelfde materiaallijsten kost een Compress 5800i AW Tower all-electric bruto € 10.743 (5 kW), € 11.182 (7 kW) of € 13.833 (10 kW), exclusief btw en installatie. De Tower is een binnenunit met boiler voor warm tapwater.'],
+      ['Wat kost een Nefit Bosch hybride warmtepomp volgens de prijslijst 2027?', 'In de standaard materiaallijsten van Nefit Bosch (prijspeil 1 januari 2027) kost een Compress 5800i AW hybride Box bruto € 7.796 (4 kW), € 8.245 (5 kW) of € 8.693 (7 kW), exclusief btw. Dat is de buitenunit met de hybride set box en standaard toebehoren. De cv-ketel en de installatie komen erbij. Wat je echt betaalt, staat in de offerte van je installateur. Zie ook <a href="/hybride-warmtepomp-kosten/">wat een hybride warmtepomp kost</a>.'],
+      ['Wat kost een Nefit Bosch all-electric warmtepomp?', 'Volgens dezelfde materiaallijsten kost een Compress 5800i AW Tower all-electric bruto € 10.964 (5 kW), € 11.412 (7 kW) of € 14.117 (10 kW), exclusief btw en installatie. De Tower is een binnenunit met boiler voor warm tapwater.'],
       ['Waar vind ik de Nefit Bosch prijslijst?', 'Nefit Bosch zet per warmtepomp een <a href="https://www.nefit-bosch.nl/professioneel/installateurs/documenten/materiaaloverzichten/" rel="noopener">standaard materiaallijst</a> op de site, met bruto prijzen exclusief btw voor installateurs. Netto prijzen en voorwaarden lopen via de groothandel.'],
     ],
   },
@@ -358,16 +362,17 @@ const UPGRADE = {
   },
   remeha: {
     // Nachtrun 18-12-2026: CTR-title (pos 7-10 op 'remeha prijslijst (2026)', 0 kliks in 28d): laagste bedrag uit de FAQ in title + meta.
-    title: 'Remeha warmtepomp prijslijst 2026: vanaf € 3.154 excl. btw',
-    description: 'Remeha prijslijst 2026: Elga Ace hybride vanaf € 3.154, Mercuria Ace all-electric vanaf € 4.364 en Confida 10 (propaan) € 4.010, excl. btw. Met checklist.',
-    prijsH2: 'Remeha prijslijst 2026',
+    // Jaarwissel 2027 (31-12-2026): product-prijslijst 2027 online (hoofdstuk 5, document 9-12-2026). Mercuria Ace staat daar niet meer in; all-electric = Confida 40E.
+    title: 'Remeha warmtepomp prijslijst 2027: vanaf € 3.154 excl. btw',
+    description: 'Remeha prijslijst 2027: Elga Ace hybride vanaf € 3.154, Confida 10 met propaan € 4.010 en Confida 40E all-electric vanaf € 4.834, excl. btw. Met checklist.',
+    prijsH2: 'Remeha prijslijst 2027',
     rijen: [['Confida 10 met buitendeel Confida MB 400-4 (propaan), 4 kW', '€ 4.010']],
-    prijsNoot: 'Bedragen gecontroleerd op 19 november 2026 in hoofdstuk 5 (Warmtepompen voor de woningbouw) van de product-prijslijst; Remeha meldt op die pagina «laatst geüpdatet: 2 oktober 2026». Remeha noemt de prijzen geldig van 1 januari tot en met 31 december 2026.',
-    extra: '<h2>Remeha warmtepomp met propaan</h2><p>Remeha heeft twee propaan-monoblocks: de Confida 10 en de Confida 40, leverbaar van 4 tot en met 14 kW, in enkel- en driefase. De Confida 10 kan als hybride naast je cv-ketel, als All-electric Ready en als all-electric. De Confida 40 noemt Remeha geschikt voor meerdere circuits; in de prijslijst heet de hybride versie Confida 40H en de all-electric versie Confida 40E. Propaan (R290) zit in het buitendeel Confida MB 400. De Elga Ace, de Elga Ace All-in-one en de Mercuria Ace in split-uitvoering werken volgens de prijslijst met R32, niet met propaan.</p><p class="src bronregel">Bron: <a href="https://www.remeha.nl/producten/warmtepompen/hybride-warmtepompen" rel="noopener">Remeha hybride warmtepompen</a> · <a href="https://www.remeha.nl/zakelijk/documentatie/product-prijslijst" rel="noopener">Remeha product-prijslijst 2026, hoofdstuk 5</a></p>',
+    prijsNoot: 'Bedragen gecontroleerd op 31 december 2026 in hoofdstuk 5 (Warmtepompen voor de woningbouw) van de product-prijslijst 2027 (document van 9 december 2026).',
+    extra: '<h2>Remeha warmtepomp met propaan</h2><p>Remeha heeft twee propaan-monoblocks: de Confida 10 en de Confida 40, leverbaar van 4 tot en met 14 kW, in enkel- en driefase. De Confida 10 kan als hybride naast je cv-ketel, als All-electric Ready en als all-electric. De Confida 40 noemt Remeha geschikt voor meerdere circuits; in de prijslijst heet de hybride versie Confida 40H en de all-electric versie Confida 40E. Propaan (R290) zit in het buitendeel Confida MB 400. De Elga Ace en de Elga Ace All-in-one werken volgens de prijslijst met R32, niet met propaan.</p><p class="src bronregel">Bron: <a href="https://www.remeha.nl/producten/warmtepompen/hybride-warmtepompen" rel="noopener">Remeha hybride warmtepompen</a> · <a href="https://www.remeha.nl/zakelijk/documentatie/product-prijslijst" rel="noopener">Remeha product-prijslijst 2027, hoofdstuk 5</a></p>',
     faq: [
-      ['Wat kost een Remeha warmtepomp volgens de prijslijst 2026?', 'In de product-prijslijst 2026 (hoofdstuk 5) kost een Elga Ace hybride set van 4 kW € 3.154 en van 6 kW € 4.038. Een Mercuria Ace E all-electric set kost € 4.364 (4,5 kW) of € 5.424 (8 kW). Dat zijn bruto lijstprijzen voor binnen- en buitendeel samen, exclusief btw en installatie. Wat je bij een installateur betaalt, staat in je offerte.'],
-      ['Heeft Remeha een warmtepomp met propaan?', 'Ja. De Confida 10 en de Confida 40 met het buitendeel Confida MB 400 werken met propaan (R290), van 4 tot en met 14 kW. Een Confida 10-set met het buitendeel van 4 kW staat in de prijslijst 2026 voor € 4.010 exclusief btw. De Elga Ace werkt met R32.'],
-      ['Waar vind ik de Remeha prijslijst 2026?', 'Remeha zet de <a href="https://www.remeha.nl/zakelijk/documentatie/product-prijslijst" rel="noopener">product-prijslijst</a> op de eigen site, in z’n geheel of per hoofdstuk. De warmtepompen voor woningen staan in hoofdstuk 5. De prijzen zijn exclusief btw en bedoeld voor installateurs.'],
+      ['Wat kost een Remeha warmtepomp volgens de prijslijst 2027?', 'In de product-prijslijst 2027 (hoofdstuk 5) kost een Elga Ace hybride set van 4 kW € 3.154 en van 6 kW € 4.038, net als in 2026. Een Confida 40E all-electric set met propaan kost € 4.834 (4 kW), € 4.936 (6 kW) of € 5.477 (9 kW). Dat zijn bruto lijstprijzen voor binnen- en buitendeel samen, exclusief btw en installatie. Wat je bij een installateur betaalt, staat in je offerte.'],
+      ['Heeft Remeha een warmtepomp met propaan?', 'Ja. De Confida 10 en de Confida 40 met het buitendeel Confida MB 400 werken met propaan (R290), van 4 tot en met 14 kW. Een Confida 10-set met het buitendeel van 4 kW staat in de prijslijst 2027 voor € 4.010 exclusief btw. De Elga Ace werkt met R32.'],
+      ['Waar vind ik de Remeha prijslijst 2027?', 'Remeha zet de <a href="https://www.remeha.nl/zakelijk/documentatie/product-prijslijst" rel="noopener">product-prijslijst</a> op de eigen site, in z’n geheel of per hoofdstuk. De warmtepompen voor woningen staan in hoofdstuk 5. De prijzen zijn exclusief btw en bedoeld voor installateurs.'],
     ],
   },
 };
@@ -395,7 +400,8 @@ const merkPagesRaw = IDS.map((id) => {
   const h1 = u.h1 || `${p.naam} warmtepomp: aanbod, checklist en voor wie`;
   const pos = RANG.indexOf(id) + 1;
   const alt = RANG.filter((x) => x !== id).slice(0, 3);
-  const t = u.title || [`${p.naam} warmtepomp 2026: aanbod en checklist`, `${p.naam} warmtepomp 2026`].find((x) => x.length <= 60);
+  const jr = id === 'quatt' ? 2026 : 2027; // jaarwissel 31-12: Quatt-prijzen zijn na ISDE 2026, dus Quatt blijft 2026 tot de prijzen van 2027 bekend zijn
+  const t = u.title || [`${p.naam} warmtepomp ${jr}: aanbod en checklist`, `${p.naam} warmtepomp ${jr}`].find((x) => x.length <= 60);
   const d = u.description || [`${p.naam} warmtepomp: ${aanbodTekst(id).toLowerCase()}. De checklist van 10 punten met bron, sterke punten, aandachtspunten en voor wie het past.`, `${p.naam} warmtepomp: ${aanbodTekst(id).toLowerCase()}. Checklist van 10 punten met bron, sterke punten en voor wie het past.`, `${p.naam} warmtepomp: ${aanbodTekst(id).toLowerCase()}. Checklist van 10 punten met bron en voor wie het past.`, `${p.naam} warmtepomp: aanbod, checklist van 10 punten met bron en voor wie het past.`].find((x) => x.length <= 155);
   const prijsBlok = p.prijzen
     ? `<h2>Prijzen</h2><p class="sub">Zoals ${esc(p.naam)} ze op de eigen site toont.</p><div class="table-wrap"><table class="data stack"><thead><tr><th scope="col">Model</th><th scope="col">Prijs</th><th scope="col">Toelichting</th></tr></thead><tbody>${p.prijzen.map(([n, pr, w]) => `<tr><th scope="row">${esc(n)}</th><td data-l="Prijs"><strong>${esc(pr)}</strong></td><td data-l="Toelichting">${esc(w)}</td></tr>`).join('')}</tbody></table></div>`
@@ -428,7 +434,7 @@ ${matchCta(`Past ${esc(p.naam)} bij jouw huis?`)}${bron([...p.bronnen, ...(u.bro
 // Alle merkpagina's: bijgewerkt-datum, lastmod en dateModified = SCORE_WEG (scores weg). De controledatum (stamp.checked) blijft.
 export const merkPages = merkPagesRaw.map((pg) => bijgewerkt(pg, SCORE_WEG));
 export const merkHub = {
-  path: '/merken/', title: 'Warmtepomp merken 2026: 8 merken op een rij', h1: 'Alle warmtepompmerken op een rij', crumb: 'Merken', og: 'merken', stamp: { checked: CHECKED, updated: SCORE_WEG }, lastmod: SCORE_WEG,
+  path: '/merken/', title: 'Warmtepomp merken 2027: 8 merken op een rij', h1: 'Alle warmtepompmerken op een rij', crumb: 'Merken', og: 'merken', stamp: { checked: CHECKED, updated: SCORE_WEG }, lastmod: SCORE_WEG,
   description: 'Quatt, Daikin, Mitsubishi Electric, Vaillant, Nefit Bosch, Itho Daalderop, Remeha en Panasonic: per merk het aanbod, de checklist en voor wie het past.',
   // CollectionPage met dateModified: elke lastmod-lift vereist dateModified (les 19-11 / SEO-review inhaal L2).
   schema: [
@@ -448,14 +454,14 @@ ${methodBox()}`,
 const FILTERS = ['hybride', 'allelectric', 'bodem', 'luchtlucht', 'propaan', 'koelen', 'app', 'prijs'];
 const sel = (id, label, opts) => `<div class="field"><label for="${id}">${label}</label><select id="${id}" name="${id}">${opts.map(([v, t]) => `<option value="${v}">${esc(t)}</option>`).join('')}</select></div>`;
 export const vsHub = {
-  path: '/vergelijken/', title: 'Warmtepompen vergelijken 2026 | WarmtepompenMatch', h1: 'Warmtepompen vergelijken', crumb: 'Vergelijken', og: 'vergelijken', stamp: { checked: CHECKED, updated: SCORE_WEG }, lastmod: SCORE_WEG,
+  path: '/vergelijken/', title: 'Warmtepompen vergelijken 2027 | WarmtepompenMatch', h1: 'Warmtepompen vergelijken', crumb: 'Vergelijken', og: 'vergelijken', stamp: { checked: CHECKED, updated: SCORE_WEG }, lastmod: SCORE_WEG,
   scripts: ['/js/vergelijk.js'],
   description: 'Acht warmtepompmerken in één tabel: hybride, all-electric, bodem, lucht-lucht, propaan, koelen, app, prijs en garantie. Filter op wat jij nodig hebt.',
   // CollectionPage met dateModified: elke lastmod-lift vereist dateModified (les 19-11).
   schema: [
     { '@context': 'https://schema.org', '@type': 'CollectionPage', name: 'Warmtepompen vergelijken', url: SITE.domain + '/vergelijken/', description: 'Acht warmtepompmerken in één tabel: hybride, all-electric, bodem, lucht-lucht, propaan, koelen, app, prijs en garantie. Filter op wat jij nodig hebt.', inLanguage: 'nl-NL', dateModified: SCORE_WEG },
   ],
-  body: `<h1>Warmtepompen vergelijken (2026)</h1><p class="lead">Acht merken op 10 vaste punten. Filter op wat jij zoekt. Zoek je een hybride? In onze blog staan <a href="/blog/beste-hybride-warmtepomp/">de hybride modellen per merk naast elkaar</a>.</p>
+  body: `<h1>Warmtepompen vergelijken (2027)</h1><p class="lead">Acht merken op 10 vaste punten. Filter op wat jij zoekt. Zoek je een hybride? In onze blog staan <a href="/blog/beste-hybride-warmtepomp/">de hybride modellen per merk naast elkaar</a>.</p>
 <div class="actions"><a class="btn" href="${KEUZEHULP_HREF}">${KEUZEHULP_KNOP}</a></div>
 <form class="filters card" id="filters" aria-labelledby="h-f"><h2 id="h-f">Filter de merken</h2>
 <fieldset class="q"><legend>Moet het merk hebben</legend><div class="fchecks">${FILTERS.map((k) => `<label class="check"><input type="checkbox" name="need" value="${k}"><span>${esc(PUNTEN[k].lang)}</span></label>`).join('')}</div></fieldset>
@@ -502,7 +508,7 @@ const vsPagesOud = [
   }),
   cmp({
     slug: 'daikin-vs-mitsubishi-electric', a: 'daikin', b: 'mitsubishi', h1: 'Daikin of Mitsubishi Electric: welke warmtepomp?',
-    title: 'Daikin vs Mitsubishi Electric: warmtepomp en airco 2026',
+    title: 'Daikin vs Mitsubishi Electric: warmtepomp en airco 2027',
     description: 'Daikin Altherma of Mitsubishi Ecodan, en welke airco? Modellen, propaan, geluid, bodem en garantie van beide Japanse merken naast elkaar.',
     intro: 'Twee Japanse merken die je via een installateur koopt. Beide hebben lucht-waterwarmtepompen met propaan en airconditioners. Daikin heeft ook een bodemwarmtepomp.',
     rows: [['Lucht-water met propaan', 'Altherma 4 H (R-290)', 'Ecodan monoblock (R290)'], ['Hybride', 'Ja', 'Ja, All-Electric Ready'], ['Bodem', 'Altherma 3 GEO', 'Niet vermeld'], ['App', 'Onecta', 'MELCloud Home'], ['Koelen met lucht-water', 'Ja', 'Ja'], ['Garantie', 'Tot 5 jaar na registratie (Stand By Me)', '3 jaar op onderdelen, via de installateur'], ['Installateur vinden', 'Installateurzoeker', 'Comfort Coach']],
@@ -514,7 +520,7 @@ const vsPagesOud = [
   }),
   cmp({
     slug: 'vaillant-vs-nefit-bosch', a: 'vaillant', b: 'nefitbosch', h1: 'Vaillant of Nefit Bosch: welke warmtepomp kies je?',
-    title: 'Vaillant vs Nefit Bosch warmtepomp 2026',
+    title: 'Vaillant vs Nefit Bosch warmtepomp 2027',
     description: 'Vaillant aroTHERM plus of Nefit Bosch Compress 5800i? Allebei met propaan en stil. Verschillen in geluid, bodem, koelen en garantie naast elkaar.',
     intro: 'Vaillant (aroTHERM plus, 3 tot 12 kW, 27,5 dB(A) op 3 meter) en Nefit Bosch (Compress 5800i AW, 26,5 dB(A) op 3 meter) bieden allebei stille lucht-waterwarmtepompen met propaan (R290) voor hybride en all-electric. Kies Vaillant voor direct leverbare bodem- en brede vermogenskeuze, of Nefit Bosch voor 7 jaar onderdelengarantie bij inbedrijfname door het merk.',
     rows: [['Lucht-water', 'aroTHERM plus, 3 tot 12 kW', 'Compress 5800i AW, hybride en all-electric'], ['Geluid op 3 meter', '27,5 dB(A)', '26,5 dB(A)'], ['Bodem', 'geoCOMPACT exclusive (R290)', 'Compress 7801i LW(M) (R290), eind 2026'], ['Koelen met lucht-water', 'Ja', 'Ja, alle all-electric modellen'], ['App', 'myVAILLANT', 'HomeCom Easy'], ['Garantie', '2 jaar, plus 3 jaar als de installateur die aanvraagt', '7 jaar op onderdelen bij inbedrijfname door Nefit Bosch']],
@@ -538,7 +544,7 @@ const LW_KOSTEN_LINK = '<p>Wat een lucht-waterwarmtepomp kost, met en zonder sub
 const vsPagesNieuw = [
   cmp({
     slug: 'daikin-vs-panasonic', a: 'daikin', b: 'panasonic', h1: 'Daikin of Panasonic: welke warmtepomp kies je?', date: VS2_UPD, landing: true, kosten: LW_KOSTEN_LINK,
-    title: 'Daikin vs Panasonic warmtepomp 2026: verschillen',
+    title: 'Daikin vs Panasonic warmtepomp 2027: verschillen',
     description: 'Daikin Altherma of Panasonic Aquarea? Twee Japanse merken met propaan. De verschillen in hybride, bodem, watertemperatuur, koelen en garantie op een rij.',
     intro: 'Daikin en Panasonic zijn twee Japanse merken die je via een installateur koopt. Allebei hebben ze een lucht-waterwarmtepomp met propaan (R290) en airconditioners. Kies Daikin als je ook een hybride of bodemwarmtepomp wilt overwegen. Kies Panasonic als je meteen all-electric wilt en hoge watertemperaturen nodig hebt: de Aquarea L-serie levert water tot 75 °C.',
     rows: [['Lucht-water met propaan', 'Altherma 4 H (R-290)', 'Aquarea L-serie (R290), water tot 75 °C'], ['Hybride', 'Ja, naast je cv-ketel', 'Niet vermeld'], ['Bodem', 'Altherma 3 GEO', 'Niet vermeld'], ['Lucht-lucht (airco)', 'Ja', 'Ja'], ['App', 'Onecta', 'Bediening via app'], ['Garantie', 'Tot 5 jaar na registratie (Stand By Me)', '2 jaar; 5 jaar via een Panasonic PRO Partner'], ['Kopen', 'Via een installateur', 'Via een installateur']],
@@ -568,7 +574,7 @@ const vsPagesNieuw = [
   }),
   cmp({
     slug: 'vaillant-vs-daikin', a: 'vaillant', b: 'daikin', h1: 'Vaillant of Daikin: welke warmtepomp kies je?', date: VS2_UPD, landing: true, kosten: LW_KOSTEN_LINK,
-    title: 'Vaillant vs Daikin warmtepomp 2026: verschillen',
+    title: 'Vaillant vs Daikin warmtepomp 2027: verschillen',
     description: 'Vaillant aroTHERM plus of Daikin Altherma 4 H? Allebei met propaan en stil. De verschillen in geluid, bodem, koelen, app en garantie naast elkaar.',
     intro: 'Vaillant (aroTHERM plus, 3 tot 12 kW, 27,5 dB(A) op 3 meter) en Daikin (Altherma 4 H, 28 dB op 3 meter) hebben allebei een lucht-waterwarmtepomp met propaan, een bodemwarmtepomp, hybride systemen en airco. Het grootste verschil zit in de garantie: Vaillant 2 jaar plus 3 jaar via de installateur, Daikin tot 5 jaar na registratie.',
     rows: [['Lucht-water met propaan', 'aroTHERM plus (R290), 3 tot 12 kW', 'Altherma 4 H (R-290)'], ['Geluid op 3 meter', '27,5 dB(A)', '28 dB'], ['Bodem', 'geoCOMPACT exclusive (R290)', 'Altherma 3 GEO'], ['Hybride', 'Ja, warmtepomp met cv-ketel', 'Ja, naast je cv-ketel'], ['Koelen met lucht-water', 'Ja', 'Ja'], ['App', 'myVAILLANT', 'Onecta'], ['Garantie', '2 jaar, plus 3 jaar als de installateur die aanvraagt', 'Tot 5 jaar na registratie (Stand By Me)'], ['Richtprijs van het merk', '€ 10.000 tot € 20.000 voor lucht-water, inclusief installatie, vóór ISDE', 'Niet vermeld']],
@@ -583,14 +589,14 @@ const vsPagesNieuw = [
   }),
   cmp({
     slug: 'remeha-vs-vaillant', a: 'remeha', b: 'vaillant', h1: 'Remeha of Vaillant: welke warmtepomp kies je?', date: VS2_UPD, landing: true,
-    title: 'Remeha vs Vaillant warmtepomp 2026: verschillen',
+    title: 'Remeha vs Vaillant warmtepomp 2027: verschillen',
     description: 'Remeha Elga Ace en Confida of Vaillant aroTHERM plus? Twee ketelmerken met propaanwarmtepompen. De verschillen in aanbod, prijs en garantie op een rij.',
     intro: 'Remeha en Vaillant zijn twee ketelmerken die je via een installateur koopt. Allebei hebben ze een hybride en een all-electric warmtepomp met propaan. Vaillant heeft ook een bodemwarmtepomp en noemt 27,5 dB(A) op 3 meter voor de aroTHERM plus. Remeha publiceert lijstprijzen: een Elga Ace hybride van 4 kW kost € 3.154 exclusief btw en installatie.',
-    rows: [['Hybride', 'Elga Ace en Confida', 'Hybride systemen (warmtepomp met cv-ketel)'], ['All-electric', 'Mercuria Ace en Confida', 'aroTHERM plus, 3 tot 12 kW'], ['Propaan (R290)', 'Confida, 4 tot 14 kW (Elga Ace werkt met R32)', 'aroTHERM plus'], ['Bodem', 'Niet vermeld', 'geoCOMPACT exclusive (R290)'], ['Koelen', 'Ja, de all-electric modellen', 'Ja, de aroTHERM plus'], ['App', 'Remeha Home-app', 'myVAILLANT'], ['Prijs', 'Prijslijst 2026: Elga Ace 4 kW € 3.154, Mercuria Ace E 4,5 kW € 4.364 (bruto, excl. btw en installatie)', 'Richtprijs lucht-water € 10.000 tot € 20.000, inclusief installatie, vóór ISDE'], ['Garantie', '2 jaar; tot 10 jaar met een betaald garantieplan via de installateur', '2 jaar, plus 3 jaar als de installateur die aanvraagt']],
-    kiesA: ['je al een Remeha-ketel hebt en met je eigen installateur werkt', 'je vooraf lijstprijzen wilt zien (prijslijst 2026)', 'je de garantie wilt verlengen tot 10 jaar (betaald plan)'],
+    rows: [['Hybride', 'Elga Ace en Confida', 'Hybride systemen (warmtepomp met cv-ketel)'], ['All-electric', 'Mercuria Ace en Confida', 'aroTHERM plus, 3 tot 12 kW'], ['Propaan (R290)', 'Confida, 4 tot 14 kW (Elga Ace werkt met R32)', 'aroTHERM plus'], ['Bodem', 'Niet vermeld', 'geoCOMPACT exclusive (R290)'], ['Koelen', 'Ja, de all-electric modellen', 'Ja, de aroTHERM plus'], ['App', 'Remeha Home-app', 'myVAILLANT'], ['Prijs', 'Prijslijst 2027: Elga Ace 4 kW € 3.154, Confida 40E 4 kW € 4.834 (bruto, excl. btw en installatie)', 'Richtprijs lucht-water € 10.000 tot € 20.000, inclusief installatie, vóór ISDE'], ['Garantie', '2 jaar; tot 10 jaar met een betaald garantieplan via de installateur', '2 jaar, plus 3 jaar als de installateur die aanvraagt']],
+    kiesA: ['je al een Remeha-ketel hebt en met je eigen installateur werkt', 'je vooraf lijstprijzen wilt zien (prijslijst 2027)', 'je de garantie wilt verlengen tot 10 jaar (betaald plan)'],
     kiesB: ['je ook een bodemwarmtepomp wilt overwegen', 'je een stille buitenunit zoekt (27,5 dB(A) op 3 meter)'],
     faq: [
-      ['Wat kost een Remeha of Vaillant warmtepomp?', 'In de product-prijslijst 2026 van Remeha kost een Elga Ace hybride van 4 kW € 3.154 en een Mercuria Ace E all-electric van 4,5 kW € 4.364, bruto en exclusief btw en installatie. Vaillant noemt een richtprijs van € 10.000 tot € 20.000 voor een lucht-waterwarmtepomp inclusief installatie, vóór ISDE-subsidie. De echte prijs staat in je offerte.'],
+      ['Wat kost een Remeha of Vaillant warmtepomp?', 'In de product-prijslijst 2027 van Remeha kost een Elga Ace hybride van 4 kW € 3.154 en een Confida 40E all-electric van 4 kW € 4.834, bruto en exclusief btw en installatie. Vaillant noemt een richtprijs van € 10.000 tot € 20.000 voor een lucht-waterwarmtepomp inclusief installatie, vóór ISDE-subsidie. De echte prijs staat in je offerte.'],
       ['Werken beide met propaan?', 'Ja. Bij Remeha werken de Confida 10 en Confida 40 met propaan (R290); de Elga Ace werkt met R32. Bij Vaillant werken de aroTHERM plus en de bodemwarmtepomp geoCOMPACT exclusive met propaan.'],
       ['Welk merk geeft de langste garantie?', 'Standaard geven beide 2 jaar. Bij Vaillant komt er 3 jaar bij als de installateur die aanvraagt. Bij Remeha kun je via de installateur tegen betaling verlengen tot 10 jaar (Onderdelen Garantie Plan).'],
       ['Heeft Remeha een bodemwarmtepomp?', 'Niet op de consumentensite. Vaillant heeft de geoCOMPACT exclusive met propaan. Ook Daikin, Nefit Bosch en Itho Daalderop hebben een bodemwarmtepomp; zie <a href="/vergelijken/">alle merken naast elkaar</a>.'],
@@ -598,14 +604,14 @@ const vsPagesNieuw = [
   }),
   cmp({
     slug: 'remeha-vs-nefit-bosch', a: 'remeha', b: 'nefitbosch', h1: 'Remeha of Nefit Bosch: welke hybride warmtepomp kies je?', date: VS2_UPD, landing: true,
-    title: 'Remeha vs Nefit Bosch warmtepomp 2026: prijzen',
-    description: 'Remeha Elga Ace of Nefit Bosch Compress 5800i AW? Twee ketelmerken met een prijslijst 2026. De verschillen in prijs, propaan, bodem en garantie.',
+    title: 'Remeha vs Nefit Bosch warmtepomp 2027: prijzen',
+    description: 'Remeha Elga Ace of Nefit Bosch Compress 5800i AW? Twee ketelmerken met een prijslijst 2027. De verschillen in prijs, propaan, bodem en garantie.',
     intro: 'Remeha en Nefit Bosch zijn twee ketelmerken die je via een installateur koopt, allebei met een hybride en een all-electric warmtepomp. Remeha is in de lijstprijzen goedkoper: een Elga Ace hybride van 4 kW kost € 3.154. Nefit Bosch geeft 7 jaar garantie op onderdelen en heeft ook een bodemwarmtepomp. Alle bedragen zijn bruto, exclusief btw en installatie.',
-    rows: [['Hybride', 'Elga Ace (R32) en Confida (propaan)', 'Compress 5800i AW (propaan) en 2000 AWF'], ['All-electric', 'Mercuria Ace en Confida', 'Compress 5800i AW, 3800i AW en 2000 AWF'], ['Lijstprijs hybride 4 kW', 'Elga Ace: € 3.154 (binnen- en buitendeel)', 'Compress 5800i AW hybride Box: € 7.644 (buitenunit, set box en toebehoren)'], ['Lijstprijs all-electric', 'Mercuria Ace E 4,5 kW: € 4.364', 'Compress 5800i AW Tower 5 kW: € 10.743 (met boiler)'], ['Bodem', 'Niet op de consumentensite', 'Compress 7801i LW(M), eind 2026'], ['Koelen', 'Ja, de all-electric modellen', 'Ja, alle all-electric modellen'], ['App', 'Remeha Home-app', 'HomeCom Easy'], ['Garantie', '2 jaar; tot 10 jaar met een betaald garantieplan via de installateur', '7 jaar op onderdelen bij inbedrijfname door Nefit Bosch']],
+    rows: [['Hybride', 'Elga Ace (R32) en Confida (propaan)', 'Compress 5800i AW (propaan) en 2000 AWF'], ['All-electric', 'Mercuria Ace en Confida', 'Compress 5800i AW, 3800i AW en 2000 AWF'], ['Lijstprijs hybride 4 kW', 'Elga Ace: € 3.154 (binnen- en buitendeel)', 'Compress 5800i AW hybride Box: € 7.796 (buitenunit, set box en toebehoren)'], ['Lijstprijs all-electric', 'Confida 40E 4 kW: € 4.834 (propaan)', 'Compress 5800i AW Tower 5 kW: € 10.964 (met boiler)'], ['Bodem', 'Niet op de consumentensite', 'Compress 7801i LW(M), eind 2026'], ['Koelen', 'Ja, de all-electric modellen', 'Ja, alle all-electric modellen'], ['App', 'Remeha Home-app', 'HomeCom Easy'], ['Garantie', '2 jaar; tot 10 jaar met een betaald garantieplan via de installateur', '7 jaar op onderdelen bij inbedrijfname door Nefit Bosch']],
     kiesA: ['je al een Remeha-ketel hebt', 'je de laagste lijstprijs zoekt voor een hybride', 'je zelf kiest of je de garantie verlengt (betaald plan tot 10 jaar)'],
     kiesB: ['je al een Nefit Bosch-ketel hebt (die zijn allemaal geschikt voor hybride)', 'je 7 jaar garantie op onderdelen wilt', 'je een propaanhybride wilt die later all-electric kan, of een bodemwarmtepomp overweegt'],
     faq: [
-      ['Is Remeha goedkoper dan Nefit Bosch?', 'In de lijstprijzen wel. Een Remeha Elga Ace hybride van 4 kW kost € 3.154 (prijslijst 2026). Een Nefit Bosch Compress 5800i AW hybride Box van 4 kW kost € 7.644 in de materiaallijst (prijspeil 1 juli 2026), maar daar zitten toebehoren bij. Allebei bruto, exclusief btw en installatie. Zie <a href="/hybride-warmtepomp-kosten/">wat een hybride warmtepomp kost</a>.'],
+      ['Is Remeha goedkoper dan Nefit Bosch?', 'In de lijstprijzen wel. Een Remeha Elga Ace hybride van 4 kW kost € 3.154 (prijslijst 2027). Een Nefit Bosch Compress 5800i AW hybride Box van 4 kW kost € 7.796 in de materiaallijst (prijspeil 1 januari 2027), maar daar zitten toebehoren bij. Allebei bruto, exclusief btw en installatie. Zie <a href="/hybride-warmtepomp-kosten/">wat een hybride warmtepomp kost</a>.'],
       ['Werken Remeha en Nefit Bosch met propaan?', 'Ja, maar niet elk model. Bij Remeha werkt de Confida met propaan (R290); de Elga Ace werkt met R32. Bij Nefit Bosch werkt de Compress 5800i AW met propaan.'],
       ['Welk merk geeft de langste garantie?', 'Nefit Bosch geeft 7 jaar garantie op onderdelen als Nefit Bosch de inbedrijfname doet. Remeha geeft standaard 2 jaar; via de installateur kun je tegen betaling verlengen tot 10 jaar.'],
       ['Past een hybride op mijn huidige cv-ketel?', 'Nefit Bosch schrijft dat al zijn eigen cv-ketels geschikt zijn voor hybride gebruik. Remeha noemt de Elga Ace en Confida als hybride naast de cv-ketel. Heb je een ketel van een ander merk, vraag dan je installateur. Zie <a href="/hybride-of-all-electric/">hybride of all-electric</a>.'],
@@ -613,7 +619,7 @@ const vsPagesNieuw = [
   }),
 ].map((pg) => bijgewerkt(pg, VS2_UPD));
 // Merk-vs-merk-reeks compleet (plan 6-12-2026, taak 1): de 20 ontbrekende paren uit src/vs-reeks.mjs, zelfde template als hierboven.
-const vsTitel = (A, B) => [`${A} vs ${B} warmtepomp 2026: verschillen`, `${A} vs ${B} warmtepomp 2026`, `${A} vs ${B} warmtepomp`].find((x) => x.length <= 60);
+const vsTitel = (A, B) => { const j = [A, B].includes('Quatt') ? 2026 : 2027; /* jaarwissel 31-12: Quatt-prijzen na ISDE 2026 */ return [`${A} vs ${B} warmtepomp ${j}: verschillen`, `${A} vs ${B} warmtepomp ${j}`, `${A} vs ${B} warmtepomp`].find((x) => x.length <= 60); };
 const vsMeta = (A, B) => [`${A} of ${B}? De verschillen in aanbod, propaan, bodem, prijs en garantie naast elkaar, met bron, en voor wie welk merk past.`, `${A} of ${B}? Verschillen in aanbod, propaan, bodem, prijs en garantie naast elkaar, met bron, en voor wie welk merk past.`, `${A} of ${B}? Verschillen in aanbod, prijs en garantie naast elkaar, met bron, en voor wie welk merk past.`].find((x) => x.length <= 155);
 const vsPagesReeks = VS3.map((x) => {
   const A = M[x.a].naam; const B = M[x.b].naam;

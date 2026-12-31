@@ -110,7 +110,7 @@ export const MERKEN = {
     min: ['7 jaar garantie op onderdelen alleen als Nefit Bosch de inbedrijfname doet', 'Geen consumentenprijzen op de site'],
     voor: 'Wie al een Nefit-ketel heeft of een warmtepomp wil die als hybride begint en later all-electric kan.',
     bronnen: [['Nefit Bosch hybride', S.nbHybride], ['Nefit Bosch all-electric', S.nbAe], ['Nefit Bosch bodemwarmtepompen', S.nbBodem], ['Nefit Bosch garantie warmtepompen', S.nbGarantie], ['Nefit Bosch: koelen met een warmtepomp', S.nbKoelen], ['Nefit Bosch materiaallijst Compress 5800i AW 7 Tower', S.nbPrijs7]],
-    indicatief: { intro: 'Nefit Bosch publiceert standaard materiaallijsten voor installateurs (prijspeil 1 juli 2026). Dit zijn bruto prijzen van buitenunit, binnenunit met boiler (Tower) en toebehoren, exclusief btw en installatie.', rijen: [['Compress 5800i AW Tower all-electric, 5 kW', '€ 10.743'], ['Compress 5800i AW Tower all-electric, 7 kW', '€ 11.182'], ['Compress 5800i AW Tower all-electric, 10 kW', '€ 13.833']], bron: ['Nefit Bosch materiaallijst Compress 5800i AW 7 Tower', S.nbPrijs7] },
+    indicatief: { intro: 'Nefit Bosch publiceert standaard materiaallijsten voor installateurs (prijspeil 1 januari 2027). Dit zijn bruto prijzen van buitenunit, binnenunit met boiler (Tower) en toebehoren, exclusief btw en installatie.', rijen: [['Compress 5800i AW Tower all-electric, 5 kW', '€ 10.964'], ['Compress 5800i AW Tower all-electric, 7 kW', '€ 11.412'], ['Compress 5800i AW Tower all-electric, 10 kW', '€ 14.117']], bron: ['Nefit Bosch materiaallijst Compress 5800i AW 7 Tower', S.nbPrijs7] },
   },
   itho: {
     naam: 'Itho Daalderop', slug: 'itho-daalderop', url: 'https://www.ithodaalderop.nl/',
@@ -129,8 +129,8 @@ export const MERKEN = {
     plus: ['Hybride Elga Ace en Confida-monoblock met propaan', 'All-electric Mercuria Ace en Confida, verwarmen en koelen', 'Bediening met de Remeha Home-app'],
     min: ['Geen bodem- of lucht-luchtwarmtepomp op de consumentensite', 'Standaard 2 jaar fabrieksgarantie; verlengen tot 10 jaar kan via de installateur, tegen betaling'],
     voor: 'Wie een hybride naast een Remeha-ketel wil, of een propaanwarmtepomp die verwarmt en koelt.',
-    bronnen: [['Remeha hybride warmtepompen', S.rmHybride], ['Remeha elektrische warmtepompen', S.rmAe], ['Remeha Home-app', S.rmApp], ['Remeha Onderdelen Garantie Plan', S.rmOgp], ['Remeha product-prijslijst 2026', S.rmPrijslijst]],
-    indicatief: { intro: 'Remeha publiceert een prijslijst voor installateurs. Dit zijn bruto lijstprijzen van binnen- en buitendeel samen, exclusief btw en installatie. Wat je bij een installateur betaalt, staat in je offerte.', rijen: [['Elga Ace hybride, 4 kW', '€ 3.154'], ['Elga Ace hybride, 6 kW', '€ 4.038'], ['Mercuria Ace E all-electric, 4,5 kW', '€ 4.364'], ['Mercuria Ace E all-electric, 8 kW', '€ 5.424']], bron: ['Remeha product-prijslijst 2026, hoofdstuk 5', S.rmPrijslijst] },
+    bronnen: [['Remeha hybride warmtepompen', S.rmHybride], ['Remeha elektrische warmtepompen', S.rmAe], ['Remeha Home-app', S.rmApp], ['Remeha Onderdelen Garantie Plan', S.rmOgp], ['Remeha product-prijslijst 2027', S.rmPrijslijst]],
+    indicatief: { intro: 'Remeha publiceert een prijslijst voor installateurs. Dit zijn bruto lijstprijzen van binnen- en buitendeel samen, exclusief btw en installatie. Wat je bij een installateur betaalt, staat in je offerte.', rijen: [['Elga Ace hybride, 4 kW', '€ 3.154'], ['Elga Ace hybride, 6 kW', '€ 4.038'], ['Confida 40E all-electric (propaan), 4 kW', '€ 4.834'], ['Confida 40E all-electric (propaan), 9 kW', '€ 5.477']], bron: ['Remeha product-prijslijst 2027, hoofdstuk 5', S.rmPrijslijst] },
   },
   panasonic: {
     naam: 'Panasonic', slug: 'panasonic', url: 'https://www.aircon.panasonic.eu/NL_nl/',
