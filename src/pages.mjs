@@ -246,6 +246,8 @@ export const TAAL20_PADEN = new Set(['/blog/vaillant-hybride-warmtepomp/', '/blo
 // Nachtrun 27-12: Weheat-pagina met inlinks vanaf Quatt en twee blogs. L7.
 export const TAAL27_UPD = '2026-12-27';
 export const TAAL27_PADEN = new Set(['/blog/warmtepomp-offerte-vergelijken/', '/blog/warmtepompboiler-kosten/', '/blog/cv-ketel-huren-of-kopen/', '/blog/warmtepomp-huren-of-kopen/', '/blog/dewarmte-warmtepomp-geluid/']); // taalronde 27-12
+export const TAAL31_UPD = '2026-12-31';
+export const TAAL31_PADEN = new Set(['/blog/beste-hybride-warmtepomp/', '/blog/daikin-thermostaat-warmtepomp/', '/blog/energiecontract-warmtepomp/']); // taalronde 31-12
 export const TAAL30_UPD = '2026-12-30';
 export const TAAL30_PADEN = new Set(['/blog/stilste-warmtepomp/', '/blog/warmtepompboiler-kosten/']); // taalronde 30-12
 export const TAAL29_UPD = '2026-12-29';
