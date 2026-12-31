@@ -1,9 +1,9 @@
 ---
-title: Hybride cv-ketel: wat kost een cv-ketel met warmtepomp in 2026?
-seo_title: Hybride cv-ketel kosten 2026: ketel plus warmtepomp
-description: Wat kost een hybride cv-ketel in 2026? Prijs met en zonder nieuwe ketel, wat erin zit, ISDE-subsidie en wanneer je ketel en warmtepomp samen vervangt.
+title: Hybride cv-ketel: wat kost een cv-ketel met warmtepomp in 2027?
+seo_title: Hybride cv-ketel kosten 2027: ketel plus warmtepomp
+description: Wat kost een hybride cv-ketel in 2027? Prijs met en zonder nieuwe ketel, wat erin zit, ISDE-subsidie en wanneer je ketel en warmtepomp samen vervangt.
 date: 2026-12-04
-updated: 2026-12-04
+updated: 2027-01-01
 checked: 2026-12-04
 tools: /warmtepomp-keuzehulp/, /terugverdientijd-berekenen/, /isde-subsidie-berekenen/
 sources:
@@ -15,7 +15,7 @@ sources:
 - RVO: ISDE, wat wijzigt er in 2027 | https://www.rvo.nl/subsidies-financiering/isde/isde-wat-wijzigt-er-2027
 - Rijksoverheid: slimme en hybride warmtepompen vanaf 2029 de standaard | https://www.rijksoverheid.nl/actueel/nieuws/2026/10/07/slimme-en-hybride-warmtepompen-vanaf-2029-de-nieuwe-standaard
 ---
-Een hybride cv-ketel is een gewone cv-ketel met een warmtepomp ernaast. Milieu Centraal rekent voor een hybride warmtepomp van 4 kW met een **nieuwe cv-ketel erbij** gemiddeld **€ 8.300**, inclusief plaatsen. Houd je je huidige ketel, dan is het gemiddeld **€ 6.200**. Op de warmtepomp krijg je in 2026 nog € 2.125 ISDE-subsidie, op de ketel niet.
+Een hybride cv-ketel is een gewone cv-ketel met een warmtepomp ernaast. Milieu Centraal rekent voor een hybride warmtepomp van 4 kW met een **nieuwe cv-ketel erbij** gemiddeld **€ 8.300**, inclusief plaatsen. Houd je je huidige ketel, dan is het gemiddeld **€ 6.200**. Op de warmtepomp krijg je in 2027 € 1.755 ISDE-subsidie (met slimme sturing € 1.955), op de ketel niet.
 
 > **Wat kost het bij jou?** Vraag gratis offertes aan voor ketel en warmtepomp samen, of doe eerst de [warmtepomp-keuzehulp](/warmtepomp-keuzehulp/) om te zien of hybride of all-electric beter past.
 
@@ -32,10 +32,10 @@ Sommige merken verkopen ketel en warmtepomp als één set, zoals de Daikin Althe
 
 ## Wat kost een hybride cv-ketel?
 
-| Situatie | Prijs inclusief plaatsen | ISDE 2026 (4 kW, A+++) | Na subsidie |
+| Situatie | Prijs inclusief plaatsen | ISDE 2027 (4 kW, A+++) | Na subsidie |
 |---|---|---|---|
-| Hybride warmtepomp bij je bestaande ketel | € 6.200 | € 2.125 | € 4.075 |
-| Hybride warmtepomp met nieuwe cv-ketel | € 8.300 | € 2.125 | € 6.175 |
+| Hybride warmtepomp bij je bestaande ketel | € 6.200 | € 1.755 | € 4.445 |
+| Hybride warmtepomp met nieuwe cv-ketel | € 8.300 | € 1.755 | € 6.545 |
 
 Dit zijn de gemiddelden van Milieu Centraal voor alle merken. Het verschil van € 2.100 is ongeveer wat een nieuwe ketel met plaatsen kost.
 
@@ -49,7 +49,7 @@ Vaillant geeft per onderdeel een bandbreedte voor zijn eigen systeem:
 | Thermostaat | € 250 tot € 500 |
 | Totaal met nieuwe ketel | € 8.550 tot € 15.700 |
 
-Quatt noemt als enige een vaste prijs: de Quatt Hybrid Single kost € 4.449 en de Duo € 5.399, inclusief basisinstallatie en na aftrek van ISDE 2026. Daar zit geen nieuwe ketel bij: Quatt werkt met je bestaande cv-ketel.
+Quatt noemt als enige een vaste prijs: de Quatt Hybrid Single kost € 5.289 en de Duo € 7.079, inclusief basisinstallatie en na aftrek van ISDE 2027 (Quatt noemt € 4.449 en € 5.399 na ISDE 2026). Daar zit geen nieuwe ketel bij: Quatt werkt met je bestaande cv-ketel.
 
 Meer over de prijs per vermogen en per merk lees je bij [wat een hybride warmtepomp kost](/hybride-warmtepomp-kosten/). Specifiek voor Vaillant staat alles bij [Vaillant hybride warmtepomp](/blog/vaillant-hybride-warmtepomp/).
 
@@ -78,15 +78,15 @@ Zo vergelijk je offertes eerlijk. Een uitgebreide checklist staat in [warmtepomp
 
 ## Subsidie: alleen op de warmtepomp
 
-De ISDE-subsidie geldt voor de warmtepomp, niet voor de cv-ketel. In 2026 krijg je voor een lucht-waterwarmtepomp € 1.025, plus € 225 per kW, plus € 200 bij energielabel A+++. Voor 4 kW is dat € 2.125.
+De ISDE-subsidie geldt voor de warmtepomp, niet voor de cv-ketel. In 2027 krijg je voor een lucht-waterwarmtepomp € 1.025, plus € 120 per kW, plus € 250 bij energielabel A+++. Voor 4 kW is dat € 1.755.
 
-Vanaf 2027 wordt het € 120 per kW, met € 250 bij A+++ en € 200 extra voor een slimme warmtepomp: € 1.955 voor 4 kW. Koop je uiterlijk 31 december 2026, dan houd je het bedrag van 2026, ook als de installatie in 2027 is. Reken het uit voor jouw vermogen met de [ISDE-rekentool 2026 vs 2027](/isde-subsidie-berekenen/).
+Kan de warmtepomp slim communiceren (EEBus, S2 of Matter), dan krijg je € 200 extra: € 1.955 voor 4 kW. Kocht je uiterlijk 31 december 2026, dan houd je het bedrag van 2026 (€ 2.125 voor 4 kW), ook als de installatie in 2027 is. Reken het uit voor jouw vermogen met de [ISDE-rekentool](/isde-subsidie-berekenen/).
 
 ## Wordt een hybride warmtepomp verplicht?
 
 Nog niet. Het kabinet wil dat huiseigenaren vanaf 2029 bij het vervangen van hun cv-ketel overstappen op een slimme hybride warmtepomp, tenzij hun huis op een warmtenet komt. Dat staat in een nieuwsbericht van de Rijksoverheid van 7 oktober 2026. Het is een voornemen dat het kabinet nog uitwerkt, geen wet.
 
-Vervang je je ketel nu, dan ben je dus nergens toe verplicht. Wel loont het om nu te kiezen: de subsidie is in 2026 hoger dan in 2027.
+Vervang je je ketel nu, dan ben je dus nergens toe verplicht. Kies je wel een hybride, neem dan een slimme: die krijgt in 2027 € 200 extra subsidie en past bij de plannen voor 2029.
 
 ## Wat bespaar je per jaar?
 
@@ -97,10 +97,10 @@ Hoe snel je dat terugverdient, hangt af van je gasverbruik en je stroomprijs. Re
 ## Veelgestelde vragen
 
 ### Wat kost een hybride cv-ketel inclusief installatie?
-Milieu Centraal rekent voor een hybride warmtepomp van 4 kW met een nieuwe cv-ketel gemiddeld € 8.300, inclusief plaatsen. Na € 2.125 ISDE-subsidie is dat € 6.175. Houd je je bestaande ketel, dan kost het gemiddeld € 6.200.
+Milieu Centraal rekent voor een hybride warmtepomp van 4 kW met een nieuwe cv-ketel gemiddeld € 8.300, inclusief plaatsen. Na € 1.755 ISDE-subsidie is dat € 6.545. Houd je je bestaande ketel, dan kost het gemiddeld € 6.200.
 
 ### Krijg ik subsidie op een hybride cv-ketel?
-Alleen op het warmtepompdeel. In 2026 is dat voor 4 kW met energielabel A+++ € 2.125. Op de cv-ketel zelf krijg je geen ISDE.
+Alleen op het warmtepompdeel. In 2027 is dat voor 4 kW met energielabel A+++ € 1.755, met slimme sturing € 1.955. Op de cv-ketel zelf krijg je geen ISDE.
 
 ### Kan ik mijn oude cv-ketel houden?
 Meestal wel, als hij nog goed werkt. Veel hybride warmtepompen werken met je bestaande ketel, ook van een ander merk. Je installateur controleert of jouw ketel geschikt is.

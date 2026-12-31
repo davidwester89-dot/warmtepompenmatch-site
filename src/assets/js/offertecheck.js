@@ -42,9 +42,8 @@ function toon() {
   else lijst.hidden = true;
   const isde = $('oc-isde');
   if (r.isde) {
-    const verschil = r.isde.k2026 - r.isde.k2027;
-    isde.innerHTML = `<tr><td>ISDE bij tekenen uiterlijk 31-12-2026</td><td>${eur(r.isde.k2026)}</td></tr><tr><td>ISDE bij tekenen in 2027</td><td>${eur(r.isde.k2027)}</td></tr><tr class="total"><td>Jij betaalt na subsidie (2026)</td><td>${eur(r.netto2026)}</td></tr>`;
-    $('oc-isde-noot').textContent = (r.isde.bron === 'meldcode' ? 'ISDE volgens de meldcode van dit model.' : `ISDE gerekend op ${String(v.kw).replace('.', ',')} kW met energielabel A+++. Het juiste vermogen staat bij de meldcode.`) + (verschil > 0 && Date.now() < Date.parse('2027-01-01T00:00:00+01:00') ? ` Teken je vóór 1 januari, dan krijg je ${eur(verschil)} meer.` : '');
+    isde.innerHTML = `<tr><td>ISDE bij tekenen in 2027</td><td>${eur(r.isde.k2027)}</td></tr><tr><td>ISDE als je uiterlijk 31-12-2026 tekende</td><td>${eur(r.isde.k2026)}</td></tr><tr class="total"><td>Jij betaalt na subsidie (2027)</td><td>${eur(r.netto2027)}</td></tr>`;
+    $('oc-isde-noot').textContent = (r.isde.bron === 'meldcode' ? 'ISDE volgens de meldcode van dit model.' : `ISDE gerekend op ${String(v.kw).replace('.', ',')} kW met energielabel A+++. Het juiste vermogen staat bij de meldcode.`);
     $('oc-isde-blok').hidden = false;
   } else $('oc-isde-blok').hidden = true;
   $('oc-ontbreekt').innerHTML = r.ontbreekt.length ? r.ontbreekt.map((p) => `<li>${esc(p.naam)}</li>`).join('') : '<li>Alle vaste posten staan erin.</li>';

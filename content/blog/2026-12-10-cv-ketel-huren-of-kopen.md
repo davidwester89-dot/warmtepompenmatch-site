@@ -1,9 +1,9 @@
 ---
-title: Cv-ketel huren, leasen of kopen: wat is voordeliger in 2026?
-seo_title: Cv-ketel huren, leasen of kopen: kosten in 2026
+title: Cv-ketel huren, leasen of kopen: wat is voordeliger in 2027?
+seo_title: Cv-ketel huren, leasen of kopen: kosten in 2027
 description: Cv-ketel huren, leasen of kopen? Wat elke keuze kost, wat lease per maand kost, hoe het zit met BKR en wanneer een hybride warmtepomp erbij slim is.
 date: 2026-12-10
-updated: 2026-12-21
+updated: 2027-01-01
 checked: 2026-12-21
 tools: /warmtepomp-keuzehulp/, /terugverdientijd-berekenen/
 sources:
@@ -78,10 +78,10 @@ Leasen is in feite een lening. MAX Vandaag waarschuwt daarom dat er een BKR-regi
 
 Moet je je ketel toch vervangen, dan kun je in één keer ook een hybride warmtepomp laten plaatsen. De warmtepomp verwarmt je huis het grootste deel van het jaar, de ketel springt bij als het hard vriest. Milieu Centraal rekent zo op 60 tot 70 procent minder gas voor verwarming.
 
-| Situatie | Gemiddelde prijs | ISDE 2026 | Je betaalt netto |
+| Situatie | Gemiddelde prijs | ISDE 2027 | Je betaalt netto |
 |---|---|---|---|
-| Hybride warmtepomp bij je bestaande ketel | € 6.200 | € 2.125 | € 4.075 |
-| Hybride warmtepomp met nieuwe cv-ketel | € 8.300 | € 2.125 | € 6.175 |
+| Hybride warmtepomp bij je bestaande ketel | € 6.200 | € 1.755 | € 4.445 |
+| Hybride warmtepomp met nieuwe cv-ketel | € 8.300 | € 1.755 | € 6.545 |
 
 Dit zijn de gemiddelden van Milieu Centraal voor 4 kW, inclusief installatie. De ISDE geldt alleen voor de warmtepomp, niet voor de ketel. Wat er in die prijs zit, lees je bij [hybride cv-ketel kosten](/blog/hybride-cv-ketel-kosten/).
 
@@ -110,7 +110,7 @@ Vraag dat na bij de aanbieder, want contracten tot 12 jaar komen nog voor. Een k
 Je hebt geen grote uitgave in één keer, en onderhoud en storingen zitten meestal in één contract. Daar staat tegenover dat je over 12 jaar meer betaalt: zo'n € 5.000, tegen € 3.220 tot € 3.500 bij kopen.
 
 ### Kun je een hybride cv-ketel huren?
-Een hybride cv-ketel is een cv-ketel met een warmtepomp ernaast. Een warmtepomp kun je ook huren of leasen. Reken wel na of het loont: een hybride warmtepomp kopen kost na ISDE € 4.075. Over 15 jaar is dat € 22,64 per maand zonder onderhoud. Zit de huur daarboven, dan is kopen goedkoper. Lees meer in [warmtepomp huren of kopen](/blog/warmtepomp-huren-of-kopen/).
+Een hybride cv-ketel is een cv-ketel met een warmtepomp ernaast. Een warmtepomp kun je ook huren of leasen. Reken wel na of het loont: een hybride warmtepomp kopen kost na ISDE € 4.445. Over 15 jaar is dat € 24,69 per maand zonder onderhoud. Zit de huur daarboven, dan is kopen goedkoper. Lees meer in [warmtepomp huren of kopen](/blog/warmtepomp-huren-of-kopen/).
 
 ### Wat kost een nieuwe cv-ketel inclusief installatie?
 Gemiddeld € 1.600 tot € 3.400, volgens de Consumentenbond. Een goede ketel kost € 1.000 tot € 1.200 en de installatie al snel zo'n € 600.

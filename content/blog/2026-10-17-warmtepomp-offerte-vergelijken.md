@@ -1,9 +1,9 @@
 ---
-title: Warmtepompoffertes vergelijken: waar let je op in 2026?
-seo_title: Warmtepompoffertes vergelijken: checklist 2026
-description: Twee offertes voor een warmtepomp? Vergelijk vermogen, meldcode, wat er in de prijs zit, garantie en certificaten. En teken op tijd voor de ISDE van 2026.
+title: Warmtepompoffertes vergelijken: waar let je op in 2027?
+seo_title: Warmtepompoffertes vergelijken: checklist 2027
+description: Twee offertes voor een warmtepomp? Vergelijk vermogen, meldcode, wat er in de prijs zit, garantie en certificaten. Met de ISDE-bedragen van 2027.
 date: 2026-10-17
-updated: 2026-12-09
+updated: 2027-01-01
 checked: 2026-10-17
 image: warmtepomp-offerte-vergelijken
 image_alt: Buitenunit van een warmtepomp zonder merkopdruk op het balkon van een woning, naast de achterdeur
@@ -14,7 +14,6 @@ sources:
 - Milieu Centraal: Hybride warmtepomp | https://www.milieucentraal.nl/energie-besparen/duurzaam-verwarmen-en-koelen/hybride-warmtepomp/
 - Milieu Centraal: Volledige warmtepomp | https://www.milieucentraal.nl/energie-besparen/duurzaam-verwarmen-en-koelen/volledig-elektrische-warmtepomp/
 - RVO: ISDE voor een warmtepomp (woningeigenaren) | https://www.rvo.nl/subsidies-financiering/isde/woningeigenaren/warmtepomp
-- RVO: ISDE, wat wijzigt er in 2026 | https://www.rvo.nl/subsidies-financiering/isde/isde-wat-wijzigt-er-2026
 - RVO: ISDE, wat wijzigt er in 2027 | https://www.rvo.nl/subsidies-financiering/isde/isde-wat-wijzigt-er-2027
 - Quatt: garantievoorwaarden | https://support.quatt.io/nl/articles/10319081-wat-zijn-de-garantievoorwaarden
 - Daikin: garantie | https://www.daikin.nl/nl_nl/consument/services/warranty.html
@@ -25,17 +24,17 @@ Een offerte voor een warmtepomp vergelijk je niet alleen op het bedrag onderaan.
 
 > **Kort gezegd:** vraag meerdere offertes aan en vergelijk alleen offertes met hetzelfde type warmtepomp en een vergelijkbaar vermogen. Kijk of de warmtepomp op de meldcodelijst van RVO staat, wat er wel en niet in de prijs zit en welke garantie je krijgt.
 >
-> Wordt je warmtepomp pas in 2027 geplaatst? Met een getekende offerte of opdrachtbevestiging uit 2026 krijg je nog **€ 225 per kW** ISDE-subsidie, in plaats van de **€ 120 per kW** die vanaf 2027 geldt. Die verlaging is definitief (Staatscourant, 27 november 2026).
+> Sinds 1 januari 2027 is de ISDE-subsidie **€ 120 per kW** in plaats van € 225. Tekende je de offerte of opdrachtbevestiging nog in 2026, dan krijg je **€ 225 per kW**, ook als de warmtepomp pas in 2027 wordt geplaatst.
 
 ## Wat een warmtepomp ongeveer kost
 
 Een offerte zegt pas iets als je weet wat normaal is. Milieu Centraal noemt deze gemiddelden, inclusief btw en plaatsen. De ISDE-subsidie gaat er nog af.
 
-| Type | Gemiddeld | ISDE 2026 |
+| Type | Gemiddeld | ISDE 2027 (A+++) |
 |---|---|---|
-| Hybride warmtepomp, 4 kW, bij je bestaande cv-ketel | € 6.200 | € 2.125 |
-| Hybride warmtepomp, 4 kW, met nieuwe cv-ketel | € 8.300 | € 2.125 |
-| All-electric warmtepomp met buitenunit, 8 kW | € 12.000 | € 3.025 |
+| Hybride warmtepomp, 4 kW, bij je bestaande cv-ketel | € 6.200 | € 1.755 |
+| Hybride warmtepomp, 4 kW, met nieuwe cv-ketel | € 8.300 | € 1.755 |
+| All-electric warmtepomp met buitenunit, 8 kW | € 12.000 | € 2.235 |
 
 Ligt een offerte er duidelijk onder? Vraag dan waarom. Milieu Centraal waarschuwt: laat goedkoop geen duurkoop zijn. Meer over de prijzen per type lees je in [wat een warmtepomp kost](/warmtepomp-kosten/).
 
@@ -63,18 +62,18 @@ Zo staat de standaardgarantie op de eigen sites van de merken. Het werk van de i
 
 De garantie van alle acht merken staat in de [vergelijking](/vergelijken/).
 
-## Teken je dit jaar? Let op de ISDE van 2027
+## De ISDE van 2027: let op slimme sturing
 
-RVO verlaagt de subsidie voor lucht-waterwarmtepompen in 2027 naar € 120 per kW in plaats van € 225. Daar staan een hogere bonus voor energielabel A+++ (€ 250) en een nieuwe bonus van € 200 voor slimme sturing tegenover. Dat is definitief: de wijzigingen staan sinds 27 november 2026 in de Staatscourant.
+Sinds 2027 is de subsidie voor lucht-waterwarmtepompen € 120 per kW in plaats van € 225. Daar staan een hogere bonus voor energielabel A+++ (€ 250) en een nieuwe bonus van € 200 voor slimme sturing tegenover. Vraag in je offerte dus na of de warmtepomp slim kan communiceren via EEBus, S2 of Matter.
 
 | All-electric, 8 kW, label A+++ | ISDE |
 |---|---|
 | Gekocht in 2026: € 1.025 + 8 × € 225 + € 200 | € 3.025 |
 | Gekocht in 2027, met slimme sturing: € 1.025 + 8 × € 120 + € 250 + € 200 | € 2.435 |
 
-Koop je uiterlijk 31 december 2026 en wordt de warmtepomp in 2027 geplaatst? Dan geldt een overgangsregeling en krijg je nog € 225 per kW. Als bewijs stuur je een getekende offerte of de opdrachtbevestiging mee.
+Kocht je uiterlijk 31 december 2026 en wordt de warmtepomp in 2027 geplaatst? Dan geldt een overgangsregeling en krijg je nog € 225 per kW. Als bewijs stuur je een getekende offerte of de opdrachtbevestiging mee.
 
-Verder geldt voor de ISDE: een bouwinstallatiebedrijf installeert de warmtepomp, je huis is gebouwd vóór 1 januari 2019 en je vraagt de subsidie aan na de installatie, binnen 24 maanden. Bewaar daarom de factuur en het betaalbewijs. Alle regels staan in [ISDE-subsidie 2026](/isde-subsidie-warmtepomp-2026/), en met de [rekenhulp](/terugverdientijd-berekenen/) zie je wanneer je de offerte terugverdient.
+Verder geldt voor de ISDE: een bouwinstallatiebedrijf installeert de warmtepomp, je huis is gebouwd vóór 1 januari 2019 en je vraagt de subsidie aan na de installatie, binnen 24 maanden. Bewaar daarom de factuur en het betaalbewijs. Alle regels staan in [ISDE-subsidie 2027](/isde-subsidie-warmtepomp-2026/), en met de [rekenhulp](/terugverdientijd-berekenen/) zie je wanneer je de offerte terugverdient.
 
 ## Veelgestelde vragen
 
@@ -85,7 +84,7 @@ Meer dan één. Milieu Centraal raadt aan meerdere offertes aan te vragen, zodat
 Niet altijd. Is een offerte duidelijk goedkoper, kijk dan wat er niet in zit: bijvoorbeeld het voorraadvat, andere radiatoren of een zwaardere aansluiting in de meterkast. Een hybride kost gemiddeld € 6.200 en een all-electric € 12.000 (Milieu Centraal).
 
 ### Telt een getekende offerte als bewijs voor de ISDE van 2026?
-Ja. Koop je uiterlijk 31 december 2026 en wordt de warmtepomp in 2027 geplaatst, dan accepteert RVO een getekende offerte of een opdrachtbevestiging uit 2026. Je krijgt dan € 225 per kW.
+Ja. Kocht je uiterlijk 31 december 2026 en wordt de warmtepomp in 2027 geplaatst, dan accepteert RVO een getekende offerte of een opdrachtbevestiging uit 2026. Je krijgt dan € 225 per kW.
 
 ### Moet het installatiebedrijf gecertificeerd zijn?
 Voor de ISDE moet een bouwinstallatiebedrijf de warmtepomp installeren. Bij een synthetisch koudemiddel heeft de monteur een F-gassencertificaat nodig en het bedrijf een BRL 100-certificaat. Bedrijven met deze certificaten vind je in het Centraal Register Techniek.

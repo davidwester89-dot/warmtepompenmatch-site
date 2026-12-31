@@ -1,9 +1,9 @@
 ---
-title: De beste all-electric warmtepomp van 2026
-seo_title: Beste all-electric warmtepomp 2026: 8 merken vergeleken
-description: Beste all-electric warmtepomp 2026: modellen van 8 merken naast elkaar, lijstprijzen, ISDE 2026 en 2027 en wanneer je huis er klaar voor is.
+title: De beste all-electric warmtepomp van 2027
+seo_title: Beste all-electric warmtepomp 2027: 8 merken vergeleken
+description: Beste all-electric warmtepomp 2027: modellen van 8 merken naast elkaar, lijstprijzen, ISDE 2027 en wanneer je huis er klaar voor is.
 date: 2026-12-21
-updated: 2026-12-27
+updated: 2027-01-01
 checked: 2026-12-21
 tools: /warmtepomp-keuzehulp/, /warmteverliesberekening/, /terugverdientijd-berekenen/
 sources:
@@ -11,7 +11,7 @@ sources:
 - Milieu Centraal: Welke warmtepompen zijn er? | https://www.milieucentraal.nl/energie-besparen/duurzaam-verwarmen-en-koelen/welke-warmtepompen-zijn-er/
 - RVO: ISDE voor een warmtepomp (woningeigenaren) | https://www.rvo.nl/subsidies-financiering/isde/woningeigenaren/warmtepomp
 - RVO: ISDE, wat wijzigt er in 2027 | https://www.rvo.nl/subsidies-financiering/isde/isde-wat-wijzigt-er-2027
-- Remeha: product-prijslijst 2026 | https://www.remeha.nl/zakelijk/documentatie/product-prijslijst
+- Remeha: product-prijslijst 2026 en 2027 | https://www.remeha.nl/zakelijk/documentatie/product-prijslijst
 - Remeha: elektrische warmtepompen | https://www.remeha.nl/producten/warmtepompen/elektrische-warmtepompen
 - Itho Daalderop: Amber | https://www.ithodaalderop.nl/amber
 - Nefit Bosch: all-electric warmtepompen | https://www.nefit-bosch.nl/producten/warmtepompen/all-electric-warmtepompen/
@@ -22,7 +22,7 @@ sources:
 - Quatt: prijs all-electric warmtepomp | https://www.quatt.io/waarom-quatt/all-electric-warmtepomp/prijs-kopen
 - Vaillant: aroTHERM plus | https://www.vaillant.nl/producten/arothermplus/
 ---
-De beste all-electric warmtepomp van 2026 is de warmtepomp die past bij het warmteverlies van jouw huis. Kies eerst het vermogen, check of je huis goed genoeg geïsoleerd is en vergelijk daarna koudemiddel, garantie en wat er in de prijs zit. Een all-electric lucht-waterwarmtepomp van 8 kW kost gemiddeld **€ 12.000** inclusief installatie, met **€ 3.025** ISDE in 2026 (Milieu Centraal, RVO).
+De beste all-electric warmtepomp van 2027 is de warmtepomp die past bij het warmteverlies van jouw huis. Kies eerst het vermogen, check of je huis goed genoeg geïsoleerd is en vergelijk daarna koudemiddel, garantie en wat er in de prijs zit. Een all-electric lucht-waterwarmtepomp van 8 kW kost gemiddeld **€ 12.000** inclusief installatie, met **€ 2.235** ISDE in 2027 bij energielabel A+++ (Milieu Centraal, RVO).
 
 > **Eerst weten welk vermogen je nodig hebt?** Doe de [warmteverliesberekening](/warmteverliesberekening/) of de [warmtepomp-keuzehulp](/warmtepomp-keuzehulp/) en vraag daarna offertes aan voor het juiste type.
 
@@ -68,14 +68,14 @@ Propaan (R290) is beter voor het klimaat en valt niet onder de strenger wordende
 
 Een paar fabrikanten publiceren een prijslijst. Dit zijn bruto adviesprijzen, zonder installatie:
 
-| Model | Lijstprijs excl. btw | Incl. btw | ISDE 2026 | ISDE 2027 |
+| Model | Lijstprijs excl. btw | Incl. btw | ISDE 2027 | Gekocht in 2026 |
 |---|---|---|---|---|
-| Itho Daalderop Amber 65 | € 4.750 | € 5.748 | € 2.125 | € 1.755 |
-| Itho Daalderop Amber 95 | € 5.450 | € 6.595 | € 2.575 | € 1.995 |
-| Itho Daalderop Amber 120 | € 6.450 | € 7.805 | € 3.025 | € 2.235 |
-| Nefit Bosch Compress 5800i AW 10 Tower | € 13.833 | € 16.738 | € 3.250 | € 2.355 |
-| Remeha Mercuria Ace E 4,5 kW | € 4.364 | € 5.280 | € 2.350 | € 1.875 |
-| Remeha Mercuria Ace E 8 kW | € 5.424 | € 6.563 | € 2.575 | € 1.995 |
+| Itho Daalderop Amber 65 | € 4.750 | € 5.748 | € 1.755 | € 2.125 |
+| Itho Daalderop Amber 95 | € 5.450 | € 6.595 | € 1.995 | € 2.575 |
+| Itho Daalderop Amber 120 | € 6.450 | € 7.805 | € 2.235 | € 3.025 |
+| Nefit Bosch Compress 5800i AW 10 Tower | € 14.117 | € 17.082 | € 2.355 | € 3.250 |
+| Remeha Mercuria Ace E 4,5 kW (lijst 2026) | € 4.364 | € 5.280 | € 1.875 | € 2.350 |
+| Remeha Mercuria Ace E 8 kW (lijst 2026) | € 5.424 | € 6.563 | € 1.995 | € 2.575 |
 
 Leg deze bedragen niet zomaar naast elkaar. Bij de Itho Daalderop Amber is het alleen de warmtepomp, bij de Nefit Bosch Tower zitten een binnenunit met boiler en toebehoren erbij. Alle 16 modellen en hoe we rekenden lees je in [warmtepompprijzen per merk](/blog/warmtepomp-prijzen-per-merk-2027/).
 
@@ -83,11 +83,11 @@ Leg deze bedragen niet zomaar naast elkaar. Bij de Itho Daalderop Amber is het a
 
 Milieu Centraal rekent voor een all-electric lucht-waterwarmtepomp van 8 kW gemiddeld **€ 12.000** inclusief installatie. Met ISDE krijg je ongeveer een kwart van de aankoopprijs terug.
 
-| Soort | Gemiddelde prijs | ISDE 2026 (A+++) | Na subsidie (onze rekensom) |
+| Soort | Gemiddelde prijs | ISDE 2027 (A+++) | Na subsidie (onze rekensom) |
 |---|---|---|---|
-| All-electric lucht-water, 8 kW | € 12.000 | € 3.025 | € 8.975 |
+| All-electric lucht-water, 8 kW | € 12.000 | € 2.235 | € 9.765 |
 
-In 2027 daalt de ISDE voor lucht-water naar € 120 per kW, met € 250 extra bij A+++ en € 200 extra voor een slimme warmtepomp (RVO). Koop je uiterlijk 31 december 2026 en laat je hem in 2027 plaatsen, dan houd je het bedrag per kW van 2026. Bewaar je getekende offerte. Aanvragen voor 2027 kan vanaf 5 januari 2027. Reken je bedrag uit met de [ISDE-rekentool](/isde-subsidie-berekenen/) en je terugverdientijd met de [rekenhulp](/terugverdientijd-berekenen/).
+In 2027 is de ISDE voor lucht-water € 120 per kW, met € 250 extra bij A+++ en € 200 extra voor een slimme warmtepomp (RVO). Kocht je uiterlijk 31 december 2026 en laat je hem in 2027 plaatsen, dan houd je het bedrag per kW van 2026. Bewaar je getekende offerte. Aanvragen voor 2027 kan vanaf 5 januari 2027. Reken je bedrag uit met de [ISDE-rekentool](/isde-subsidie-berekenen/) en je terugverdientijd met de [rekenhulp](/terugverdientijd-berekenen/).
 
 ## Welke past bij jouw huis?
 
@@ -106,8 +106,8 @@ Twijfel je tussen twee merken? Bekijk dan bijvoorbeeld [Vaillant of Nefit Bosch]
 ### Wat is de beste all-electric warmtepomp?
 Er is geen beste voor iedereen. De juiste keuze hangt af van het warmteverlies van je huis, het vermogen dat je nodig hebt, de plek van de buitenunit en wat er in de prijs zit. Vergelijk daarna koudemiddel en garantie.
 
-### Wat kost een all-electric warmtepomp in 2026?
-Milieu Centraal rekent voor een all-electric lucht-waterwarmtepomp van 8 kW gemiddeld € 12.000 inclusief installatie. Met € 3.025 ISDE bij energielabel A+++ betaal je netto ongeveer € 8.975.
+### Wat kost een all-electric warmtepomp in 2027?
+Milieu Centraal rekent voor een all-electric lucht-waterwarmtepomp van 8 kW gemiddeld € 12.000 inclusief installatie. Met € 2.235 ISDE (2027) bij energielabel A+++ betaal je netto ongeveer € 9.765.
 
 ### Welke isolatie heb je nodig voor een all-electric warmtepomp?
 Milieu Centraal noemt minstens redelijke isolatie: 8 tot 12 cm in dak en vloer (Rc 2,5 of hoger), een geïsoleerde spouwmuur, hr++-glas in de warme ruimtes en genoeg radiatoroppervlak of vloerverwarming.

@@ -1,5 +1,5 @@
 // Rekenhulp terugverdientijd: rekent met ./lib/kosten.js. Niets verlaat de browser.
-import { TYPES, bereken, isde2026, eur, jaarTekst } from './lib/kosten.js';
+import { TYPES, bereken, isde2027, eur, jaarTekst } from './lib/kosten.js';
 
 const form = document.getElementById('form');
 const $ = (id) => document.getElementById(id);
@@ -12,7 +12,7 @@ const NOOT = {
 let type = 'hybride';
 
 function reken() {
-  const sub = isde2026(num('kw'), $('aplus').checked);
+  const sub = isde2027(num('kw'), $('aplus').checked, $('slim')?.checked);
   const r = bereken({ type, gas: num('gas'), kosten: num('kosten'), subsidie: sub, gasprijs: prijs('gasprijs'), stroomprijs: prijs('stroomprijs') });
   $('r-jaren').textContent = jaarTekst(r.jaren);
   $('r-besp').textContent = eur(r.besparing);

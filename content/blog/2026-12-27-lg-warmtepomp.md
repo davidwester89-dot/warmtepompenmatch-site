@@ -1,9 +1,9 @@
 ---
 title: LG warmtepomp: prijs van de Therma V en voor wie
 seo_title: LG warmtepomp: prijs Therma V R290, ISDE en geluid
-description: Wat kost een LG warmtepomp? Prijzen van de Therma V R290 van 7 tot 16 kW en hybride, inclusief installatie, met ISDE 2026 en 2027, geluid en garantie.
+description: Wat kost een LG warmtepomp? Prijzen van de Therma V R290 van 7 tot 16 kW en hybride, inclusief installatie, met ISDE 2027, geluid en garantie.
 date: 2026-12-27
-updated: 2026-12-27
+updated: 2027-01-01
 checked: 2026-12-27
 tools: /warmtepomp-keuzehulp/, /warmtepomp-offerte-check/, /isde-subsidie-berekenen/
 sources:
@@ -13,7 +13,7 @@ sources:
 - Verduurzamen Deurne: prijslijst warmtepompen en boilers | https://verduurzamendeurne.nl/prijslijst-warmtepompen-en-boilers/
 - Slimster: richtprijzen LG warmtepomp | https://slimster.nl/warmtepomp/lg-warmtepomp/
 ---
-Een LG Therma V van 7 kW kost bij een installateur die zijn prijzen online zet **€ 13.700** inclusief installatie en btw. Na € 2.800 ISDE blijft daar **€ 10.900** van over. Een hybride LG begint bij **€ 7.600** vóór subsidie. De Therma V op propaan maakt water tot 75 graden. Daardoor kan hij ook werken in een huis met gewone radiatoren.
+Een LG Therma V van 7 kW kost bij een installateur die zijn prijzen online zet **€ 13.700** inclusief installatie en btw. Na € 2.115 ISDE (2027) blijft daar **€ 11.585** van over. Een hybride LG begint bij **€ 7.600** vóór subsidie. De Therma V op propaan maakt water tot 75 graden. Daardoor kan hij ook werken in een huis met gewone radiatoren.
 
 > **Hoeveel vermogen heb je nodig?** Doe de [warmtepomp-keuzehulp](/warmtepomp-keuzehulp/) of reken je [warmteverlies](/warmteverliesberekening/) uit. Een te grote warmtepomp kost meer en gaat vaker aan en uit.
 
@@ -21,17 +21,17 @@ Een LG Therma V van 7 kW kost bij een installateur die zijn prijzen online zet *
 
 Dit zijn prijzen van één installateur, eind 2026, inclusief btw en installatie:
 
-| Model | Prijs vóór ISDE | ISDE 2026 | ISDE 2027 |
+| Model | Prijs vóór ISDE | ISDE 2027 | Gekocht in 2026 |
 |---|---|---|---|
-| Therma V R290 7 kW | € 13.700 | € 2.800 | € 2.115 |
-| Therma V R290 9 kW | € 14.400 | € 2.800 | € 2.115 |
-| Therma V R290 12 kW | € 15.215 | € 3.475 | € 2.475 |
-| Therma V R290 14 kW | € 16.100 | € 3.700 | € 2.595 |
-| Therma V R290 16 kW | € 17.090 | € 3.925 | € 2.715 |
+| Therma V R290 7 kW | € 13.700 | € 2.115 | € 2.800 |
+| Therma V R290 9 kW | € 14.400 | € 2.115 | € 2.800 |
+| Therma V R290 12 kW | € 15.215 | € 2.475 | € 3.475 |
+| Therma V R290 14 kW | € 16.100 | € 2.595 | € 3.700 |
+| Therma V R290 16 kW | € 17.090 | € 2.715 | € 3.925 |
 
-De hybride versies kosten daar € 7.600 (5 kW) en € 8.452 (7 kW). Slimster noemt lagere richtprijzen, na subsidie en inclusief montage: vanaf € 7.845 voor de R290 en vanaf € 4.400 voor een Therma V Monobloc. Het verschil is groot, dus leg altijd meerdere offertes naast elkaar. Met de [offertecheck](/warmtepomp-offerte-check/) zie je of een prijs klopt en wat er ontbreekt.
+De hybride versies kosten daar € 7.600 (5 kW) en € 8.452 (7 kW). Slimster noemt lagere richtprijzen, na subsidie van 2026 en inclusief montage: vanaf € 7.845 voor de R290 en vanaf € 4.400 voor een Therma V Monobloc. Het verschil is groot, dus leg altijd meerdere offertes naast elkaar. Met de [offertecheck](/warmtepomp-offerte-check/) zie je of een prijs klopt en wat er ontbreekt.
 
-Teken je uiterlijk 31 december 2026, dan houd je het subsidiebedrag van 2026. Bereken jouw bedrag met de [ISDE-rekentool](/isde-subsidie-berekenen/).
+Kan de warmtepomp slim communiceren, dan krijg je in 2027 € 200 extra. Tekende je uiterlijk 31 december 2026, dan houd je het subsidiebedrag van 2026. Bereken jouw bedrag met de [ISDE-rekentool](/isde-subsidie-berekenen/).
 
 ## Welke LG Therma V past bij je huis?
 
@@ -66,7 +66,7 @@ LG is sterk als je veel vermogen of warm water op hoge temperatuur nodig hebt. V
 
 ### Wat kost een LG Therma V?
 
-Een LG Therma V R290 kost € 13.700 voor 7 kW tot € 17.090 voor 16 kW, inclusief btw en installatie. Daar gaat in 2026 nog € 2.800 tot € 3.925 ISDE af.
+Een LG Therma V R290 kost € 13.700 voor 7 kW tot € 17.090 voor 16 kW, inclusief btw en installatie. Daar gaat in 2027 nog € 2.115 tot € 2.715 ISDE af.
 
 ### Is een LG warmtepomp geschikt voor radiatoren?
 

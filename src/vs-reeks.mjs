@@ -7,7 +7,7 @@ export const VS3_UPD = '2026-12-06';
 // Vaste prijslabels (taak 2): elk bedrag krijgt de basis waarop het merk of de bron het noemt.
 export const LBL = {
   lijst: 'bruto lijstprijs, excl. btw en installatie',
-  quatt: 'vaste prijs incl. basisinstallatie, na ISDE 2026',
+  quatt: 'vaste prijs incl. basisinstallatie, na ISDE 2027',
   mc: 'gemiddelde incl. installatie en btw, vóór ISDE',
   richt: 'richtprijs van het merk, incl. installatie, vóór ISDE',
 };
@@ -15,7 +15,7 @@ export const NIET_VERGELIJKBAAR = 'De bedragen hebben per merk een andere basis 
 
 // Eén regel per merk per rij. Alleen wat het merk zelf noemt; anders "Niet vermeld".
 const F = {
-  quatt: { hybride: 'Hybrid Single (7 kW) en Duo (14 kW)', ae: 'Quatt All-Electric', propaan: 'Quatt Hybrid (propaan)', bodem: 'Niet vermeld', ll: 'Niet vermeld', koelen: 'Met de add-on Chill, via de radiatoren', app: 'Quatt-app', prijs: `Hybrid Single € 4.449, Duo € 5.399 (${LBL.quatt})`, garantie: '2 jaar product, 1 jaar installatie', kopen: 'Direct bij Quatt, eigen monteurs' },
+  quatt: { hybride: 'Hybrid Single (7 kW) en Duo (14 kW)', ae: 'Quatt All-Electric', propaan: 'Quatt Hybrid (propaan)', bodem: 'Niet vermeld', ll: 'Niet vermeld', koelen: 'Met de add-on Chill, via de radiatoren', app: 'Quatt-app', prijs: `Hybrid Single € 5.289, Duo € 7.079 (${LBL.quatt})`, garantie: '2 jaar product, 1 jaar installatie', kopen: 'Direct bij Quatt, eigen monteurs' },
   daikin: { hybride: 'Ja, naast je cv-ketel', ae: 'Lucht-waterwarmtepompen', propaan: 'Altherma 4 H (R-290)', bodem: 'Altherma 3 GEO', ll: 'Airconditioners', koelen: 'Ja', app: 'Onecta', prijs: 'Geen consumentenprijs op de eigen site', garantie: 'Tot 5 jaar na registratie (Stand By Me)', kopen: 'Via een installateur' },
   mitsubishi: { hybride: 'Ecodan hybride, All-Electric Ready', ae: 'Ecodan lucht-water', propaan: 'Ecodan monoblock (R290)', bodem: 'Niet vermeld', ll: 'Airconditioners', koelen: 'Ja, de Ecodan', app: 'MELCloud Home', prijs: 'Geen consumentenprijs op de eigen site', garantie: '3 jaar op onderdelen, via de installateur', kopen: 'Via een installateur (Comfort Coach helpt zoeken)' },
   vaillant: { hybride: 'Hybride systemen (warmtepomp met cv-ketel)', ae: 'aroTHERM plus, 3 tot 12 kW', propaan: 'aroTHERM plus (R290)', bodem: 'geoCOMPACT exclusive (R290)', ll: 'Airconditioning', koelen: 'Ja, de aroTHERM plus', app: 'myVAILLANT', prijs: `Lucht-water € 10.000 tot € 20.000 (${LBL.richt})`, garantie: '2 jaar, plus 3 jaar als de installateur die aanvraagt', kopen: 'Via een installateur' },
@@ -29,7 +29,7 @@ export const rijen = (a, b) => RIJEN.map(([k, l]) => [l, F[a][k], F[b][k]]);
 
 // Antwoordzinnen per merk voor de FAQ (zelfde feiten als hierboven).
 const PRIJS = {
-  quatt: `Quatt noemt vaste prijzen: Hybrid Single (7 kW) € 4.449 en Hybrid Duo (14 kW) € 5.399 (${LBL.quatt}).`,
+  quatt: `Quatt noemt vaste prijzen: Hybrid Single (7 kW) € 5.289 en Hybrid Duo (14 kW) € 7.079 (${LBL.quatt}; na ISDE 2026 was dat € 4.449 en € 5.399).`,
   daikin: 'Daikin noemt geen consumentenprijzen; de prijs staat in de offerte van je installateur.',
   mitsubishi: 'Mitsubishi Electric noemt geen consumentenprijzen; de prijs staat in de offerte van je installateur.',
   panasonic: 'Panasonic noemt geen consumentenprijzen; de prijs staat in de offerte van je installateur.',

@@ -1,9 +1,9 @@
 ---
-title: Vaillant hybride warmtepomp: modellen, prijs en ISDE in 2026
-seo_title: Vaillant hybride warmtepomp 2026: prijs, modellen en ISDE
+title: Vaillant hybride warmtepomp: modellen, prijs en ISDE in 2027
+seo_title: Vaillant hybride warmtepomp 2027: prijs, modellen en ISDE
 description: Vaillant hybride warmtepomp: aroTHERM plus of pro naast je cv-ketel. Wat het kost, welk vermogen past, de ISDE per model en waar je op let.
 date: 2026-12-04
-updated: 2026-12-04
+updated: 2027-01-01
 checked: 2026-12-04
 tools: /warmtepomp-keuzehulp/, /terugverdientijd-berekenen/, /isde-subsidie-berekenen/
 sources:
@@ -15,7 +15,7 @@ sources:
 - RVO: ISDE, wat wijzigt er in 2027 | https://www.rvo.nl/subsidies-financiering/isde/isde-wat-wijzigt-er-2027
 - Milieu Centraal: Hybride warmtepomp | https://www.milieucentraal.nl/energie-besparen/duurzaam-verwarmen-en-koelen/hybride-warmtepomp/
 ---
-Een Vaillant hybride warmtepomp is een aroTHERM-buitenunit die samenwerkt met je cv-ketel. Volgens Vaillant kost een hybride systeem bij je bestaande ketel **€ 6.550 tot € 12.700**, en met een nieuwe ecoTEC-ketel erbij **€ 8.550 tot € 15.700**. Daar gaat in 2026 nog ISDE af: € 2.125 voor de aroTHERM plus van 4 kW.
+Een Vaillant hybride warmtepomp is een aroTHERM-buitenunit die samenwerkt met je cv-ketel. Volgens Vaillant kost een hybride systeem bij je bestaande ketel **€ 6.550 tot € 12.700**, en met een nieuwe ecoTEC-ketel erbij **€ 8.550 tot € 15.700**. Daar gaat nog ISDE af: in 2027 € 1.755 voor de aroTHERM plus van 4 kW.
 
 > **Direct weten wat het bij jou kost?** Vraag gratis offertes aan bij installateurs in je regio, of doe eerst de [warmtepomp-keuzehulp](/warmtepomp-keuzehulp/) om te zien of hybride bij je huis past.
 
@@ -51,17 +51,17 @@ Ter vergelijking: Milieu Centraal rekent voor een gemiddelde hybride van 4 kW, a
 
 ## Hoeveel ISDE-subsidie krijg je op een Vaillant?
 
-De subsidie hangt af van het vermogen dat RVO voor jouw model rekent. Dat kan afwijken van het getal in de typenaam. Dit zijn drie aroTHERM plus-modellen uit de meldcodelijst van RVO, met de bedragen vanaf 1 januari 2026:
+De subsidie hangt af van het vermogen dat RVO voor jouw model rekent. Dat kan afwijken van het getal in de typenaam. Dit zijn drie aroTHERM plus-modellen uit de meldcodelijst van RVO, met de bedragen van 2027 en, ter vergelijking, wat je kreeg als je in 2026 kocht:
 
-| Model | Meldcode | Vermogen volgens RVO | ISDE 2026 |
-|---|---|---|---|
-| aroTHERM plus VWL 35/6 A 230V | KA17542 | 4 kW | € 2.125 |
-| aroTHERM plus VWL 35/8.1 A 230V | KA32102 | 5 kW | € 2.350 |
-| aroTHERM plus VWL 75/6 A 230V | KA16913 | 6 kW | € 2.575 |
+| Model | Meldcode | Vermogen volgens RVO | ISDE 2027 | Gekocht in 2026 |
+|---|---|---|---|---|
+| aroTHERM plus VWL 35/6 A 230V | KA17542 | 4 kW | € 1.755 | € 2.125 |
+| aroTHERM plus VWL 35/8.1 A 230V | KA32102 | 5 kW | € 1.875 | € 2.350 |
+| aroTHERM plus VWL 75/6 A 230V | KA16913 | 6 kW | € 1.995 | € 2.575 |
 
-Let op het verschil tussen de twee "35"-modellen: de nieuwere VWL 35/8.1 telt bij RVO als 5 kW en levert zo € 225 meer op. Laat je installateur de meldcode van jouw model in de offerte zetten.
+Let op het verschil tussen de twee "35"-modellen: de nieuwere VWL 35/8.1 telt bij RVO als 5 kW en levert zo € 120 meer op. Laat je installateur de meldcode van jouw model in de offerte zetten.
 
-**Koop je in 2026 of in 2027?** Vanaf 2027 gaat de ISDE voor lucht-waterwarmtepompen omlaag naar € 120 per kW, met € 250 bij A+++ en € 200 extra voor een slimme warmtepomp. Voor 4 kW is dat € 1.955 in plaats van € 2.125. Koop je uiterlijk 31 december 2026 en laat je pas in 2027 installeren, dan geldt nog het bedrag van 2026. Reken het verschil voor jouw vermogen uit met de [ISDE-rekentool 2026 vs 2027](/isde-subsidie-berekenen/).
+**Slimme sturing levert € 200 op.** In 2027 is de ISDE voor lucht-waterwarmtepompen € 120 per kW, met € 250 bij A+++ en € 200 extra voor een warmtepomp die slim kan communiceren. Voor 4 kW is dat € 1.955. Kocht je uiterlijk 31 december 2026 en laat je pas in 2027 installeren, dan geldt nog het bedrag van 2026. Reken het voor jouw vermogen uit met de [ISDE-rekentool](/isde-subsidie-berekenen/).
 
 ## Welk vermogen past bij jouw huis?
 
@@ -83,7 +83,7 @@ Vergelijk de merken één op één:
 - [Remeha of Vaillant](/vergelijken/remeha-vs-vaillant/)
 - [Vaillant of Daikin](/vergelijken/vaillant-vs-daikin/)
 
-Alle zeven hybride merken met rendement, geluid en vermogen staan naast elkaar in [de beste hybride warmtepomp van 2026](/blog/beste-hybride-warmtepomp/). Alles over het merk lees je op de pagina [Vaillant](/merken/vaillant/).
+Alle zeven hybride merken met rendement, geluid en vermogen staan naast elkaar in [de beste hybride warmtepomp van 2027](/blog/beste-hybride-warmtepomp/). Alles over het merk lees je op de pagina [Vaillant](/merken/vaillant/).
 
 ## Zo vraag je een goede offerte aan
 
@@ -91,18 +91,18 @@ Alle zeven hybride merken met rendement, geluid en vermogen staan naast elkaar i
 2. Laat de meldcode van het exacte model in de offerte zetten, zodat je weet welk ISDE-bedrag je krijgt.
 3. Vraag of de aansluitset, de regelaar, het waterzijdig inregelen en het weghalen van oude onderdelen in de prijs zitten.
 4. Vraag welk geluid de buitenunit op jouw erfgrens geeft. Zie [warmtepomp en geluid](/warmtepomp-geluid/).
-5. Wil je nog subsidie volgens 2026? Teken dan vóór 31 december 2026.
+5. Vraag of de warmtepomp slim kan communiceren (EEBus, S2 of Matter): dat levert in 2027 € 200 extra ISDE op.
 
 ## Veelgestelde vragen
 
 ### Wat kost een Vaillant hybride warmtepomp?
-Volgens Vaillant kost een hybride systeem bij je bestaande cv-ketel € 6.550 tot € 12.700. Met een nieuwe ecoTEC-ketel erbij is dat € 8.550 tot € 15.700. Daar gaat de ISDE-subsidie nog af, in 2026 € 2.125 voor een aroTHERM plus van 4 kW.
+Volgens Vaillant kost een hybride systeem bij je bestaande cv-ketel € 6.550 tot € 12.700. Met een nieuwe ecoTEC-ketel erbij is dat € 8.550 tot € 15.700. Daar gaat de ISDE-subsidie nog af, in 2027 € 1.755 voor een aroTHERM plus van 4 kW.
 
 ### Werkt een Vaillant hybride warmtepomp met mijn cv-ketel van een ander merk?
 Ja, volgens Vaillant kan dat met een hybride aansluitset. Je installateur controleert of jouw ketel geschikt is.
 
 ### Hoeveel subsidie krijg ik op een Vaillant aroTHERM plus?
-Dat hangt af van het model. In 2026 krijg je € 2.125 voor de VWL 35/6 (4 kW volgens RVO), € 2.350 voor de VWL 35/8.1 (5 kW) en € 2.575 voor de VWL 75/6 (6 kW). Vanaf 2027 wordt het minder.
+Dat hangt af van het model. In 2027 krijg je € 1.755 voor de VWL 35/6 (4 kW volgens RVO), € 1.875 voor de VWL 35/8.1 (5 kW) en € 1.995 voor de VWL 75/6 (6 kW), met slimme sturing € 200 meer. Wie in 2026 kocht, krijgt € 2.125, € 2.350 en € 2.575.
 
 ### Is de Vaillant aroTHERM plus stil?
 Vaillant noemt 27,5 dB(A) op 3 meter afstand. Vergelijk dat alleen met getallen die op dezelfde afstand gemeten zijn.

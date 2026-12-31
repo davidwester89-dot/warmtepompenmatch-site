@@ -1,9 +1,9 @@
 ---
-title: De beste hybride warmtepomp van 2026
-seo_title: Beste hybride warmtepomp 2026: vergelijking en keuzehulp
-description: Beste hybride warmtepomp 2026: 7 merken vergeleken op rendement, geluid en vermogen. Met prijs, wat erin zit, ISDE en een keuzehulp.
+title: De beste hybride warmtepomp van 2027
+seo_title: Beste hybride warmtepomp 2027: vergelijking en keuzehulp
+description: Beste hybride warmtepomp 2027: 7 merken vergeleken op rendement, geluid en vermogen. Met prijs, wat erin zit, ISDE en een keuzehulp.
 date: 2026-10-20
-updated: 2026-12-08
+updated: 2027-01-01
 checked: 2026-12-02
 image: beste-hybride-warmtepomp
 image_alt: Witte paneelradiator met thermostaatknop
@@ -11,7 +11,6 @@ tools: /warmtepomp-keuzehulp/, /vergelijken/, /terugverdientijd-berekenen/
 sources:
 - Milieu Centraal: Hybride warmtepomp | https://www.milieucentraal.nl/energie-besparen/duurzaam-verwarmen-en-koelen/hybride-warmtepomp/
 - RVO: ISDE voor een warmtepomp (woningeigenaren) | https://www.rvo.nl/subsidies-financiering/isde/woningeigenaren/warmtepomp
-- RVO: ISDE, wat wijzigt er in 2026 | https://www.rvo.nl/subsidies-financiering/isde/isde-wat-wijzigt-er-2026
 - RVO: ISDE, wat wijzigt er in 2027 | https://www.rvo.nl/subsidies-financiering/isde/isde-wat-wijzigt-er-2027
 - Daikin: Altherma H Hybride | https://www.daikin.nl/nl_nl/consument/products-and-advice/product-categories/heat-pumps/hybrid-heat-pumps/daikin-altherma-h-hybrid.html
 - Daikin: catalogus hybride | https://catalogus.daikin.nl/flipbooks/heating/02hybride/
@@ -31,19 +30,19 @@ sources:
 - Vaillant: hybride verwarmingssystemen | https://www.vaillant.nl/advies/technologie-begrijpen/hybride-verwarmingssystemen/
 - Vaillant: aroTHERM plus | https://www.vaillant.nl/producten/arothermplus/
 ---
-De beste hybride warmtepomp van 2026 is niet voor elk huis dezelfde: kies eerst het juiste vermogen (meestal 2 tot 6 kW), check of je later all-electric wilt en vergelijk daarna rendement (SCOP) en geluid op gelijke meetmethode. Een hybride van 4 kW kost gemiddeld **€ 6.200** inclusief installatie, met **€ 2.125** ISDE-subsidie in 2026 (Milieu Centraal).
+De beste hybride warmtepomp van 2027 is niet voor elk huis dezelfde: kies eerst het juiste vermogen (meestal 2 tot 6 kW), check of je later all-electric wilt en vergelijk daarna rendement (SCOP) en geluid op gelijke meetmethode. Een hybride van 4 kW kost gemiddeld **€ 6.200** inclusief installatie, met **€ 1.755** ISDE-subsidie in 2027 bij energielabel A+++ (prijs: Milieu Centraal, subsidie: RVO).
 
 > **Direct kiezen:** [doe de warmtepomp-keuzehulp](/warmtepomp-keuzehulp/) voor het type dat bij jouw woning past en vraag direct offertes aan, of [bereken je terugverdientijd](/terugverdientijd-berekenen/).
 
-## Prijs in 2026: wat zit erin en wat niet?
+## Prijs in 2027: wat zit erin en wat niet?
 
 | Wat de bron noemt | Bedrag | Bron |
 |---|---|---|
 | Hybride 4 kW bij je bestaande cv-ketel, gemiddeld | € 6.200 | Milieu Centraal, Vereniging Eigen Huis |
 | Hybride met nieuwe cv-ketel, gemiddeld | € 8.300 | Milieu Centraal |
-| ISDE-subsidie 2026, 4 kW met energielabel A+++ | € 2.125 eraf | RVO |
+| ISDE-subsidie 2027, 4 kW met energielabel A+++ | € 1.755 eraf (€ 1.955 met slimme sturing) | RVO |
 | Itho Daalderop Amber 65 | € 4.750 bruto adviesprijs, exclusief btw en installatie | Itho Daalderop |
-| Quatt Hybrid Single (7 kW) | € 4.449, inclusief basisinstallatie, na aftrek van ISDE 2026 | Quatt |
+| Quatt Hybrid Single (7 kW) | € 5.289, inclusief basisinstallatie, na aftrek van ISDE 2027 (€ 4.449 na ISDE 2026) | Quatt |
 | Remeha Elga Ace 4 kW | € 3.154 bruto lijstprijs, exclusief btw en installatie | Remeha |
 
 De fabrikantprijzen rekenen niet op dezelfde manier: de ene is inclusief installatie en na subsidie, de andere exclusief btw en installatie. Leg ze dus niet zomaar naast elkaar. De merken staan op alfabet.
@@ -58,7 +57,7 @@ De fabrikantprijzen rekenen niet op dezelfde manier: de ene is inclusief install
 | Eigen groep in de meterkast | Niet vermeld | Geen van de bronnen noemt een bedrag |
 | Beugels en montagemateriaal | Niet vermeld | Geen van de bronnen noemt een bedrag |
 | Btw | Niet vermeld | Btw-basis niet vermeld |
-| ISDE-subsidie | Nee, gaat er nog af | RVO: € 2.125 voor 4 kW met A+++ |
+| ISDE-subsidie | Nee, gaat er nog af | RVO: € 1.755 voor 4 kW met A+++ (2027) |
 
 Vraag in je offerte na wat er wel en niet in de prijs zit. Meer per vermogen staat bij [wat een hybride warmtepomp kost](/hybride-warmtepomp-kosten/).
 
@@ -105,13 +104,13 @@ Twijfel je tussen twee merken? Bekijk dan bijvoorbeeld [Quatt vs Remeha](/vergel
 
 ## Kosten en ISDE
 
-Milieu Centraal rekent voor een hybride warmtepomp van 4 kW bij je bestaande cv-ketel gemiddeld **€ 6.200**. RVO geeft in 2026 € 1.025 basisbedrag, plus € 225 per kW, plus € 200 als de warmtepomp energielabel A+++ heeft. Voor 4 kW met A+++ is dat **€ 2.125**. Hoeveel jouw model krijgt, zie je op de meldcodelijst van RVO. Prijzen met en zonder nieuwe cv-ketel, per vermogen, staan bij [wat een hybride warmtepomp kost](/hybride-warmtepomp-kosten/).
+Milieu Centraal rekent voor een hybride warmtepomp van 4 kW bij je bestaande cv-ketel gemiddeld **€ 6.200**. RVO geeft in 2027 € 1.025 basisbedrag, plus € 120 per kW, plus € 250 als de warmtepomp energielabel A+++ heeft en € 200 als hij slim kan communiceren. Voor 4 kW met A+++ is dat **€ 1.755**. Hoeveel jouw model krijgt, zie je op de meldcodelijst van RVO. Prijzen met en zonder nieuwe cv-ketel, per vermogen, staan bij [wat een hybride warmtepomp kost](/hybride-warmtepomp-kosten/).
 
-Een paar fabrikanten noemen zelf prijzen, maar niet op dezelfde manier. Die staan in de [prijstabel bovenaan](#prijs-in-2026-wat-zit-erin-en-wat-niet).
+Een paar fabrikanten noemen zelf prijzen, maar niet op dezelfde manier. Die staan in de [prijstabel bovenaan](#prijs-in-2027-wat-zit-erin-en-wat-niet).
 
-Milieu Centraal rekent voor een hybride op zo'n **€ 600 per jaar** besparing, met € 1,37 per m³ gas en 21 cent per kWh. Wij rekenen daarmee uit: (6.200 − 2.125) / 600 = **6,8 jaar** (onze rekensom), zonder subsidie **10,3 jaar** (onze rekensom). De rekenhulp rekent zonder afronding en komt op 6,9 jaar. Reken je eigen situatie na met de [terugverdientijd-calculator](/terugverdientijd-berekenen/) en lees meer over [warmtepomp kosten](/warmtepomp-kosten/).
+Milieu Centraal rekent voor een hybride op zo'n **€ 600 per jaar** besparing, met € 1,37 per m³ gas en 21 cent per kWh. Wij rekenen daarmee uit: (6.200 − 1.755) / 600 = **7,4 jaar** (onze rekensom), zonder subsidie **10,3 jaar** (onze rekensom). De rekenhulp rekent zonder afronding en komt op 7,5 jaar. Reken je eigen situatie na met de [terugverdientijd-calculator](/terugverdientijd-berekenen/) en lees meer over [warmtepomp kosten](/warmtepomp-kosten/).
 
-Wordt je warmtepomp pas in 2027 geplaatst? Dan verlaagt RVO de subsidie naar € 120 per kW (definitief sinds 27 november 2026), met € 250 extra bij A+++ en € 200 extra voor een slimme warmtepomp. Voor 4 kW met A+++ en slimme aansturing is dat, met het basisbedrag van € 1.025, € 1.955. Koop je uiterlijk 31 december 2026, dan krijg je nog € 225 per kW. Bewaar je getekende offerte of opdrachtbevestiging. Alles over de regels lees je bij [ISDE-subsidie warmtepomp 2026](/isde-subsidie-warmtepomp-2026/).
+Voor 4 kW met A+++ en slimme aansturing is het in 2027 € 1.955. Kocht je uiterlijk 31 december 2026, dan krijg je nog € 225 per kW (€ 2.125 voor 4 kW), ook als de warmtepomp pas in 2027 wordt geplaatst. Bewaar je getekende offerte of opdrachtbevestiging. Alles over de regels lees je bij [ISDE-subsidie warmtepomp 2027](/isde-subsidie-warmtepomp-2026/).
 
 ## Offertes vergelijken
 
@@ -131,8 +130,8 @@ Er is geen beste voor iedereen. De juiste keuze hangt af van het vermogen dat je
 ### Kan ik mijn huidige cv-ketel houden?
 Meestal wel. Veel hybride warmtepompen werken met je bestaande ketel. Sommige sets, zoals de Daikin Altherma H Hybride, horen bij een eigen ketel.
 
-### Wat kost een hybride warmtepomp in 2026 na subsidie?
-Milieu Centraal rekent voor een hybride van 4 kW bij je bestaande cv-ketel gemiddeld € 6.200 inclusief plaatsen. Na € 2.125 ISDE-subsidie (bij energielabel A+++) betaal je netto ongeveer € 4.075.
+### Wat kost een hybride warmtepomp in 2027 na subsidie?
+Milieu Centraal rekent voor een hybride van 4 kW bij je bestaande cv-ketel gemiddeld € 6.200 inclusief plaatsen. Na € 1.755 ISDE-subsidie (2027, bij energielabel A+++) betaal je netto ongeveer € 4.445.
 
 ### Welk vermogen hybride warmtepomp heb ik nodig?
 Volgens Milieu Centraal is 2 tot 6 kW gebruikelijk; 4 kW past meestal bij een tussenwoning, hoekwoning of kleine 2-onder-1-kapwoning. Wil je later volledig elektrisch verwarmen, kies dan direct een all-electric-ready vermogen.

@@ -20,14 +20,14 @@ test('ISDE 2026: € 1.025 + € 225/kW + € 200 bij A+++, minimaal € 500 (RV
 test('rekenvoorbeelden Milieu Centraal: besparing ~€ 600 (hybride) en ~€ 1.000 (all-electric)', () => {
   const h = bereken({ type: 'hybride', gas: 1360 });
   assert.equal(h.m3, 680); assert.equal(h.kwh, 1615); assert.ok(Math.abs(h.besparing - 600) <= 30, String(h.besparing));
-  assert.equal(h.netto, 4075); assert.ok(h.jaren > 6 && h.jaren < 7.5);
+  assert.equal(h.netto, 4445); assert.ok(h.jaren > 7 && h.jaren < 8); // ISDE 2027 (1-1-2027): € 1.755
   // Prijzen van Milieu Centraal (2026-2040): € 1,37/m³ gas, € 0,21/kWh (gecontroleerd 20-10-2026).
   assert.equal(GASPRIJS, 1.37); assert.equal(STROOMPRIJS, 0.21);
-  assert.equal(h.besparing, 592); assert.equal(h.jaren, 6.9);
+  assert.equal(h.besparing, 592); assert.equal(h.jaren, 7.5); // ISDE 2027
   const ae = bereken({ type: 'allelectric', gas: 950 });
   assert.equal(ae.kwh, 3150); assert.ok(Math.abs(ae.besparing - 1000) <= 40, String(ae.besparing));
   assert.ok(ae.jaren > 8 && ae.jaren < 10);
-  assert.equal(ae.besparing, 1000); assert.equal(ae.jaren, 9);
+  assert.equal(ae.besparing, 1000); assert.equal(ae.jaren, 9.8); // ISDE 2027
   assert.equal(jaarTekst(9), '9,0 jaar'); assert.equal(jaarTekst(6.9), '6,9 jaar');
   assert.equal(bereken({ type: 'luchtlucht' }), null);
   assert.equal(bereken({ type: 'hybride', gas: 0 }).jaren, null);
@@ -92,8 +92,8 @@ test('partnerlinks leeg; gevuld = sponsored nofollow, geen zichtbaar label; nooi
 });
 
 test('typen: kosten en subsidie volgens Milieu Centraal', () => {
-  assert.equal(TYPES.hybride.kosten, 6200); assert.equal(TYPES.hybride.subsidie, 2125);
-  assert.equal(TYPES.allelectric.kosten, 12000); assert.equal(TYPES.allelectric.subsidie, 3025);
+  assert.equal(TYPES.hybride.kosten, 6200); assert.equal(TYPES.hybride.subsidie, 1755); assert.equal(TYPES.hybride.subsidie2026, 2125);
+  assert.equal(TYPES.allelectric.kosten, 12000); assert.equal(TYPES.allelectric.subsidie, 2235); assert.equal(TYPES.allelectric.subsidie2026, 3025);
   assert.equal(TYPES.bodem.kosten, 30000); assert.equal(TYPES.luchtlucht.subsidie, 0);
 });
 

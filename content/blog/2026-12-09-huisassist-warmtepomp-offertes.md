@@ -3,7 +3,7 @@ title: Warmtepompoffertes aanvragen via Huisassist: zo werkt het
 seo_title: Huisassist: warmtepompoffertes aanvragen, zo werkt het
 description: Warmtepompoffertes aanvragen via Huisassist: hoe het werkt, wat het kost, wat je invult en hoe je de offertes daarna goed vergelijkt.
 date: 2026-12-09
-updated: 2026-12-09
+updated: 2027-01-01
 checked: 2026-12-09
 howto: Hoe werkt Huisassist?
 tools: /warmtepomp-keuzehulp/, /terugverdientijd-berekenen/
@@ -51,7 +51,7 @@ Een paar vragen die je elke installateur stelt:
 
 ## Subsidie
 
-Voor een warmtepomp krijg je ISDE-subsidie. Je vraagt die aan na de installatie, maar de installateur moet wel een warmtepomp plaatsen die op de meldcodelijst staat. Koop je nog in 2026, dan geldt het hogere bedrag van dit jaar. Zie [ISDE-subsidie voor een warmtepomp](/isde-subsidie-warmtepomp-2026/).
+Voor een warmtepomp krijg je ISDE-subsidie. Je vraagt die aan na de installatie, maar de installateur moet wel een warmtepomp plaatsen die op de meldcodelijst staat. Sinds 2027 krijg je voor een lucht-waterwarmtepomp € 120 per kW, plus € 200 als hij slim kan communiceren. Zie [ISDE-subsidie voor een warmtepomp](/isde-subsidie-warmtepomp-2026/).
 
 Ga je ook isoleren? Combineer je isolatie met een warmtepomp, dan kan de subsidie voor de isolatie verdubbelen.
 

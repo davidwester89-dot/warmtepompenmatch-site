@@ -49,6 +49,6 @@ test('traffic: klikpagina\'s linken naar de kostengids en meten de keuzehulp-sta
   assert.ok(sm.includes(`<loc>https://warmtepompenmatch.nl/vergelijken/</loc><lastmod>${revisieDatum('/vergelijken/', '2026-11-03')}</lastmod>`));
   assert.ok(sm.includes(`<loc>https://warmtepompenmatch.nl/warmtepomp-keuzehulp/</loc><lastmod>${revisieDatum('/warmtepomp-keuzehulp/', '2026-11-30')}</lastmod>`));
   assert.ok(sm.includes(`<loc>https://warmtepompenmatch.nl/hybride-warmtepomp-kosten/</loc><lastmod>${revisieDatum('/hybride-warmtepomp-kosten/')}</lastmod>`));
-  assert.match(lees('/hybride-warmtepomp-kosten/'), /<title>Hybride warmtepomp kosten 2026: prijs en installatie<\/title>/);
+  assert.match(lees('/hybride-warmtepomp-kosten/'), /<title>Hybride warmtepomp kosten 2027: prijs en installatie<\/title>/ /* ISDE 2027 1-1 */);
   assert.deepEqual(ranglijst(), ['daikin', 'nefitbosch', 'vaillant', 'mitsubishi', 'itho', 'panasonic', 'quatt', 'remeha']);
 });

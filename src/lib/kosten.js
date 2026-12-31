@@ -1,4 +1,4 @@
-// Kosten, subsidie en besparing. Gemiddelden van Milieu Centraal en de ISDE-bedragen van RVO voor 2026.
+// Kosten, subsidie en besparing. Gemiddelden van Milieu Centraal en de ISDE-bedragen van RVO voor 2027 (jaarwissel 1-1-2027; 2026 alleen nog voor wie in 2026 kocht).
 // Puur (ook in de browser gebruikt door de keuzehulp en de rekenhulp). Partnerlinks spelen hier geen rol.
 export const BRON = {
   mcHybride: { naam: 'Milieu Centraal: hybride warmtepomp', url: 'https://www.milieucentraal.nl/energie-besparen/duurzaam-verwarmen-en-koelen/hybride-warmtepomp/' },
@@ -21,14 +21,20 @@ export function isde2026(kw, aPlus3 = true) {
   const k = Math.max(0, Number(kw) || 0);
   return Math.max(500, Math.round(1025 + 225 * k + (aPlus3 ? 200 : 0)));
 }
+/** ISDE 2027, eerste lucht-waterwarmtepomp: € 1.025 + € 120 per kW + € 250 bij A+++ + € 200 bij slimme sturing (EEBus, S2, Matter). */
+export function isde2027(kw, aPlus3 = true, slim = false) {
+  const k = Math.max(0, Number(kw) || 0);
+  return Math.max(500, Math.round(1025 + 120 * k + (aPlus3 ? 250 : 0) + (slim ? 200 : 0)));
+}
 
-// Typen. kosten = gemiddelde investering incl. installatie (Milieu Centraal), subsidie = voorbeeld Milieu Centraal.
+// Typen. kosten = gemiddelde investering incl. installatie (Milieu Centraal). subsidie = ISDE 2027 met A+++, zonder slimme sturing
+// (lucht-water: € 1.025 + € 120/kW + € 250; bodem ongewijzigd t.o.v. 2026). subsidie2026 = het oude voorbeeld van Milieu Centraal (ISDE 2026).
 // gasDeel = deel van het gasverbruik dat wegvalt; kwhPerM3 = extra stroom per bespaarde m³ (uit hetzelfde rekenvoorbeeld).
 export const TYPES = {
-  hybride: { naam: 'Hybride warmtepomp', kort: 'Naast je cv-ketel, 4 kW', kosten: 6200, subsidie: 2125, kw: 4, gasDeel: 0.5, kwhPerM3: 2.375, vastrecht: false, bron: 'mcHybride' },
-  allelectric: { naam: 'All-electric warmtepomp', kort: 'Lucht-water met buitenunit, 8 kW', kosten: 12000, subsidie: 3025, kw: 8, gasDeel: 1, kwhPerM3: 3.316, vastrecht: true, bron: 'mcVolledig' },
-  bodem: { naam: 'Bodemwarmtepomp', kort: 'Grond-water, 8 kW', kosten: 30000, subsidie: 4425, kw: 8, gasDeel: 1, kwhPerM3: 3.316, vastrecht: true, bron: 'mcVolledig' },
-  luchtlucht: { naam: 'Lucht-luchtwarmtepomp', kort: 'Single-split airco als bijverwarming', kosten: 2500, subsidie: 0, kw: null, gasDeel: null, kwhPerM3: null, vastrecht: false, bron: 'mcTypes' },
+  hybride: { naam: 'Hybride warmtepomp', kort: 'Naast je cv-ketel, 4 kW', kosten: 6200, subsidie: 1755, subsidie2026: 2125, kw: 4, gasDeel: 0.5, kwhPerM3: 2.375, vastrecht: false, bron: 'mcHybride' },
+  allelectric: { naam: 'All-electric warmtepomp', kort: 'Lucht-water met buitenunit, 8 kW', kosten: 12000, subsidie: 2235, subsidie2026: 3025, kw: 8, gasDeel: 1, kwhPerM3: 3.316, vastrecht: true, bron: 'mcVolledig' },
+  bodem: { naam: 'Bodemwarmtepomp', kort: 'Grond-water, 8 kW', kosten: 30000, subsidie: 4425, subsidie2026: 4425, kw: 8, gasDeel: 1, kwhPerM3: 3.316, vastrecht: true, bron: 'mcVolledig' },
+  luchtlucht: { naam: 'Lucht-luchtwarmtepomp', kort: 'Single-split airco als bijverwarming', kosten: 2500, subsidie: 0, subsidie2026: 0, kw: null, gasDeel: null, kwhPerM3: null, vastrecht: false, bron: 'mcTypes' },
 };
 
 /** Besparing per jaar en terugverdientijd. */
