@@ -98,6 +98,7 @@ export const ECTA = {
     '/blog/lg-warmtepomp/': OFFERTE, // merken 27-12 ('lg warmtepomp' en 'lg therma v' >100)
     '/blog/hoe-groot-is-een-warmtepomp/': OFFERTE, // maten 27-12 ('hoe groot is een warmtepomp', 'afmeting warmtepomp buitenunit' >100)
     '/blog/weheat-warmtepomp/': OFFERTE, // nachtrun 27-12 ('weheat warmtepomp' >1000 Easy, GSC 'weheat vs vaillant/quatt' pos 18-26 zonder eigen pagina)
+    '/blog/bodemwarmtepomp-kosten/': OFFERTE, // blogs top 4 1-1 (GSC 'bodem warmtepomp prijs' pos 93,8 + 'kosten warmtepomp bodem' 93,2, geen eigen pagina)
     '/blog/stilste-warmtepomp/': OFFERTE, // blogs top 4 29-12 ('stilste warmtepomp' >100 Easy, GSC pos 5,2 op /merken/ zonder eigen pagina)
     '/blog/warmtepomp-onderhoud-kosten/': OFFERTE, // blogs top 4 25-12 ('warmtepomp onderhoud kosten', geen eigen pagina)
     '/blog/beste-all-electric-warmtepomp/': OFFERTE, // zoekronde 21-12 (GSC: 'beste all electric warmtepomp (2026)', 'beste all-electric ready warmtepomp' ~100 vert./90d zonder eigen pagina)

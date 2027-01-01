@@ -52,7 +52,7 @@ Wil je alleen je warme water met een warmtepomp maken? Dan is een warmtepompboil
 Een bodemwarmtepomp haalt warmte uit de grond. Daarvoor boort een gecertificeerde bronboorder een gesloten circuit de grond in. Milieu Centraal noemt als voorbeeld 80 meter diep, Nefit Bosch spreekt van 100 à 200 meter.
 
 - **Geen buitenunit:** bovengronds staat er niets en je hoort buiten niets.
-- **Kosten:** gemiddeld zo'n € 30.000, met ongeveer € 4.425 ISDE voor 6 kW.
+- **Kosten:** gemiddeld zo'n € 30.000, met ongeveer € 4.425 ISDE voor 6 kW. Waar dat bedrag in zit, lees je bij [bodemwarmtepomp kosten](/blog/bodemwarmtepomp-kosten/).
 - **Voorwaarden:** een goed geïsoleerd huis en ruimte in de tuin voor de boring.
 - **Extra:** het rendement ligt hoger dan bij een lucht-waterwarmtepomp, en in de zomer kun je ermee koelen.
 

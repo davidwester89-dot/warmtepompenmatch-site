@@ -71,6 +71,7 @@ cards={
  'blog-hoe-groot-is-een-warmtepomp':('Hoe groot is een warmtepomp?','Afmetingen van elf merken'),
  'blog-weheat-warmtepomp':('Weheat warmtepomp','Prijs, modellen, ISDE en geluid'),
  'blog-stilste-warmtepomp':('Stilste warmtepomp','Geluid per merk in dB'),
+ 'blog-bodemwarmtepomp-kosten':('Bodemwarmtepomp kosten','Prijs, boring en ISDE 2027'),
  'blog-warmtepomp-onderhoud-kosten':('Warmtepomp onderhoud','Kosten per type en wat je zelf doet'),
  'blog-beste-all-electric-warmtepomp':('Beste all-electric warmtepomp','8 merken, lijstprijzen en ISDE'),
  'blog-warmtepomp-zonder-buitenunit':('Warmtepomp zonder buitenunit','Vier opties, kosten en ISDE 2026'),
