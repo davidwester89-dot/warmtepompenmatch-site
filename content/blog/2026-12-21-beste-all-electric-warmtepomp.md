@@ -70,9 +70,9 @@ Een paar fabrikanten publiceren een prijslijst. Dit zijn bruto adviesprijzen, zo
 
 | Model | Lijstprijs excl. btw | Incl. btw | ISDE 2027 | Gekocht in 2026 |
 |---|---|---|---|---|
-| Itho Daalderop Amber 65 | € 4.750 | € 5.748 | € 1.755 | € 2.125 |
-| Itho Daalderop Amber 95 | € 5.450 | € 6.595 | € 1.995 | € 2.575 |
-| Itho Daalderop Amber 120 | € 6.450 | € 7.805 | € 2.235 | € 3.025 |
+| Itho Daalderop Amber 65 | € 4.991 | € 6.039 | € 1.755 | € 2.125 |
+| Itho Daalderop Amber 95 | € 5.726 | € 6.928 | € 1.995 | € 2.575 |
+| Itho Daalderop Amber 120 | € 6.777 | € 8.200 | € 2.235 | € 3.025 |
 | Nefit Bosch Compress 5800i AW 10 Tower | € 14.117 | € 17.082 | € 2.355 | € 3.250 |
 | Remeha Mercuria Ace E 4,5 kW (lijst 2026) | € 4.364 | € 5.280 | € 1.875 | € 2.350 |
 | Remeha Mercuria Ace E 8 kW (lijst 2026) | € 5.424 | € 6.563 | € 1.995 | € 2.575 |

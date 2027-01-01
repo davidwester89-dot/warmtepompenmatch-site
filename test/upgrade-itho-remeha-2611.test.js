@@ -27,33 +27,33 @@ const IT = '/merken/itho-daalderop/'; const RM = '/merken/remeha/';
 
 test('upgrade: title en meta', () => {
   const it = lees(IT); const rm = lees(RM);
-  assert.equal(title(it), 'Itho Daalderop warmtepomp 2026: prijslijst en checklist', 'Itho-title met prijslijst (verbeterplan 6-12)');
+  assert.equal(title(it), 'Itho Daalderop warmtepomp prijs 2027: Amber 65, 95, 120', 'Itho-title op zoekvraag prijs (nachtrun 1-1-2027)');
   assert.ok(title(it).length <= 60);
   assert.equal(title(rm), 'Remeha warmtepomp prijslijst 2027: vanaf € 3.154 excl. btw' /* jaarwissel 31-12 */);
   assert.ok(title(rm).length <= 60);
   for (const h of [it, rm]) assert.ok(meta(h, 'description').length <= 155, meta(h, 'description'));
-  assert.match(meta(it, 'description'), /^Itho Daalderop prijslijst 2026: .*€ 4\.750 tot € 6\.450/);
+  assert.match(meta(it, 'description'), /^Itho Daalderop warmtepomp prijs 2027: .*€ 4\.991.*€ 6\.777/);
   assert.match(meta(rm, 'description'), /^Remeha prijslijst 2027: /);
 });
 
 test('upgrade: prijs-H2 met alleen bronbedragen en bron', () => {
   const it = lees(IT); const rm = lees(RM);
-  assert.match(it, /<h2 id="prijslijst">Itho Daalderop prijslijst 2026<\/h2>[\s\S]*€ 4\.750[\s\S]*€ 5\.450[\s\S]*€ 6\.450[\s\S]*Prijslijst%20IDNL_WEB\.pdf/);
+  assert.match(it, /<h2 id="prijslijst">Itho Daalderop prijslijst 2027<\/h2>[\s\S]*€ 4\.991[\s\S]*€ 5\.726[\s\S]*€ 6\.777[\s\S]*Prijslijst%20IDNL_WEB\.pdf/);
   assert.match(rm, /<h2 id="prijslijst">Remeha prijslijst 2027<\/h2>[\s\S]*€ 3\.154[\s\S]*€ 4\.038[\s\S]*€ 4\.834[\s\S]*€ 5\.477[\s\S]*Confida 10 met buitendeel Confida MB 400-4 \(propaan\), 4 kW[\s\S]*€ 4\.010[\s\S]*product-prijslijst/);
   // Geen andere eurobedragen in de prijsblokken dan die uit de prijslijsten plus de bestaande Milieu Centraal-gemiddelden.
   const blok = (h, kop) => h.slice(h.indexOf(kop), h.indexOf('<h2>Checklist'));
   const bedr = (s) => [...new Set([...s.matchAll(/€ [\d.]+/g)].map((m) => m[0]))].sort();
-  assert.deepEqual(bedr(blok(it, '<h2 id="prijslijst">Itho Daalderop prijslijst 2026')), ['€ 12.000', '€ 4.750', '€ 5.450', '€ 6.200', '€ 6.450'].sort());
+  assert.deepEqual(bedr(blok(it, '<h2 id="prijslijst">Itho Daalderop prijslijst 2027')), ['€ 12.000', '€ 6.200', '€ 4.991', '€ 5.726', '€ 6.777', '€ 6.039', '€ 6.928', '€ 8.200', '€ 1.755', '€ 1.995', '€ 2.235', '€ 4.284', '€ 4.933', '€ 5.965', '€ 1.740', '€ 2.066', '€ 183', '€ 4.996', '€ 7.441', '€ 10.084'].sort());
   assert.deepEqual(bedr(blok(rm, '<h2 id="prijslijst">Remeha prijslijst 2027')), ['€ 12.000', '€ 3.154', '€ 4.010', '€ 4.038', '€ 4.834', '€ 5.477', '€ 6.200'].sort());
-  assert.match(it, /Bedragen gecontroleerd op 19 november 2026/);
+  assert.match(it, /Bedragen gecontroleerd op 1 januari 2027/);
   assert.match(rm, /Bedragen gecontroleerd op 31 december 2026/); // prijslijst 2027
 });
 
 test('upgrade: Amber 120 in het modelblok, propaanblok Remeha, FAQ + FAQPage', () => {
   const it = lees(IT); const rm = lees(RM);
-  assert.match(it, /<h2>Modellen<\/h2>[\s\S]*<th scope="row">Amber 120<\/th>[\s\S]*11,9 kW[\s\S]*<h2 id="prijslijst">Itho Daalderop prijslijst 2026/);
+  assert.match(it, /<h2 id="prijslijst">Itho Daalderop prijslijst 2027[\s\S]*<h2>Modellen<\/h2>[\s\S]*<th scope="row">Amber 120<\/th>[\s\S]*11,9 kW/);
   assert.match(rm, /<h2>Remeha warmtepomp met propaan<\/h2>[\s\S]*Confida 10 en de Confida 40[\s\S]*R32, niet met propaan/);
-  for (const [h, n] of [[it, 3], [rm, 3]]) {
+  for (const [h, n] of [[it, 4], [rm, 3]]) {
     assert.match(h, /"@type":"FAQPage"/);
     assert.equal((h.match(/<details><summary>/g) || []).length, n);
   }
