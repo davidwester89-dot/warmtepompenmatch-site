@@ -1,9 +1,9 @@
 ---
 title: Intergas warmtepomp: prijs van de Xtend en Xceed
 seo_title: Intergas warmtepomp: prijs Xtend, Xtend Eco en Xceed
-description: Wat kost een Intergas warmtepomp? Prijzen van de Xtend, Xtend Eco en Xceed inclusief installatie, met ISDE 2026 en 2027, geluid, maten en garantie.
+description: Wat kost een Intergas warmtepomp? Prijzen van de Xtend, Xtend Eco en Xceed inclusief installatie, met ISDE 2027, geluid, maten en garantie.
 date: 2026-12-27
-updated: 2026-12-27
+updated: 2027-01-01
 checked: 2026-12-27
 tools: /warmtepomp-keuzehulp/, /warmtepomp-offerte-check/, /isde-subsidie-berekenen/
 sources:
@@ -18,7 +18,7 @@ sources:
 - RVO: meldcode KA30174 Xceed 8 | https://www.rvo.nl/meldcodes-warmtepompen/ka30174-intergas-xceed-8
 - RVO: meldcode KA30172 Xceed 12 | https://www.rvo.nl/meldcodes-warmtepompen/ka30172-intergas-xceed-12
 ---
-Een hybride Intergas warmtepomp kost bij landelijke aanbieders **€ 5.975 tot € 7.769** inclusief btw en standaard installatie. Na de ISDE van 2026 blijft daar **€ 4.050 tot € 5.525** van over. Wil je helemaal van het gas af, dan kom je uit bij de Xceed: **€ 11.115 tot € 12.520** vóór subsidie.
+Een hybride Intergas warmtepomp kost bij landelijke aanbieders **€ 5.975 tot € 7.769** inclusief btw en standaard installatie. Na de ISDE van 2027 blijft daar **€ 4.470 tot € 5.895** van over. Wil je helemaal van het gas af, dan kom je uit bij de Xceed: **€ 11.115 tot € 12.520** vóór subsidie.
 
 > **Weet je al welk type je nodig hebt?** Doe de [warmtepomp-keuzehulp](/warmtepomp-keuzehulp/). Na zes vragen zie je of hybride of all-electric bij je huis past.
 
@@ -26,29 +26,29 @@ Een hybride Intergas warmtepomp kost bij landelijke aanbieders **€ 5.975 tot �
 
 Deze prijzen golden eind augustus 2026, inclusief btw en standaard installatie:
 
-| Model | Type | Prijs vóór ISDE | Na ISDE 2026 |
+| Model | Type | Prijs vóór ISDE | Na ISDE 2027 |
 |---|---|---|---|
-| Xtend 5 | Hybride | € 5.975 tot € 6.550 | € 4.050 tot € 4.625 |
-| Xtend Eco 5 | Hybride | € 6.269 tot € 7.650 | € 4.144 tot € 5.525 |
-| Xtend Eco 7 | Hybride | € 7.574 tot € 7.769 | € 4.999 tot € 5.194 |
-| Xceed 6 | All-electric | € 11.115 | € 8.765 |
-| Xceed 8 | All-electric | € 11.835 | € 8.810 |
-| Xceed 12 | All-electric | € 12.520 | € 9.270 |
+| Xtend 5 | Hybride | € 5.975 tot € 6.550 | € 4.470 tot € 5.045 |
+| Xtend Eco 5 | Hybride | € 6.269 tot € 7.650 | € 4.514 tot € 5.895 |
+| Xtend Eco 7 | Hybride | € 7.574 tot € 7.769 | € 5.579 tot € 5.774 |
+| Xceed 6 | All-electric | € 11.115 | € 9.240 |
+| Xceed 8 | All-electric | € 11.835 | € 9.600 |
+| Xceed 12 | All-electric | € 12.520 | € 10.165 |
 
-Voor de Xceed vonden we één landelijke prijs. Vraag daarom altijd meerdere offertes aan. Let bij all-electric op de boiler en het aanpassen van radiatoren, want die zitten niet altijd in de standaard installatie. Met de [offertecheck](/warmtepomp-offerte-check/) zie je welke posten ontbreken.
+De bedragen na ISDE zijn onze rekensom met de ISDE van 2027 uit de tabel hieronder, zonder de bonus voor slimme sturing. Voor de Xceed vonden we één landelijke prijs. Vraag daarom altijd meerdere offertes aan. Let bij all-electric op de boiler en het aanpassen van radiatoren, want die zitten niet altijd in de standaard installatie. Met de [offertecheck](/warmtepomp-offerte-check/) zie je welke posten ontbreken.
 
 ## Hoeveel ISDE krijg je op een Intergas?
 
-| Model | Meldcode | ISDE 2026 | ISDE 2027 |
+| Model | Meldcode | ISDE 2027 | Gekocht in 2026 |
 |---|---|---|---|
-| Xtend 5 | KA22154 | € 1.925 | € 1.505 |
-| Xtend Eco 5 | KA31212 | € 2.125 | € 1.755 |
-| Xtend Eco 7 | KA32026 | € 2.575 | € 1.995 |
-| Xceed 6 | KA30173 | € 2.350 | € 1.875 |
-| Xceed 8 | KA30174 | € 3.025 | € 2.235 |
-| Xceed 12 | KA30172 | € 3.250 | € 2.355 |
+| Xtend 5 | KA22154 | € 1.505 | € 1.925 |
+| Xtend Eco 5 | KA31212 | € 1.755 | € 2.125 |
+| Xtend Eco 7 | KA32026 | € 1.995 | € 2.575 |
+| Xceed 6 | KA30173 | € 1.875 | € 2.350 |
+| Xceed 8 | KA30174 | € 2.235 | € 3.025 |
+| Xceed 12 | KA30172 | € 2.355 | € 3.250 |
 
-Teken je uiterlijk 31 december 2026, dan houd je het bedrag van 2026, ook als de installatie in 2027 is. Reken je situatie na met de [ISDE-rekentool](/isde-subsidie-berekenen/).
+Kan de warmtepomp slim communiceren (EEBus, S2 of Matter), dan krijg je in 2027 € 200 extra. Tekende je uiterlijk 31 december 2026, dan houd je het bedrag van 2026, ook als de installatie in 2027 is. Reken je situatie na met de [ISDE-rekentool](/isde-subsidie-berekenen/).
 
 ## Xtend, Xtend Eco of Xceed?
 
@@ -82,11 +82,11 @@ Heb je al een Intergas-ketel en een vaste installateur, dan is de Xtend een logi
 
 ### Wat kost een Intergas Xtend warmtepomp?
 
-Een Intergas Xtend 5 kost € 5.975 tot € 6.550 inclusief btw en standaard installatie. Na de ISDE van 2026 betaal je € 4.050 tot € 4.625. Teken je pas in 2027, dan is de subsidie € 420 lager.
+Een Intergas Xtend 5 kost € 5.975 tot € 6.550 inclusief btw en standaard installatie. Na de ISDE van 2027 betaal je € 4.470 tot € 5.045. Wie in 2026 tekende, krijgt € 420 meer subsidie.
 
 ### Wat is het verschil tussen de Xtend en de Xtend Eco?
 
-De Xtend Eco is de nieuwere versie op propaan (R290) en is er in 5 en 7 kW. De subsidie is ook hoger: € 2.125 voor de Eco 5, tegen € 1.925 voor de gewone Xtend 5.
+De Xtend Eco is de nieuwere versie op propaan (R290) en is er in 5 en 7 kW. De subsidie is ook hoger: in 2027 € 1.755 voor de Eco 5, tegen € 1.505 voor de gewone Xtend 5.
 
 ### Kan een Intergas warmtepomp koelen?
 

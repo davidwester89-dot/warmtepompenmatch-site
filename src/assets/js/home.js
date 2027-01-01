@@ -35,7 +35,7 @@ function uitslag() {
   const knop = cat && ROUTING[cat] ? `<a class="btn" href="${BASE}/offerte/?m=${cat}" data-lead="${cat}" data-pos="home_keuzehulp">Ontvang offerte</a>` : '';
   kh.innerHTML = `<div class="hq-in"><p class="hero-q-step">Dit past bij jouw huis</p><h2 tabindex="-1">${r.naam}</h2><p class="hq-netto">${geld(c.netto)}</p><p class="intro">${c.subsidie ? 'gemiddeld, na subsidie en inclusief installatie' : 'gemiddeld, inclusief installatie'}</p>`
     + `<p class="actions">${knop}<a class="meer" href="${volledig}">Bekijk het volledige advies</a></p>`
-    + `<dl class="hq-cijfers"><div><dt>ISDE-subsidie 2026</dt><dd>${c.subsidie ? geld(c.subsidie) : 'Geen'}</dd></div><div><dt>Besparing per jaar</dt><dd>${geld(c.besparing)}</dd></div><div><dt>Terugverdiend in</dt><dd>${jaarTekst(c.jaren)}</dd></div></dl>`
+    + `<dl class="hq-cijfers"><div><dt>ISDE-subsidie 2027</dt><dd>${c.subsidie ? geld(c.subsidie) : 'Geen'}</dd></div><div><dt>Besparing per jaar</dt><dd>${geld(c.besparing)}</dd></div><div><dt>Terugverdiend in</dt><dd>${jaarTekst(c.jaren)}</dd></div></dl>`
     + `<div class="hq-waarom">${r.notes.map((n) => `<p>${n}</p>`).join('')}</div>`
     + `<p class="hq-kop">Merken met dit type</p><div class="hq-merken">${r.merken.slice(0, 4).map((id) => `<a href="${BASE}/merken/${MERKEN[id].slug}/">${logoImg(id, { maat: 'sm', base: BASE })}</a>`).join('')}</div>`
     + '<div class="hq-onder"><button type="button" class="linkbtn" data-terug>Vorige vraag</button><button type="button" class="linkbtn" data-opnieuw>Opnieuw beginnen</button></div></div>';

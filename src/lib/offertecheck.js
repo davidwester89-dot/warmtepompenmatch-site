@@ -1,5 +1,5 @@
 // Offertecheck warmtepomp (5-12-2026). Puur: draait in de browser en in de tests. Geen opslag, geen netwerk.
-// Prijzen: prijsstudie per merk 2027 (/blog/warmtepomp-prijzen-per-merk-2027/, lijstprijzen 2026 excl. btw, ISDE uit RVO-meldcodes)
+// Prijzen: prijsstudie per merk 2027 (/blog/warmtepomp-prijzen-per-merk-2027/, lijstprijzen excl. btw; Nefit Bosch prijspeil 1-1-2027, Mercuria Ace uit de Remeha-lijst 2026), ISDE uit RVO-meldcodes
 // en de gemiddelden van Milieu Centraal in ./kosten.js (TYPES). De AI vult hooguit velden in; het oordeel komt altijd uit deze code.
 import { TYPES, isdeLw } from './kosten.js';
 
@@ -18,10 +18,10 @@ export const MODELLEN = [
   ['Itho Daalderop', 'Amber 65', 'beide', 4750, 2125, 1755, /amber\s*65/i],
   ['Itho Daalderop', 'Amber 95', 'beide', 5450, 2575, 1995, /amber\s*95/i],
   ['Itho Daalderop', 'Amber 120', 'beide', 6450, 3025, 2235, /amber\s*120/i],
-  ['Nefit Bosch', 'Compress 5800i AW 4 hybride', 'hybride', 7644, 2125, 1755, /5800i?\s*aw\s*4\b/i],
-  ['Nefit Bosch', 'Compress 5800i AW 5 hybride', 'hybride', 8084, 2375, 1745, /5800i?\s*aw\s*5\b/i],
-  ['Nefit Bosch', 'Compress 5800i AW 7 hybride', 'hybride', 8523, 2375, 1745, /5800i?\s*aw\s*7\b/i],
-  ['Nefit Bosch', 'Compress 5800i AW 10 Tower', 'allelectric', 13833, 3250, 2355, /5800i?\s*aw\s*10/i],
+  ['Nefit Bosch', 'Compress 5800i AW 4 hybride', 'hybride', 7796, 2125, 1755, /5800i?\s*aw\s*4\b/i],
+  ['Nefit Bosch', 'Compress 5800i AW 5 hybride', 'hybride', 8245, 2375, 1745, /5800i?\s*aw\s*5\b/i],
+  ['Nefit Bosch', 'Compress 5800i AW 7 hybride', 'hybride', 8693, 2375, 1745, /5800i?\s*aw\s*7\b/i],
+  ['Nefit Bosch', 'Compress 5800i AW 10 Tower', 'allelectric', 14117, 3250, 2355, /5800i?\s*aw\s*10/i],
 ].map(([merk, model, type, excl, isde26, isde27, re]) => ({ merk, model, type, excl, incl: Math.round(excl * BTW), isde26, isde27, re }));
 
 // Quatt: vaste prijs inclusief basisinstallatie (quatt.io), ISDE zoals Quatt rekent.

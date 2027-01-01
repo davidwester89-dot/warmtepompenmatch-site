@@ -1,9 +1,9 @@
 ---
-title: Lucht-lucht warmtepomp: prijs en kosten in 2026
-seo_title: Luchtwarmtepomp kosten 2026: lucht-lucht warmtepomp prijs
+title: Lucht-lucht warmtepomp: prijs en kosten in 2027
+seo_title: Luchtwarmtepomp kosten 2027: lucht-lucht warmtepomp prijs
 description: Luchtwarmtepomp kosten: lucht-lucht € 1.500 tot € 3.500 met één binnenunit, multi-split tot € 6.000. Lucht-water gemiddeld € 6.200. Met subsidie.
 date: 2026-10-27
-updated: 2026-12-20
+updated: 2027-01-01
 checked: 2026-12-02
 tools: /warmtepomp-keuzehulp/, /vergelijken/
 sources:
@@ -25,7 +25,7 @@ sources:
 ---
 De prijs van een lucht-lucht warmtepomp (ook wel luchtwarmtepomp of airco met warmtepomp) is volgens Vereniging Eigen Huis **€ 1.500 tot € 3.500** met één binnenunit (single-split) en **€ 3.000 tot € 6.000** als multi-split. Milieu Centraal noemt gemiddeld **€ 2.500** voor een single-split. Of installatie en btw erbij zitten, zeggen de meeste bronnen niet. ISDE-subsidie krijg je er in 2026 **niet** voor (RVO).
 
-Zoek je de prijs van een warmtepomp die je cv-water verwarmt? Die staat bij [lucht-water warmtepomp prijs 2026](/blog/lucht-water-warmtepomp-kosten/).
+Zoek je de prijs van een warmtepomp die je cv-water verwarmt? Die staat bij [lucht-water warmtepomp prijs 2027](/blog/lucht-water-warmtepomp-kosten/).
 
 > **Twijfel je tussen lucht-lucht of lucht-water?** [Doe de warmtepomp-keuzehulp](/warmtepomp-keuzehulp/) of [vergelijk alle warmtepompmerken naast elkaar](/vergelijken/).
 
@@ -52,12 +52,12 @@ Laat een split-airco plaatsen door een monteur met een F-gassendiploma. Milieu C
 
 Met een luchtwarmtepomp bedoelen mensen twee verschillende systemen. Allebei halen ze warmte uit de buitenlucht, maar de prijs en de subsidie verschillen flink:
 
-| Soort luchtwarmtepomp | Kosten | ISDE 2026 |
+| Soort luchtwarmtepomp | Kosten | ISDE 2027 |
 |---|---|---|
 | Lucht-lucht, één binnenunit | € 1.500 tot € 3.500 | geen |
 | Lucht-lucht, multi-split | € 3.000 tot € 6.000 | geen |
-| Lucht-water, hybride van 4 kW | gemiddeld € 6.200 | € 2.125 |
-| Lucht-water, all-electric van 8 kW | gemiddeld € 12.000 | € 3.025 |
+| Lucht-water, hybride van 4 kW | gemiddeld € 6.200 | € 1.755 |
+| Lucht-water, all-electric van 8 kW | gemiddeld € 12.000 | € 2.235 |
 
 De bedragen voor lucht-lucht komen van Vereniging Eigen Huis, die voor lucht-water van Milieu Centraal, inclusief btw en plaatsen. Wil je je cv-ketel ontlasten of vervangen, dan heb je lucht-water nodig. Wil je één of twee kamers verwarmen en koelen, dan is lucht-lucht meestal goedkoper.
 
@@ -104,7 +104,7 @@ Milieu Centraal waarschuwt dat koelen extra stroom kost en een flink klimaateffe
 
 Voor een lucht-luchtwarmtepomp krijg je geen ISDE-subsidie. RVO legt uit waarom: in de Europese regels valt een lucht-luchtwarmtepomp onder airconditioning, en hij wordt meestal ook gebruikt om te koelen. De ISDE is bedoeld om energie te besparen, en koelen verhoogt juist het verbruik.
 
-ISDE krijg je wel voor een (hybride) lucht-water- of bodemwarmtepomp. De bedragen lees je bij [ISDE-subsidie warmtepomp 2026](/isde-subsidie-warmtepomp-2026/).
+ISDE krijg je wel voor een (hybride) lucht-water- of bodemwarmtepomp. De bedragen lees je bij [ISDE-subsidie warmtepomp 2027](/isde-subsidie-warmtepomp-2026/).
 
 ## Als hoofdverwarming: wat kost dat?
 

@@ -1,9 +1,9 @@
 ---
 title: Warmtepomp zonder buitenunit: welke 4 opties zijn er en wat kosten ze?
 seo_title: Warmtepomp zonder buitenunit: 4 opties en wat ze kosten
-description: Geen plek of geen zin in een buitenunit? Ventilatie-, bodem-, pvt- of binnenwarmtepomp: wat ze kosten, de ISDE in 2026 en voor welk huis elke optie past.
+description: Geen plek of geen zin in een buitenunit? Ventilatie-, bodem-, pvt- of binnenwarmtepomp: wat ze kosten, de ISDE in 2027 en voor welk huis elke optie past.
 date: 2026-12-15
-updated: 2026-12-15
+updated: 2027-01-01
 checked: 2026-12-15
 tools: /warmtepomp-keuzehulp/, /terugverdientijd-berekenen/
 sources:
@@ -13,7 +13,7 @@ sources:
 - Nefit Bosch: Bodemwarmtepompen | https://www.nefit-bosch.nl/producten/warmtepompen/bodemwarmtepompen/
 - RVO: ISDE voor een warmtepomp (woningeigenaren) | https://www.rvo.nl/subsidies-financiering/isde/woningeigenaren/warmtepomp
 ---
-Een warmtepomp zonder buitenunit kan op vier manieren: een ventilatiewarmtepomp, een bodemwarmtepomp, een warmtepomp met pvt-panelen of een monoblock die binnen staat. De ventilatiewarmtepomp is het goedkoopst, gemiddeld **€ 6.500** met **€ 1.675** ISDE. Een bodemwarmtepomp kost gemiddeld zo'n **€ 30.000**, maar je ziet en hoort buiten niets.
+Een warmtepomp zonder buitenunit kan op vier manieren: een ventilatiewarmtepomp, een bodemwarmtepomp, een warmtepomp met pvt-panelen of een monoblock die binnen staat. De ventilatiewarmtepomp is het goedkoopst, gemiddeld **€ 6.500** met **€ 1.515** ISDE. Een bodemwarmtepomp kost gemiddeld zo'n **€ 30.000**, maar je ziet en hoort buiten niets.
 
 > **Weet je nog niet welke past?** Doe de [warmtepomp-keuzehulp](/warmtepomp-keuzehulp/) of vraag offertes aan voor jouw huis.
 
@@ -25,14 +25,14 @@ Er zijn ook mensen die de unit gewoon niet in hun tuin of aan hun gevel willen. 
 
 ## De vier opties naast elkaar
 
-Dit zijn de gemiddelden van Milieu Centraal. De ISDE-bedragen gelden voor 2026.
+Dit zijn de gemiddelden van Milieu Centraal. De ISDE-bedragen gelden voor 2027, met energielabel A+++ en zonder de bonus van € 200 voor slimme sturing.
 
-| Optie | Gemiddelde prijs | ISDE 2026 | Past bij |
+| Optie | Gemiddelde prijs | ISDE 2027 | Past bij |
 |---|---|---|---|
-| Ventilatiewarmtepomp | € 6.500 | € 1.675 | huis met mechanische afzuiging, naast je cv-ketel |
+| Ventilatiewarmtepomp | € 6.500 | € 1.515 | huis met mechanische afzuiging, naast je cv-ketel |
 | Bodemwarmtepomp | ongeveer € 30.000 | ongeveer € 4.425 (6 kW) | goed geïsoleerd huis met tuin |
 | Warmtepomp met pvt-panelen | hoger dan lucht-water, geen gemiddelde bekend | ongeveer € 4.425 (6 kW) | goed geïsoleerd huis met 18 tot 36 m² vrij dak |
-| Monoblock voor binnen | niet bekend | € 2.125 (hybride, 4 kW) of € 3.025 (all-electric, 8 kW) | huis zonder tuin, met ruimte binnen |
+| Monoblock voor binnen | niet bekend | € 1.755 (hybride, 4 kW) of € 2.235 (all-electric, 8 kW) | huis zonder tuin, met ruimte binnen |
 
 Ter vergelijking: een hybride warmtepomp mét buitenunit kost gemiddeld € 6.200 en een all-electric lucht-waterwarmtepomp € 12.000. Meer bedragen per type staan bij [warmtepomp kosten](/warmtepomp-kosten/).
 
@@ -73,7 +73,7 @@ Een monoblock-warmtepomp kan ook binnen staan, bijvoorbeeld in een berging. Hij 
 
 - **Ruimte:** reken op tot twee keer zoveel ruimte binnen als bij een split-warmtepomp.
 - **Kosten:** Milieu Centraal noemt geen gemiddelde prijs. Vraag daarom altijd meerdere offertes.
-- **ISDE:** € 2.125 voor een hybride van 4 kW of € 3.025 voor een all-electric van 8 kW.
+- **ISDE:** € 1.755 voor een hybride van 4 kW of € 2.235 voor een all-electric van 8 kW (2027).
 
 Zet je zo'n unit in een berging, neem dan maatregelen tegen geluid, zoals een geluidsisolerend rooster.
 
@@ -90,11 +90,11 @@ Twijfel je of je huis geschikt is? Lees [is mijn huis geschikt voor een warmtepo
 
 ### Bestaat er een hybride warmtepomp zonder buitenunit?
 
-Ja. Een ventilatiewarmtepomp werkt meestal samen met je cv-ketel, net als een hybride. Ook een monoblock voor binnen kan hybride werken. Daarvoor is de ISDE € 2.125 voor 4 kW.
+Ja. Een ventilatiewarmtepomp werkt meestal samen met je cv-ketel, net als een hybride. Ook een monoblock voor binnen kan hybride werken. Daarvoor is de ISDE in 2027 € 1.755 voor 4 kW.
 
 ### Wat kost een warmtepomp zonder buitenunit?
 
-Een ventilatiewarmtepomp kost gemiddeld € 6.500, met € 1.675 ISDE. Een bodemwarmtepomp kost ongeveer € 30.000, met zo'n € 4.425 ISDE voor 6 kW. Voor pvt en een monoblock voor binnen noemt Milieu Centraal geen gemiddelde prijs.
+Een ventilatiewarmtepomp kost gemiddeld € 6.500, met € 1.515 ISDE (2027). Een bodemwarmtepomp kost ongeveer € 30.000, met zo'n € 4.425 ISDE voor 6 kW. Voor pvt en een monoblock voor binnen noemt Milieu Centraal geen gemiddelde prijs.
 
 ### Is een warmtepomp zonder buitenunit stiller?
 

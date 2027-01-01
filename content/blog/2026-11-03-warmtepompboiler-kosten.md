@@ -1,9 +1,9 @@
 ---
 title: Warmtepompboiler kosten: wat kost een boiler voor warm water?
-seo_title: Warmtepompboiler kosten 2026: prijs per inhoud
+seo_title: Warmtepompboiler kosten 2027: prijs per inhoud
 description: Wat kost een warmtepompboiler voor warm water? Prijzen van 80 tot 251 liter uit de prijslijsten van fabrikanten, de plaatsing en de ISDE-subsidie.
 date: 2026-11-03
-updated: 2026-12-06
+updated: 2027-01-01
 checked: 2026-11-03
 image: warmtepompboiler-kosten
 image_alt: Bovenkant van een warmtepompboiler zonder merkopdruk in een nis, met display en ventilatierooster
@@ -20,7 +20,7 @@ sources:
 - Daikin: Daikin Altherma M HW | https://www.daikin.nl/nl_nl/consument/products-and-advice/product-categories/heat-pumps/domestic-hot-water-heat-pumps/daikin-altherma-m-hw.html
 - Panasonic: Aquarea DHW | https://www.aircon.panasonic.eu/NL_nl/ranges/dhw-heat-pump/dhw/
 ---
-Een warmtepompboiler maakt alleen warm kraanwater, met warmte uit de lucht. Hij verwarmt je huis niet. Hier lees je wat een warmtepompboiler kost per inhoud, wat de plaatsing kost, hoeveel ISDE-subsidie je krijgt en wanneer hij slim is. Zoek je de prijs van een warmtepomp voor je verwarming? Die staat bij [wat kost een warmtepomp in 2026](/warmtepomp-kosten/).
+Een warmtepompboiler maakt alleen warm kraanwater, met warmte uit de lucht. Hij verwarmt je huis niet. Hier lees je wat een warmtepompboiler kost per inhoud, wat de plaatsing kost, hoeveel ISDE-subsidie je krijgt en wanneer hij slim is. Zoek je de prijs van een warmtepomp voor je verwarming? Die staat bij [wat kost een warmtepomp in 2027](/warmtepomp-kosten/).
 
 > **Kort gezegd:** in de prijslijsten van Nefit Bosch en Remeha kost een warmtepompboiler van 80 liter **€ 1.700** en een van 251 liter **€ 2.663**. Dat is de prijs van het toestel zelf. Nefit Bosch noemt **gemiddeld € 2.000** voor het plaatsen. Voor een Remeha Azorra Ace 250H geeft RVO **€ 725** ISDE. Volgens Milieu Centraal is hij alleen slim als je verwarming zelf geen warm water maakt.
 
@@ -61,7 +61,7 @@ Nefit Bosch en Remeha publiceren prijslijsten voor installateurs. Dit zijn de pr
 
 Remeha zet erbij dat de prijzen exclusief btw zijn. De Hybride-uitvoering heeft de mogelijkheid tot hydraulische bijverwarming. Vaillant (aroSTOR plus, 200 of 260 liter), Daikin (Altherma M HW) en Panasonic (Aquarea DHW-warmtepomp) maken ook een warmtepompboiler; hun prijzen staan niet in deze tabel.
 
-Zoek je de prijs van een complete warmtepomp, niet alleen de boiler? Die lijstprijzen staan per merk in de [Nefit Bosch prijslijst 2026](/merken/nefit-bosch/) en de [Remeha prijslijst 2026](/merken/remeha/).
+Zoek je de prijs van een complete warmtepomp, niet alleen de boiler? Die lijstprijzen staan per merk in de [Nefit Bosch prijslijst 2027](/merken/nefit-bosch/) en de [Remeha prijslijst 2027](/merken/remeha/).
 
 Welke maat heb je nodig? Nefit Bosch noemt 80 tot 100 liter voor 2 tot 3 personen en 150 tot 200 liter voor 4 tot 5 personen. Volgens Remeha is de Azorra Ace 250 groot genoeg voor gezinnen tot circa 6 personen. Volgens Vaillant is de aroSTOR plus geschikt voor drie tot zes personen.
 
@@ -84,7 +84,7 @@ RVO geeft ISDE voor een warmtepomp die je gebruikt voor ruimteverwarming of voor
 - Je woning is gebouwd vóór 1 januari 2019, of de omgevingsvergunning is vóór 1 juli 2018 aangevraagd.
 - Je vraagt de subsidie aan na de installatie, binnen 24 maanden.
 
-Het bedrag staat per toestel op de meldcodelijst van RVO. Voor de Remeha Azorra Ace 250H is dat € 725, in de categorie warmtepompboiler. Milieu Centraal noemt € 725 tot € 1.475 voor een warmtepompboiler op ventilatielucht. Meer over de bedragen en regels lees je in [ISDE-subsidie warmtepomp 2026](/isde-subsidie-warmtepomp-2026/).
+Het bedrag staat per toestel op de meldcodelijst van RVO. Voor de Remeha Azorra Ace 250H is dat € 725, in de categorie warmtepompboiler. Milieu Centraal noemt € 725 tot € 1.475 voor een warmtepompboiler op ventilatielucht. Voor warmtepompboilers veranderen de bedragen in 2027 niet. Meer over de regels lees je in [ISDE-subsidie warmtepomp 2027](/isde-subsidie-warmtepomp-2026/).
 
 ## Stroomverbruik en besparing
 

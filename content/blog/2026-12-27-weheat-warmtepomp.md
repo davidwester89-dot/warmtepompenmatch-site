@@ -3,7 +3,7 @@ title: Weheat warmtepomp: prijs, modellen en voor wie
 seo_title: Weheat warmtepomp: prijs Flint, Sparrow en Blackbird
 description: Wat kost een Weheat warmtepomp? Prijzen van de Flint, Sparrow en Blackbird, hybride en all-electric, met ISDE, geluid en het verschil met Quatt.
 date: 2026-12-27
-updated: 2026-12-29
+updated: 2027-01-01
 checked: 2026-12-27
 tools: /warmtepomp-keuzehulp/, /warmteverliesberekening/, /isde-subsidie-berekenen/
 sources:
@@ -23,7 +23,7 @@ sources:
 - Slim van het gas af: Weheat warmtepomp, garantie | https://slimvanhetgasaf.nl/weheat-warmtepomp/
 - Quatt: prijs hybride warmtepomp | https://www.quatt.io/waarom-quatt/hybride-warmtepomp/prijs-kopen
 ---
-Een hybride Weheat warmtepomp kost bij installateurs **€ 6.349 tot € 11.930** inclusief installatie en btw. De kleinste, de Flint, is het goedkoopst: na € 2.350 ISDE betaal je daarvoor **€ 3.999 tot € 6.280**. Weheat is een Nederlands merk met drie modellen voor woningen. Ze werken alle drie op propaan en kunnen hybride of all-electric.
+Een hybride Weheat warmtepomp kost bij installateurs **€ 6.349 tot € 11.930** inclusief installatie en btw. De kleinste, de Flint, is het goedkoopst: na € 1.875 ISDE (2027) betaal je daarvoor **€ 4.474 tot € 6.755**. Weheat is een Nederlands merk met drie modellen voor woningen. Ze werken alle drie op propaan en kunnen hybride of all-electric.
 
 > **Welk vermogen heb je nodig?** Doe eerst de [warmtepomp-keuzehulp](/warmtepomp-keuzehulp/). Daarna weet je of een Flint van 6 kW genoeg is, of dat je een groter model nodig hebt.
 
@@ -31,25 +31,25 @@ Een hybride Weheat warmtepomp kost bij installateurs **€ 6.349 tot € 11.930*
 
 Weheat noemt op de eigen site geen prijs per model. Wel zegt het merk dat een hybride met subsidie begint bij ongeveer € 3.000 tot € 4.000. Installateurs publiceren wel prijzen. Dit vroegen zij eind 2026, inclusief installatie en btw en vóór subsidie:
 
-| Model | Hybride | All-electric | ISDE 2026 |
+| Model | Hybride | All-electric | ISDE 2027 |
 |---|---|---|---|
-| Flint P40 (6 kW) | € 6.349 tot € 8.630 | € 10.600 tot € 14.830 | € 2.350 |
-| Sparrow P60 (9 kW) | € 8.474 tot € 10.430 | vanaf € 14.355 | € 2.575 |
-| Blackbird P60 (9 kW) | vanaf € 9.024 | vanaf € 14.808 | € 2.575 |
-| Blackbird P80 (11 kW) | € 10.024 tot € 11.930 | vanaf € 15.258 | € 3.025 |
+| Flint P40 (6 kW) | € 6.349 tot € 8.630 | € 10.600 tot € 14.830 | € 1.875 |
+| Sparrow P60 (9 kW) | € 8.474 tot € 10.430 | vanaf € 14.355 | € 1.995 |
+| Blackbird P60 (9 kW) | vanaf € 9.024 | vanaf € 14.808 | € 1.995 |
+| Blackbird P80 (11 kW) | € 10.024 tot € 11.930 | vanaf € 15.258 | € 2.235 |
 
 Het verschil tussen de laagste en hoogste prijs voor dezelfde Flint is ruim € 2.000. Check daarom wat erbij zit, zoals een buffervat, een boiler of het inregelen van je radiatoren. Leg altijd meerdere offertes naast elkaar. Met de [offertecheck](/warmtepomp-offerte-check/) zie je wat er mist.
 
 ## Hoeveel ISDE krijg je op een Weheat?
 
-Alle modellen voor woningen staan op de meldcodelijst van RVO. In 2027 daalt het bedrag:
+Alle modellen voor woningen staan op de meldcodelijst van RVO. In 2027 is het bedrag lager dan in 2026:
 
-| Model | Meldcode | ISDE 2026 | ISDE 2027 |
+| Model | Meldcode | ISDE 2027 | Gekocht in 2026 |
 |---|---|---|---|
-| Flint P40 | KA30249 | € 2.350 | € 1.875 |
-| Sparrow P60 | KA28197 | € 2.575 | € 1.995 |
-| Blackbird P60 | KA28196 | € 2.575 | € 1.995 |
-| Blackbird P80 | KA25415 | € 3.025 | € 2.235 |
+| Flint P40 | KA30249 | € 1.875 | € 2.350 |
+| Sparrow P60 | KA28197 | € 1.995 | € 2.575 |
+| Blackbird P60 | KA28196 | € 1.995 | € 2.575 |
+| Blackbird P80 | KA25415 | € 2.235 | € 3.025 |
 
 Voor een warmtepomp die RVO als slim aanmerkt, komt er in 2027 € 200 bij. Heb je uiterlijk 31 december 2026 getekend en wordt hij in 2027 geplaatst? Dan houd je het bedrag per kW van 2026. Aanvragen voor 2027 kan vanaf 5 januari 2027. Met de [ISDE-rekentool](/isde-subsidie-berekenen/) reken je het na.
 
@@ -84,7 +84,7 @@ Beide zijn Nederlands en werken met propaan. Het grootste verschil is hoe je koo
 |---|---|---|
 | Vermogen | 6 kW | 7 kW |
 | Prijs vóór ISDE, incl. installatie | € 6.349 tot € 8.630 | € 7.274 |
-| Prijs na ISDE 2026 | € 3.999 tot € 6.280 | € 4.449 |
+| Prijs na ISDE 2027 | € 4.474 tot € 6.755 | € 5.289 |
 | Koelen | Ja | Met de add-on Chill |
 | Garantie | Verschilt per installateur | 2 jaar product, 1 jaar installatie |
 | Kopen | Via een installateur | Direct bij Quatt |

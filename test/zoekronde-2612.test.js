@@ -11,10 +11,10 @@ test('terugverdientijd: title, H1 en tabel per woningtype', () => {
   const h = lees('/warmtepomp-terugverdientijd/');
   assert.match(h, /<title>Terugverdientijd warmtepomp: hybride en all-electric<\/title>/);
   assert.match(h, /<h1>Terugverdientijd warmtepomp: hoe snel verdien je hem terug\?<\/h1>/);
-  // Netto € 4.075 gedeeld door de besparing van Milieu Centraal.
+  // Netto € 4.445 (ISDE 2027, sinds 1-1-2027; was € 4.075) gedeeld door de besparing van Milieu Centraal.
   for (const [woning, besparing] of [['Tussenwoning', [480, 420, 250]], ['Hoekwoning', [590, 520, 330]], ['2-onder-1-kapwoning', [680, 610, 390]]]) {
     const rij = h.match(new RegExp(`<th scope="row">${woning}</th>(.*?)</tr>`))[1];
-    assert.deepEqual([...rij.matchAll(/>([\d,]+) jaar</g)].map((m) => m[1]), besparing.map((b) => (4075 / b).toFixed(1).replace('.', ',')), woning);
+    assert.deepEqual([...rij.matchAll(/>([\d,]+) jaar</g)].map((m) => m[1]), besparing.map((b) => (4445 / b).toFixed(1).replace('.', ',')), woning);
   }
 });
 

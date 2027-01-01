@@ -1,9 +1,9 @@
 ---
 title: Remeha Elga Ace: wat kost hij en voor wie is hij geschikt?
-seo_title: Remeha Elga Ace: prijs, besparing en voor wie in 2026
+seo_title: Remeha Elga Ace: prijs, besparing en voor wie in 2027
 description: Wat kost de Remeha Elga Ace hybride warmtepomp en voor wie past hij? Lijstprijs, vermogens, GasLos-garantie, subsidie en waar je op let in de offerte.
 date: 2026-12-08
-updated: 2026-12-14
+updated: 2027-01-01
 checked: 2026-12-08
 tools: /warmtepomp-keuzehulp/, /terugverdientijd-berekenen/
 ---
@@ -21,7 +21,7 @@ Hij is er in 4 kW en 6 kW. De 4 kW past bij de meeste rijtjeshuizen en hoekwonin
 
 ## Wat kost de Elga Ace?
 
-Remeha noemt in de prijslijst van 2026 deze bruto lijstprijzen voor een complete set, zonder btw en installatie:
+Remeha noemt in de prijslijst van 2027 deze bruto lijstprijzen, dezelfde als in 2026, voor een complete set, zonder btw en installatie:
 
 | Model | Lijstprijs |
 | --- | --- |
@@ -56,7 +56,7 @@ De Elga Ace is betrouwbaar en goed geprijsd, maar niet de enige keuze. Bekijk he
 ## Veelgestelde vragen
 
 ### Wat kost een Remeha Elga Ace?
-In de prijslijst 2026 kost een Elga Ace hybride set van 4 kW € 3.154 en van 6 kW € 4.038, zonder btw en installatie. Je echte prijs staat in de offerte.
+In de prijslijst 2027 kost een Elga Ace hybride set van 4 kW € 3.154 en van 6 kW € 4.038, zonder btw en installatie. Je echte prijs staat in de offerte.
 
 ### Werkt de Elga Ace met mijn cv-ketel?
 Meestal wel. De installateur kijkt of je ketel geschikt is.

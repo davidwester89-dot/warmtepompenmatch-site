@@ -1,9 +1,9 @@
 ---
 title: NIBE warmtepomp: prijs per type en voor wie
 seo_title: NIBE warmtepomp: prijs, met en zonder buitenunit
-description: Wat kost een NIBE warmtepomp? Prijzen voor lucht, bodem en ventilatielucht, met en zonder buitenunit, met ISDE 2026 en 2027, geluid en garantie.
+description: Wat kost een NIBE warmtepomp? Prijzen voor lucht, bodem en ventilatielucht, met en zonder buitenunit, met ISDE 2027, geluid en garantie.
 date: 2026-12-27
-updated: 2026-12-27
+updated: 2027-01-01
 checked: 2026-12-27
 tools: /warmtepomp-keuzehulp/, /warmtepomp-offerte-check/, /isde-subsidie-berekenen/
 sources:
@@ -27,7 +27,7 @@ Een NIBE warmtepomp kost na subsidie ongeveer **€ 7.000 tot € 11.000** als h
 | Ventilatielucht | € 3.000 tot € 5.000 | Kleine modellen |
 | Bodem | € 13.000 tot € 23.000 | S1156 en S1256 |
 
-In de praktijk liggen offertes vaak hoger. Bosman rekent voor een S2125-8 met de binnenunit VVM S320 **€ 20.407 tot € 21.407** na ISDE. In die binnenunit zit ook het vat voor warm water. Voor de S735 zonder buitenunit vraagt KTI **€ 14.725** inclusief montage en btw, na subsidie. Vraag dus altijd om een offerte met alle onderdelen en controleer die met de [offertecheck](/warmtepomp-offerte-check/).
+In de praktijk liggen offertes vaak hoger. Bosman rekent voor een S2125-8 met de binnenunit VVM S320 **€ 20.407 tot € 21.407** na ISDE van 2026. In die binnenunit zit ook het vat voor warm water. Voor de S735 zonder buitenunit vraagt KTI **€ 14.725** inclusief montage en btw, na subsidie van 2026. Met de lagere ISDE van 2027 komen beide bedragen hoger uit. Vraag dus altijd om een offerte met alle onderdelen en controleer die met de [offertecheck](/warmtepomp-offerte-check/).
 
 ## NIBE S2125: warmte uit de buitenlucht
 
@@ -47,13 +47,13 @@ Het vermogen is maximaal 4,3 tot 5,6 kW. Dat is genoeg voor een goed geïsoleerd
 
 ## Hoeveel ISDE krijg je op een NIBE?
 
-| Model | Meldcode | ISDE 2026 | ISDE 2027 |
+| Model | Meldcode | ISDE 2027 | Gekocht in 2026 |
 |---|---|---|---|
-| S2125-8 | KA20867 | € 2.350 | € 1.875 |
-| S2125-12 | KA20866 | € 2.800 | € 2.115 |
-| S735-4 | KA27351 | € 1.925 | € 1.505 |
+| S2125-8 | KA20867 | € 1.875 | € 2.350 |
+| S2125-12 | KA20866 | € 2.115 | € 2.800 |
+| S735-4 | KA27351 | € 1.505 | € 1.925 |
 
-Voor een bodemwarmtepomp zoals de S1255-6 (KA16383) is de subsidie in 2026 € 4.425. Teken je uiterlijk 31 december 2026, dan houd je het bedrag van 2026. Met de [ISDE-rekentool](/isde-subsidie-berekenen/) reken je het na.
+Voor een bodemwarmtepomp zoals de S1255-6 (KA16383) is de subsidie € 4.425; voor bodemwarmtepompen verandert er in 2027 niets. Tekende je uiterlijk 31 december 2026 voor een lucht-waterwarmtepomp, dan houd je het bedrag van 2026. Met de [ISDE-rekentool](/isde-subsidie-berekenen/) reken je het na.
 
 ## Hoeveel geluid maakt een NIBE warmtepomp?
 

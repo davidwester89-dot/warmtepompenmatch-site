@@ -32,7 +32,7 @@ test('lucht-lucht: title/meta Golf A (2-12), H2\'s van 12-11 en contextlink', ()
   const t = h.match(/<title>([^<]+)<\/title>/)[1].replace(/&amp;/g, '&');
   const d = h.match(/<meta name="description" content="([^"]+)"/)[1];
   // Golf A (2-12) vervangt de title van 41d6eaa (7-11) en PR #17 ('… Prijs per bron 2026'): één versie.
-  assert.equal(t, 'Luchtwarmtepomp kosten 2026: lucht-lucht warmtepomp prijs'); // zoekronde 26-12: 'luchtwarmtepomp kosten' (Ahrefs >100, GSC pos 15)
+  assert.equal(t, 'Luchtwarmtepomp kosten 2027: lucht-lucht warmtepomp prijs'); // jaarwissel 1-1-2027 // zoekronde 26-12: 'luchtwarmtepomp kosten' (Ahrefs >100, GSC pos 15)
   assert.equal(d, 'Luchtwarmtepomp kosten: lucht-lucht € 1.500 tot € 3.500 met één binnenunit, multi-split tot € 6.000. Lucht-water gemiddeld € 6.200. Met subsidie.');
   assert.ok(d.length >= 120 && d.length <= 155, String(d.length));
   assert.match(h, /<h2[^>]*>Als hoofdverwarming: wat kost dat\?<\/h2>/);

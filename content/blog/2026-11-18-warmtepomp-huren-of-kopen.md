@@ -3,7 +3,7 @@ title: Warmtepomp huren, leasen of kopen: wat is voordeliger?
 seo_title: Warmtepomp huren of kopen: wat is voordeliger?
 description: Warmtepomp huren of kopen? Wat kopen na ISDE over 15 jaar per maand kost, hoe je een huurprijs daarmee vergelijkt, en wanneer welke keuze voordeliger is.
 date: 2026-11-18
-updated: 2026-12-25
+updated: 2027-01-01
 checked: 2026-11-18
 tools: /warmtepomp-keuzehulp/, /terugverdientijd-berekenen/
 sources:
@@ -19,7 +19,7 @@ sources:
 ---
 Een warmtepomp kost al snel duizenden euro's. Huren of leasen lijkt dan aantrekkelijk: geen grote uitgave, gewoon een vast bedrag per maand. Maar is dat op de lange termijn voordeliger dan kopen? Hier lees je hoe je de twee eerlijk naast elkaar zet.
 
-> **Kort gezegd:** een hybride warmtepomp kopen kost gemiddeld **€ 6.200**. Na **€ 2.125** ISDE-subsidie blijft er **€ 4.075** over. Hij gaat ongeveer 15 jaar mee. Tel bij huur alle maandbedragen over de looptijd op en zet die naast de koopprijs min subsidie. Huur je, vraag dan altijd wie de subsidie krijgt.
+> **Kort gezegd:** een hybride warmtepomp kopen kost gemiddeld **€ 6.200**. Na **€ 1.755** ISDE-subsidie (2027) blijft er **€ 4.445** over. Hij gaat ongeveer 15 jaar mee. Tel bij huur alle maandbedragen over de looptijd op en zet die naast de koopprijs min subsidie. Huur je, vraag dan altijd wie de subsidie krijgt.
 
 Wil je eerst weten welke warmtepomp bij jouw huis past? Doe de [warmtepomp-keuzehulp](/warmtepomp-keuzehulp/).
 
@@ -43,9 +43,9 @@ Koop je de warmtepomp, dan betaal je apparaat en installatie in één keer. Dit 
 
 | Type | Prijs | ISDE-subsidie | Je betaalt netto |
 |---|---|---|---|
-| Hybride, 4 kW, naast je cv-ketel | € 6.200 | € 2.125 | € 4.075 |
-| Hybride met een nieuwe cv-ketel | € 8.300 | € 2.125 | € 6.175 |
-| All-electric met buitenunit, 8 kW | € 12.000 | € 3.025 | € 8.975 |
+| Hybride, 4 kW, naast je cv-ketel | € 6.200 | € 1.755 | € 4.445 |
+| Hybride met een nieuwe cv-ketel | € 8.300 | € 1.755 | € 6.545 |
+| All-electric met buitenunit, 8 kW | € 12.000 | € 2.235 | € 9.765 |
 
 De subsidie geldt bij het genoemde vermogen en energielabel A+++. Meer per type lees je in [warmtepomp kosten](/warmtepomp-kosten/) en [hybride warmtepomp kosten](/hybride-warmtepomp-kosten/). Van de merken die we vergelijken, noemt alleen [Quatt](/merken/quatt/) consumentenprijzen op de eigen site.
 
@@ -56,7 +56,7 @@ De ISDE is er voor eigenaar-bewoners: je bent eigenaar van de woning en woont er
 - Je vraagt aan ná de installatie, binnen 24 maanden.
 - Je stuurt een factuur en betaalbewijs mee, met de datum van aanschaf en het bedrag.
 
-Huur je, dan koop je de warmtepomp niet zelf. Vraag de aanbieder daarom vóór je tekent wie de ISDE aanvraagt en of die in het maandbedrag is verrekend. In 2027 verlaagt RVO de ISDE voor lucht-waterwarmtepompen; wat dat betekent, lees je in [ISDE-subsidie warmtepomp 2026](/isde-subsidie-warmtepomp-2026/).
+Huur je, dan koop je de warmtepomp niet zelf. Vraag de aanbieder daarom vóór je tekent wie de ISDE aanvraagt en of die in het maandbedrag is verrekend. Sinds 2027 is de ISDE voor lucht-waterwarmtepompen lager dan in 2026; de bedragen lees je in [ISDE-subsidie warmtepomp 2027](/isde-subsidie-warmtepomp-2026/).
 
 Geen spaargeld? Ook dan kun je kopen. Met de Energiebespaarlening van het Warmtefonds leen je als eigenaar-bewoner € 1.000 tot € 29.000. Is je verzamelinkomen lager dan € 60.000, dan betaal je 0% rente.
 
@@ -64,13 +64,13 @@ Geen spaargeld? Ook dan kun je kopen. Met de Energiebespaarlening van het Warmte
 
 **Voorbeeld (onze rekensom), hybride warmtepomp van 4 kW:**
 
-- Kopen: € 6.200 − € 2.125 ISDE = € 4.075.
+- Kopen: € 6.200 − € 1.755 ISDE = € 4.445.
 - Levensduur: circa 15 jaar, dus 180 maanden.
-- € 4.075 / 180 = **€ 22,64 per maand**.
+- € 4.445 / 180 = **€ 24,69 per maand**.
 
-Betaal je bij huur meer dan € 22,64 per maand over 15 jaar, dan ben je met kopen goedkoper uit. Tenminste, als je het onderhoud niet meetelt. Bij kopen komt onderhoud er nog bij; een onderhoudsbeurt om het jaar is verstandig. Vraag daarvoor een prijs bij je installateur en tel die op. Richtbedragen per type staan in [warmtepomp onderhoud: kosten](/blog/warmtepomp-onderhoud-kosten/).
+Betaal je bij huur meer dan € 24,69 per maand over 15 jaar, dan ben je met kopen goedkoper uit. Tenminste, als je het onderhoud niet meetelt. Bij kopen komt onderhoud er nog bij; een onderhoudsbeurt om het jaar is verstandig. Vraag daarvoor een prijs bij je installateur en tel die op. Richtbedragen per type staan in [warmtepomp onderhoud: kosten](/blog/warmtepomp-onderhoud-kosten/).
 
-**Zelfde som voor all-electric (8 kW):** € 8.975 / 180 = **€ 49,86 per maand**.
+**Zelfde som voor all-electric (8 kW):** € 9.765 / 180 = **€ 54,25 per maand**.
 
 Zo reken je je eigen offerte door:
 
