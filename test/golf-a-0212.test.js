@@ -74,7 +74,7 @@ test('Golf A prijsblok: prijstabel bovenaan en wel/niet-tabel, geen partnerlinks
   assert.ok(pos(ll, '>Prijs per aantal binnenunits</h2>') > 0 && pos(ll, '>Prijs per aantal binnenunits</h2>') < pos(ll, '>Wat is een lucht-luchtwarmtepomp?</h2>'), 'prijstabel boven de uitleg');
   assert.ok(pos(ll, '>Wat zit er wel en niet in de prijs?</h2>') > 0);
   assert.ok(pos(hy, '>Prijs in 2027: wat zit erin en wat niet?</h2>') > 0 && pos(hy, '>Prijs in 2027: wat zit erin en wat niet?</h2>') < pos(hy, '>Waar beoordeel je een hybride warmtepomp op?</h2>'));
-  for (const s of ['€ 5.289', '€ 4.750', '€ 3.154', '€ 8.300', 'Niet vermeld']) assert.ok(hy.includes(s), s);
+  for (const s of ['€ 5.289', '€ 4.991', '€ 3.154', '€ 8.300', 'Niet vermeld']) assert.ok(hy.includes(s), s);
   assert.equal((hy.match(/€ 5\.289/g) || []).length, 1, 'fabrikantprijzen alleen in de tabel');
   assert.match(hy, /href="https:\/\/www\.eigenhuis\.nl\/kennisbank\/wat-kost-een-warmtepomp-5016"/);
   for (const h of [ll, hy]) assert.doesNotMatch(zonderEcta(h), /rel="[^"]*sponsored/); // E-CTA-blok (Huisassist, 2-12) telt niet als prijsblok

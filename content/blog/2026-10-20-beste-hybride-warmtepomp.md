@@ -41,7 +41,7 @@ De beste hybride warmtepomp van 2027 is niet voor elk huis dezelfde: kies eerst 
 | Hybride 4 kW bij je bestaande cv-ketel, gemiddeld | € 6.200 | Milieu Centraal, Vereniging Eigen Huis |
 | Hybride met nieuwe cv-ketel, gemiddeld | € 8.300 | Milieu Centraal |
 | ISDE-subsidie 2027, 4 kW met energielabel A+++ | € 1.755 eraf (€ 1.955 met slimme sturing) | RVO |
-| Itho Daalderop Amber 65 | € 4.750 bruto adviesprijs, exclusief btw en installatie | Itho Daalderop |
+| Itho Daalderop Amber 65 | € 4.991 bruto adviesprijs, exclusief btw en installatie | Itho Daalderop |
 | Quatt Hybrid Single (7 kW) | € 5.289, inclusief basisinstallatie, na aftrek van ISDE 2027 (€ 4.449 na ISDE 2026) | Quatt |
 | Remeha Elga Ace 4 kW | € 3.154 bruto lijstprijs, exclusief btw en installatie | Remeha |
 

@@ -119,8 +119,8 @@ export const MERKEN = {
     plus: ['Amber met propaan (R290), hybride of all-electric, ook koelen', 'Bodemwarmtepompen, gemaakt in Tiel', 'Installateurzoeker op de site'],
     min: ['Garantie van vijf jaar alleen na registratie', 'App en lucht-luchtwarmtepomp niet vermeld op de consumentensite'],
     voor: 'Wie een Nederlands merk zoekt, met zowel lucht-water als bodem.',
-    bronnen: [['Itho Daalderop Amber', S.itAmber], ['Itho Daalderop warmtepomp', S.itWp], ['Itho Daalderop prijslijst per 1-1-2026', S.itPrijslijst]],
-    indicatief: { intro: 'Itho Daalderop publiceert een prijslijst met bruto adviesprijzen (per 1 januari 2026), exclusief btw. Het gaat om de warmtepomp zelf; toebehoren en installatie komen erbij.', rijen: [['Amber 65, monoblock 6,5 kW', '€ 4.750'], ['Amber 95, monoblock 9,5 kW', '€ 5.450'], ['Amber 120, monoblock 12 kW', '€ 6.450']], bron: ['Itho Daalderop prijslijst per 1-1-2026', S.itPrijslijst] },
+    bronnen: [['Itho Daalderop Amber', S.itAmber], ['Itho Daalderop warmtepomp', S.itWp], ['Itho Daalderop prijslijst per 1-1-2027', S.itPrijslijst]],
+    indicatief: { intro: 'Itho Daalderop publiceert een prijslijst met bruto adviesprijzen (per 1 januari 2027), exclusief btw. Het gaat om de warmtepomp zelf; toebehoren en installatie komen erbij.', rijen: [['Amber 65, monoblock 6,5 kW', '€ 4.991'], ['Amber 95, monoblock 9,5 kW', '€ 5.726'], ['Amber 120, monoblock 12 kW', '€ 6.777']], bron: ['Itho Daalderop prijslijst per 1-1-2027', S.itPrijslijst] },
   },
   remeha: {
     naam: 'Remeha', slug: 'remeha', url: 'https://www.remeha.nl/',

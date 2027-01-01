@@ -9,7 +9,7 @@ tools: /isde-subsidie-berekenen/, /warmtepomp-keuzehulp/, /terugverdientijd-bere
 sources:
 - Remeha: product-prijslijst 2027 (Mercuria Ace: lijst 2026), hoofdstuk 5 | https://www.remeha.nl/zakelijk/documentatie/product-prijslijst
 - Intergas: prijslijst Nederland 1-1-2026 t/m 31-12-2026 | https://www.intergas-verwarming.nl/app/uploads/2026/05/Prijslijst-Intergas-Verwarming-01-01-2026-tot-en-met-31-12-2026-1.pdf
-- Itho Daalderop: prijslijst per 1-1-2026 (Amber) | https://www.ithodaalderop.nl/amber
+- Itho Daalderop: prijslijst per 1-1-2027 (Amber) | https://ithodaalderop.compano.com/Data/Environments/000001/Attachment/Bijlage/A00_Corporate/Prijslijst%20IDNL_WEB.pdf
 - Nefit Bosch: standaard materiaallijsten Compress 5800i AW | https://www.nefit-bosch.nl/professioneel/installateurs/documenten/materiaaloverzichten/
 - Quatt: prijs hybride warmtepomp | https://www.quatt.io/waarom-quatt/hybride-warmtepomp/prijs-kopen
 - Vaillant: kosten van warmtepompen | https://www.vaillant.nl/advies/technologie-begrijpen/warmtepompen/kosten-van-warmtepompen/
@@ -18,7 +18,7 @@ sources:
 - Milieu Centraal: hybride warmtepomp | https://www.milieucentraal.nl/energie-besparen/duurzaam-verwarmen-en-koelen/hybride-warmtepomp/
 - Milieu Centraal: volledige warmtepomp | https://www.milieucentraal.nl/energie-besparen/duurzaam-verwarmen-en-koelen/volledig-elektrische-warmtepomp/
 ---
-Een warmtepomp kost in de lijstprijzen van de fabrikanten **€ 3.154 tot € 14.117** exclusief btw, zonder installatie. Dat blijkt uit onze vergelijking van 16 modellen van Remeha, Intergas, Itho Daalderop en Nefit Bosch. In 2027 krijg je op diezelfde modellen gemiddeld **€ 576 minder ISDE-subsidie**. De subsidie dekt dan nog 29 procent van de apparaatprijs, tegen 37 procent in 2026.
+Een warmtepomp kost in de lijstprijzen van de fabrikanten **€ 3.154 tot € 14.117** exclusief btw, zonder installatie. Dat blijkt uit onze vergelijking van 16 modellen van Remeha, Intergas, Itho Daalderop en Nefit Bosch. In 2027 krijg je op diezelfde modellen gemiddeld **€ 576 minder ISDE-subsidie**. De subsidie dekt dan nog 28 procent van de apparaatprijs, tegen 37 procent in 2026.
 
 > **Wat kost het bij jou?** Lijstprijzen zeggen weinig over je eindbedrag. Heb je al een offerte, check die dan met de gratis [offertecheck](/warmtepomp-offerte-check/). Vraag anders offertes aan bij installateurs in je regio, of reken eerst je subsidie uit met de [ISDE-rekentool](/isde-subsidie-berekenen/).
 
@@ -27,7 +27,7 @@ Een warmtepomp kost in de lijstprijzen van de fabrikanten **€ 3.154 tot € 14
 - **Goedkoopste lijstprijs:** Remeha Elga Ace 4 kW hybride set, € 3.154 exclusief btw.
 - **Duurste in de vergelijking:** Nefit Bosch Compress 5800i AW 10 Tower, € 14.117. Daar zitten een binnenunit met boiler en toebehoren bij.
 - **Subsidie daalt per model met € 315 tot € 895.** Hoe groter het vermogen, hoe meer je misloopt, want het bedrag per kW gaat van € 225 naar € 120.
-- **Dekking zakt van 37 naar 29 procent** van de apparaatprijs inclusief btw, gemiddeld over de 16 modellen.
+- **Dekking zakt van 37 naar 28 procent** van de apparaatprijs inclusief btw, gemiddeld over de 16 modellen.
 - **Quatt** is het enige merk met een vaste consumentenprijs inclusief installatie: de Hybrid Single kost na subsidie € 4.449 in 2026 en € 5.289 in 2027.
 
 ## Warmtepompprijzen per merk en model
@@ -45,9 +45,9 @@ De tabel toont de bruto lijstprijs van de fabrikant (exclusief btw), dezelfde pr
 | Intergas | Xceed 6 kW (binnen + buiten) | all-electric | € 4.892 | € 5.919 | € 2.350 | € 1.875 | − € 475 |
 | Intergas | Xceed 8 kW (binnen + buiten) | all-electric | € 5.582 | € 6.754 | € 3.025 | € 2.235 | − € 790 |
 | Intergas | Xceed 12 kW (binnen + buiten) | all-electric | € 6.237 | € 7.547 | € 3.250 | € 2.355 | − € 895 |
-| Itho Daalderop | Amber 65 | hybride of all-electric | € 4.750 | € 5.748 | € 2.125 | € 1.755 | − € 370 |
-| Itho Daalderop | Amber 95 | hybride of all-electric | € 5.450 | € 6.595 | € 2.575 | € 1.995 | − € 580 |
-| Itho Daalderop | Amber 120 | hybride of all-electric | € 6.450 | € 7.805 | € 3.025 | € 2.235 | − € 790 |
+| Itho Daalderop | Amber 65 | hybride of all-electric | € 4.991 | € 6.039 | € 2.125 | € 1.755 | − € 370 |
+| Itho Daalderop | Amber 95 | hybride of all-electric | € 5.726 | € 6.928 | € 2.575 | € 1.995 | − € 580 |
+| Itho Daalderop | Amber 120 | hybride of all-electric | € 6.777 | € 8.200 | € 3.025 | € 2.235 | − € 790 |
 | Nefit Bosch | Compress 5800i AW 4 hybride Box | hybride | € 7.796 | € 9.433 | € 2.125 | € 1.755 | − € 370 |
 | Nefit Bosch | Compress 5800i AW 5 hybride Box | hybride | € 8.245 | € 9.976 | € 2.375 | € 1.745 | − € 630 |
 | Nefit Bosch | Compress 5800i AW 7 hybride Box | hybride | € 8.693 | € 10.519 | € 2.375 | € 1.745 | − € 630 |
@@ -61,12 +61,12 @@ We hebben alleen merken opgenomen die zelf een prijslijst publiceren. Per model 
 
 - **Remeha:** product-prijslijst 2027, hoofdstuk 5 (sets van binnen- en buitendeel). De Elga Ace en Confida kosten daar hetzelfde als in 2026. De Mercuria Ace staat niet meer in de lijst van 2027; daarvoor gelden de bedragen uit de lijst van 2026.
 - **Intergas:** prijslijst 2026; binnen- en buitenunit opgeteld.
-- **Itho Daalderop:** prijslijst per 1 januari 2026 (alleen de warmtepomp).
+- **Itho Daalderop:** prijslijst per 1 januari 2027 (alleen de warmtepomp).
 - **Nefit Bosch:** standaard materiaallijsten met prijspeil 1 januari 2027 (buitenunit met hybride Box of Tower en toebehoren).
 
 Voor de subsidie gebruikten we per model het subsidiabel vermogen en het ISDE-bedrag 2026 uit de meldcodelijst van RVO. De ISDE 2027 rekenden we met de definitieve regels: € 1.025 plus € 120 per kW, plus € 250 bij energielabel A+++. In 2026 is dat € 1.025 plus € 225 per kW, plus € 200 bij A+++.
 
-De fabrikanten hebben hun prijslijsten voor 2027 nog niet gepubliceerd. Zodra ze er zijn, werken we deze vergelijking bij.
+Van Intergas gebruiken we nog de lijst van 2026. Zodra die van 2027 er is, werken we deze vergelijking bij.
 
 ## Waarom verschillen de prijzen zo per merk?
 
@@ -115,7 +115,7 @@ Op de 16 modellen in onze vergelijking gemiddeld € 576 minder. Per model is he
 
 ### Komen er nieuwe prijslijsten voor 2027?
 
-Ja. Nefit Bosch (prijspeil 1 januari 2027) en Remeha (product-prijslijst 2027) hebben hun nieuwe lijsten al online gezet; die staan in de tabel. Bij Nefit Bosch zijn de prijzen ongeveer 2% hoger, bij Remeha zijn de Elga Ace en Confida even duur gebleven. Intergas en Itho Daalderop hadden op 31 december 2026 nog geen lijst voor 2027. We werken de tabel bij zodra ze er zijn.
+Ja. Nefit Bosch, Remeha en Itho Daalderop hebben hun lijsten voor 2027 online gezet; die staan in de tabel. Bij Nefit Bosch zijn de prijzen ongeveer 2% hoger, bij de Itho Daalderop Amber ongeveer 5%. Bij Remeha zijn de Elga Ace en Confida even duur gebleven. Intergas had op 31 december 2026 nog geen lijst voor 2027. We werken de tabel bij zodra die er is.
 
 ### Mag ik deze cijfers overnemen?
 
