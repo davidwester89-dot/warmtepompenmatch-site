@@ -252,6 +252,8 @@ export const TAAL20_PADEN = new Set(['/blog/vaillant-hybride-warmtepomp/', '/blo
 // Nachtrun 27-12: Weheat-pagina met inlinks vanaf Quatt en twee blogs. L7.
 export const TAAL27_UPD = '2026-12-27';
 export const TAAL27_PADEN = new Set(['/blog/warmtepomp-offerte-vergelijken/', '/blog/warmtepompboiler-kosten/', '/blog/cv-ketel-huren-of-kopen/', '/blog/warmtepomp-huren-of-kopen/', '/blog/dewarmte-warmtepomp-geluid/']); // taalronde 27-12
+export const TAAL0201_UPD = '2027-01-02';
+export const TAAL0201_PADEN = new Set(['/blog/beste-hybride-warmtepomp/', '/blog/bodemwarmtepomp-kosten/', '/is-mijn-huis-geschikt-voor-een-warmtepomp/']); // taalronde 2-1
 export const TAAL31_UPD = '2026-12-31';
 export const TAAL31_PADEN = new Set(['/blog/beste-hybride-warmtepomp/', '/blog/daikin-thermostaat-warmtepomp/', '/blog/energiecontract-warmtepomp/']); // taalronde 31-12
 export const TAAL30_UPD = '2026-12-30';
@@ -871,7 +873,7 @@ ${partnerBlok('Ontbreekt er isolatie voor een all-electric warmtepomp, dan is Es
 <h2>2. Radiatoren</h2><p>Een cv-ketel verwarmt water tot 60 à 80 °C, een warmtepomp tot 30 à 55 °C. Een hybride werkt met je bestaande radiatoren. Bij all-electric heb je soms grotere radiatoren of vloerverwarming nodig.</p>
 <h2>3. Ruimte binnen</h2><p>All-electric verwarmt ook je tapwater, met een boilervat: ongeveer 80 liter voor 2 personen, 150 liter voor 4 en 220 liter voor 6. Je hebt binnen dus ruimte nodig voor dat vat.</p>
 <h2>4. Plek voor de buitenunit</h2><p>De buitenunit mag op de erfgrens van de buren maximaal 40 dB maken. Vrijstaand houd je 3 tot 4 meter afstand, tegen een gevel 4 tot 5 meter. Zie <a href="/warmtepomp-geluid/">warmtepomp en geluid</a>.</p>
-<h2>5. Toekomst van je wijk</h2><p>Milieu Centraal noemt een hybride niet logisch als er binnen 5 jaar een warmtenet komt. Vraag het je gemeente.</p>
+<h2>5. Toekomst van je wijk</h2><p>Volgens Milieu Centraal is een hybride niet logisch als er binnen 5 jaar een warmtenet komt. Vraag het je gemeente.</p>
 <h2>Andere opties</h2><ul><li><strong>Ventilatiewarmtepomp:</strong> haalt warmte uit ventilatielucht, gemiddeld € 6.500 met € 1.675 subsidie.</li><li><strong>Lucht-luchtwarmtepomp:</strong> een airco die ook verwarmt, vanaf ongeveer € 2.500 voor een single-split. Geen ISDE en minder comfort als enige verwarming. De bedragen per bron staan bij <a href="/blog/lucht-lucht-warmtepomp-kosten/">lucht-lucht warmtepomp kosten</a>.</li><li><strong>Hogetemperatuurwarmtepomp:</strong> alleen voor uitzonderingen, zoals monumenten.</li></ul>
 ${faqHtml(geschiktFaq)}${matchCta('Check je huis in 1 minuut')}${bron(B('mcVolledig', 'mcHybride', 'mcTypes', 'rvoWp'), [['Omgevingsdienst Twente: warmtepomp, airco en geluid', 'https://www.odtwente.nl/kennisbank/warmtepomp-airco-en-geluid/'], ['NPLW: omgaan met geluid van warmtepompen', 'https://www.nplw.nl/warmte-en-ruimte/omgaan-met-geluid-warmtepompen']])}</article>`,
 };
