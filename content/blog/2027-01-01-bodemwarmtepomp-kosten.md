@@ -70,7 +70,7 @@ Een bodemwarmtepomp past het best als:
 1. je huis redelijk tot goed geïsoleerd is. Dat is een voorwaarde, anders krijgt hij het huis niet warm op koude dagen;
 2. je een tuin hebt die bereikbaar is voor een boormachine;
 3. je geen buitenunit wilt of mag plaatsen, bijvoorbeeld door geluid of weinig ruimte;
-4. je lang in het huis blijft wonen, zodat de hogere prijs zich terugbetaalt.
+4. je lang in het huis blijft wonen, zodat je de hogere prijs terugverdient.
 
 Past dat niet, dan is een [all-electric lucht-waterwarmtepomp](/blog/beste-all-electric-warmtepomp/) of een [hybride warmtepomp](/hybride-warmtepomp-kosten/) goedkoper. Wil je alleen geen buitenunit, kijk dan ook naar de andere opties bij [warmtepomp zonder buitenunit](/blog/warmtepomp-zonder-buitenunit/).
 

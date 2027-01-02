@@ -41,7 +41,7 @@ De beste hybride warmtepomp van 2027 is niet voor elk huis dezelfde: kies eerst 
 | Hybride 4 kW bij je bestaande cv-ketel, gemiddeld | € 6.200 | Milieu Centraal, Vereniging Eigen Huis |
 | Hybride met nieuwe cv-ketel, gemiddeld | € 8.300 | Milieu Centraal |
 | ISDE-subsidie 2027, 4 kW met energielabel A+++ | € 1.755 eraf (€ 1.955 met slimme sturing) | RVO |
-| Itho Daalderop Amber 65 | € 4.991 bruto adviesprijs, exclusief btw en installatie | Itho Daalderop |
+| Itho Daalderop Amber 65 | € 4.991 brutoadviesprijs, exclusief btw en installatie | Itho Daalderop |
 | Quatt Hybrid Single (7 kW) | € 5.289, inclusief basisinstallatie, na aftrek van ISDE 2027 (€ 4.449 na ISDE 2026) | Quatt |
 | Remeha Elga Ace 4 kW | € 3.154 bruto lijstprijs, exclusief btw en installatie | Remeha |
 
@@ -98,7 +98,7 @@ Een winnaar is er niet. Wel past het ene type beter bij jouw situatie dan het an
 - **Je wilt later all-electric.** Kies een model dat de fabrikant all-electric ready noemt en het vermogen dat je dan nodig hebt. Lees eerst [hybride of all-electric](/hybride-of-all-electric/).
 - **Je buitenunit komt dicht bij de buren.** Vergelijk geluid alleen als de meetmethode gelijk is, en let op de plek van de unit.
 - **Je wilt een natuurlijk koudemiddel.** Itho Daalderop, Nefit Bosch, Quatt en Vaillant gebruiken propaan (R290). Daikin, Mitsubishi Electric en de Remeha Elga Ace gebruiken R32.
-- **Er komt binnen 5 jaar een warmtenet.** Milieu Centraal noemt een hybride warmtepomp dan niet logisch.
+- **Er komt binnen 5 jaar een warmtenet.** Volgens Milieu Centraal is een hybride warmtepomp dan niet logisch.
 
 Twijfel je tussen twee merken? Bekijk dan bijvoorbeeld [Quatt vs Remeha](/vergelijken/quatt-vs-remeha/) of de andere [vergelijkingen](/vergelijken/). Neig je naar Remeha? Lees wat [de Remeha Elga Ace kost en voor wie hij past](/blog/remeha-elga-ace/).
 
